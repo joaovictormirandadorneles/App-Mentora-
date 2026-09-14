@@ -39,7 +39,6 @@ A gestão de horários e o registro de presença dos monitores em atividades aca
 Muitos centros de monitoria e laboratórios ainda dependem de processos manuais ou ineficientes para organizar os horários dos monitores e registrar a presença no atendimento. Em muitos casos, a coordenação precisa acompanhar disponibilidade de forma pouco eficiente, enquanto os próprios monitores enfrentam dificuldades para agendar turnos, confirmar horários e registrar ponto.
 
 Essa falta de organização pode gerar conflitos de escala, atrasos no atendimento, dificuldades na gestão de carga de trabalho e ausência de controle sobre a presença dos monitores. A partir disso, surge a necessidade de uma solução digital que centralize o agendamento de horários, simplifique a comunicação entre monitoria e estudantes e permita o registro de ponto de forma prática e segura.
-
 <details>
 A organização da monitoria acadêmica enfrenta dificuldades quanto a gestão de horários e o controle de presença,que são feitos de forma manual, por meio de planilhas, mensagens ou registros dispersos. Esse processo pode gerar conflitos de disponibilidade, falhas no acompanhamento dos atendimentos e ausência de um controle claro sobre o tempo de trabalho dos monitores. O problema acontece no contexto em que monitores, coordenadores e estudantes dependem de um sistema eficiente para agendar horários, organizar turnos e registrar ponto de forma confiável, sem depender de processos improvisados ou pouco estruturados.
 
