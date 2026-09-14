@@ -14,15 +14,16 @@ Template para Trabalhos Interdisciplinares (TI) do curso de Ciencia da Computaca
 
 ## Alunos integrantes da equipe
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Aluno 1:João Victor Miranda Dorneles 
+* Aluno 2:Bernardo Gabriel De Olivera Fonseca Saldanha
+* Aluno 3:Bernardo Martins Takahashi Arruda
+* Aluno 4:Eduardo Pires De Moraes
 
 ## Professores responsáveis
 
-* Nome completo do professor 1
-* Nome completo do professor 2
+* Professor 1: Hayala Nepomuceno Curto Hayala Nepomuceno Curto
+* Professor 2: João Paulo Carneiro Aramuni
+* Professor 3: Rommel Vieira Carneiro Rommel Vieira Carneiro
 
 ## Resumo
 
