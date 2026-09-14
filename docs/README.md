@@ -52,12 +52,10 @@ A organização da monitoria acadêmica enfrenta dificuldades quanto a gestão d
 
 ## Objetivos
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+O objetivo geral deste trabalho é desenvolver um site para solucionar a má gestão de horários e do registro de presença dos monitores, oferecendo uma solução digital mais organizada, acessível e eficiente para coordenadores, monitores e estudantes.Temos em vista também melhorar a organização dos horários e turnos de monitoria, permitindo o agendamento de forma centralizada e com menor risco de conflitos de disponibilidade.Facilitar o controle de presença dos monitores, por meio de um registro de ponto mais prático, confiável e fácil de consultar.Reduzir a necessidade de processos manuais baseados em planilhas, mensagens e registros dispersos, promovendo uma gestão mais transparente e ágil da monitoria. E contribuir para uma melhor experiência de uso, com uma interface simples e funcional, que permita que os usuários realizem tarefas de forma intuitiva e sem dificuldades operacionais.
 
 <details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
 
 **Orientações**:
 
@@ -67,14 +65,13 @@ Aqui você deve descrever os objetivos do trabalho indicando que o objetivo gera
 
 ## Justificativa
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+A escolha deste tema se justifica pela dificuldade frequente observada na gestão de horários e no controle de presença dos monitores em atividades acadêmicas. Esse processo, quando realizado de forma manual, tende a gerar conflitos de disponibilidade, atrasos no atendimento, falhas de organização e pouca transparência na administração das monitorias. Como o problema afeta diretamente o desempenho da monitoria e a experiência de alunos, monitores e coordenadores, torna-se relevante desenvolver uma solução que torne esse processo mais eficiente e confiável.A função do projeto é criar uma plataforma digital que centralize o agendamento de horários, organize os turnos dos monitores e registre a presença de forma prática e segura. Dessa forma, a solução reduz a dependência de planilhas, mensagens e registros dispersos, promovendo uma gestão mais automatizada, clara e acessível. O sistema também contribui para melhorar a comunicação entre os envolvidos e facilitar o acompanhamento das atividades acadêmicas.O público-alvo do trabalho inclui monitores, coordenadores de monitoria e estudantes que dependem dos serviços de apoio acadêmico. Os monitores são os principais usuários do sistema, pois precisam gerenciar sua disponibilidade e registrar sua presença, os coordenadores precisam acompanhar e organizar o funcionamento geral da monitoria e os estudantes se beneficiam com atendimentos mais organizados e com acesso mais eficiente aos horários disponíveis.A base deste trabalho está fundamentada na observação direta do problema no contexto universitário, bem como na necessidade de melhorar processos acadêmicos por meio de soluções digitais. A justificativa também se apoia na relevância da tecnologia como ferramenta para otimizar atividades administrativas, reduzir falhas operacionais e melhorar a experiência dos usuários envolvidos na monitoria.
 
 <details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
 
-Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
+<img src="images/questionario.png" alt="perguntas">
+<img src="images/questionario2.png" alt="respostas">
 
-O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
 
 **Orientações**:
 
@@ -83,15 +80,10 @@ O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estat�
 </details>
 
 ## Público-Alvo
-
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+O público-alvo do sistema são principalmente por pessoas diretamente envolvidas na organização e execução da monitoria acadêmica. O principal grupo de usuários são os monitores, que precisam gerenciar seus horários, confirmar disponibilidade e registrar presença durante os atendimentos. Esses usuários possuem conhecimento básico de tecnologia e utilizam ferramentas digitais de forma prática, mas exigem uma interface simples e intuitiva para realizar suas atividades sem dificuldades.Além dos monitores, o sistema também é voltado para coordenadores de monitoria e responsáveis pela gestão das atividades acadêmicas. Esse perfil é responsável por acompanhar a disponibilidade dos monitores, organizar os horarios e validar registros de presença.É relevante considerar os estudantes que utilizam os serviços de monitoria, pois dependem dos horários e da disponibilidade dos monitores. Embora seu contato direto com o sistema possa ser mais limitado, eles são parte do processo, pois o funcionamento da monitoria e a qualidade do atendimento influenciam diretamente sua experiência acadêmica. Dessa forma, o produto atende diferentes perfis com necessidades distintas, mas todos ligados à mesma finalidade, organizar melhor o processo de monitoria e facilitar o acesso ao atendimento.
 
 <details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Descreva quais são as pessoas que usarão a sua aplicação indicando os diferentes perfis. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações hierárquicas, etc.
-
-Adicione informações sobre o público-alvo por meio de uma descrição textual, ou diagramas de personas, mapa de stakeholders, ou como o grupo achar mais conveniente.
+<img src="images/mapastake.png" alt="mapa-de-stakeholders">
 
 **Orientações**:
 
@@ -108,23 +100,17 @@ Nesta etapa, aprofundamos a compreensão do problema escolhido a partir da persp
 
 ## Mapa de Stakeholders
 
-**✳️✳️✳️ COLOQUE AQUI O SEU MAPA DE STAKEHOLDERS ✳️✳️✳️**
+<img src="images/mapastake.png" alt="mapa-de-stakeholders">
 
 <details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-O Mapa de Stakeholders identifica as pessoas e grupos que têm alguma relação com o problema: quem sofre com ele no dia a dia, quem decide sobre ele, quem pode ser entrevistado ou impactado pela solução. Esse mapa orienta quem o grupo deve procurar antes de partir para as entrevistas qualitativas.
-
 </details>
 
 ## Matriz CSD
 
-**✳️✳️✳️ COLOQUE AQUI A SUA MATRIZ CSD ✳️✳️✳️**
+<img src="images/matrizalinha.png" alt="matriz-de-alinhamento-csd">
 
 <details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-A Matriz de Certezas, Suposições e Dúvidas organiza o que o grupo já sabe sobre o problema (certezas), o que está apenas supondo sem evidência (suposições) e o que ainda precisa ser descoberto (dúvidas). As suposições e dúvidas listadas aqui devem orientar o roteiro de entrevistas da pesquisa de campo.
+</details>
 
 **Orientações**:
 
@@ -134,12 +120,11 @@ A Matriz de Certezas, Suposições e Dúvidas organiza o que o grupo já sabe so
 
 ## Pesquisa de Campo
 
-**✳️✳️✳️ APRESENTE O ROTEIRO DE ENTREVISTAS, OS ENTREVISTADOS E OS HIGHLIGHTS DA PESQUISA ✳️✳️✳️**
+<img src="images/questionario.png" alt="perguntas">
+<img src="images/questionario2.png" alt="respostas">
 
 <details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Apresente o roteiro utilizado nas entrevistas qualitativas, a lista de pessoas entrevistadas (com perfil resumido) e os *highlights* de pesquisa — uma síntese das descobertas mais relevantes de cada entrevista, organizadas por tema ou por dúvida da Matriz CSD que foi respondida. É esse material, e não suposições da equipe, que deve fundamentar as personas a seguir.
+A pesquisa de campo revelou que a organização dos horários e o registro de presença dos monitores ainda são feitos de forma manual e pouco eficiente, gerando conflitos de disponibilidade, dificuldade de comunicação e falta de controle sobre os atendimentos. Esses achados foram essenciais para orientar o desenvolvimento das personas e as decisões de produto, em vez de basear-se apenas em suposições da equipe.
 
 </details>
 
