@@ -130,7 +130,7 @@ A pesquisa de campo revelou que a organização dos horários e o registro de pr
 
 ## Personas
 
-**✳️✳️✳️ APRESENTE OS DIAGRAMAS DE PERSONAS ✳️✳️✳️**
+<img src="images/image.png" alt="persona">
 
 <details>
 <summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
