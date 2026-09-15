@@ -9,8 +9,8 @@ Template para Trabalhos Interdisciplinares (TI) do curso de Ciencia da Computaca
 
 ## Informacoes gerais
 
-* **Disciplina:** [Ex.: TI I, TI II, TI III]
-* **Ano/Semestre:** [Ex.: 2026/1, 2026/2]
+* **Disciplina:** TI II
+* **Ano/Semestre:** 2026/2
 
 ## Alunos integrantes da equipe
 
@@ -21,9 +21,9 @@ Template para Trabalhos Interdisciplinares (TI) do curso de Ciencia da Computaca
 
 ## Professores responsáveis
 
-* Professor 1: Hayala Nepomuceno Curto Hayala Nepomuceno Curto
+* Professor 1: Hayala Nepomuceno Curto
 * Professor 2: João Paulo Carneiro Aramuni
-* Professor 3: Rommel Vieira Carneiro Rommel Vieira Carneiro
+* Professor 3: Rommel Vieira Carneiro
 
 ## Resumo
 

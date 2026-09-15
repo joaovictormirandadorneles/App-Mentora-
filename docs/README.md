@@ -4,17 +4,15 @@ Informações básicas do projeto.
 
 * **Projeto:** [NOME DO PROJETO]
 
-* **Repositório GitHub:** https://github.com/ICEI-PUC-Minas-CC-TI plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4/tree/master
+* **Repositório GitHub:** https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4/tree/master
 
 * **Membros da equipe:**
-* [João Victor Miranda Dorneles] (https://github.com/jvmd1311-glitch) 
-* [Bernardo Gabriel De Olivera Fonseca Saldanha] (https://github.com/bernardogs04)
-* [Bernardo Martins Takahashi Arruda] (https://github.com/BernardoMartinsPuc)
-* [Eduardo Pires De Moraes] (https://github.com/epmorais-arch)
+* [João Victor Miranda Dorneles](https://github.com/jvmd1311-glitch) 
+* [Bernardo Gabriel De Olivera Fonseca Saldanha](https://github.com/bernardogs04)
+* [Bernardo Martins Takahashi Arruda](https://github.com/BernardoMartinsPuc)
+* [Eduardo Pires De Moraes](https://github.com/epmorais-arch)
 
-Este documento acompanha a evolução do projeto ao longo das duas fases da disciplina: primeiro a fase de **Estratégia**, guiada pelo Design Thinking, em que entendemos o problema e projetamos a solução; depois a fase de **Implementação**, guiada pelo Scrum, em que construímos a aplicação ao longo de três sprints.
-
-✅ [Template de Design Thinking (Miro)](https://miro.com/app/board/uXjVHy5TQHE=/) — duplique este board para conduzir com a sua equipe as etapas de Product Discovery e Product Design (Matriz CSD, Mapa de Stakeholders, Entrevistas, Personas, Ideação, Proposta de Valor etc.). Uma versão estática de exemplo também está disponível em [processo-dt.pdf](files/processo-dt.pdf).
+✅ [Template de Design Thinking (Miro)](https://miro.com/app/board/uXjVHy5TQHE=/)
 
 ## Sumário
 
