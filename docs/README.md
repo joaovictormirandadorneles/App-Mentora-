@@ -139,22 +139,14 @@ Nesse momento, vamos transformar os insights e validações obtidos em soluçõe
 
 Com base na análise das personas foram identificadas as seguintes histórias de usuários:
 
-| EU COMO...`PERSONA` | QUERO/PRECISO ...`FUNCIONALIDADE`        | PARA ...`MOTIVO/VALOR`               |
-| --------------------- | ------------------------------------------ | -------------------------------------- |
-| Usuário do sistema   | Registrar minhas tarefas ⚠️ EXEMPLO ⚠️ | Não esquecer de fazê-las             |
-| Administrador         | Alterar permissões ⚠️ EXEMPLO ⚠️      | Permitir que possam administrar contas |
+| EU COMO...`PERSONA` | QUERO/PRECISO ...`FUNCIONALIDADE` | PARA ...`MOTIVO/VALOR` |
+| --------------------- | ---------------------------------- | ---------------------- |
+| Monitor acadêmico | Agendar meus horários de atendimento e visualizar minha disponibilidade | Organizar melhor minha rotina e evitar conflitos de agenda |
+| Coordenador de monitoria | Definir turnos, acompanhar presença e verificar os horários dos monitores | Garantir organização e controle eficiente da monitoria |
+| Estudante | Consultar os horários disponíveis e entrar em contato com o monitor | Receber ajuda acadêmica no momento adequado |
+| Professor responsável | Acompanhar a atuação da monitoria e validar os registros de presença | Melhorar o suporte pedagógico e a qualidade do atendimento |
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
-
-**Orientações**:
-
-- [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-- [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-
-</details>
+Essas histórias representam as necessidades centrais do sistema, conectando as diferentes personas ao objetivo principal de organizar horários, facilitar a comunicação e controlar a presença dos monitores.
 
 ## Requisitos
 
@@ -162,34 +154,24 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 ### Requisitos Funcionais
 
-| ID     | Descrição do Requisito                                   | Prioridade |
-| ------ | ---------------------------------------------------------- | ---------- |
-| RF-001 | Permitir que o usuário cadastre tarefas ⚠️ EXEMPLO ⚠️ | ALTA       |
-| RF-002 | Emitir um relatório de tarefas no mês ⚠️ EXEMPLO ⚠️ | MÉDIA     |
+| ID     | Descrição do Requisito | Prioridade |
+| ------ | ---------------------- | ---------- |
+| RF-001 | Permitir que o monitor cadastre sua disponibilidade de horários para atendimento | ALTA |
+| RF-002 | Permitir que o monitor consiga bater o ponto registrando o horario do inicio e de saida | ALTA |
+| RF-003 | Permitir que o estudante consulte os horários disponíveis da monitoria | ALTA |
+| RF-004 | Permitir que o monitor registre sua presença em cada turno realizado | ALTA |
+| RF-005 | Permitir que o coordenador visualize os registros de presença e o desempenho dos monitores | MÉDIA |
+| RF-006 | Permitir que o professor acompanhe a atuação da monitoria e os atendimentos realizados | MÉDIA |
 
 ### Requisitos não Funcionais
 
-| ID      | Descrição do Requisito                                                              | Prioridade |
-| ------- | ------------------------------------------------------------------------------------- | ---------- |
-| RNF-001 | O sistema deve ser responsivo para rodar em um dispositivos móvel ⚠️ EXEMPLO ⚠️ | MÉDIA     |
-| RNF-002 | Deve processar requisições do usuário em no máximo 3s ⚠️ EXEMPLO ⚠️          | BAIXA      |
+| ID      | Descrição do Requisito | Prioridade |
+| ------- | ---------------------- | ---------- |
+| RNF-001 | O sistema deve ser responsivo e compatível com uso em desktop e dispositivos móveis | MÉDIA |
+| RNF-002 | A interface deve ser intuitiva, clara e de fácil utilização para monitores, coordenadores, estudantes e professores | ALTA |
+| RNF-003 | Os dados de horários, turnos e presença devem ser armazenados com consistência e segurança | ALTA |
+| RNF-004 | O sistema deve apresentar informações de agenda e presença com tempo de resposta rápido | MÉDIA |
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Os requisitos de um projeto são classificados em dois grupos:
-
-- [Requisitos Funcionais (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional): correspondem a uma funcionalidade que deve estar presente na plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional): correspondem a uma característica técnica, seja de usabilidade, desempenho, confiabilidade, segurança ou outro (ex: suporte a dispositivos iOS e Android).
-
-Lembre-se que cada requisito deve corresponder à uma e somente uma característica alvo da sua solução. Além disso, certifique-se de que todos os aspectos capturados nas Histórias de Usuário foram cobertos.
-
-**Orientações**:
-
-- [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-- [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
-
-</details>
 
 ## User Story Map e Definição do MVP
 
