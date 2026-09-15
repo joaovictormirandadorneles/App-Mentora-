@@ -174,21 +174,19 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 
 ## User Story Map e Definição do MVP
+<img src="images/user-story-map.png" alt="user story map">
 
-**✳️✳️✳️ COLOQUE AQUI O SEU USER STORY MAP ✳️✳️✳️**
+**Sprint 1 - MVP**  Cadastro e acesso por e-mail e senha; definição de cargos; divulgação de horários; alertas sobre troca de horário; visualização, download e upload de materiais; exibição de horários e locais; cadastro de monitor; comprovação das horas do monitor; interface para envio de mensagens e notificação de mensagens. 
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+**Sprint 2**  Recuperação de senha; notificações multicanal; diretório central por disciplina; organização de materiais por pastas; agendamento com o monitor; filtros de agenda por disciplina; confirmação de presença pelo aluno; visualização de alunos agendados; histórico de dúvidas. 
 
-O User Story Map organiza todas as histórias de usuário em uma visão única do produto, ordenadas pela jornada do usuário (linha) e pela prioridade (coluna). É a partir dele que o grupo recorta o Produto Mínimo Viável (MVP) e distribui o restante do backlog entre as três sprints da fase de Implementação.
+**Sprint 3** Edição de perfil; agendamento de comunicados; histórico de avisos enviados; anexação de links temporários; atualização da agenda em tempo real; cancelamento ou reagendamento de sessão; exportação do relatório de presença; painel de métricas da turma; anexação de prints ou arquivos na conversa.
 
-Indique claramente, no seu User Story Map: (1) quais histórias compõem o MVP; (2) em qual sprint (1, 2 ou 3) cada fatia do backlog será desenvolvida.
+Assim, o **MVP corresponde à Sprint 1**, pois entrega o fluxo essencial de acesso, organização da monitoria, consulta de informações, registro das horas e comunicação básica. As Sprints 2 e 3 ampliam a solução com recursos de recuperação, filtragem, acompanhamento, histórico, relatórios e colaboração.
 
-**Orientações**:
+## Projeto de Interface
 
-- [User Story Mapping: o que é e como fazer](https://www.atlassian.com/br/agile/project-management/user-story-mapping)
-
-</details>
+Artefatos relacionados com a interface e a interacão do us
 
 ## Projeto de Interface
 
@@ -198,46 +196,27 @@ Artefatos relacionados com a interface e a interacão do usuário na proposta de
 
 Estes são os protótipos de telas do sistema.
 
-#### TELA XPTO ⚠️ EXEMPLO ⚠️
+**Tela inicial da disciplina**
 
-Descrição para a tela XPTO
+Apresenta a visão geral da disciplina, com os avisos recentes, o calendário de atividades e os acessos rápidos para disciplinas, conversas e perfil. Também permite consultar horários de monitoria, materiais e monitores disponíveis.
 
-![Exemplo de wireframe](images/exemplo-wireframe.png)
+<img src="images/wireframe1.png" alt="wireframe">
 
-**✳️✳️✳️ COLOQUE AQUI OS PROTÓTIPOS DE TELAS COM TÍTULO E DESCRIÇÃO ✳️✳️✳️**
+**Tela de comunicação e agendamento**
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+Centraliza a conversa entre o estudante e o monitor. Nessa tela, o estudante pode consultar informações do monitor, visualizar horários, agendar um atendimento, enviar dúvidas e acessar links e arquivos relacionados à disciplina.
 
-Wireframes são protótipos das telas da aplicação usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante ao layout de elementos fundamentais na interface.
+<img src="images/wireframe2.png" alt="wireframe">
 
-**Orientações**:
+**Tela de materiais e monitorias**
 
-- [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-- [Figma](https://www.figma.com/)
-- [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-- [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
+Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda de monitorias, arquivos e links úteis. O painel lateral facilita o acesso a materiais salvos, conversas recentes e demais recursos de apoio ao estudante.
 
-</details>
+<img src="images/wireframe3.png" alt="wireframe">
 
 ### User Flow
 
-![Exemplo de fluxo de telas](images/exemplo-userflow.png)
-
-**✳️✳️✳️ COLOQUE AQUI O DIAGRAMA DE FLUXO DE TELAS ✳️✳️✳️**
-
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Fluxo de usuário (User Flow) é uma técnica que permite ao desenvolvedor mapear todo fluxo de telas do site ou app. Essa técnica funciona para alinhar os caminhos e as possíveis ações que o usuário pode fazer junto com os membros de sua equipe.
-
-**Orientações**:
-
-- [User Flow: O Quê É e Como Fazer?](https://medium.com/7bits/fluxo-de-usu%C3%A1rio-user-flow-o-que-%C3%A9-como-fazer-79d965872534)
-- [User Flow vs Site Maps](http://designr.com.br/sitemap-e-user-flow-quais-as-diferencas-e-quando-usar-cada-um/)
-- [Top 25 User Flow Tools &amp; Templates for Smooth](https://www.mockplus.com/blog/post/user-flow-tools)
-
-</details>
+<img src="images/user-story-map.png" alt="User Story Map">
 
 ### Protótipo Interativo
 
@@ -262,44 +241,27 @@ Detalhes sobre a organização do grupo e o ferramental empregado.
 
 Relação de ferramentas empregadas pelo grupo durante o projeto.
 
-| Ambiente                    | Plataforma | Link de acesso                                     |
-| --------------------------- | ---------- | -------------------------------------------------- |
-| Processo de Design Thinking | Miro       | https://miro.com/XXXXXXX ⚠️ EXEMPLO ⚠️        |
-| Repositório de código     | GitHub     | https://github.com/XXXXXXX ⚠️ EXEMPLO ⚠️      |
-| Hospedagem do site          | Render     | https://site.render.com/XXXXXXX ⚠️ EXEMPLO ⚠️ |
-| Protótipo Interativo       | MarvelApp  | https://marvelapp.com/XXXXXXX ⚠️ EXEMPLO ⚠️   |
+| Ambiente | Plataforma | Link de acesso |
+| -------- | ---------- | -------------- |
+| Processo de Design Thinking | Miro | [Board de Design Thinking](https://miro.com/app/board/uXjVHy5TQHE=/) |
+| Repositório e versionamento do código | GitHub | [Repositório do projeto](https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4) |
+| Desenvolvimento da aplicação | Visual Studio Code, HTML, CSS e JavaScript | [Código da aplicação](../codigo/) |
+| HOSPEDAGEM DO SITE...
+| Protótipos de interface | Wireframes em imagens | [Imagens dos wireframes](images/) |
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Liste as ferramentas empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível. Inclua itens como: (1) editor de código, (2) ferramentas de comunicação, (3) ferramentas de diagramação, (4) plataformas de hospedagem, entre outras.
-
-</details>
+O Miro foi utilizado para organizar as atividades de Design Thinking e os artefatos de descoberta e ideação. O GitHub foi utilizado para armazenar e versionar o código do projeto. **hospedagem do site**. Os protótipos de interface foram registrados nos wireframes incluídos neste documento.
 
 ## Gerenciamento do Projeto
 
 Divisão de papéis no grupo e apresentação da estrutura da ferramenta de controle de tarefas (Kanban), utilizada para acompanhar o backlog do produto e o andamento das três sprints.
 
-![Exemplo de Kanban](images/exemplo-kanban.png)
+<img src="images/kanban.png" alt="Kanban">
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+O desenvolvimento do projeto foi organizado em duas etapas principais. Na fase de Design Thinking, o grupo investigou o problema da organização das monitorias acadêmicas, identificou os principais stakeholders e perfis de usuários, realizou a pesquisa de campo e estruturou personas, proposta de valor, histórias de usuário e requisitos. Esses artefatos orientaram a definição das funcionalidades e do MVP.
 
-Nesta parte do documento, você deve apresentar o processo de trabalho baseado nas metodologias ágeis, a divisão de papéis e tarefas, as ferramentas empregadas e como foi realizada a gestão de configuração do projeto via GitHub.
+Na fase de Implementação, o grupo utilizou o framework Scrum para organizar o desenvolvimento em três sprints. A **Sprint 1** concentrou o MVP, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas.
 
-Coloque detalhes sobre o processo de Design Thinking e a implementação do Framework Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
-
-**Orientações**:
-
-- [Sobre Projects - GitHub Docs](https://docs.github.com/pt/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
-- [Gestão de projetos com GitHub | balta.io](https://balta.io/blog/gestao-de-projetos-com-github)
-- [(460) GitHub Projects - YouTube](https://www.youtube.com/playlist?list=PLiO7XHcmTsldZR93nkTFmmWbCEVF_8F5H)
-- [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
-- [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
-
-</details>
-
------------------------ATE AQUI-------------------------------------------
+O acompanhamento das tarefas foi realizado por meio de um quadro Kanban, apresentado acima. As atividades foram organizadas nas colunas **A fazer**, **Em andamento** e **Completo**, permitindo visualizar o progresso do trabalho e identificar as próximas entregas. Cada cartão contém a tarefa, a prioridade e, quando aplicável, o integrante responsável, facilitando a divisão de responsabilidades e o acompanhamento do status da solução.
 
 # Solução Implementada
 
