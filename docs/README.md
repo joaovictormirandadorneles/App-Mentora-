@@ -132,7 +132,7 @@ Nesse momento, vamos transformar os insights e validações obtidos em soluçõe
 
 ## Proposta de Valor
 
-<img src="images/proposta.png" alt="proposta e personas de todos">
+<img src="images/proposta-de-valor.png" alt="proposta e personas de todos">
 
 
 ## Histórias de Usuários
@@ -216,7 +216,7 @@ Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda
 
 ### User Flow
 
-<img src="images/user-story-map.png" alt="User Story Map">
+[...]
 
 ### Protótipo Interativo
 
