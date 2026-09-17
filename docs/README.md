@@ -222,7 +222,7 @@ Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda
 
 ✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/1d1e1ae9)  
 
-<iframe src="https://marvelapp.com/prototype/1d1e1ae9" width="100%" height="800" style="border: none; border-radius: 12px;" title="Protótipo Interativo MarvelApp"></iframe>
+<iframe src="https://marvelapp.com/prototype/1d1e1ae9"></iframe>
 
 # Metodologia
 
