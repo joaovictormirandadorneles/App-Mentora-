@@ -216,17 +216,13 @@ Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda
 
 ### User Flow
 
-<<<<<<< HEAD
 <img src="images/user-flow.png" alt="user flow">
-=======
-[...]
->>>>>>> Dev
 
 ### Protótipo Interativo
 
 ✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/1d1e1ae9)  
+<a href="https://marvelapp.com/prototype/1d1e1ae9" target="_blank"></a>
 
-<iframe src="https://marvelapp.com/prototype/1d1e1ae9"></iframe>
 
 # Metodologia
 
