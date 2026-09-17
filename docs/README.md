@@ -2,7 +2,7 @@
 
 Informações básicas do projeto.
 
-* **Projeto:** [NOME DO PROJETO]
+* **Projeto:** Mentora
 
 * **Repositório GitHub:** https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4/tree/master
 
@@ -146,6 +146,8 @@ Com base na análise das personas foram identificadas as seguintes histórias de
 
 Essas histórias representam as necessidades centrais do sistema, conectando as diferentes personas ao objetivo principal de organizar horários, facilitar a comunicação e controlar a presença dos monitores.
 
+<img src="images/historia-de-usuario.png" alt="historia de usuario no miro">
+
 ## Requisitos
 
 As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto.
@@ -214,22 +216,13 @@ Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda
 
 ### User Flow
 
-<img src="images/user-story-map.png" alt="User Story Map">
+<img src="images/user-flow.png" alt="user flow">
 
 ### Protótipo Interativo
 
-✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/4hd6091?emb=1&iosapp=false&frameless=false)  ⚠️ EXEMPLO ⚠️
+✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/1d1e1ae9)  
 
-**✳️✳️✳️ COLOQUE AQUI UM IFRAME COM SEU PROTÓTIPO INTERATIVO ✳️✳️✳️**
-
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Um protótipo interativo apresenta o projeto de interfaces e permite ao usuário navegar pelas funcionalidades como se estivesse lidando com o software pronto. Utilize as mesmas ferramentas de construção de wireframes para montagem do seu protótipo interativo. Inclua o link para o protótipo interativo do projeto.
-
-</details>
-
----
+<iframe src="https://marvelapp.com/prototype/1d1e1ae9"></iframe>
 
 # Metodologia
 
