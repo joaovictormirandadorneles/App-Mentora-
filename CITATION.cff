@@ -1,37 +1,35 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-# title: Sigla/Nome + descricao curta (ate 80 caracteres)
-title: "[SIGLA/Nome] - Descricao curta do projeto (ate 80 caracteres)"
-# abstract: Descricao completa do projeto (ate 500 caracteres)
-abstract: "[Descricao completa do projeto, ate 500 caracteres. Descreva o objetivo, a solucao proposta, as tecnologias utilizadas e os principais resultados.]"
-# Adicione ou remova autores conforme a composicao da equipe.
-# Para cada integrante, preencha family-names com o sobrenome e given-names com os demais nomes.
-# Mantenha os professores como autores quando essa for a orientacao da disciplina.
+title: '[SIGLA/Nome do projeto] - [Descricao curta do projeto, ate 80 caracteres]'
+abstract: 'Projeto desenvolvido no âmbito do Trabalho Interdisciplinar II do curso de Ciência da Computação da PUC Minas. A solução computacional, o problema abordado e seus principais objetivos devem ser descritos pela equipe nesta documentação.'
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names:
+  - family-names: Miranda Dorneles
+    given-names: João Victor
+  - family-names: Gabriel de Olivera Fonseca Saldanha
+    given-names: Bernardo
+  - family-names: Martins Takahashi Arruda
+    given-names: Bernardo
+  - family-names: Pires de Moraes
+    given-names: Eduardo
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Nepomuceno Curto
+    given-names: Hayala
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Carneiro Aramuni
+    given-names: João Paulo
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Vieira Carneiro
+    given-names: Rommel
 keywords:
-  - 
-  - 
-repository-code: 
+  - ciência da computação
+  - trabalho interdisciplinar
+  - aplicação computacional
+  - tecnologia
+  - PUC Minas
+repository-code:
 license: CC-BY-4.0
 version: 1.0.0
-date-released: 2026-02-27
+date-released: 2026-09-14
