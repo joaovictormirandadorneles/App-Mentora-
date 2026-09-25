@@ -1,10 +1,5 @@
 # [MENTORA] - [Sistema integrado de gestão e divulgação para monitores em instituições de ensino]
 
-> **Orientacao importante:** preencha corretamente o arquivo `CITATION.cff`.
-> O campo `title` deve seguir o mesmo titulo usado neste README:
-> `"[SIGLA/Nome] - Descricao curta do projeto (ate 80 caracteres)"`.
-> Adicione ou remova autores conforme a composicao da equipe.
-
 ## Informacoes gerais
 
 * **Disciplina:** TI II
