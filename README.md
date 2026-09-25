@@ -1,6 +1,4 @@
-# [SIGLA/Nome do projeto] - [Descricao curta do projeto, ate 80 caracteres]
-
-Template para Trabalhos Interdisciplinares (TI) do curso de Ciencia da Computacao. Este repositorio deve ser clonado e preenchido conforme as orientacoes de cada disciplina.
+# [MENTORA] - [Sistema integrado de gestão e divulgação para monitores em instituições de ensino]
 
 > **Orientacao importante:** preencha corretamente o arquivo `CITATION.cff`.
 > O campo `title` deve seguir o mesmo titulo usado neste README:
