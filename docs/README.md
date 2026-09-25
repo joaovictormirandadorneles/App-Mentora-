@@ -12,7 +12,6 @@ Informações básicas do projeto.
 * [Bernardo Martins Takahashi Arruda](https://github.com/BernardoMartinsPuc)
 * [Eduardo Pires De Moraes](https://github.com/epmorais-arch)
 
-✅ [Template de Design Thinking (Miro)](https://miro.com/app/board/uXjVHy5TQHE=/)
 
 ## Sumário
 
@@ -208,11 +207,14 @@ Centraliza a conversa entre o estudante e o monitor. Nessa tela, o estudante pod
 
 <img src="images/wireframe2.png" alt="wireframe">
 
-**Tela de materiais e monitorias**
+**Tela de login**
+
+>[!WARNING]
+> lembrar de alterar
 
 Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda de monitorias, arquivos e links úteis. O painel lateral facilita o acesso a materiais salvos, conversas recentes e demais recursos de apoio ao estudante.
 
-<img src="images/wireframe3.png" alt="wireframe">
+<img src="images/wireframe-definitivo/01pgLogin.png" alt="pagina de login">
 
 ### User Flow
 
@@ -222,7 +224,7 @@ Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda
 
 ✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/1d1e1ae9)  
 
-<iframe src="https://marvelapp.com/prototype/1d1e1ae9"></iframe>
+<iframe src="https://marvelapp.com/prototype/1d1e1ae9" ></iframe>
 
 # Metodologia
 
