@@ -10,7 +10,7 @@ Informações básicas do projeto.
 * [João Victor Miranda Dorneles](https://github.com/jvmd1311-glitch) 
 * [Bernardo Gabriel De Olivera Fonseca Saldanha](https://github.com/bernardogs04)
 * [Bernardo Martins Takahashi Arruda](https://github.com/BernardoMartinsPuc)
-* [Eduardo Pires De Moraes](https://github.com/epmorais-arch)
+* [Eduardo Pires De Morais](https://github.com/epmorais-arch)
 
 
 ## Sumário
@@ -195,30 +195,46 @@ Artefatos relacionados com a interface e a interacão do usuário na proposta de
 
 Estes são os protótipos de telas do sistema.
 
-**Tela inicial da disciplina**
-
-Apresenta a visão geral da disciplina, com os avisos recentes, o calendário de atividades e os acessos rápidos para disciplinas, conversas e perfil. Também permite consultar horários de monitoria, materiais e monitores disponíveis.
-
-<img src="images/wireframe1.png" alt="wireframe">
-
-**Tela de comunicação e agendamento**
-
-Centraliza a conversa entre o estudante e o monitor. Nessa tela, o estudante pode consultar informações do monitor, visualizar horários, agendar um atendimento, enviar dúvidas e acessar links e arquivos relacionados à disciplina.
-
-<img src="images/wireframe2.png" alt="wireframe">
-
 **Tela de login**
 
->[!WARNING]
-> lembrar de alterar
+Primeira tela que o usuário acessa, sendo possível visualizar o logotipo do sistema, logo da instituição, descrição das atividades desenvolvidas no programa e campos para e-mail-senha e código de acesso.
 
-Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda de monitorias, arquivos e links úteis. O painel lateral facilita o acesso a materiais salvos, conversas recentes e demais recursos de apoio ao estudante.
+![Tela de Login](images/wireframes/01pgLogin.png)
 
-<img src="images/wireframe-definitivo/01pgLogin.png" alt="pagina de login">
+**Tela inicial do sistema**
 
-### User Flow
+Apresenta a visão geral das disciplinas, acesso rápido ao perfil e o planejamento semanal, barra lateral para navegação rápida e ações rápidas, como agendar novos horários, criar um novo lembrete, visualizar as disciplinas disponíveis e links para as monitorias online
 
-<img src="images/user-flow.png" alt="user flow">
+![Tela inicial](images/wireframes/02pgInicio.png)
+
+**Página de notificações**
+
+Apresenta a visão geral das notificações com barras de progresso que demonstram a proporção entre as notificações vindas de chats e notificações vindas de avisos e lembretes. Também possui uma interface para criar eventos, gerar novo comunicado, adicionar um lembrete ou editar algum lembrete criado por você. as notificações são distribuídas em campos que as separam em tags, facilitando o acesso e visualização das notificações
+
+![Página de notificações](images/wireframes/03pgNotif.png)
+
+**Página de perfil e compartilhamento**
+
+Apresenta a visão dos dados de um usuário e o permite visualizar as disciplinas, informações de contato pessoal e os agendamentos mais recentes. Ao apertar no ícone de compartilhamento, a página exibe o link do perfil e atalhos para enviar o perfil para outro chat.
+
+![Perfil de usuário](images/wireframes/04pgPerfil.png)
+![Perfil de Compartilhamento](images/wireframes/05pgPerfilShare.png)
+
+**Página de calendário**
+
+Apresenta a visualização mensal dos lembretes e datas. Permite a mudança de visualização (mensal -> semanal), agendar novo evento, criar aleta e editar algum dos eventos já criados. Os eventos criados são divididos por tags específicas e mostra a descrição de cada um e um circulo mostrando a proporção entre alertas totais e cada uma das tags.
+
+![Página do calendário](images/wireframes/06pgCalendar.png)
+
+
+**Página inicial das Disciplinas**
+
+Apresenta a visão geral das disciplinas, acesso rápido à informação dos monitores, próximos eventos agendados para a disciplina, calendário mensal e acesso rápido aos diretórios individuais de cada disciplina.
+
+![Página inicial da disciplina](images/wireframes/07pgDisHome.png)
+
+
+
 
 ### Protótipo Interativo
 
@@ -240,7 +256,7 @@ Relação de ferramentas empregadas pelo grupo durante o projeto.
 | Repositório e versionamento do código | GitHub | [Repositório do projeto](https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4) |
 | Desenvolvimento da aplicação | Visual Studio Code, HTML, CSS e JavaScript | [Código da aplicação](../codigo/) |
 | HOSPEDAGEM DO SITE...
-| Protótipos de interface | Wireframes em imagens | [Imagens dos wireframes](images/) |
+| Protótipos de interface | Wireframes em imagens | [Imagens dos wireframes](images/wireframes) |
 
 O Miro foi utilizado para organizar as atividades de Design Thinking e os artefatos de descoberta e ideação. O GitHub foi utilizado para armazenar e versionar o código do projeto. **hospedagem do site**. Os protótipos de interface foram registrados nos wireframes incluídos neste documento.
 
