@@ -1,6 +1,6 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title: '[SIGLA/Nome do projeto] - [Descricao curta do projeto, ate 80 caracteres]'
+title: '[[MENTORA] - [Sistema de gestão e divulgação para monitorias em instituições de ensino]'
 abstract: 'Projeto desenvolvido no âmbito do Trabalho Interdisciplinar II do curso de Ciência da Computação da PUC Minas. A solução computacional, o problema abordado e seus principais objetivos devem ser descritos pela equipe nesta documentação.'
 authors:
   - family-names: Miranda Dorneles

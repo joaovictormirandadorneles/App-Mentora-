@@ -10,9 +10,8 @@ Informações básicas do projeto.
 * [João Victor Miranda Dorneles](https://github.com/jvmd1311-glitch) 
 * [Bernardo Gabriel De Olivera Fonseca Saldanha](https://github.com/bernardogs04)
 * [Bernardo Martins Takahashi Arruda](https://github.com/BernardoMartinsPuc)
-* [Eduardo Pires De Moraes](https://github.com/epmorais-arch)
+* [Eduardo Pires De Morais](https://github.com/epmorais-arch)
 
-✅ [Template de Design Thinking (Miro)](https://miro.com/app/board/uXjVHy5TQHE=/)
 
 ## Sumário
 
@@ -195,34 +194,124 @@ Artefatos relacionados com a interface e a interacão do usuário na proposta de
 ### Wireframes
 
 Estes são os protótipos de telas do sistema.
+<br>
+<br>
 
-**Tela inicial da disciplina**
+**Tela de login**
 
-Apresenta a visão geral da disciplina, com os avisos recentes, o calendário de atividades e os acessos rápidos para disciplinas, conversas e perfil. Também permite consultar horários de monitoria, materiais e monitores disponíveis.
+Primeira tela que o usuário acessa, sendo possível visualizar o logotipo do sistema, logo da instituição, descrição das atividades desenvolvidas no programa e campos para e-mail-senha e código de acesso.
 
-<img src="images/wireframe1.png" alt="wireframe">
+>> protótipo principal da página de login
+![Tela de Login](images/wireframes/01pgLogin.png)
+<br>
 
-**Tela de comunicação e agendamento**
+**Tela inicial do sistema**
 
-Centraliza a conversa entre o estudante e o monitor. Nessa tela, o estudante pode consultar informações do monitor, visualizar horários, agendar um atendimento, enviar dúvidas e acessar links e arquivos relacionados à disciplina.
+Apresenta a visão geral das disciplinas, acesso rápido ao perfil e o planejamento semanal, barra lateral para navegação rápida e ações rápidas, como agendar novos horários, criar um novo lembrete, visualizar as disciplinas disponíveis e links para as monitorias online
 
-<img src="images/wireframe2.png" alt="wireframe">
+>> <sub>protótipo da página inicial do sistema
+![Tela inicial](images/wireframes/02pgInicio.png)
 
-**Tela de materiais e monitorias**
+<br>
 
-Organiza os conteúdos da disciplina em uma área de consulta, reunindo a agenda de monitorias, arquivos e links úteis. O painel lateral facilita o acesso a materiais salvos, conversas recentes e demais recursos de apoio ao estudante.
+**Página de notificações**
 
-<img src="images/wireframe3.png" alt="wireframe">
+Apresenta a visão geral das notificações com barras de progresso que demonstram a proporção entre as notificações vindas de chats e notificações vindas de avisos e lembretes. Também possui uma interface para criar eventos, gerar novo comunicado, adicionar um lembrete ou editar algum lembrete criado por você. as notificações são distribuídas em campos que as separam em tags, facilitando o acesso e visualização das notificações
+
+>> <sub>protótipo da página de notificações
+![Página de notificações](images/wireframes/03pgNotif.png)
+
+<br>
+
+**Página de perfil e compartilhamento**
+
+Apresenta a visão dos dados de um usuário e o permite visualizar as disciplinas, informações de contato pessoal e os agendamentos mais recentes. Ao apertar no ícone de compartilhamento, a página exibe o link do perfil e atalhos para enviar o perfil para outro chat.
+
+>> <sub>protótipo principal do perfil
+![Perfil de usuário](images/wireframes/04pgPerfil.png)
+
+>>> <sub>protótipo de compartilhamento
+>>>![Perfil de Compartilhamento](images/wireframes/05pgPerfilShare.png)
+<br>
+
+**Página de calendário**
+
+Apresenta a visualização mensal dos lembretes e datas. Permite a mudança de visualização (mensal -> semanal), agendar novo evento, criar aleta e editar algum dos eventos já criados. Os eventos criados são divididos por tags específicas e mostra a descrição de cada um e um circulo mostrando a proporção entre alertas totais e cada uma das tags.
+
+>> <sub>protótipo do calendário integrado
+![Página do calendário](images/wireframes/06pgCalendar.png)
+<br>
+
+**Página inicial das Disciplinas**
+
+Apresenta a visão geral das disciplinas, acesso rápido à informação dos monitores, próximos eventos agendados para a disciplina, calendário mensal e acesso rápido aos diretórios individuais de cada disciplina.
+
+>> <sub>Protótipo da página inicial da disciplina
+![Página inicial da disciplina](images/wireframes/07pgDisHome.png)
+<br>
+
+**Agendamento de Horários**
+
+Apresenta a página de disponibilidade de cada um dos monitores. Para cada um deles, uma barra de rolagem permitindo a visualização do horário, local, quantidade de vagas disponíveis, botão para ativar notificações de alteração e disponibilidade, edição de horários (para o monitor) e disponibilidade do link para monitoria online.
+
+>> <sub>protótipo de campos de agendamento
+![Agendamento com o monitor](images/wireframes/08pgAgendar.png)
+<br>
+
+**Edição de data e configuração de notificações**
+
+Ao apertar o botão de editar, o monitor poderá editar as informações acerca do seu horário de monitoria, descrição da aula, data/hora, local(campus, prédio e andar) e adicionar tags para a aula (Aulão, resulução de lista, revisão, etc...). Após alterar alguma informação, terá a opção de agendar ou enviar a notificação imediatamente, ajudando a controlar melhor a dinâmica de avisos. Cada aula marcada com tags deverá ter um comportamento diferente ordenada pela seleção (aulões serão notificados para todos os alunos com cadastro na disciplina, por exemplo).
+
+>> <sub>protótipo de seleção de data, tag e descrição
+![Página de edição da monitoria](images/wireframes/10pgEditDataNot.png)
+
+>> <sub>protótipo de seleção de local da monitoria
+![Página da Edição de local da monitoria](images/wireframes/11pgEditLocal.png)
+
+<br>
+
+**Arquivos e diretórios da disciplina**
+
+Apresenta a página de materiais e links de ancoragem dos respectivos arquivos, com o nome do arquivo e uma pequena descrição. Serão organizados entre Materiais de estudo, Provas antigas, listas e uma parte dedicada a links temporários que devem ser usados para anexar links para uso esporádico ou em um contexto específico de uma aula.
+
+>> <sub>protótipo de arquivos da disciplina
+![Diretório geral da disciplina](images/wireframes/09pgDisArquivo.png)
+
+<br>
+
+**Seleção de chats**
+
+Apresenta todos os chats recentes e permite o filtro de busca para encontrar conversas recentes ou específicas. Cada conversa com o usuário apresenta sua foto/ícone de perfil, nome e a ultima mensagem do chat. Cada chat poderá ser marcada com tags (divisão por disciplina, monitor, professor ou favoritos) para facilitar a organização. Ao lado da aba página principal, poderão ser visualizados os monitores com os quais o usuário já teve contato a partir de um menu colapsável.
+
+>> <sub>protótipo da lista de chats recentes
+![Aba de conversas](images/wireframes/13pgListaChat.png)
+
+<br>
+
+**Chat direto**
+
+Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página permite a troca de mensagens entre dois usuários, permitindo o anexo de links e imagens. Ao posicionar o mouse ao lado de uma mensagem, é possível marcar ela com uma tag de dúvida e atribuir um nome (titulo). Após isso, os usuários podem acessar as dúvidas a partir de uma barra lateral, permitindo a edição, resposta ou exclusão da dúvida. Um usuário pode responder à própria dúvida ou a uma dúvida do outro usuário a partir do mesmo menu ao lado de uma mensagem, permitindo-o selecionar uma dúvida e marcando a mensagem como uma resposta ou a partir da barra lateral de visualização. Ao lado da página das mensagens, é possível visualizar as informações públicas do outro usuário juntamente ao seu tipo (aluno, professor, monitor).
+
+>> <sub>protótipo de interface de conversa entre usuários
+![Aba de conversas](images/wireframes/12pgConversa.png)
+
+
+<br>
+<br>
 
 ### User Flow
 
-<img src="images/user-flow.png" alt="user flow">
+![User Flow](images/user-flow.png)
+
+
+
 
 ### Protótipo Interativo
 
 ✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/1d1e1ae9)  
 
-<iframe src="https://marvelapp.com/prototype/1d1e1ae9"></iframe>
+
+<iframe src="https://marvelapp.com/prototype/1d1e1ae9" width="100%" height="auto"></iframe>
 
 # Metodologia
 
@@ -238,9 +327,9 @@ Relação de ferramentas empregadas pelo grupo durante o projeto.
 | Repositório e versionamento do código | GitHub | [Repositório do projeto](https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4) |
 | Desenvolvimento da aplicação | Visual Studio Code, HTML, CSS e JavaScript | [Código da aplicação](../codigo/) |
 | HOSPEDAGEM DO SITE...
-| Protótipos de interface | Wireframes em imagens | [Imagens dos wireframes](images/) |
+| Protótipos de interface | Xournal++ | [Página principal](https://xournalpp.github.io) |
 
-O Miro foi utilizado para organizar as atividades de Design Thinking e os artefatos de descoberta e ideação. O GitHub foi utilizado para armazenar e versionar o código do projeto. **hospedagem do site**. Os protótipos de interface foram registrados nos wireframes incluídos neste documento.
+O Miro foi utilizado para organizar as atividades de Design Thinking e os artefatos de descoberta e ideação. O GitHub foi utilizado para armazenar e versionar o código do projeto. **hospedagem do site**. Os protótipos de interface foram registrados nos wireframes incluídos neste documento, feitos manualmente pelo programa Xournal++ disponível para MacOs, Windows e Linux e estão disponíveis na pasta [wireframes](images/wireframes) desse repositório.
 
 ## Gerenciamento do Projeto
 
@@ -250,7 +339,7 @@ Divisão de papéis no grupo e apresentação da estrutura da ferramenta de cont
 
 O desenvolvimento do projeto foi organizado em duas etapas principais. Na fase de Design Thinking, o grupo investigou o problema da organização das monitorias acadêmicas, identificou os principais stakeholders e perfis de usuários, realizou a pesquisa de campo e estruturou personas, proposta de valor, histórias de usuário e requisitos. Esses artefatos orientaram a definição das funcionalidades e do MVP.
 
-Na fase de Implementação, o grupo utilizou o framework Scrum para organizar o desenvolvimento em três sprints. A **Sprint 1** concentrou o MVP, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas.
+Na fase de Implementação, o grupo utilizou o framework Scrum para organizar o desenvolvimento em três sprints. A **Sprint 1** concentrou o desenvolvimento de interfaces e o início do desenvolvimento da estrutura de dados, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas.
 
 O acompanhamento das tarefas foi realizado por meio de um quadro Kanban, apresentado acima. As atividades foram organizadas nas colunas **A fazer**, **Em andamento** e **Completo**, permitindo visualizar o progresso do trabalho e identificar as próximas entregas. Cada cartão contém a tarefa, a prioridade e, quando aplicável, o integrante responsável, facilitando a divisão de responsabilidades e o acompanhamento do status da solução.
 
