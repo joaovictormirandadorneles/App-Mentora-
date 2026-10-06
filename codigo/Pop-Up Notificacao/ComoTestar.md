@@ -1,4 +1,4 @@
-[18:40, 06/10/2026] joao victor MFD: Para rodar e testar:
+Para rodar e testar:
 
 No VS Code, abra o terminal e entre na pasta principal do projeto:
 cd "C:\Users\emili\Downloads\TI-Sprints\plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4"
