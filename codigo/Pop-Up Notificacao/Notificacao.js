@@ -1,8 +1,16 @@
-const popupNotificacoes = document.getElementById("notificacoes");
-const botaoAbrirNotificacoes = document.getElementById("abrir-notificacoes");
-const botaoFecharNotificacoes = document.getElementById("fechar-notificacoes");
-const listaNotificacoes = document.querySelector(".lista-notificacoes");
-const estadoNotificacoes = document.getElementById("estado-notificacoes");
+const popup = document.querySelector("#notificacoes");
+const botaoAbrir = document.querySelector("#abrir-notificacoes");
+const botaoFechar = document.querySelector("#fechar-notificacoes");
+const lista = document.querySelector(".lista-notificacoes");
+const estado = document.querySelector("#estado-notificacoes");
+const nomePerfil = document.querySelector("#nome-perfil");
+const cargoPerfil = document.querySelector("#cargo-perfil");
+
+let enderecoApi = "http://localhost:3000";
+
+if (window.location.port === "3000") {
+    enderecoApi = window.location.origin;
+}
 
 function mostrarNotificacao(notificacao) {
     const artigo = document.createElement("article");
@@ -12,73 +20,103 @@ function mostrarNotificacao(notificacao) {
     tag.className = "tag";
     tag.textContent = notificacao.tag || "aviso";
 
-    const mensagem = document.createElement("p");
-    mensagem.className = "mensagem";
-    mensagem.textContent = notificacao.mensagem;
-
     const caixaMensagem = document.createElement("div");
     caixaMensagem.className = "caixa-mensagem";
-    caixaMensagem.append(mensagem);
 
-    artigo.append(tag, caixaMensagem);
-    listaNotificacoes.appendChild(artigo);
+    const mensagem = document.createElement("p");
+    mensagem.className = "mensagem";
+    mensagem.textContent = notificacao.mensagem || "";
+
+    caixaMensagem.appendChild(mensagem);
+    artigo.appendChild(tag);
+    artigo.appendChild(caixaMensagem);
+    lista.appendChild(artigo);
 }
 
 async function carregarNotificacoes() {
-    try {
-        const usuarioSalvo = sessionStorage.getItem("usuarioCorrente");
-        const idUsuario = usuarioSalvo ? JSON.parse(usuarioSalvo).id : 1;
+    lista.innerHTML = "";
+    estado.textContent = "Carregando notificações...";
+    lista.appendChild(estado);
+    nomePerfil.textContent = "Carregando perfil...";
+    cargoPerfil.textContent = "";
 
-        if (!idUsuario) {
+    try {
+        // Lê o usuário salvo no navegador. Se não houver usuário, usa o id 1.
+        const usuarioSalvo = sessionStorage.getItem("usuarioCorrente");
+        let idUsuario = 1;
+
+        if (usuarioSalvo) {
+            const usuario = JSON.parse(usuarioSalvo);
+            idUsuario = Number(usuario.id);
+        }
+
+        if (isNaN(idUsuario) || idUsuario < 1) {
             throw new Error("Não foi possível identificar o usuário.");
         }
 
-        const resposta = await fetch("./Notificaxao.json");
-
-        if (!resposta.ok) {
-            throw new Error(`Erro ao buscar os dados: ${resposta.status}`);
-        }
-
-        const dados = await resposta.json();
-        if (!Array.isArray(dados.usuarios) || !Array.isArray(dados.notificacoes)) {
-            throw new Error("O arquivo JSON não tem os dados esperados.");
-        }
-
-        const usuario = dados.usuarios.find((item) => item.id === idUsuario);
-        const notificacoesDoUsuario = dados.notificacoes.filter(
-            (item) => item.id_usuario === idUsuario
+        // Busca o perfil do usuário na API.
+        const respostaUsuario = await fetch(
+            enderecoApi + "/usuarios/" + idUsuario
         );
 
-        if (!usuario) {
-            throw new Error("O usuário não foi encontrado no arquivo JSON.");
+        if (!respostaUsuario.ok) {
+            throw new Error("Não foi possível buscar o perfil.");
         }
 
-        document.getElementById("nome-perfil").textContent = usuario.nome;
-        document.getElementById("cargo-perfil").textContent = usuario.cargo;
+        const usuario = await respostaUsuario.json();
+        nomePerfil.textContent = usuario.nome || "Usuário";
 
-        estadoNotificacoes.remove();
+        if (usuario.cargo) {
+            cargoPerfil.textContent = usuario.cargo;
+        }
 
-        if (notificacoesDoUsuario.length === 0) {
+        // Busca as notificações desse usuário.
+        const respostaNotificacoes = await fetch(
+            enderecoApi + "/notificacoes?id_usuario=" + idUsuario
+        );
+
+        let notificacoes = [];
+
+        if (respostaNotificacoes.ok) {
+            notificacoes = await respostaNotificacoes.json();
+        } else if (respostaNotificacoes.status !== 404) {
+            throw new Error("Não foi possível buscar as notificações.");
+        }
+
+        if (!Array.isArray(notificacoes)) {
+            throw new Error("A API retornou notificações em um formato inválido.");
+        }
+
+        lista.innerHTML = "";
+
+        if (notificacoes.length === 0) {
             const aviso = document.createElement("p");
             aviso.className = "mensagem-vazia";
-            aviso.textContent = "Você não tem notificações.";
-            listaNotificacoes.appendChild(aviso);
-            return;
+            aviso.textContent = "Você não tem notificações cadastradas.";
+            lista.appendChild(aviso);
+        } else {
+            for (let i = 0; i < notificacoes.length; i++) {
+                mostrarNotificacao(notificacoes[i]);
+            }
         }
-
-        notificacoesDoUsuario.forEach(mostrarNotificacao);
     } catch (erro) {
-        console.error("Não foi possível carregar as notificações:", erro);
-        estadoNotificacoes.textContent = "Não foi possível carregar as notificações.";
+        console.error("Erro ao carregar os dados:", erro);
+        estado.textContent = "Não foi possível carregar as notificações.";
+        lista.innerHTML = "";
+        lista.appendChild(estado);
+
+        if (nomePerfil.textContent === "Carregando perfil...") {
+            nomePerfil.textContent = "Perfil indisponível";
+            cargoPerfil.textContent = "Verifique se o servidor está ativo.";
+        }
     }
 }
 
-botaoAbrirNotificacoes.addEventListener("click", () => {
-    popupNotificacoes.showModal();
+botaoAbrir.addEventListener("click", function () {
+    popup.showModal();
+    carregarNotificacoes();
 });
 
-botaoFecharNotificacoes.addEventListener("click", () => {
-    popupNotificacoes.close();
+botaoFechar.addEventListener("click", function () {
+    popup.close();
 });
-
-carregarNotificacoes();
