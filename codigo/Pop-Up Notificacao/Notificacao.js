@@ -20,6 +20,21 @@ function mostrarNotificacao(notificacao) {
     tag.className = "tag";
     tag.textContent = notificacao.tag || "aviso";
 
+    const titulo = document.createElement("h2");
+    titulo.className = "titulo-notificacao";
+    titulo.textContent = notificacao.titulo || "Notificação";
+
+    const data = document.createElement("time");
+    data.className = "data-notificacao";
+    const instante = new Date(notificacao.data_hora);
+    if (!isNaN(instante.getTime())) {
+        data.dateTime = instante.toISOString();
+        data.textContent = new Intl.DateTimeFormat("pt-BR", {
+            dateStyle: "short",
+            timeStyle: "short"
+        }).format(instante);
+    }
+
     const caixaMensagem = document.createElement("div");
     caixaMensagem.className = "caixa-mensagem";
 
@@ -29,8 +44,50 @@ function mostrarNotificacao(notificacao) {
 
     caixaMensagem.appendChild(mensagem);
     artigo.appendChild(tag);
+    artigo.appendChild(titulo);
+    artigo.appendChild(data);
     artigo.appendChild(caixaMensagem);
     lista.appendChild(artigo);
+}
+
+function ordenarNotificacoesComPilha(notificacoes) {
+    const pilhaOrdenada = [];
+
+    for (let i = 0; i < notificacoes.length; i++) {
+        const notificacao = notificacoes[i];
+        const dataNotificacao = Date.parse(notificacao.data_hora);
+        const dataAtual = isNaN(dataNotificacao)
+            ? Number.NEGATIVE_INFINITY
+            : dataNotificacao;
+        const pilhaAuxiliar = [];
+
+        while (pilhaOrdenada.length > 0) {
+            const topo = pilhaOrdenada[pilhaOrdenada.length - 1];
+            const dataTopo = Date.parse(topo.data_hora);
+            const dataTopoValida = isNaN(dataTopo)
+                ? Number.NEGATIVE_INFINITY
+                : dataTopo;
+
+            if (dataTopoValida < dataAtual) {
+                break;
+            }
+
+            pilhaAuxiliar.push(pilhaOrdenada.pop());
+        }
+
+        pilhaOrdenada.push(notificacao);
+
+        while (pilhaAuxiliar.length > 0) {
+            pilhaOrdenada.push(pilhaAuxiliar.pop());
+        }
+    }
+
+    const notificacoesOrdenadas = [];
+    while (pilhaOrdenada.length > 0) {
+        notificacoesOrdenadas.push(pilhaOrdenada.pop());
+    }
+
+    return notificacoesOrdenadas;
 }
 
 async function carregarNotificacoes() {
@@ -95,6 +152,8 @@ async function carregarNotificacoes() {
             aviso.textContent = "Você não tem notificações cadastradas.";
             lista.appendChild(aviso);
         } else {
+            notificacoes = ordenarNotificacoesComPilha(notificacoes);
+
             for (let i = 0; i < notificacoes.length; i++) {
                 mostrarNotificacao(notificacoes[i]);
             }
