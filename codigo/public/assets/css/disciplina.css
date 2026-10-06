@@ -88,7 +88,7 @@ body {
     gap: 15px;
 }
 
-/* Cards de Monitoria */
+
 .info-monitor {
     background-color: #b5b5b5;
     border: 2px solid #333;
@@ -129,7 +129,7 @@ body {
     text-align: center;
 }
 
-/* Seção Inferior de Informações Adicionais */
+
 .info-adicional {
     background-color: #b5b5b5;
     border: 2px solid #333;
@@ -167,7 +167,7 @@ body {
     font-weight: bold;
 }
 
-/* Caixa de Links Externos */
+
 .links-container {
     display: flex;
     align-items: center;
@@ -203,11 +203,9 @@ body {
     border-radius: 3px;
 }
 
-/* ==========================================
-   RESPONSIVIDADE (TETAS E CELULARES)
-   ========================================== */
+
 @media (max-width: 768px) {
     .conteudo-grid {
-        grid-template-columns: 1fr; /* Muda para uma coluna única em telas menores */
+        grid-template-columns: 1fr; 
     }
 }
