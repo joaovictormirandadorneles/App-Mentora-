@@ -155,7 +155,7 @@
       "id_usuario": 1,
       "titulo": "Título da notificação",
       "mensagem": "Mensagem da notificação",
-      "data_hora": "AAAA-MM-DDTHH:MM:SSZ",
+      "data_hora": "2026-10-07T14:30:00Z",
       "status": "Nao Lida",
       "tag": "aviso"
     }

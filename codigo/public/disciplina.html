@@ -6,14 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Disciplina-Home</title>
     <link rel="stylesheet" href="assets/css/disciplina.css">
-    <script src="../../assets/js/disciplina.js" defer></script>
     <script src="https://kit.fontawesome.com/7493f3a611.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
     <aside class="sidebar" id="sidebar">
-        /* a ser implementado */
-    </aside>
+        <button type="button" class="btn-sidebar-top" aria-label="Menu">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <nav class="sidebar-nav">
+        <a href="#" class="sidebar-item" title="Item 1">
+            <i class="fa-solid fa-circle"></i>
+        </a>
+        <a href="#" class="sidebar-item" title="Item 2">
+            <i class="fa-solid fa-circle"></i>
+        </a>
+        <a href="#" class="sidebar-item" title="Item 3">
+            <i class="fa-solid fa-circle"></i>
+        </a>
+    </nav>
+</aside>
 
     <main class="caixa-principal" id="caixa-principal">
 
@@ -24,7 +36,7 @@
                     <li>
                         <h1>Disciplina - Home</h1>
                     </li>
-                    <li><button type="button" id="btn-notificacoes">Notificações</button></li>
+                    <li><button type="button" id="btn-notificacoes"><i class="fa-solid fa-bell"></i></button></li>
                 </ul>
             </nav>
         </header>
@@ -91,6 +103,7 @@
             </aside>
         </div>
     </main>
+    <script src="assets/js/disciplina.js"></script>
 </body>
 
 </html>
