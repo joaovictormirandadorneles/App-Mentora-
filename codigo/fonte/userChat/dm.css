@@ -1,0 +1,55 @@
+body{ /*divide o body em 2 colunas e 3 linhas*/
+    display: flex;
+    flex-direction: row;
+background: #020024;
+background: linear-gradient(180deg,rgba(2, 0, 36, 1) 0%, rgba(34, 20, 53, 1) 20%, rgba(53, 0, 122, 1) 100%);
+}
+
+.navbar{
+    /*ocupa a primera coluna inteira e todo o espaço vertical do vh*/
+    grid-column: span 1;
+
+
+     /*tamanhos das divs*/
+    height: auto;
+    width: 5vw;
+
+    /* sem margem à esquerda, margem de 5px à direita e bordas arredondadas na direita */
+    margin:0px;
+    margin-right: 5px;
+   border-radius: 20px;
+   padding: 20px;
+
+       background: linear-gradient(180deg, #35007a 5%, rgba(0, 0, 0, 1) 100%);
+}
+
+.wrap{
+    width: 90vw;
+    height: 98vh;
+    display: flex;
+    flex-direction: column;
+    align-items: space-between;
+    justify-content: center;
+
+        background-color: none;
+        margin-left: 10px;
+
+}
+
+.header{ 
+    height: 9vh;
+    padding: 20px;
+    width: auto;
+        background-color: rgba(223, 139, 139, 0.068);
+    margin-bottom: 20px;
+}
+
+
+.content{
+    height: 80vh;
+    width: auto;
+    background-color: rgb(206, 188, 188);
+    padding: 20px;
+    border-radius: 20px;
+}
+
