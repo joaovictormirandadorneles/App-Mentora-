@@ -5,13 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notificações</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="Notificacao.css">
     <script src="Notificacao.js" defer></script>
 </head>
 
-<body>
-    <button class="botao-noti" id="abrir-notificacoes" type="button">
-        Notificações
+<body class="pagina-notificacoes">
+    <button class="botao-noti" id="abrir-notificacoes" type="button" aria-label="Abrir notificações" title="Notificações">
+        <i class="fa-solid fa-bell" aria-hidden="true"></i>
     </button>
 
     <dialog class="pop-up" id="notificacoes" aria-labelledby="titulo-notificacoes">
