@@ -7,10 +7,10 @@
 
 ## Alunos integrantes da equipe
 
-* Aluno 1:João Victor Miranda Dorneles 
-* Aluno 2:Bernardo Gabriel De Olivera Fonseca Saldanha
-* Aluno 3:Bernardo Martins Takahashi Arruda
-* Aluno 4:Eduardo Pires De Moraes
+* Aluno 1: João Victor Miranda Dorneles 
+* Aluno 2: Bernardo Gabriel De Olivera Fonseca Saldanha
+* Aluno 3: Bernardo Martins Takahashi Arruda
+* Aluno 4: Eduardo Pires De Morais
 
 ## Professores responsáveis
 
