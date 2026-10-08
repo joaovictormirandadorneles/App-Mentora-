@@ -11,21 +11,18 @@
 
 <body>
     <aside class="sidebar" id="sidebar">
-        <button type="button" class="btn-sidebar-top" aria-label="Menu">
-        <i class="fa-solid fa-xmark"></i>
-    </button>
-    <nav class="sidebar-nav">
-        <a href="#" class="sidebar-item" title="Item 1">
-            <i class="fa-solid fa-circle"></i>
-        </a>
-        <a href="#" class="sidebar-item" title="Item 2">
-            <i class="fa-solid fa-circle"></i>
-        </a>
-        <a href="#" class="sidebar-item" title="Item 3">
-            <i class="fa-solid fa-circle"></i>
-        </a>
-    </nav>
-</aside>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-item" title="Item 1">
+                <i class="fa-solid fa-circle"></i>
+            </a>
+            <a href="#" class="sidebar-item" title="Item 2">
+                <i class="fa-solid fa-circle"></i>
+            </a>
+            <a href="#" class="sidebar-item" title="Item 3">
+                <i class="fa-solid fa-circle"></i>
+            </a>
+        </nav>
+    </aside >
 
     <main class="caixa-principal" id="caixa-principal">
 
@@ -42,9 +39,13 @@
         </header>
 
         <div class="conteudo-grid">
-
             <section class="caixa-eventos" id="caixa-eventos">
-                <h2>Próximos Eventos</h2>
+                <div class="caixa-eventos-header">
+                    <h2>Próximos Eventos</h2>
+                    <button type="button" id="btn-adicionar-evento" class="btn-primario">
+                        <i class="fa-solid fa-plus"></i> Novo Evento
+                    </button>
+                </div>
                 <div class="eventos-container" id="eventos-container">
                     <!-- Eventos serão carregados aqui com JS -->
                 </div>
@@ -104,6 +105,35 @@
         </div>
     </main>
     <script src="assets/js/disciplina.js"></script>
+
+    <!-- PopUp para adicionar novo evento -->
+
+    <div id="PopUp" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo">
+            <div class="PopUp-header">
+                <h3>Novo Evento</h3>
+                <button type="button" id="btn-fechar-PopUp" class="btn-fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-novo-evento">
+                <div class="form-grupo">
+                    <label for="input-titulo">Título:</label>
+                    <input type="text" id="input-titulo" required placeholder="Ex: Prova de Matemática">
+                </div>
+                <div class="form-grupo">
+                    <label for="input-mensagem">Mensagem / Descrição:</label>
+                    <textarea id="input-mensagem" rows="3" required placeholder="Detalhes do evento..."></textarea>
+                </div>
+                <div class="form-grupo">
+                    <label for="input-data">Data e Hora:</label>
+                    <input type="datetime-local" id="input-data" required>
+                </div>
+                <div class="PopUp-acoes">
+                    <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-primario">Salvar Evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 
 </html>
