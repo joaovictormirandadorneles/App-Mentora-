@@ -160,6 +160,16 @@
       "tag": "aviso"
     }
   ],
+  "lembretes": [
+    {
+      "id_usuario": 1,
+      "titulo": "Aulão do Claudião",
+      "descricao": "Não esquecer do aulão",
+      "data": "2026-10-10T11:50:00.000Z",
+      "tag": "aulão",
+      "id": 1
+    }
+  ],
   "tags_notificacao": [
     {
       "id": 1,
