@@ -1,33 +1,68 @@
+//Esse codigo foi feito com ajuda da inteligencia artifical.
+// Elementos da tela.
 const popup = document.querySelector("#notificacoes");
 const botaoAbrir = document.querySelector("#abrir-notificacoes");
 const botaoFechar = document.querySelector("#fechar-notificacoes");
-const lista = document.querySelector(".lista-notificacoes");
-const estado = document.querySelector("#estado-notificacoes");
+const listaNotificacoes = document.querySelector(".lista-notificacoes");
+const estadoNotificacoes = document.querySelector("#estado-notificacoes");
 const nomePerfil = document.querySelector("#nome-perfil");
 const cargoPerfil = document.querySelector("#cargo-perfil");
+
 const botaoNovoLembrete = document.querySelector("#novo-lembrete");
 const botaoEditarLembretes = document.querySelector("#editar-lembretes");
-const dialogoSelecaoLembrete = document.querySelector("#selecao-lembrete");
+const dialogoSelecao = document.querySelector("#selecao-lembrete");
 const estadoEdicao = document.querySelector("#estado-edicao");
 const listaEdicao = document.querySelector("#lista-edicao");
-const dialogoFormularioLembrete = document.querySelector("#formulario-lembrete");
-const formularioLembrete = document.querySelector("#form-lembrete");
-const tituloFormularioLembrete = document.querySelector("#titulo-formulario-lembrete");
-const estadoFormulario = document.querySelector("#estado-formulario");
-const botaoSalvarLembrete = document.querySelector("#salvar-lembrete");
-const campoTituloLembrete = document.querySelector("#lembrete-titulo");
-const campoDescricaoLembrete = document.querySelector("#lembrete-descricao");
-const campoDataLembrete = document.querySelector("#lembrete-data");
-const campoCategoriaLembrete = document.querySelector("#lembrete-categoria");
 
-let enderecoApi = "http://localhost:3000";
-let idUsuarioAtual = null;
+const dialogoFormulario = document.querySelector("#formulario-lembrete");
+const formulario = document.querySelector("#form-lembrete");
+const tituloFormulario = document.querySelector("#titulo-formulario-lembrete");
+const estadoFormulario = document.querySelector("#estado-formulario");
+const botaoSalvar = document.querySelector("#salvar-lembrete");
+const campoTitulo = document.querySelector("#lembrete-titulo");
+const campoDescricao = document.querySelector("#lembrete-descricao");
+const campoData = document.querySelector("#lembrete-data");
+const campoCategoria = document.querySelector("#lembrete-categoria");
+
+// Usa a própria origem quando a aplicação também está sendo servida na porta 3000.
+const enderecoApi = window.location.port === "3000"
+    ? window.location.origin
+    : "http://localhost:3000";
+
 let lembreteEmEdicao = null;
 
-if (window.location.port === "3000") {
-    enderecoApi = window.location.origin;
+// Faz chamadas à API e apresenta uma mensagem única quando o servidor/banco falha.
+async function acessarApi(caminho, opcoes = {}) {
+    let resposta;
+
+    try {
+        resposta = await fetch(enderecoApi + caminho, opcoes);
+    } catch {
+        throw new Error("Não foi possível acessar o banco de dados. Verifique se o servidor está ativo.");
+    }
+
+    if (!resposta.ok) {
+        throw new Error("Não foi possível acessar o banco de dados. Verifique se o servidor está ativo.");
+    }
+
+    return resposta;
 }
 
+function obterIdUsuario() {
+    const usuarioSalvo = sessionStorage.getItem("usuarioCorrente");
+    return usuarioSalvo ? Number(JSON.parse(usuarioSalvo).id) : 1;
+}
+
+function formatarData(dataHora, opcoes = {}) {
+    const data = new Date(dataHora);
+    if (Number.isNaN(data.getTime())) {
+        return "Data a definir";
+    }
+
+    return new Intl.DateTimeFormat("pt-BR", opcoes).format(data);
+}
+
+// Cria o cartão da notificação sem inserir conteúdo da API como HTML.
 function mostrarNotificacao(notificacao) {
     const artigo = document.createElement("article");
     artigo.className = "notificacao";
@@ -43,12 +78,12 @@ function mostrarNotificacao(notificacao) {
     const data = document.createElement("time");
     data.className = "data-notificacao";
     const instante = new Date(notificacao.data_hora);
-    if (!isNaN(instante.getTime())) {
+    if (!Number.isNaN(instante.getTime())) {
         data.dateTime = instante.toISOString();
-        data.textContent = new Intl.DateTimeFormat("pt-BR", {
+        data.textContent = formatarData(instante, {
             dateStyle: "short",
             timeStyle: "short"
-        }).format(instante);
+        });
     }
 
     const caixaMensagem = document.createElement("div");
@@ -58,185 +93,125 @@ function mostrarNotificacao(notificacao) {
     mensagem.className = "mensagem";
     mensagem.textContent = notificacao.mensagem || "";
 
-    caixaMensagem.appendChild(mensagem);
-    artigo.appendChild(tag);
-    artigo.appendChild(titulo);
-    artigo.appendChild(data);
-    artigo.appendChild(caixaMensagem);
-    lista.appendChild(artigo);
+    caixaMensagem.append(mensagem);
+    artigo.append(tag, titulo, data, caixaMensagem);
+    listaNotificacoes.appendChild(artigo);
 }
 
-function ordenarNotificacoesComPilha(notificacoes) {
-    const pilhaOrdenada = [];
+async function carregarNotificacoes() {
+    listaNotificacoes.replaceChildren();
+    estadoNotificacoes.textContent = "Carregando notificações...";
+    listaNotificacoes.appendChild(estadoNotificacoes);
+    nomePerfil.textContent = "Carregando perfil...";
+    cargoPerfil.textContent = "";
 
-    for (let i = 0; i < notificacoes.length; i++) {
-        const notificacao = notificacoes[i];
-        const dataNotificacao = Date.parse(notificacao.data_hora);
-        const dataAtual = isNaN(dataNotificacao)
-            ? Number.NEGATIVE_INFINITY
-            : dataNotificacao;
-        const pilhaAuxiliar = [];
+    try {
+        const idUsuario = obterIdUsuario();
+        const [respostaUsuario, respostaEventos, respostaNotificacoes] = await Promise.all([
+            acessarApi("/usuarios/" + idUsuario),
+            acessarApi("/eventos?id_usuario=" + idUsuario),
+            acessarApi("/notificacoes")
+        ]);
 
-        while (pilhaOrdenada.length > 0) {
-            const topo = pilhaOrdenada[pilhaOrdenada.length - 1];
-            const dataTopo = Date.parse(topo.data_hora);
-            const dataTopoValida = isNaN(dataTopo)
-                ? Number.NEGATIVE_INFINITY
-                : dataTopo;
+        const [usuario, eventos, todasNotificacoes] = await Promise.all([
+            respostaUsuario.json(),
+            respostaEventos.json(),
+            respostaNotificacoes.json()
+        ]);
 
-            if (dataTopoValida < dataAtual) {
-                break;
-            }
+        nomePerfil.textContent = usuario.nome || "Usuário";
+        cargoPerfil.textContent = usuario.cargo || "";
 
-            pilhaAuxiliar.push(pilhaOrdenada.pop());
-        }
+        // Cada notificação é ligada ao evento pelo id_evento.
+        const eventosPorId = new Map(eventos.map(evento => [String(evento.id), evento]));
+        const eventosPorTitulo = new Map();
+        eventos.forEach(evento => {
+            const titulo = String(evento.titulo || "").trim().toLocaleLowerCase("pt-BR");
+            if (!titulo) return;
 
-        pilhaOrdenada.push(notificacao);
-
-        while (pilhaAuxiliar.length > 0) {
-            pilhaOrdenada.push(pilhaAuxiliar.pop());
-        }
-    }
-
-    const notificacoesOrdenadas = [];
-    while (pilhaOrdenada.length > 0) {
-        notificacoesOrdenadas.push(pilhaOrdenada.pop());
-    }
-
-    return notificacoesOrdenadas;
-}
-
-function obterIdUsuario() {
-    const usuarioSalvo = sessionStorage.getItem("usuarioCorrente");
-    if (!usuarioSalvo) {
-        return 1;
-    }
-
-    const usuario = JSON.parse(usuarioSalvo);
-    const idUsuario = Number(usuario.id);
-    if (!Number.isInteger(idUsuario) || idUsuario < 1) {
-        throw new Error("Não foi possível identificar o usuário.");
-    }
-
-    return idUsuario;
-}
-
-async function buscarLembretesDoUsuario() {
-    const resposta = await fetch(
-        enderecoApi + "/eventos?id_usuario=" + obterIdUsuario()
-    );
-    if (!resposta.ok) {
-        throw new Error("Não foi possível buscar os lembretes.");
-    }
-
-    const eventos = await resposta.json();
-    if (!Array.isArray(eventos)) {
-        throw new Error("A API retornou lembretes em um formato inválido.");
-    }
-
-    return eventos;
-}
-
-async function carregarCategoriasLembrete() {
-    const resposta = await fetch(enderecoApi + "/tags_notificacao");
-    if (!resposta.ok) {
-        throw new Error("Não foi possível carregar as categorias dos lembretes.");
-    }
-
-    const categorias = await resposta.json();
-    if (!Array.isArray(categorias) || categorias.length === 0) {
-        throw new Error("Nenhuma categoria de lembrete está cadastrada.");
-    }
-
-    const categoriaAtual = campoCategoriaLembrete.value;
-    campoCategoriaLembrete.replaceChildren(new Option("Selecione uma categoria", ""));
-    const nomes = [...new Set(categorias.map(categoria => categoria.nome).filter(Boolean))];
-    nomes.forEach(nome => campoCategoriaLembrete.add(new Option(nome, nome)));
-
-    if (categoriaAtual && !nomes.includes(categoriaAtual)) {
-        campoCategoriaLembrete.add(new Option(categoriaAtual, categoriaAtual));
-    }
-}
-
-function formatarDataLembrete(dataHora) {
-    const data = new Date(dataHora);
-    if (isNaN(data.getTime())) {
-        return "Data a definir";
-    }
-
-    return new Intl.DateTimeFormat("pt-BR", {
-        day: "2-digit",
-        month: "short",
-        hour: "2-digit",
-        minute: "2-digit"
-    }).format(data);
-}
-
-function preencherListaEdicao(lembretes) {
-    listaEdicao.replaceChildren();
-    estadoEdicao.textContent = "";
-
-    if (lembretes.length === 0) {
-        estadoEdicao.textContent = "Você ainda não tem lembretes para editar.";
-        return;
-    }
-
-    lembretes.forEach(lembrete => {
-        const botao = document.createElement("button");
-        botao.className = "lembrete-edicao";
-        botao.type = "button";
-
-        const titulo = document.createElement("span");
-        titulo.className = "lembrete-edicao__titulo";
-        titulo.textContent = lembrete.titulo || "Lembrete sem título";
-
-        const data = document.createElement("time");
-        data.className = "lembrete-edicao__data";
-        data.textContent = formatarDataLembrete(lembrete.data_hora);
-
-        botao.append(titulo, data);
-        botao.addEventListener("click", async () => {
-            lembreteEmEdicao = lembrete;
-            dialogoSelecaoLembrete.close();
-            await abrirFormularioLembrete(lembrete);
+            const encontrados = eventosPorTitulo.get(titulo) || [];
+            encontrados.push(evento);
+            eventosPorTitulo.set(titulo, encontrados);
         });
-        listaEdicao.appendChild(botao);
-    });
+
+        const notificacoes = todasNotificacoes
+            .map(notificacao => {
+                let evento = eventosPorId.get(String(notificacao.id_evento));
+                if (!evento && notificacao.titulo) {
+                    const titulo = String(notificacao.titulo).trim().toLocaleLowerCase("pt-BR");
+                    const encontrados = eventosPorTitulo.get(titulo) || [];
+                    if (encontrados.length === 1) [evento] = encontrados;
+                }
+
+                return evento
+                    ? { ...notificacao, ...evento, id: notificacao.id }
+                    : null;
+            })
+            .filter(Boolean)
+            .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
+
+        listaNotificacoes.replaceChildren();
+        if (notificacoes.length === 0) {
+            const aviso = document.createElement("p");
+            aviso.className = "mensagem-vazia";
+            aviso.textContent = "Você não tem notificações cadastradas.";
+            listaNotificacoes.appendChild(aviso);
+            return;
+        }
+
+        notificacoes.forEach(mostrarNotificacao);
+    } catch (erro) {
+        estadoNotificacoes.textContent = erro.message;
+        listaNotificacoes.replaceChildren(estadoNotificacoes);
+        nomePerfil.textContent = "Perfil indisponível";
+        cargoPerfil.textContent = "Verifique se o servidor está ativo.";
+    }
+}
+
+async function carregarCategorias() {
+    const resposta = await acessarApi("/tags_notificacao");
+    const categorias = await resposta.json();
+    const nomes = [...new Set(categorias.map(categoria => categoria.nome).filter(Boolean))];
+
+    campoCategoria.replaceChildren(new Option("Selecione uma categoria", ""));
+    nomes.forEach(nome => campoCategoria.add(new Option(nome, nome)));
+}
+
+function preencherFormulario(lembrete) {
+    campoTitulo.value = lembrete.titulo || "";
+    campoDescricao.value = lembrete.mensagem || "";
+    campoCategoria.value = lembrete.tag || "";
+
+    const data = new Date(lembrete.data_hora);
+    if (!Number.isNaN(data.getTime())) {
+        data.setMinutes(data.getMinutes() - data.getTimezoneOffset());
+        campoData.value = data.toISOString().slice(0, 16);
+    }
 }
 
 async function abrirFormularioLembrete(lembrete = null) {
-    formularioLembrete.reset();
-    estadoFormulario.textContent = "";
-    lembreteEmEdicao = lembrete;
-    tituloFormularioLembrete.textContent = lembrete ? "Editar lembrete" : "Novo lembrete";
-    botaoSalvarLembrete.textContent = lembrete ? "Salvar alterações" : "Salvar lembrete";
-    botaoSalvarLembrete.disabled = true;
+    formulario.reset();
     estadoFormulario.textContent = "Carregando categorias...";
-    dialogoFormularioLembrete.showModal();
+    lembreteEmEdicao = lembrete;
+    tituloFormulario.textContent = lembrete ? "Editar lembrete" : "Novo lembrete";
+    botaoSalvar.textContent = lembrete ? "Salvar alterações" : "Salvar lembrete";
+    botaoSalvar.disabled = true;
+    dialogoFormulario.showModal();
 
     try {
-        await carregarCategoriasLembrete();
+        await carregarCategorias();
         if (lembrete) {
-            if (!Array.from(campoCategoriaLembrete.options).some(
-                opcao => opcao.value === lembrete.tag
-            )) {
-                campoCategoriaLembrete.add(new Option(lembrete.tag, lembrete.tag));
+            // Mantém disponível uma categoria que tenha sido removida do cadastro.
+            if (![...campoCategoria.options].some(opcao => opcao.value === lembrete.tag)) {
+                campoCategoria.add(new Option(lembrete.tag, lembrete.tag));
             }
-            campoTituloLembrete.value = lembrete.titulo || "";
-            campoDescricaoLembrete.value = lembrete.mensagem || "";
-            campoCategoriaLembrete.value = lembrete.tag || "";
-
-            const data = new Date(lembrete.data_hora);
-            if (!isNaN(data.getTime())) {
-                data.setMinutes(data.getMinutes() - data.getTimezoneOffset());
-                campoDataLembrete.value = data.toISOString().slice(0, 16);
-            }
+            preencherFormulario(lembrete);
         }
+
         estadoFormulario.textContent = "";
-        botaoSalvarLembrete.disabled = false;
-        campoTituloLembrete.focus();
+        botaoSalvar.disabled = false;
+        campoTitulo.focus();
     } catch (erro) {
-        console.error("Erro ao preparar o formulário do lembrete:", erro);
         estadoFormulario.textContent = erro.message;
     }
 }
@@ -244,226 +219,151 @@ async function abrirFormularioLembrete(lembrete = null) {
 async function abrirSelecaoLembretes() {
     estadoEdicao.textContent = "Carregando lembretes...";
     listaEdicao.replaceChildren();
-    dialogoSelecaoLembrete.showModal();
+    dialogoSelecao.showModal();
 
     try {
-        const lembretes = await buscarLembretesDoUsuario();
-        preencherListaEdicao(lembretes);
+        const resposta = await acessarApi("/eventos?id_usuario=" + obterIdUsuario());
+        const lembretes = await resposta.json();
+        estadoEdicao.textContent = "";
+
+        if (lembretes.length === 0) {
+            estadoEdicao.textContent = "Você ainda não tem lembretes para editar.";
+            return;
+        }
+
+        lembretes.forEach(lembrete => {
+            const botao = document.createElement("button");
+            botao.className = "lembrete-edicao";
+            botao.type = "button";
+
+            const titulo = document.createElement("span");
+            titulo.className = "lembrete-edicao__titulo";
+            titulo.textContent = lembrete.titulo || "Lembrete sem título";
+
+            const data = document.createElement("time");
+            data.className = "lembrete-edicao__data";
+            data.textContent = formatarData(lembrete.data_hora, {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            botao.append(titulo, data);
+            botao.addEventListener("click", () => {
+                dialogoSelecao.close();
+                abrirFormularioLembrete(lembrete);
+            });
+            listaEdicao.appendChild(botao);
+        });
     } catch (erro) {
-        console.error("Erro ao carregar lembretes para edição:", erro);
         estadoEdicao.textContent = erro.message;
     }
 }
 
+function validarFormulario() {
+    if (!formulario.checkValidity()) {
+        formulario.reportValidity();
+        estadoFormulario.textContent = "Preencha todos os campos obrigatórios.";
+        return false;
+    }
+
+    // O required do HTML aceita espaços; por isso também verificamos o texto limpo.
+    if (!campoTitulo.value.trim() || !campoDescricao.value.trim()) {
+        estadoFormulario.textContent = "Preencha o título e a descrição do lembrete.";
+        return false;
+    }
+
+    return true;
+}
+
 async function salvarLembrete(evento) {
     evento.preventDefault();
-    if (!formularioLembrete.reportValidity()) {
-        return;
-    }
-    if (!campoTituloLembrete.value.trim() || !campoDescricaoLembrete.value.trim()) {
-        estadoFormulario.textContent = "Preencha o título e a descrição do lembrete.";
+    estadoFormulario.textContent = "";
+
+    if (!validarFormulario()) {
         return;
     }
 
-    botaoSalvarLembrete.disabled = true;
+    botaoSalvar.disabled = true;
     estadoFormulario.textContent = "Salvando lembrete...";
 
-    try {
-        const dadosLembrete = {
-            id_usuario: idUsuarioAtual ?? obterIdUsuario(),
-            titulo: campoTituloLembrete.value.trim(),
-            mensagem: campoDescricaoLembrete.value.trim(),
-            data_hora: new Date(campoDataLembrete.value).toISOString(),
-            tag: campoCategoriaLembrete.value
-        };
+    const dadosLembrete = {
+        id_usuario: obterIdUsuario(),
+        titulo: campoTitulo.value.trim(),
+        mensagem: campoDescricao.value.trim(),
+        data_hora: new Date(campoData.value).toISOString(),
+        tag: campoCategoria.value
+    };
 
+    try {
         if (lembreteEmEdicao) {
-            const resposta = await fetch(
-                enderecoApi + "/eventos/" + encodeURIComponent(lembreteEmEdicao.id),
-                {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(dadosLembrete)
-                }
-            );
-            if (!resposta.ok) {
-                throw new Error("Não foi possível atualizar o lembrete.");
-            }
+            await acessarApi("/eventos/" + encodeURIComponent(lembreteEmEdicao.id), {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dadosLembrete)
+            });
         } else {
-            const respostaEvento = await fetch(enderecoApi + "/eventos", {
+            const respostaEvento = await acessarApi("/eventos", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(dadosLembrete)
             });
-            if (!respostaEvento.ok) {
-                throw new Error("Não foi possível criar o lembrete.");
-            }
-
             const eventoCriado = await respostaEvento.json();
-            const respostaNotificacao = await fetch(enderecoApi + "/notificacoes", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    id_evento: eventoCriado.id,
-                    titulo: eventoCriado.titulo,
-                    mensagem: eventoCriado.mensagem,
-                    data_hora: eventoCriado.data_hora,
-                    tag: eventoCriado.tag,
-                    status: "Nao Lida"
-                })
-            });
-            if (!respostaNotificacao.ok) {
-                const respostaRemocao = await fetch(
-                    enderecoApi + "/eventos/" + encodeURIComponent(eventoCriado.id),
-                    { method: "DELETE" }
-                );
-                if (!respostaRemocao.ok) {
-                    throw new Error(
-                        "O lembrete foi criado, mas não foi possível vinculá-lo à notificação nem removê-lo."
-                    );
+
+            try {
+                await acessarApi("/notificacoes", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        id_evento: eventoCriado.id,
+                        titulo: eventoCriado.titulo,
+                        mensagem: eventoCriado.mensagem,
+                        data_hora: eventoCriado.data_hora,
+                        tag: eventoCriado.tag,
+                        status: "Nao Lida"
+                    })
+                });
+            } catch (erro) {
+                // Se a notificação falhar, remove o evento para não deixar um lembrete incompleto.
+                try {
+                    await acessarApi("/eventos/" + encodeURIComponent(eventoCriado.id), {
+                        method: "DELETE"
+                    });
+                } catch (erroRemocao) {
+                    console.error("Não foi possível remover o lembrete incompleto:", erroRemocao);
                 }
-                throw new Error("Não foi possível criar a notificação do lembrete.");
+                throw erro;
             }
         }
 
-        dialogoFormularioLembrete.close();
+        dialogoFormulario.close();
         await carregarNotificacoes();
     } catch (erro) {
-        console.error("Erro ao salvar o lembrete:", erro);
         estadoFormulario.textContent = erro.message;
-        botaoSalvarLembrete.disabled = false;
+        botaoSalvar.disabled = false;
     }
 }
 
-async function carregarNotificacoes() {
-    lista.innerHTML = "";
-    estado.textContent = "Carregando notificações...";
-    lista.appendChild(estado);
-    nomePerfil.textContent = "Carregando perfil...";
-    cargoPerfil.textContent = "";
-
-    try {
-        // Lê o usuário salvo no navegador. Se não houver usuário, usa o id 1.
-        const idUsuario = obterIdUsuario();
-        idUsuarioAtual = idUsuario;
-
-        // Busca o perfil do usuário na API.
-        const respostaUsuario = await fetch(
-            enderecoApi + "/usuarios/" + idUsuario
-        );
-
-        if (!respostaUsuario.ok) {
-            throw new Error("Não foi possível buscar o perfil.");
-        }
-
-        const usuario = await respostaUsuario.json();
-        nomePerfil.textContent = usuario.nome || "Usuário";
-
-        if (usuario.cargo) {
-            cargoPerfil.textContent = usuario.cargo;
-        }
-
-        // As notificações apontam para eventos; o evento identifica seu usuário.
-        const [respostaEventos, respostaNotificacoes] = await Promise.all([
-            fetch(enderecoApi + "/eventos?id_usuario=" + idUsuario),
-            fetch(enderecoApi + "/notificacoes")
-        ]);
-        if (!respostaEventos.ok || !respostaNotificacoes.ok) {
-            throw new Error("Não foi possível buscar os eventos e as notificações.");
-        }
-
-        const [eventos, todasNotificacoes] = await Promise.all([
-            respostaEventos.json(),
-            respostaNotificacoes.json()
-        ]);
-        if (!Array.isArray(eventos) || !Array.isArray(todasNotificacoes)) {
-            throw new Error("A API retornou notificações em um formato inválido.");
-        }
-
-        const eventosPorId = new Map(
-            eventos.map(evento => [String(evento.id), evento])
-        );
-        const eventosPorTitulo = new Map();
-        eventos.forEach(evento => {
-            const chave = String(evento.titulo || "").trim().toLocaleLowerCase("pt-BR");
-            if (!chave) return;
-            const correspondentes = eventosPorTitulo.get(chave) || [];
-            correspondentes.push(evento);
-            eventosPorTitulo.set(chave, correspondentes);
-        });
-
-        let notificacoes = todasNotificacoes.flatMap(notificacao => {
-            let evento = eventosPorId.get(String(notificacao.id_evento));
-            if (!evento && notificacao.titulo) {
-                const correspondentes = eventosPorTitulo.get(
-                    String(notificacao.titulo).trim().toLocaleLowerCase("pt-BR")
-                ) || [];
-                if (correspondentes.length === 1) {
-                    [evento] = correspondentes;
-                }
-            }
-            return evento
-                ? [{ ...notificacao, ...evento, id: notificacao.id, id_evento: evento.id }]
-                : [];
-        });
-
-        lista.innerHTML = "";
-
-        if (notificacoes.length === 0) {
-            const aviso = document.createElement("p");
-            aviso.className = "mensagem-vazia";
-            aviso.textContent = "Você não tem notificações cadastradas.";
-            lista.appendChild(aviso);
-        } else {
-            notificacoes = ordenarNotificacoesComPilha(notificacoes);
-
-            for (let i = 0; i < notificacoes.length; i++) {
-                mostrarNotificacao(notificacoes[i]);
-            }
-        }
-    } catch (erro) {
-        console.error("Erro ao carregar os dados:", erro);
-        estado.textContent = "Não foi possível carregar as notificações.";
-        lista.innerHTML = "";
-        lista.appendChild(estado);
-
-        if (nomePerfil.textContent === "Carregando perfil...") {
-            nomePerfil.textContent = "Perfil indisponível";
-            cargoPerfil.textContent = "Verifique se o servidor está ativo.";
-        }
-    }
-}
-
-botaoAbrir.addEventListener("click", function () {
+// Eventos dos botões e fechamento dos diálogos.
+botaoAbrir.addEventListener("click", () => {
     popup.showModal();
     carregarNotificacoes();
 });
 
-botaoFechar.addEventListener("click", function () {
-    popup.close();
-});
-
-botaoNovoLembrete.addEventListener("click", function () {
-    abrirFormularioLembrete();
-});
-
-botaoEditarLembretes.addEventListener("click", function () {
-    abrirSelecaoLembretes();
-});
-
-formularioLembrete.addEventListener("submit", salvarLembrete);
+botaoFechar.addEventListener("click", () => popup.close());
+botaoNovoLembrete.addEventListener("click", () => abrirFormularioLembrete());
+botaoEditarLembretes.addEventListener("click", abrirSelecaoLembretes);
+formulario.addEventListener("submit", salvarLembrete);
 
 document.querySelectorAll("[data-fechar-dialog]").forEach(botao => {
-    botao.addEventListener("click", function () {
-        const dialogo = document.getElementById(botao.dataset.fecharDialog);
-        if (dialogo?.open) {
-            dialogo.close();
-        }
+    botao.addEventListener("click", () => {
+        document.getElementById(botao.dataset.fecharDialog).close();
     });
 });
 
-dialogoFormularioLembrete.addEventListener("close", function () {
+dialogoFormulario.addEventListener("close", () => {
     lembreteEmEdicao = null;
     estadoFormulario.textContent = "";
-    botaoSalvarLembrete.disabled = false;
+    botaoSalvar.disabled = false;
 });

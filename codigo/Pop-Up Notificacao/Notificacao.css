@@ -1,3 +1,5 @@
+/* Regras gerais e painel principal. */
+/*Esse codigo foi feito com ajuda da inteligencia artifical.*/
 body.pagina-notificacoes,
 body.pagina-notificacoes * {
     box-sizing: border-box;
@@ -95,6 +97,7 @@ body.pagina-notificacoes .wrap {
     border: 1.17vw solid rgba(156, 145, 170, 0.75);
 }
 
+/* Cartões de notificação. */
 body.pagina-notificacoes .lista-notificacoes {
     display: grid;
     flex: 1;
@@ -163,6 +166,7 @@ body.pagina-notificacoes .mensagem {
     margin: 0;
 }
 
+/* Perfil e botões de ação. */
 body.pagina-notificacoes .painel-perfil {
     display: flex;
     flex: 0 0 29%;
@@ -232,6 +236,7 @@ body.pagina-notificacoes .mensagem-vazia {
     text-align: center;
 }
 
+/* Diálogos, formulário e seleção de lembretes. */
 body.pagina-notificacoes .dialog-lembrete {
     width: min(92vw, 720px);
     max-width: 92vw;
@@ -406,6 +411,7 @@ body.pagina-notificacoes .botao-principal:hover {
     border-color: #9d55fc;
 }
 
+/* Ajustes para telas estreitas. */
 @media (max-width: 520px) {
     body.pagina-notificacoes .dialog-lembrete {
         padding: 1.25rem;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
+<!-- Esse código foi feito com ajuda da inteligência artificial. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,10 +11,12 @@
 </head>
 
 <body class="pagina-notificacoes">
+    <!-- Botão que abre o painel principal. -->
     <button class="botao-noti" id="abrir-notificacoes" type="button" aria-label="Abrir notificações" title="Notificações">
         <i class="fa-solid fa-bell" aria-hidden="true"></i>
     </button>
 
+    <!-- Painel com as notificações e as ações do usuário. -->
     <dialog class="pop-up" id="notificacoes" aria-labelledby="titulo-notificacoes">
         <header class="cabecalho">
             <h1 id="titulo-notificacoes">Notificações</h1>
@@ -24,10 +26,12 @@
         </header>
 
         <div class="wrap">
+            <!-- Notificações carregadas a partir da API. -->
             <section class="lista-notificacoes" aria-label="Notificações recebidas">
                 <p id="estado-notificacoes" role="status">Carregando notificações...</p>
             </section>
 
+            <!-- Perfil e ações para criar ou editar lembretes. -->
             <aside class="painel-perfil" aria-label="Perfil do usuário">
                 <div class="perfil">
                     <span class="avatar">Perfil</span>
@@ -43,6 +47,7 @@
             </aside>
         </div>
 
+        <!-- Lista de lembretes existentes para escolher qual editar. -->
         <dialog class="dialog-lembrete" id="selecao-lembrete" aria-labelledby="titulo-selecao-lembrete">
             <header class="dialog-lembrete__cabecalho">
                 <div>
@@ -58,6 +63,7 @@
             </footer>
         </dialog>
 
+        <!-- O mesmo formulário é usado para criar e editar lembretes. -->
         <dialog class="dialog-lembrete" id="formulario-lembrete" aria-labelledby="titulo-formulario-lembrete">
             <header class="dialog-lembrete__cabecalho">
                 <div>
