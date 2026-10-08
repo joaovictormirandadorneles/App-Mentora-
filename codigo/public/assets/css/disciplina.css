@@ -130,8 +130,6 @@ body {
     align-items: start;
 }
 
-
-
 .caixa-eventos {
     background-color: #b5b5b5;
     border: 2px solid #333;
@@ -143,7 +141,7 @@ body {
 .caixa-eventos h2 {
     text-align: center;
     padding: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 0;
     background-color: #d9d9d9;
 }
 
@@ -155,6 +153,7 @@ body {
     background-color: #d9d9d9;
     padding: 10px;
     margin-bottom: 20px;
+    border-radius: 8px
 }
 
 .side-eventos {
@@ -314,6 +313,8 @@ body {
     padding: 4px 8px;
     border-radius: 4px;
     white-space: nowrap;
+    margin-top: 4px;
+    display: inline-block;
 }
 
 .descricao-evento {
@@ -422,6 +423,28 @@ body {
 
 .btn-secundario:hover {
     background-color: #5a6268;
+}
+
+.acoes-card {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-editar, 
+.btn-deletar {
+    color: #000;
+    padding: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-editar:hover, .btn-deletar:hover {
+    background-color: white;
 }
 
 @media (max-width: 768px) {

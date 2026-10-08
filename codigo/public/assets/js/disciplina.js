@@ -3,24 +3,33 @@ document.addEventListener("DOMContentLoaded", () => {
     configurarPopUp();
 });
 
-const API_EVENTOS = "http://localhost:3000/notificacoes";
+let idEventoEditando = null;
+const API_EVENTOS = "http://localhost:3000/eventos";
 
 function configurarPopUp() {
-    const popUp = document.getElementById("pop-up-evento");
+    const popUp = document.getElementById("PopUp");
     const btnAbrir = document.getElementById("btn-adicionar-evento");
     const btnFechar = document.getElementById("btn-fechar-PopUp");
     const btnCancelar = document.getElementById("btn-cancelar");
     const form = document.getElementById("form-novo-evento");
 
     if (btnAbrir) {
+        
         btnAbrir.addEventListener("click", () => {
             popUp.style.display = "flex";
+            const tituloPopUp = document.querySelector(".PopUp-header h3");
+            if (tituloPopUp) tituloPopUp.textContent = "Novo Evento";
+            idEventoEditando = null;
         });
     }
 
     const fecharPopUp = () => {
+        
         popUp.style.display = "none";
-        form.reset(); 
+        form.reset();
+        idEventoEditando = null;
+        const tituloPopUp = document.querySelector(".PopUp-header h3");
+        if (tituloPopUp) tituloPopUp.textContent = "Novo Evento";
     };
 
     if (btnFechar) btnFechar.addEventListener("click", fecharPopUp);
@@ -41,8 +50,8 @@ function configurarPopUp() {
 
         const dataHoraISO = new Date(dataInput).toISOString();
 
-        const novoEvento = {
-            id_usuario: 1, 
+        const dadosEvento = {
+            id_usuario: 1,
             titulo: titulo,
             mensagem: mensagem,
             data_hora: dataHoraISO,
@@ -50,20 +59,31 @@ function configurarPopUp() {
         };
 
         try {
-            const resposta = await fetch(API_EVENTOS, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(novoEvento)
-            });
+
+            let resposta;
+
+            if (idEventoEditando) {
+
+                resposta = await fetch(`${API_EVENTOS}/${idEventoEditando}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dadosEvento)
+                });
+            } else {
+
+                resposta = await fetch(API_EVENTOS, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dadosEvento)
+                });
+            }
 
             if (!resposta.ok) {
                 throw new Error("Erro ao cadastrar evento.");
             }
 
             fecharPopUp();
-            carregarEventos(); 
+            carregarEventos();
         } catch (erro) {
             console.error("Erro ao salvar:", erro);
             alert("Não foi possível salvar o evento.");
@@ -95,9 +115,9 @@ async function carregarEventos() {
 
             const dataObj = new Date(evento.data_hora);
             const dataFormatada = dataObj.toLocaleDateString("pt-BR");
-            const horaFormatada = dataObj.toLocaleTimeString("pt-BR", { 
-                hour: '2-digit', 
-                minute: '2-digit' 
+            const horaFormatada = dataObj.toLocaleTimeString("pt-BR", {
+                hour: '2-digit',
+                minute: '2-digit'
             });
 
             card.innerHTML = `
@@ -106,9 +126,14 @@ async function carregarEventos() {
                         <h3>${evento.titulo}</h3>
                         <span class="data-evento">${dataFormatada} ${horaFormatada ? 'às ' + horaFormatada : ''}</span>
                     </div>
-                    <button type="button" class="btn-deletar" data-id="${evento.id}" title="Deletar evento">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                    <div class="acoes-card">
+                        <button type="button" class="btn-editar" data-id="${evento.id}" title="Editar evento">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" class="btn-deletar" data-id="${evento.id}" title="Deletar evento">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
                 </div>
                 <p class="descricao-evento">${evento.mensagem}</p>
             `;
@@ -123,9 +148,45 @@ async function carregarEventos() {
             });
         });
 
+        document.querySelectorAll(".btn-editar").forEach(botao => {
+            botao.addEventListener("click", async (e) => {
+                const id = e.currentTarget.getAttribute("data-id");
+                await abrirEdicaoEvento(id);
+            });
+        });
+
     } catch (erro) {
         console.error("Erro ao carregar eventos:", erro);
         container.innerHTML = "<p>Erro ao carregar os eventos. Verifique se o JSON Server está rodando.</p>";
+    }
+}
+
+async function abrirEdicaoEvento(id) {
+    try {
+        const resposta = await fetch(`${API_EVENTOS}/${id}`);
+        if (!resposta.ok) throw new Error("Erro ao buscar dados do evento.");
+        const evento = await resposta.json();
+
+        document.getElementById("input-titulo").value = evento.titulo;
+        document.getElementById("input-mensagem").value = evento.mensagem;
+
+        if (evento.data_hora) {
+            const dataLocal = new Date(evento.data_hora).toISOString().slice(0, 16);
+            document.getElementById("input-data").value = dataLocal;
+        }
+
+        idEventoEditando = id;
+
+        const tituloPopUp = document.querySelector(".PopUp-header h3");
+        if (tituloPopUp) tituloPopUp.textContent = "Editar Evento";
+
+        const popUp = document.getElementById("PopUp");
+        if (popUp) popUp.style.display = "flex";
+
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível carregar os dados para edição.");
     }
 }
 
