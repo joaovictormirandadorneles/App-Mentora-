@@ -36,12 +36,58 @@
                         <p class="cargo-perfil" id="cargo-perfil"></p>
                     </div>
                 </div>
-                <button class="acao" type="button">Novo lembrete</button>
+                <button class="acao" id="novo-lembrete" type="button">Novo lembrete</button>
                 <button class="acao" type="button">Novo comunicado</button>
                 <button class="acao" type="button">Adicionar evento</button>
-                <button class="acao" type="button">Editar</button>
+                <button class="acao" id="editar-lembretes" type="button">Editar lembretes</button>
             </aside>
         </div>
+
+        <dialog class="dialog-lembrete" id="selecao-lembrete" aria-labelledby="titulo-selecao-lembrete">
+            <header class="dialog-lembrete__cabecalho">
+                <div>
+                    <p class="dialog-lembrete__sobretitulo">Seus lembretes</p>
+                    <h2 id="titulo-selecao-lembrete">Qual deseja editar?</h2>
+                </div>
+                <button class="dialog-lembrete__fechar" type="button" data-fechar-dialog="selecao-lembrete" aria-label="Fechar">×</button>
+            </header>
+            <p class="dialog-lembrete__estado" id="estado-edicao" role="status"></p>
+            <div class="lista-edicao" id="lista-edicao"></div>
+            <footer class="dialog-lembrete__acoes">
+                <button class="botao-secundario" type="button" data-fechar-dialog="selecao-lembrete">Cancelar</button>
+            </footer>
+        </dialog>
+
+        <dialog class="dialog-lembrete" id="formulario-lembrete" aria-labelledby="titulo-formulario-lembrete">
+            <header class="dialog-lembrete__cabecalho">
+                <div>
+                    <p class="dialog-lembrete__sobretitulo">Organize sua rotina</p>
+                    <h2 id="titulo-formulario-lembrete">Novo lembrete</h2>
+                </div>
+                <button class="dialog-lembrete__fechar" type="button" data-fechar-dialog="formulario-lembrete" aria-label="Fechar">×</button>
+            </header>
+            <form id="form-lembrete">
+                <label for="lembrete-titulo">Título</label>
+                <input id="lembrete-titulo" name="titulo" type="text" maxlength="120" placeholder="Ex.: Entregar trabalho de cálculo" required>
+
+                <label for="lembrete-descricao">Descrição</label>
+                <textarea id="lembrete-descricao" name="mensagem" rows="4" maxlength="1000" placeholder="Adicione detalhes importantes" required></textarea>
+
+                <label for="lembrete-data">Data e horário</label>
+                <input id="lembrete-data" name="data_hora" type="datetime-local" required>
+
+                <label for="lembrete-categoria">Categoria</label>
+                <select id="lembrete-categoria" name="tag" required>
+                    <option value="">Selecione uma categoria</option>
+                </select>
+
+                <p class="dialog-lembrete__estado" id="estado-formulario" role="alert"></p>
+                <footer class="dialog-lembrete__acoes">
+                    <button class="botao-secundario" type="button" data-fechar-dialog="formulario-lembrete">Cancelar</button>
+                    <button class="botao-principal" id="salvar-lembrete" type="submit">Salvar lembrete</button>
+                </footer>
+            </form>
+        </dialog>
     </dialog>
 </body>
 

@@ -151,13 +151,31 @@
   ],
   "notificacoes": [
     {
-      "id": 1,
-      "id_usuario": 1,
-      "titulo": "Título da notificação",
-      "mensagem": "Mensagem da notificação",
-      "data_hora": "AAAA-MM-DDTHH:MM:SSZ",
+      "id_evento": 1,
+      "titulo": "Aulao do Claudao",
+      "mensagem": "é o aulao do claudao",
+      "data_hora": "2007-02-13T01:31:00.000Z",
+      "tag": "aviso",
       "status": "Nao Lida",
-      "tag": "aviso"
+      "id": 4
+    }
+  ],
+  "eventos": [
+    {
+      "id_usuario": 1,
+      "titulo": "Aulao do Claudao",
+      "mensagem": "é o aulao do claudaos",
+      "data_hora": "2007-02-13T03:31:00.000Z",
+      "tag": "aviso",
+      "id": 4
+    },
+    {
+      "id_usuario": 1,
+      "titulo": "Aulao do Saldanha",
+      "mensagem": "Bernardo\n\n\n\n",
+      "data_hora": "0003-02-13T02:38:28.000Z",
+      "tag": "aviso",
+      "id": 5
     }
   ],
   "tags_notificacao": [
