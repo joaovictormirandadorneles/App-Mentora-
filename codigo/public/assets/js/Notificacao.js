@@ -62,10 +62,63 @@ function formatarData(dataHora, opcoes = {}) {
     return new Intl.DateTimeFormat("pt-BR", opcoes).format(data);
 }
 
+function notificacaoEstaLida(notificacao) {
+    const status = String(notificacao.status || "Nao Lida")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR");
+    return status === "lida";
+}
+
 // Cria o cartão da notificação sem inserir conteúdo da API como HTML.
 function mostrarNotificacao(notificacao) {
     const artigo = document.createElement("article");
     artigo.className = "notificacao";
+
+    const estadoLeitura = document.createElement("span");
+    estadoLeitura.className = "estado-leitura";
+    estadoLeitura.setAttribute("aria-live", "polite");
+
+    const botaoEstadoLeitura = document.createElement("button");
+    botaoEstadoLeitura.className = "botao-status-leitura";
+    botaoEstadoLeitura.type = "button";
+
+    const feedbackEstado = document.createElement("span");
+    feedbackEstado.className = "feedback-status-leitura";
+    feedbackEstado.setAttribute("role", "status");
+
+    function atualizarEstadoLeitura() {
+        const lida = notificacaoEstaLida(notificacao);
+
+        artigo.classList.toggle("notificacao--lida", lida);
+        artigo.classList.toggle("notificacao--nao-lida", !lida);
+        estadoLeitura.textContent = lida ? "Lida" : "Não lida";
+        botaoEstadoLeitura.textContent = lida ? "Marcar como não lida" : "Marcar como lida";
+        botaoEstadoLeitura.setAttribute("aria-pressed", String(lida));
+    }
+
+    botaoEstadoLeitura.addEventListener("click", async () => {
+        const novoStatus = notificacaoEstaLida(notificacao) ? "Nao Lida" : "Lida";
+
+        botaoEstadoLeitura.disabled = true;
+        feedbackEstado.textContent = "";
+        try {
+            await acessarApi("/notificacoes/" + encodeURIComponent(notificacao.id), {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: novoStatus })
+            });
+            notificacao.status = novoStatus;
+            atualizarEstadoLeitura();
+        } catch (erro) {
+            console.error("Não foi possível atualizar o status da notificação:", erro);
+            feedbackEstado.textContent = erro.message;
+        } finally {
+            botaoEstadoLeitura.disabled = false;
+        }
+    });
+
+    atualizarEstadoLeitura();
 
     const tag = document.createElement("span");
     tag.className = "tag";
@@ -94,7 +147,7 @@ function mostrarNotificacao(notificacao) {
     mensagem.textContent = notificacao.mensagem || "";
 
     caixaMensagem.append(mensagem);
-    artigo.append(tag, titulo, data, caixaMensagem);
+    artigo.append(tag, titulo, data, estadoLeitura, botaoEstadoLeitura, feedbackEstado, caixaMensagem);
     listaNotificacoes.appendChild(artigo);
 }
 
@@ -144,7 +197,7 @@ async function carregarNotificacoes() {
                 }
 
                 return evento
-                    ? { ...notificacao, ...evento, id: notificacao.id }
+                    ? { ...notificacao, ...evento, id: notificacao.id, status: notificacao.status || "Nao Lida" }
                     : null;
             })
             .filter(Boolean)

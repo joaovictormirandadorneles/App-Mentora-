@@ -122,6 +122,14 @@ body.pagina-notificacoes .notificacao {
     background-color: #D8C9E4;
 }
 
+body.pagina-notificacoes .notificacao--nao-lida {
+    font-weight: 700;
+}
+
+body.pagina-notificacoes .notificacao--lida {
+    opacity: 0.55;
+}
+
 body.pagina-notificacoes .tag {
     display: block;
     width: 100%;
@@ -145,6 +153,34 @@ body.pagina-notificacoes .data-notificacao {
     margin-bottom: 0.5vw;
     color: #221435;
     font-size: 0.76vw;
+    text-align: center;
+}
+
+body.pagina-notificacoes .estado-leitura {
+    margin-bottom: 0.25vw;
+    font-size: 0.76vw;
+    text-align: center;
+}
+
+body.pagina-notificacoes .botao-status-leitura {
+    align-self: center;
+    margin-bottom: 0.5vw;
+    padding: 0.25vw 0.5vw;
+    border: 1px solid #35007a;
+    border-radius: 0.3vw;
+    color: #ffffff;
+    background-color: #35007a;
+    font-size: 0.7vw;
+    font-weight: normal;
+}
+
+body.pagina-notificacoes .botao-status-leitura:disabled {
+    cursor: wait;
+}
+
+body.pagina-notificacoes .feedback-status-leitura {
+    color: #8b0000;
+    font-size: 0.65vw;
     text-align: center;
 }
 
