@@ -54,3 +54,497 @@ h4 {
 main {
     padding: 20px;
 }
+
+/* Painel de notificações. */
+.notificacoes-app,
+.notificacoes-app * {
+    box-sizing: border-box;
+}
+
+.notificacoes-app {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.notificacoes-app button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.notificacoes-app .botao-noti {
+    position: fixed;
+    z-index: 10;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #ffffff;
+    background-color: #9d55fc;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.notificacoes-app .pop-up {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(75vw, 1100px);
+    max-width: 90vw;
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0;
+    padding: clamp(1rem, 1.5vw, 1.5rem);
+    border: 0;
+    color: #ffffff;
+    background-color: #221435;
+}
+
+.notificacoes-app .pop-up::backdrop {
+    background-color: rgb(34 20 53 / 65%);
+}
+
+.notificacoes-app .pop-up[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.notificacoes-app .cabecalho {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.25rem 0.75rem;
+}
+
+.notificacoes-app .cabecalho h1 {
+    margin: 0;
+    color: #d8c9e4;
+    font-size: 1.1rem;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.notificacoes-app .voltar {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 2px solid #9c91aa;
+    border-radius: 50%;
+    color: #ffffff;
+    background-color: #35007a;
+    font-size: 1.5rem;
+}
+
+.notificacoes-app .wrap {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 12px solid rgb(156 145 170 / 75%);
+}
+
+.notificacoes-app .lista-notificacoes {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    align-content: start;
+    gap: 0.9rem;
+    padding: 1rem;
+    overflow-y: auto;
+    border: 2px solid #d8c9e4;
+    background-color: #382646;
+}
+
+.notificacoes-app .notificacao {
+    display: flex;
+    min-width: 0;
+    aspect-ratio: 1;
+    flex-direction: column;
+    padding: 0.8rem;
+    border: 2px solid #9d55fc;
+    color: #221435;
+    background-color: #d8c9e4;
+}
+
+.notificacoes-app .notificacao--nao-lida {
+    font-weight: 700;
+}
+
+.notificacoes-app .notificacao--lida {
+    opacity: 0.55;
+}
+
+.notificacoes-app .tag {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.8rem;
+    padding: 0.35rem;
+    border: 2px solid #221435;
+    color: #ffffff;
+    background-color: #9d55fc;
+    text-align: center;
+}
+
+.notificacoes-app .titulo-notificacao {
+    margin: 0 0 0.35rem;
+    color: #221435;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.notificacoes-app .data-notificacao,
+.notificacoes-app .estado-leitura {
+    margin-bottom: 0.5rem;
+    color: #221435;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.notificacoes-app .botao-status-leitura {
+    align-self: center;
+    margin-bottom: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid #35007a;
+    border-radius: 0.3rem;
+    color: #ffffff;
+    background-color: #35007a;
+    font-size: 0.75rem;
+    font-weight: normal;
+}
+
+.notificacoes-app .botao-status-leitura:disabled {
+    cursor: wait;
+}
+
+.notificacoes-app .feedback-status-leitura {
+    color: #8b0000;
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.notificacoes-app .caixa-mensagem {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem;
+    border: 2px solid #221435;
+    color: #221435;
+    background-color: #d8c9e4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.notificacoes-app .mensagem,
+.notificacoes-app .nome-perfil,
+.notificacoes-app .cargo-perfil {
+    margin: 0;
+}
+
+.notificacoes-app .painel-perfil {
+    display: flex;
+    flex: 0 0 29%;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.notificacoes-app .perfil {
+    display: flex;
+    min-height: 5rem;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem;
+    border: 2px solid #9c91aa;
+    background-color: #35007a;
+}
+
+.notificacoes-app .avatar {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    border: 2px solid #9c91aa;
+    border-radius: 50%;
+    color: #ffffff;
+    background-color: #9d55fc;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.notificacoes-app .card-perfil {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem;
+    border: 2px solid #221435;
+    color: #221435;
+    background-color: #d8c9e4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.notificacoes-app .cargo-perfil {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.notificacoes-app .acao {
+    flex: 1;
+    min-height: 3.5rem;
+    padding: 0.6rem;
+    border: 2px solid #9c91aa;
+    border-left-color: #35007a;
+    color: #221435;
+    background-color: #d8c9e4;
+}
+
+.notificacoes-app .mensagem-vazia {
+    margin: auto;
+    color: #d8c9e4;
+    text-align: center;
+}
+
+.notificacoes-app .dialog-lembrete {
+    width: min(92vw, 720px);
+    max-width: 92vw;
+    max-height: 90vh;
+    margin: auto;
+    padding: clamp(1.25rem, 4vw, 2.8rem);
+    overflow-y: auto;
+    border: 1px solid #ffffff;
+    border-radius: 24px;
+    color: #221435;
+    background-color: rgb(216 201 228 / 95%);
+    box-shadow: 0 1rem 3rem rgb(12 3 22 / 40%);
+}
+
+.notificacoes-app #formulario-lembrete {
+    overflow-y: hidden;
+}
+
+.notificacoes-app .dialog-lembrete::backdrop {
+    background-color: rgb(20 8 35 / 35%);
+    backdrop-filter: blur(4px);
+}
+
+.notificacoes-app .dialog-lembrete__cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.notificacoes-app .dialog-lembrete__sobretitulo {
+    margin: 0 0 0.35rem;
+    color: #35007a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.notificacoes-app .dialog-lembrete h2 {
+    margin: 0;
+    color: #221435;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.notificacoes-app .dialog-lembrete__fechar {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    border: 1px solid #9c91aa;
+    border-radius: 50%;
+    color: #221435;
+    background-color: #f4eff7;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.notificacoes-app #form-lembrete {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.notificacoes-app #form-lembrete label {
+    margin-top: 0.15rem;
+    color: #221435;
+    font-weight: 700;
+}
+
+.notificacoes-app #form-lembrete input,
+.notificacoes-app #form-lembrete textarea,
+.notificacoes-app #form-lembrete select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #c5b7cf;
+    border-radius: 12px;
+    color: #221435;
+    background-color: #f4eff7;
+    font: inherit;
+}
+
+.notificacoes-app #form-lembrete textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.notificacoes-app #form-lembrete input:focus,
+.notificacoes-app #form-lembrete textarea:focus,
+.notificacoes-app #form-lembrete select:focus {
+    border-color: #9d55fc;
+    outline: 3px solid rgb(157 85 252 / 25%);
+}
+
+.notificacoes-app .dialog-lembrete__estado {
+    margin: 0.5rem 0;
+    color: #35007a;
+    font-weight: 600;
+}
+
+.notificacoes-app .dialog-lembrete__acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.notificacoes-app .botao-secundario,
+.notificacoes-app .botao-principal {
+    min-height: 48px;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid #9c91aa;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 700;
+}
+
+.notificacoes-app .botao-secundario {
+    color: #221435;
+    background-color: transparent;
+}
+
+.notificacoes-app .botao-principal {
+    border-color: #35007a;
+    color: #ffffff;
+    background-color: #35007a;
+}
+
+.notificacoes-app .lista-edicao {
+    display: grid;
+    max-height: 45vh;
+    gap: 0.75rem;
+    overflow-y: auto;
+}
+
+.notificacoes-app .lembrete-edicao {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border: 0;
+    border-left: 6px solid #35007a;
+    border-radius: 12px;
+    color: #221435;
+    background-color: #f4eff7;
+    text-align: left;
+}
+
+.notificacoes-app .lembrete-edicao__titulo {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.notificacoes-app .lembrete-edicao__data {
+    flex: 0 0 auto;
+    color: #62566d;
+    text-align: right;
+}
+
+.notificacoes-app .lembrete-edicao:hover,
+.notificacoes-app .botao-principal:hover {
+    background-color: #9d55fc;
+}
+
+.notificacoes-app .botao-principal:hover {
+    border-color: #9d55fc;
+}
+
+@media (max-width: 700px) {
+    .notificacoes-app .pop-up {
+        width: 100%;
+        max-width: 100vw;
+        padding: 1rem;
+    }
+
+    .notificacoes-app .wrap {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .notificacoes-app .lista-notificacoes {
+        min-height: 45vh;
+    }
+
+    .notificacoes-app .painel-perfil {
+        flex: 0 0 auto;
+    }
+
+    .notificacoes-app .acao {
+        flex: 0 0 auto;
+        min-height: 3rem;
+    }
+
+    .notificacoes-app .dialog-lembrete {
+        padding: 1.25rem;
+        border-radius: 18px;
+    }
+
+    .notificacoes-app #formulario-lembrete {
+        padding: 1rem;
+    }
+
+    .notificacoes-app #form-lembrete input,
+    .notificacoes-app #form-lembrete select {
+        min-height: 42px;
+        padding: 0.55rem 0.75rem;
+    }
+
+    .notificacoes-app #form-lembrete textarea {
+        min-height: 72px;
+    }
+
+    .notificacoes-app .dialog-lembrete__acoes {
+        flex-direction: column-reverse;
+    }
+
+    .notificacoes-app .dialog-lembrete__acoes button {
+        width: 100%;
+    }
+
+    .notificacoes-app .lembrete-edicao {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .notificacoes-app .lembrete-edicao__data {
+        text-align: left;
+    }
+}
