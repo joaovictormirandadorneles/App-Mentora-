@@ -2,17 +2,16 @@
 
 Informações básicas do projeto.
 
-* **Projeto:** [NOME DO PROJETO]
-* **Repositório GitHub:** [LINK PARA O REPOSITÓRIO NO GITHUB]
+* **Projeto:** Mentora
+
+* **Repositório GitHub:** https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4/tree/master
+
 * **Membros da equipe:**
+* [João Victor Miranda Dorneles](https://github.com/jvmd1311-glitch) 
+* [Bernardo Gabriel De Olivera Fonseca Saldanha](https://github.com/bernardogs04)
+* [Bernardo Martins Takahashi Arruda](https://github.com/BernardoMartinsPuc)
+* [Eduardo Pires De Morais](https://github.com/epmorais-arch)
 
-  * [Fulano](https://github.com/fulano) ⚠️ EXEMPLO ⚠️
-  * [Beltrano](https://github.com/beltrano) ⚠️ EXEMPLO ⚠️
-  * [Cicrano](https://github.com/cicrano) ⚠️ EXEMPLO ⚠️
-
-Este documento acompanha a evolução do projeto ao longo das duas fases da disciplina: primeiro a fase de **Estratégia**, guiada pelo Design Thinking, em que entendemos o problema e projetamos a solução; depois a fase de **Implementação**, guiada pelo Scrum, em que construímos a aplicação ao longo de três sprints.
-
-✅ [Template de Design Thinking (Miro)](https://miro.com/app/board/uXjVHy5TQHE=/) — duplique este board para conduzir com a sua equipe as etapas de Product Discovery e Product Design (Matriz CSD, Mapa de Stakeholders, Entrevistas, Personas, Ideação, Proposta de Valor etc.). Uma versão estática de exemplo também está disponível em [processo-dt.pdf](files/processo-dt.pdf).
 
 ## Sumário
 
@@ -31,77 +30,33 @@ Este documento acompanha a evolução do projeto ao longo das duas fases da disc
 ---
 
 # Contexto
-
-Detalhes sobre o espaço de problema, os objetivos do projeto, sua justificativa e público-alvo.
+A gestão de horários e o registro de presença dos monitores em atividades acadêmicas ainda são realizados, em muitos casos, de maneira manual e pouco organizada. O projeto busca solucionar essa dificuldade por meio de uma plataforma digital que centraliza o agendamento de horários, o controle de disponibilidade e o registro de ponto dos monitores, melhorando a organização da monitoria e a experiência de quem participa do processo.
 
 ## Problema
-
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
-
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Nesse momento você deve apresentar o problema que a sua aplicação deve resolver. No entanto, não é a hora de comentar sobre a aplicação. Descreva também o contexto em que essa aplicação será usada, se houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de fato existir, pois ainda não é a hora de apresentar requisitos detalhados ou projetos.
-
-**Orientações**:
-
-- [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-- [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-- [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
-
-</details>
-
+Muitos centros de monitoria e laboratórios ainda dependem de processos manuais ou ineficientes para organizar os horários dos monitores e registrar a presença no atendimento. Em muitos casos, a coordenação precisa acompanhar disponibilidade de forma pouco eficiente, enquanto os próprios monitores enfrentam dificuldades para agendar turnos, confirmar horários e registrar ponto.
+Essa falta de organização pode gerar conflitos de escala, atrasos no atendimento, dificuldades na gestão de carga de trabalho e ausência de controle sobre a presença dos monitores. A partir disso, surge a necessidade de uma solução digital que centralize o agendamento de horários, simplifique a comunicação entre monitoria e estudantes e permita o registro de ponto de forma prática e segura.
+A organização da monitoria acadêmica enfrenta dificuldades quanto a gestão de horários e o controle de presença,que são feitos de forma manual, por meio de planilhas, mensagens ou registros dispersos. Esse processo pode gerar conflitos de disponibilidade, falhas no acompanhamento dos atendimentos e ausência de um controle claro sobre o tempo de trabalho dos monitores. O problema acontece no contexto em que monitores, coordenadores e estudantes dependem de um sistema eficiente para agendar horários, organizar turnos e registrar ponto de forma confiável, sem depender de processos improvisados ou pouco estruturados.
 ## Objetivos
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+O objetivo geral deste trabalho é desenvolver um site para solucionar a má gestão de horários e do registro de presença dos monitores, oferecendo uma solução digital mais organizada, acessível e eficiente para coordenadores, monitores e estudantes.Temos em vista também melhorar a organização dos horários e turnos de monitoria, permitindo o agendamento de forma centralizada e com menor risco de conflitos de disponibilidade.Facilitar o controle de presença dos monitores, por meio de um registro de ponto mais prático, confiável e fácil de consultar.Reduzir a necessidade de processos manuais baseados em planilhas, mensagens e registros dispersos, promovendo uma gestão mais transparente e ágil da monitoria. E contribuir para uma melhor experiência de uso, com uma interface simples e funcional, que permita que os usuários realizem tarefas de forma intuitiva e sem dificuldades operacionais.
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
-
-**Orientações**:
-
-- [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
-
-</details>
 
 ## Justificativa
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+A escolha deste tema se justifica pela dificuldade frequente observada na gestão de horários e no controle de presença dos monitores em atividades acadêmicas. Esse processo, quando realizado de forma manual, tende a gerar conflitos de disponibilidade, atrasos no atendimento, falhas de organização e pouca transparência na administração das monitorias. Como o problema afeta diretamente o desempenho da monitoria e a experiência de alunos, monitores e coordenadores, torna-se relevante desenvolver uma solução que torne esse processo mais eficiente e confiável.A função do projeto é criar uma plataforma digital que centralize o agendamento de horários, organize os turnos dos monitores e registre a presença de forma prática e segura. Dessa forma, a solução reduz a dependência de planilhas, mensagens e registros dispersos, promovendo uma gestão mais automatizada, clara e acessível. O sistema também contribui para melhorar a comunicação entre os envolvidos e facilitar o acompanhamento das atividades acadêmicas.O público-alvo do trabalho inclui monitores, coordenadores de monitoria e estudantes que dependem dos serviços de apoio acadêmico. Os monitores são os principais usuários do sistema, pois precisam gerenciar sua disponibilidade e registrar sua presença, os coordenadores precisam acompanhar e organizar o funcionamento geral da monitoria e os estudantes se beneficiam com atendimentos mais organizados e com acesso mais eficiente aos horários disponíveis.A base deste trabalho está fundamentada na observação direta do problema no contexto universitário, bem como na necessidade de melhorar processos acadêmicos por meio de soluções digitais. A justificativa também se apoia na relevância da tecnologia como ferramenta para otimizar atividades administrativas, reduzir falhas operacionais e melhorar a experiência dos usuários envolvidos na monitoria.
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+<img src="images/questionario.png" alt="perguntas">
 
-Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
+<img src="images/questionario2.png" alt="respostas">
 
-O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
 
-**Orientações**:
-
-- [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
-
-</details>
 
 ## Público-Alvo
+O público-alvo do sistema são principalmente por pessoas diretamente envolvidas na organização e execução da monitoria acadêmica. O principal grupo de usuários são os monitores, que precisam gerenciar seus horários, confirmar disponibilidade e registrar presença durante os atendimentos. Esses usuários possuem conhecimento básico de tecnologia e utilizam ferramentas digitais de forma prática, mas exigem uma interface simples e intuitiva para realizar suas atividades sem dificuldades.Além dos monitores, o sistema também é voltado para coordenadores de monitoria e responsáveis pela gestão das atividades acadêmicas. Esse perfil é responsável por acompanhar a disponibilidade dos monitores, organizar os horarios e validar registros de presença.É relevante considerar os estudantes que utilizam os serviços de monitoria, pois dependem dos horários e da disponibilidade dos monitores. Embora seu contato direto com o sistema possa ser mais limitado, eles são parte do processo, pois o funcionamento da monitoria e a qualidade do atendimento influenciam diretamente sua experiência acadêmica. Dessa forma, o produto atende diferentes perfis com necessidades distintas, mas todos ligados à mesma finalidade, organizar melhor o processo de monitoria e facilitar o acesso ao atendimento.
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+<img src="images/mapastake.png" alt="mapa-de-stakeholders">
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
 
-Descreva quais são as pessoas que usarão a sua aplicação indicando os diferentes perfis. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações hierárquicas, etc.
-
-Adicione informações sobre o público-alvo por meio de uma descrição textual, ou diagramas de personas, mapa de stakeholders, ou como o grupo achar mais conveniente.
-
-**Orientações**:
-
-- [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-- [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
-
-</details>
-
----
 
 # Product Discovery
 
@@ -109,60 +64,64 @@ Nesta etapa, aprofundamos a compreensão do problema escolhido a partir da persp
 
 ## Mapa de Stakeholders
 
-**✳️✳️✳️ COLOQUE AQUI O SEU MAPA DE STAKEHOLDERS ✳️✳️✳️**
+<img src="images/mapastake.png" alt="mapa-de-stakeholders">
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-O Mapa de Stakeholders identifica as pessoas e grupos que têm alguma relação com o problema: quem sofre com ele no dia a dia, quem decide sobre ele, quem pode ser entrevistado ou impactado pela solução. Esse mapa orienta quem o grupo deve procurar antes de partir para as entrevistas qualitativas.
-
-</details>
 
 ## Matriz CSD
 
-**✳️✳️✳️ COLOQUE AQUI A SUA MATRIZ CSD ✳️✳️✳️**
+<img src="images/matrizalinha.png" alt="matriz-de-alinhamento-csd">
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-A Matriz de Certezas, Suposições e Dúvidas organiza o que o grupo já sabe sobre o problema (certezas), o que está apenas supondo sem evidência (suposições) e o que ainda precisa ser descoberto (dúvidas). As suposições e dúvidas listadas aqui devem orientar o roteiro de entrevistas da pesquisa de campo.
-
-**Orientações**:
-
-- [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-
-</details>
 
 ## Pesquisa de Campo
 
-**✳️✳️✳️ APRESENTE O ROTEIRO DE ENTREVISTAS, OS ENTREVISTADOS E OS HIGHLIGHTS DA PESQUISA ✳️✳️✳️**
+<img src="images/questionario.png" alt="perguntas">
+<img src="images/questionario2.png" alt="respostas">
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Apresente o roteiro utilizado nas entrevistas qualitativas, a lista de pessoas entrevistadas (com perfil resumido) e os *highlights* de pesquisa — uma síntese das descobertas mais relevantes de cada entrevista, organizadas por tema ou por dúvida da Matriz CSD que foi respondida. É esse material, e não suposições da equipe, que deve fundamentar as personas a seguir.
-
-</details>
+A pesquisa de campo revelou que a organização dos horários e o registro de presença dos monitores ainda são feitos de forma manual e pouco eficiente, gerando conflitos de disponibilidade, dificuldade de comunicação e falta de controle sobre os atendimentos. Esses achados foram essenciais para orientar o desenvolvimento das personas e as decisões de produto, em vez de basear-se apenas em suposições da equipe.
 
 ## Personas
 
-**✳️✳️✳️ APRESENTE OS DIAGRAMAS DE PERSONAS ✳️✳️✳️**
+<img src="images/image.png" alt="persona">
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+A partir da pesquisa de campo, identificamos quatro personas principais envolvidas na gestão de monitoria acadêmica:
 
-Relacione as personas identificadas no seu projeto e os respectivos mapas de empatia. Lembre-se que você deve ser enumerar e descrever precisamente e de forma personalizada todos os principais envolvidos com a solução almeja.
+1. Monitor Acadêmico
+**Mapa de empatia:**
+- **Pensa:** "Quero organizar meu horário sem conflitos e registrar minha presença facilmente."
+- **Sente:** Ansiedade com sobrecarga de tarefas e insegurança em relação ao controle de ponto.
+- **Ouve:** Solicitações de coordenação, dúvidas dos estudantes e necessidade de manter presença regular.
+- **Vê:** Planilhas, mensagens e registros manuais que dificultam a organização.
+- **Faz:** Confirma turnos, gerencia disponibilidade e registra atendimento.
+- **Deseja:** Uma solução simples para agendar horários e registrar presença sem erros.
 
-**Orientações**:
+2. Coordenador de Monitoria
+**Mapa de empatia:**
+- **Pensa:** "Preciso organizar turnos com eficiência e acompanhar a presença dos monitores."
+- **Sente:** Pressão para manter a monitoria funcionando sem conflitos e atrasos.
+- **Ouve:** Relatos de monitores e estudantes sobre dificuldades de organização.
+- **Vê:** Falhas em registros manuais e baixa visibilidade sobre a disponibilidade dos monitores.
+- **Faz:** Distribui horários, valida presença e organiza a escala.
+- **Deseja:** Controle centralizado da monitoria e redução de conflitos.
 
-- [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-- [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-- [Rock Content](https://rockcontent.com/blog/personas/)
-- [Criar personas (Hotmart)](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
+3. Estudante
+**Mapa de empatia:**
+- **Pensa:** "Quero encontrar horários claros e confiáveis para receber ajuda acadêmica."
+- **Sente:** Frustração ao não encontrar atendimento disponível ou organizado.
+- **Ouve:** Indicações de colegas, professores e grupos de comunicação.
+- **Vê:** Horários pouco claros e comunicação dispersa.
+- **Faz:** Busca monitoria e participa dos atendimentos.
+- **Deseja:** Acesso rápido e eficiente aos horários dos monitores.
 
-</details>
+4. Professor Responsável
+**Mapa de empatia:**
+- **Pensa:** "A monitoria deve apoiar a disciplina de forma organizada e eficiente."
+- **Sente:** Preocupação com a qualidade do suporte acadêmico e a organização da rotina.
+- **Ouve:** Dúvidas e pedidos dos estudantes sobre horários e atendimento.
+- **Vê:** Falhas na comunicação e ausência de controle sobre a presença dos monitores.
+- **Faz:** Acompanha a atuação da monitoria e valida o funcionamento dos atendimentos.
+- **Deseja:** Maior transparência e organização no processo de monitoria.
 
----
+Essas personas mostram que a solução deve atender diferentes perfis, mas com um objetivo comum: melhorar a organização de horários, facilitar a comunicação e garantir um controle mais confiável da presença dos monitores.
 
 # Product Design
 
@@ -170,39 +129,23 @@ Nesse momento, vamos transformar os insights e validações obtidos em soluçõe
 
 ## Proposta de Valor
 
-### Proposta para Persona XPTO ⚠️ EXEMPLO ⚠️
+<img src="images/proposta-de-valor.png" alt="proposta e personas de todos">
 
-![Exemplo de proposta de valor](images/exemplo-proposta-valor.png)
-
-**✳️✳️✳️ APRESENTE O DIAGRAMA DA PROPOSTA DE VALOR PARA CADA PERSONA ✳️✳️✳️**
-
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-O mapa da proposta de valor é uma ferramenta que nos ajuda a definir qual tipo de produto ou serviço melhor atende às personas definidas anteriormente.
-
-</details>
 
 ## Histórias de Usuários
 
 Com base na análise das personas foram identificadas as seguintes histórias de usuários:
 
-| EU COMO...`PERSONA` | QUERO/PRECISO ...`FUNCIONALIDADE`        | PARA ...`MOTIVO/VALOR`               |
-| --------------------- | ------------------------------------------ | -------------------------------------- |
-| Usuário do sistema   | Registrar minhas tarefas ⚠️ EXEMPLO ⚠️ | Não esquecer de fazê-las             |
-| Administrador         | Alterar permissões ⚠️ EXEMPLO ⚠️      | Permitir que possam administrar contas |
+| EU COMO...`PERSONA` | QUERO/PRECISO ...`FUNCIONALIDADE` | PARA ...`MOTIVO/VALOR` |
+| --------------------- | ---------------------------------- | ---------------------- |
+| Monitor acadêmico | Agendar meus horários de atendimento e visualizar minha disponibilidade | Organizar melhor minha rotina e evitar conflitos de agenda |
+| Coordenador de monitoria | Definir turnos, acompanhar presença e verificar os horários dos monitores | Garantir organização e controle eficiente da monitoria |
+| Estudante | Consultar os horários disponíveis e entrar em contato com o monitor | Receber ajuda acadêmica no momento adequado |
+| Professor responsável | Acompanhar a atuação da monitoria e validar os registros de presença | Melhorar o suporte pedagógico e a qualidade do atendimento |
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+Essas histórias representam as necessidades centrais do sistema, conectando as diferentes personas ao objetivo principal de organizar horários, facilitar a comunicação e controlar a presença dos monitores.
 
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
-
-**Orientações**:
-
-- [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-- [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-
-</details>
+<img src="images/historia-de-usuario.png" alt="historia de usuario no miro">
 
 ## Requisitos
 
@@ -210,51 +153,39 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 ### Requisitos Funcionais
 
-| ID     | Descrição do Requisito                                   | Prioridade |
-| ------ | ---------------------------------------------------------- | ---------- |
-| RF-001 | Permitir que o usuário cadastre tarefas ⚠️ EXEMPLO ⚠️ | ALTA       |
-| RF-002 | Emitir um relatório de tarefas no mês ⚠️ EXEMPLO ⚠️ | MÉDIA     |
+| ID     | Descrição do Requisito | Prioridade |
+| ------ | ---------------------- | ---------- |
+| RF-001 | Permitir que o monitor cadastre sua disponibilidade de horários para atendimento | ALTA |
+| RF-002 | Permitir que o monitor consiga bater o ponto registrando o horario do inicio e de saida | ALTA |
+| RF-003 | Permitir que o estudante consulte os horários disponíveis da monitoria | ALTA |
+| RF-004 | Permitir que o monitor registre sua presença em cada turno realizado | ALTA |
+| RF-005 | Permitir que o coordenador visualize os registros de presença e o desempenho dos monitores | MÉDIA |
+| RF-006 | Permitir que o professor acompanhe a atuação da monitoria e os atendimentos realizados | MÉDIA |
 
 ### Requisitos não Funcionais
 
-| ID      | Descrição do Requisito                                                              | Prioridade |
-| ------- | ------------------------------------------------------------------------------------- | ---------- |
-| RNF-001 | O sistema deve ser responsivo para rodar em um dispositivos móvel ⚠️ EXEMPLO ⚠️ | MÉDIA     |
-| RNF-002 | Deve processar requisições do usuário em no máximo 3s ⚠️ EXEMPLO ⚠️          | BAIXA      |
+| ID      | Descrição do Requisito | Prioridade |
+| ------- | ---------------------- | ---------- |
+| RNF-001 | O sistema deve ser responsivo e compatível com uso em desktop e dispositivos móveis | MÉDIA |
+| RNF-002 | A interface deve ser intuitiva, clara e de fácil utilização para monitores, coordenadores, estudantes e professores | ALTA |
+| RNF-003 | Os dados de horários, turnos e presença devem ser armazenados com consistência e segurança | ALTA |
+| RNF-004 | O sistema deve apresentar informações de agenda e presença com tempo de resposta rápido | MÉDIA |
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Os requisitos de um projeto são classificados em dois grupos:
-
-- [Requisitos Funcionais (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional): correspondem a uma funcionalidade que deve estar presente na plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional): correspondem a uma característica técnica, seja de usabilidade, desempenho, confiabilidade, segurança ou outro (ex: suporte a dispositivos iOS e Android).
-
-Lembre-se que cada requisito deve corresponder à uma e somente uma característica alvo da sua solução. Além disso, certifique-se de que todos os aspectos capturados nas Histórias de Usuário foram cobertos.
-
-**Orientações**:
-
-- [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-- [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
-
-</details>
 
 ## User Story Map e Definição do MVP
+<img src="images/user-story-map.png" alt="user story map">
 
-**✳️✳️✳️ COLOQUE AQUI O SEU USER STORY MAP ✳️✳️✳️**
+**Sprint 1 - MVP**  Cadastro e acesso por e-mail e senha; definição de cargos; divulgação de horários; alertas sobre troca de horário; visualização, download e upload de materiais; exibição de horários e locais; cadastro de monitor; comprovação das horas do monitor; interface para envio de mensagens e notificação de mensagens. 
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+**Sprint 2**  Recuperação de senha; notificações multicanal; diretório central por disciplina; organização de materiais por pastas; agendamento com o monitor; filtros de agenda por disciplina; confirmação de presença pelo aluno; visualização de alunos agendados; histórico de dúvidas. 
 
-O User Story Map organiza todas as histórias de usuário em uma visão única do produto, ordenadas pela jornada do usuário (linha) e pela prioridade (coluna). É a partir dele que o grupo recorta o Produto Mínimo Viável (MVP) e distribui o restante do backlog entre as três sprints da fase de Implementação.
+**Sprint 3** Edição de perfil; agendamento de comunicados; histórico de avisos enviados; anexação de links temporários; atualização da agenda em tempo real; cancelamento ou reagendamento de sessão; exportação do relatório de presença; painel de métricas da turma; anexação de prints ou arquivos na conversa.
 
-Indique claramente, no seu User Story Map: (1) quais histórias compõem o MVP; (2) em qual sprint (1, 2 ou 3) cada fatia do backlog será desenvolvida.
+Assim, o **MVP corresponde à Sprint 1**, pois entrega o fluxo essencial de acesso, organização da monitoria, consulta de informações, registro das horas e comunicação básica. As Sprints 2 e 3 ampliam a solução com recursos de recuperação, filtragem, acompanhamento, histórico, relatórios e colaboração.
 
-**Orientações**:
+## Projeto de Interface
 
-- [User Story Mapping: o que é e como fazer](https://www.atlassian.com/br/agile/project-management/user-story-mapping)
-
-</details>
+Artefatos relacionados com a interface e a interacão do us
 
 ## Projeto de Interface
 
@@ -263,62 +194,124 @@ Artefatos relacionados com a interface e a interacão do usuário na proposta de
 ### Wireframes
 
 Estes são os protótipos de telas do sistema.
+<br>
+<br>
 
-#### TELA XPTO ⚠️ EXEMPLO ⚠️
+**Tela de login**
 
-Descrição para a tela XPTO
+Primeira tela que o usuário acessa, sendo possível visualizar o logotipo do sistema, logo da instituição, descrição das atividades desenvolvidas no programa e campos para e-mail-senha e código de acesso.
 
-![Exemplo de wireframe](images/exemplo-wireframe.png)
+>> protótipo principal da página de login
+![Tela de Login](images/wireframes/01pgLogin.png)
+<br>
 
-**✳️✳️✳️ COLOQUE AQUI OS PROTÓTIPOS DE TELAS COM TÍTULO E DESCRIÇÃO ✳️✳️✳️**
+**Tela inicial do sistema**
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+Apresenta a visão geral das disciplinas, acesso rápido ao perfil e o planejamento semanal, barra lateral para navegação rápida e ações rápidas, como agendar novos horários, criar um novo lembrete, visualizar as disciplinas disponíveis e links para as monitorias online
 
-Wireframes são protótipos das telas da aplicação usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante ao layout de elementos fundamentais na interface.
+>> <sub>protótipo da página inicial do sistema
+![Tela inicial](images/wireframes/02pgInicio.png)
 
-**Orientações**:
+<br>
 
-- [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-- [Figma](https://www.figma.com/)
-- [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-- [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
+**Página de notificações**
 
-</details>
+Apresenta a visão geral das notificações com barras de progresso que demonstram a proporção entre as notificações vindas de chats e notificações vindas de avisos e lembretes. Também possui uma interface para criar eventos, gerar novo comunicado, adicionar um lembrete ou editar algum lembrete criado por você. as notificações são distribuídas em campos que as separam em tags, facilitando o acesso e visualização das notificações
+
+>> <sub>protótipo da página de notificações
+![Página de notificações](images/wireframes/03pgNotif.png)
+
+<br>
+
+**Página de perfil e compartilhamento**
+
+Apresenta a visão dos dados de um usuário e o permite visualizar as disciplinas, informações de contato pessoal e os agendamentos mais recentes. Ao apertar no ícone de compartilhamento, a página exibe o link do perfil e atalhos para enviar o perfil para outro chat.
+
+>> <sub>protótipo principal do perfil
+![Perfil de usuário](images/wireframes/04pgPerfil.png)
+
+>>> <sub>protótipo de compartilhamento
+>>>![Perfil de Compartilhamento](images/wireframes/05pgPerfilShare.png)
+<br>
+
+**Página de calendário**
+
+Apresenta a visualização mensal dos lembretes e datas. Permite a mudança de visualização (mensal -> semanal), agendar novo evento, criar aleta e editar algum dos eventos já criados. Os eventos criados são divididos por tags específicas e mostra a descrição de cada um e um circulo mostrando a proporção entre alertas totais e cada uma das tags.
+
+>> <sub>protótipo do calendário integrado
+![Página do calendário](images/wireframes/06pgCalendar.png)
+<br>
+
+**Página inicial das Disciplinas**
+
+Apresenta a visão geral das disciplinas, acesso rápido à informação dos monitores, próximos eventos agendados para a disciplina, calendário mensal e acesso rápido aos diretórios individuais de cada disciplina.
+
+>> <sub>Protótipo da página inicial da disciplina
+![Página inicial da disciplina](images/wireframes/07pgDisHome.png)
+<br>
+
+**Agendamento de Horários**
+
+Apresenta a página de disponibilidade de cada um dos monitores. Para cada um deles, uma barra de rolagem permitindo a visualização do horário, local, quantidade de vagas disponíveis, botão para ativar notificações de alteração e disponibilidade, edição de horários (para o monitor) e disponibilidade do link para monitoria online.
+
+>> <sub>protótipo de campos de agendamento
+![Agendamento com o monitor](images/wireframes/08pgAgendar.png)
+<br>
+
+**Edição de data e configuração de notificações**
+
+Ao apertar o botão de editar, o monitor poderá editar as informações acerca do seu horário de monitoria, descrição da aula, data/hora, local(campus, prédio e andar) e adicionar tags para a aula (Aulão, resulução de lista, revisão, etc...). Após alterar alguma informação, terá a opção de agendar ou enviar a notificação imediatamente, ajudando a controlar melhor a dinâmica de avisos. Cada aula marcada com tags deverá ter um comportamento diferente ordenada pela seleção (aulões serão notificados para todos os alunos com cadastro na disciplina, por exemplo).
+
+>> <sub>protótipo de seleção de data, tag e descrição
+![Página de edição da monitoria](images/wireframes/10pgEditDataNot.png)
+
+>> <sub>protótipo de seleção de local da monitoria
+![Página da Edição de local da monitoria](images/wireframes/11pgEditLocal.png)
+
+<br>
+
+**Arquivos e diretórios da disciplina**
+
+Apresenta a página de materiais e links de ancoragem dos respectivos arquivos, com o nome do arquivo e uma pequena descrição. Serão organizados entre Materiais de estudo, Provas antigas, listas e uma parte dedicada a links temporários que devem ser usados para anexar links para uso esporádico ou em um contexto específico de uma aula.
+
+>> <sub>protótipo de arquivos da disciplina
+![Diretório geral da disciplina](images/wireframes/09pgDisArquivo.png)
+
+<br>
+
+**Seleção de chats**
+
+Apresenta todos os chats recentes e permite o filtro de busca para encontrar conversas recentes ou específicas. Cada conversa com o usuário apresenta sua foto/ícone de perfil, nome e a ultima mensagem do chat. Cada chat poderá ser marcada com tags (divisão por disciplina, monitor, professor ou favoritos) para facilitar a organização. Ao lado da aba página principal, poderão ser visualizados os monitores com os quais o usuário já teve contato a partir de um menu colapsável.
+
+>> <sub>protótipo da lista de chats recentes
+![Aba de conversas](images/wireframes/13pgListaChat.png)
+
+<br>
+
+**Chat direto**
+
+Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página permite a troca de mensagens entre dois usuários, permitindo o anexo de links e imagens. Ao posicionar o mouse ao lado de uma mensagem, é possível marcar ela com uma tag de dúvida e atribuir um nome (titulo). Após isso, os usuários podem acessar as dúvidas a partir de uma barra lateral, permitindo a edição, resposta ou exclusão da dúvida. Um usuário pode responder à própria dúvida ou a uma dúvida do outro usuário a partir do mesmo menu ao lado de uma mensagem, permitindo-o selecionar uma dúvida e marcando a mensagem como uma resposta ou a partir da barra lateral de visualização. Ao lado da página das mensagens, é possível visualizar as informações públicas do outro usuário juntamente ao seu tipo (aluno, professor, monitor).
+
+>> <sub>protótipo de interface de conversa entre usuários
+![Aba de conversas](images/wireframes/12pgConversa.png)
+
+
+<br>
+<br>
 
 ### User Flow
 
-![Exemplo de fluxo de telas](images/exemplo-userflow.png)
+![User Flow](images/user-flow.png)
 
-**✳️✳️✳️ COLOQUE AQUI O DIAGRAMA DE FLUXO DE TELAS ✳️✳️✳️**
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
 
-Fluxo de usuário (User Flow) é uma técnica que permite ao desenvolvedor mapear todo fluxo de telas do site ou app. Essa técnica funciona para alinhar os caminhos e as possíveis ações que o usuário pode fazer junto com os membros de sua equipe.
-
-**Orientações**:
-
-- [User Flow: O Quê É e Como Fazer?](https://medium.com/7bits/fluxo-de-usu%C3%A1rio-user-flow-o-que-%C3%A9-como-fazer-79d965872534)
-- [User Flow vs Site Maps](http://designr.com.br/sitemap-e-user-flow-quais-as-diferencas-e-quando-usar-cada-um/)
-- [Top 25 User Flow Tools &amp; Templates for Smooth](https://www.mockplus.com/blog/post/user-flow-tools)
-
-</details>
 
 ### Protótipo Interativo
 
-✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/4hd6091?emb=1&iosapp=false&frameless=false)  ⚠️ EXEMPLO ⚠️
+✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/1d1e1ae9)  
 
-**✳️✳️✳️ COLOQUE AQUI UM IFRAME COM SEU PROTÓTIPO INTERATIVO ✳️✳️✳️**
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Um protótipo interativo apresenta o projeto de interfaces e permite ao usuário navegar pelas funcionalidades como se estivesse lidando com o software pronto. Utilize as mesmas ferramentas de construção de wireframes para montagem do seu protótipo interativo. Inclua o link para o protótipo interativo do projeto.
-
-</details>
-
----
+<iframe src="https://marvelapp.com/prototype/1d1e1ae9" width="100%" height="auto"></iframe>
 
 # Metodologia
 
@@ -328,44 +321,27 @@ Detalhes sobre a organização do grupo e o ferramental empregado.
 
 Relação de ferramentas empregadas pelo grupo durante o projeto.
 
-| Ambiente                    | Plataforma | Link de acesso                                     |
-| --------------------------- | ---------- | -------------------------------------------------- |
-| Processo de Design Thinking | Miro       | https://miro.com/XXXXXXX ⚠️ EXEMPLO ⚠️        |
-| Repositório de código     | GitHub     | https://github.com/XXXXXXX ⚠️ EXEMPLO ⚠️      |
-| Hospedagem do site          | Render     | https://site.render.com/XXXXXXX ⚠️ EXEMPLO ⚠️ |
-| Protótipo Interativo       | MarvelApp  | https://marvelapp.com/XXXXXXX ⚠️ EXEMPLO ⚠️   |
+| Ambiente | Plataforma | Link de acesso |
+| -------- | ---------- | -------------- |
+| Processo de Design Thinking | Miro | [Board de Design Thinking](https://miro.com/app/board/uXjVHy5TQHE=/) |
+| Repositório e versionamento do código | GitHub | [Repositório do projeto](https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4) |
+| Desenvolvimento da aplicação | Visual Studio Code, HTML, CSS e JavaScript | [Código da aplicação](../codigo/) |
+| HOSPEDAGEM DO SITE...
+| Protótipos de interface | Xournal++ | [Página principal](https://xournalpp.github.io) |
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Liste as ferramentas empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível. Inclua itens como: (1) editor de código, (2) ferramentas de comunicação, (3) ferramentas de diagramação, (4) plataformas de hospedagem, entre outras.
-
-</details>
+O Miro foi utilizado para organizar as atividades de Design Thinking e os artefatos de descoberta e ideação. O GitHub foi utilizado para armazenar e versionar o código do projeto. **hospedagem do site**. Os protótipos de interface foram registrados nos wireframes incluídos neste documento, feitos manualmente pelo programa Xournal++ disponível para MacOs, Windows e Linux e estão disponíveis na pasta [wireframes](images/wireframes) desse repositório.
 
 ## Gerenciamento do Projeto
 
 Divisão de papéis no grupo e apresentação da estrutura da ferramenta de controle de tarefas (Kanban), utilizada para acompanhar o backlog do produto e o andamento das três sprints.
 
-![Exemplo de Kanban](images/exemplo-kanban.png)
+<img src="images/kanban.png" alt="Kanban">
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+O desenvolvimento do projeto foi organizado em duas etapas principais. Na fase de Design Thinking, o grupo investigou o problema da organização das monitorias acadêmicas, identificou os principais stakeholders e perfis de usuários, realizou a pesquisa de campo e estruturou personas, proposta de valor, histórias de usuário e requisitos. Esses artefatos orientaram a definição das funcionalidades e do MVP.
 
-Nesta parte do documento, você deve apresentar o processo de trabalho baseado nas metodologias ágeis, a divisão de papéis e tarefas, as ferramentas empregadas e como foi realizada a gestão de configuração do projeto via GitHub.
+Na fase de Implementação, o grupo utilizou o framework Scrum para organizar o desenvolvimento em três sprints. A **Sprint 1** concentrou o desenvolvimento de interfaces e o início do desenvolvimento da estrutura de dados, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas.
 
-Coloque detalhes sobre o processo de Design Thinking e a implementação do Framework Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
-
-**Orientações**:
-
-- [Sobre Projects - GitHub Docs](https://docs.github.com/pt/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
-- [Gestão de projetos com GitHub | balta.io](https://balta.io/blog/gestao-de-projetos-com-github)
-- [(460) GitHub Projects - YouTube](https://www.youtube.com/playlist?list=PLiO7XHcmTsldZR93nkTFmmWbCEVF_8F5H)
-- [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
-- [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
-
-</details>
-
----
+O acompanhamento das tarefas foi realizado por meio de um quadro Kanban, apresentado acima. As atividades foram organizadas nas colunas **A fazer**, **Em andamento** e **Completo**, permitindo visualizar o progresso do trabalho e identificar as próximas entregas. Cada cartão contém a tarefa, a prioridade e, quando aplicável, o integrante responsável, facilitando a divisão de responsabilidades e o acompanhamento do status da solução.
 
 # Solução Implementada
 
