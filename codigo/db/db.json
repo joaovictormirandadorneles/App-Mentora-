@@ -168,6 +168,14 @@
       "data": "2026-10-10T11:50:00.000Z",
       "tag": "aulão",
       "id": 1
+    },
+    {
+      "id_usuario": 1,
+      "titulo": "trabalho de calculo",
+      "descricao": "",
+      "data": "2026-10-08T14:13:00.000Z",
+      "tag": "revisão",
+      "id": 2
     }
   ],
   "tags_notificacao": [

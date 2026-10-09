@@ -292,6 +292,23 @@ function mostrarErro() {
   document.getElementById("lista-tarefas").innerHTML = `<li class="tarefas__vazio">${msg}</li>`;
 }
 
+function aplicarTema(tema, salvar = false) {
+  const temaAtual = tema === "claro" ? "claro" : "escuro";
+  document.documentElement.dataset.tema = temaAtual;
+
+  const botao = document.getElementById("btn-tema");
+  if (botao) {
+    const modoClaroAtivo = temaAtual === "claro";
+    botao.setAttribute("aria-pressed", String(modoClaroAtivo));
+    botao.setAttribute("aria-label", `Ativar modo ${modoClaroAtivo ? "escuro" : "claro"}`);
+    botao.innerHTML = modoClaroAtivo
+      ? '<span class="tema-toggle__sol" aria-hidden="true">☀</span>'
+      : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+  }
+
+  if (salvar) localStorage.setItem("tema-interface", temaAtual);
+}
+
 /* =====================================================================
    AÇÕES RÁPIDAS (ainda provisórias)
    ===================================================================== */
@@ -466,6 +483,11 @@ async function salvarLembrete(evento) {
 }
 
 function iniciarAcoes() {
+  aplicarTema(localStorage.getItem("tema-interface") || "escuro");
+  document.getElementById("btn-tema").addEventListener("click", () => {
+    const proximoTema = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";
+    aplicarTema(proximoTema, true);
+  });
   document.querySelectorAll(".acao").forEach(btn => {
     btn.addEventListener("click", () => acoes[btn.dataset.acao]?.());
   });
