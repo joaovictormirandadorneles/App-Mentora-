@@ -158,6 +158,15 @@
       "tag": "aviso",
       "status": "Nao Lida",
       "id": 4
+    },
+    {
+      "id_evento": 6,
+      "titulo": "67 aulas",
+      "mensagem": "aura farmer",
+      "data_hora": "2026-07-06T17:14:00.000Z",
+      "tag": "prova",
+      "status": "Nao Lida",
+      "id": 5
     }
   ],
   "eventos": [
@@ -172,10 +181,18 @@
     {
       "id_usuario": 1,
       "titulo": "Aulao do Saldanha",
-      "mensagem": "Bernardo\n\n\n\n",
+      "mensagem": "Bernardo",
       "data_hora": "0003-02-13T02:38:28.000Z",
-      "tag": "aviso",
+      "tag": "prova",
       "id": 5
+    },
+    {
+      "id_usuario": 1,
+      "titulo": "67 aulas",
+      "mensagem": "aura farmer",
+      "data_hora": "2026-07-06T17:14:00.000Z",
+      "tag": "prova",
+      "id": 6
     }
   ],
   "tags_notificacao": [
