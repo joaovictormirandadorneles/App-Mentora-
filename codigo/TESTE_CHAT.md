@@ -5,10 +5,9 @@ login. O usuário será simulado pelo `sessionStorage` do navegador.
 
 ## 1. Iniciar o servidor
 
-Dentro da fonte do projeto, execute:
+Na raiz do repositório, no mesmo nível da pasta `codigo`, execute:
 
 ```bash
-cd codigo
 npm start
 ```
 
@@ -18,8 +17,8 @@ O servidor utiliza como padrão os caminhos:
 - Arquivos estáticos: `codigo/public/`
 - Porta: `3000`
 
-O comando usa o [package.json](./package.json) da pasta `codigo`, com caminhos
-relativos ao banco `db/` e aos arquivos estáticos `public/`.
+O comando usa o [package.json](../package.json) padrão da raiz, com caminhos
+relativos às pastas `codigo/db/` e `codigo/public/`.
 
 ## 2. Abrir a tela do chat
 
