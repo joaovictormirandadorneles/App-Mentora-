@@ -270,6 +270,22 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 
 		const respostaMensagens = await fetch(`${API_URL}/mensagens?id_chat=${chatAtual.id}&_sort=data_hora&_order=asc`);
 		const mensagens = await respostaMensagens.json();
+		mensagens.sort((mensagemA, mensagemB) => {
+			const dataA = Date.parse(mensagemA.data_hora);
+			const dataB = Date.parse(mensagemB.data_hora);
+			const dataInvalidaA = Number.isNaN(dataA);
+			const dataInvalidaB = Number.isNaN(dataB);
+
+			if (dataInvalidaA || dataInvalidaB) {
+				if (dataInvalidaA !== dataInvalidaB) {
+					return dataInvalidaA ? -1 : 1;
+				}
+
+				return Number(mensagemA.id) - Number(mensagemB.id);
+			}
+
+			return dataA - dataB;
+		});
 		const novaAssinatura = mensagens.map((mensagem) =>
 			`${mensagem.id}:${mensagem.status}:${mensagem.texto}`
 		).join("|");

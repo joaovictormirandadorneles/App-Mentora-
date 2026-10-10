@@ -2,30 +2,34 @@
   "usuarios": [
     {
       "id": 1,
-      "nome": "Nome do usuário",
-      "email": "usuario@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "aluno1",
+      "nome": "Aluno Teste",
+      "email": "aluno@teste.com",
+      "senha": "123456",
       "cargo": "aluno"
     },
     {
       "id": 2,
-      "nome": "Professor placeholder",
-      "email": "professor@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "professor1",
+      "nome": "Professor Teste",
+      "email": "professor@teste.com",
+      "senha": "123456",
       "cargo": "professor"
     },
     {
       "id": 3,
-      "nome": "Monitor placeholder",
-      "email": "monitor@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "monitor1",
+      "nome": "Monitor Teste",
+      "email": "monitor@teste.com",
+      "senha": "123456",
       "cargo": "monitor"
     },
     {
       "id": 4,
-      "nome": "Administrador placeholder",
-      "email": "administrador@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "admin1",
+      "nome": "Administrador Teste",
+      "email": "admin@teste.com",
+      "senha": "123456",
       "cargo": "administrador"
     }
   ],
@@ -121,6 +125,72 @@
       "resposta_de": 1,
       "data_hora": "AAAA-MM-DDTHH:MM:SSZ",
       "status": "Enviada"
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "aaaa",
+      "tag": null,
+      "resposta_de": null,
+      "data_hora": "2026-10-10T19:25:59.349Z",
+      "status": "Enviada",
+      "id": 3
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "dada",
+      "tag": null,
+      "resposta_de": null,
+      "data_hora": "2026-10-10T19:26:00.908Z",
+      "status": "Enviada",
+      "id": 4
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "aaaa",
+      "tag": null,
+      "resposta_de": null,
+      "data_hora": "2026-10-10T19:26:03.168Z",
+      "status": "Enviada",
+      "id": 5
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "daaad",
+      "tag": null,
+      "resposta_de": null,
+      "data_hora": "2026-10-10T19:26:03.880Z",
+      "status": "Enviada",
+      "id": 6
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "aaa",
+      "tag": null,
+      "resposta_de": null,
+      "data_hora": "2026-10-10T19:28:58.808Z",
+      "status": "Enviada",
+      "id": 7
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 2,
+      "id_destinatario": 1,
+      "texto": "sim",
+      "tag": null,
+      "resposta_de": null,
+      "data_hora": "2026-10-10T19:29:31.785Z",
+      "status": "Enviada",
+      "id": 8
     }
   ],
   "arquivos": [
