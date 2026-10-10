@@ -1,6 +1,6 @@
 /* =====================================================================
    CONFIGURAÇÃO
-   ===================================================================== */
+   =================================================================== */
 const API = "http://localhost:3000";            // endereço do json-server
 const STATUS_OCULTOS = ["Cancelado", "Concluído", "Concluido"]; // agendamentos que não aparecem em "Próximas tarefas"
 const PALETA = ["#7dd3c0", "#f2c14e", "#e07a8f", "#8aa8ff", "#b48ef0", "#f09a5a"];
