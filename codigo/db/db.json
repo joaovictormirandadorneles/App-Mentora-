@@ -2,30 +2,34 @@
   "usuarios": [
     {
       "id": 1,
-      "nome": "Nome do usuário",
-      "email": "usuario@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "aluno1",
+      "nome": "Aluno Teste",
+      "email": "aluno@teste.com",
+      "senha": "123456",
       "cargo": "aluno"
     },
     {
       "id": 2,
-      "nome": "Professor placeholder",
-      "email": "professor@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "professor1",
+      "nome": "Professor Teste",
+      "email": "professor@teste.com",
+      "senha": "123456",
       "cargo": "professor"
     },
     {
       "id": 3,
-      "nome": "Monitor placeholder",
-      "email": "monitor@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "monitor1",
+      "nome": "Monitor Teste",
+      "email": "monitor@teste.com",
+      "senha": "123456",
       "cargo": "monitor"
     },
     {
       "id": 4,
-      "nome": "Administrador placeholder",
-      "email": "administrador@exemplo.com",
-      "senha": "senha-placeholder",
+      "login": "admin1",
+      "nome": "Administrador Teste",
+      "email": "admin@teste.com",
+      "senha": "123456",
       "cargo": "administrador"
     }
   ],
