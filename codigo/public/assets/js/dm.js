@@ -1,14 +1,14 @@
 const chat = document.querySelector(".chat");
 const formularioChat = document.querySelector(".chatinput");
 const campoMensagem = document.querySelector("#message");
-const LIMITE_MENSAGEM = 400;
+const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longas. quantidade > limite mostra botão "mostrar mais" para expandir a mensagem.
 const API_URL = "";
 let chatAtual = null;
 let destinatarioAtual = null;
 let assinaturaMensagens = "";
 let perfilContatoCarregado = null;
 
-function obterIdUsuarioLogado() {
+function obterIdUsuarioLogado() { // obtem o id do usuário logado para alterar a perspectiva.
 	try {
 		const usuario = JSON.parse(sessionStorage.getItem("usuarioCorrente"));
 		return Number(usuario?.id) || null;
@@ -17,7 +17,7 @@ function obterIdUsuarioLogado() {
 	}
 }
 
-function aplicarPerspectiva() {
+function aplicarPerspectiva() { // altera a visão para usuário logado  (destinatário ou remetente)
 	const idUsuarioLogado = obterIdUsuarioLogado();
 	if (!idUsuarioLogado) {
 		return;
@@ -31,6 +31,7 @@ function aplicarPerspectiva() {
 }
 
 function formatarHorario(dataHora) {
+	// formata a data e hora para exibição
 	const data = new Date(dataHora);
 	if (Number.isNaN(data.getTime())) {
 		return "--:--";
@@ -42,7 +43,7 @@ function formatarHorario(dataHora) {
 	}).format(data);
 }
 
-function obterIniciais(nome) {
+function obterIniciais(nome) { // aplica as iniciais para o avatar
 	return nome
 		.split(" ")
 	.filter(Boolean)
@@ -59,7 +60,7 @@ function formatarCargo(cargo) {
 	return cargo.charAt(0).toUpperCase() + cargo.slice(1);
 }
 
-async function carregarPerfilContato() {
+async function carregarPerfilContato() { // informa os contatos do usuário logado
 	if (!destinatarioAtual) {
 		return;
 	}
@@ -86,7 +87,7 @@ async function carregarPerfilContato() {
 	document.querySelector(".next-class-meta").textContent = `Contato vinculado ao usuário ${contato.id}`;
 }
 
-function toggle(elemento) {
+function toggle(elemento) {  // toggle element para o i de informações do chat e mostrar mais/menos das mensagens
 	if (!elemento) {
 		return;
 	}
@@ -197,7 +198,7 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 	return mensagem;
 }
 
-async function enviarMensagem(evento) {
+async function enviarMensagem(evento) { // método para o envio de mensagens, que envia para o backend e atualiza a tela.
 	evento.preventDefault();
 
 	const texto = campoMensagem.value.trim();
@@ -241,9 +242,10 @@ async function enviarMensagem(evento) {
 	}
 }
 
-async function carregarMensagens() {
+async function carregarMensagens() { // método para carregar as mensagens do backend e atualizar a tela.
 	const idUsuarioLogado = obterIdUsuarioLogado();
 	if (!idUsuarioLogado) {
+		console.error("Não foi possível identificar o usuário logado.");
 		return;
 	}
 
@@ -284,7 +286,7 @@ async function carregarMensagens() {
 	}
 }
 
-function configurarPopups() {
+function configurarPopups() { // configuração de popups para FAQ e informações do chat
 	document.querySelectorAll(".faq-popup").forEach((popup) => {
 		popup.setAttribute("aria-hidden", "true");
 
@@ -322,7 +324,7 @@ function configurarPopups() {
 	});
 }
 
-if (formularioChat && campoMensagem && chat) {
+if (formularioChat && campoMensagem && chat) { // adiciona o evento de envio de mensagem ao formulário
 	formularioChat.addEventListener("submit", enviarMensagem);
 }
 

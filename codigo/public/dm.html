@@ -4,14 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Seu sistema de gestão de monitorias" />
-    <link rel="stylesheet" href="dm.css" />
-    <script src="dm.js" defer></script>
+    <link rel="stylesheet" href="assets/css/dm.css" />
     <title>Mentora - Chat</title>
   </head>
 
   <body>
     <nav class="navbar">A</nav>
-
+    
     <div class="wrap">
       <header class="header">B</header>
       <main class="content">
@@ -25,11 +24,11 @@
             <span class="chat-status">online</span>
             <button class="info-toggle" type="button" aria-label="Mostrar informações da conversa" aria-controls="conversation-info" aria-expanded="false" title="Informações">i</button>
           </header>
-
+          
           <section class="chat" aria-label="Histórico da conversa">
             <p class="chat-date">Hoje, 14 de maio</p>
           </section>
-
+          
           <form class="chatinput" action="#" method="post">
             <button type="button" aria-label="Adicionar imagem">img</button>
             <button type="button" aria-label="Adicionar link">link</button>
@@ -39,11 +38,11 @@
           </form>
         </article>
         <details class="sideinfo" id="conversation-info">
-            <summary class="sideinfo-toggle">
-              <span class="section-kicker">sobre a conversa</span>
-              <h1>Informações</h1>
-            </summary>
-            <div class="sideinfo-body">
+          <summary class="sideinfo-toggle">
+            <span class="section-kicker">sobre a conversa</span>
+            <h1>Informações</h1>
+          </summary>
+          <div class="sideinfo-body">
             <section class="usrinfo" id="perfil">
               <div class="usrimg">foto</div>
               <div class="usrinfo-copy">
@@ -61,7 +60,7 @@
                 <p><strong>telefone</strong><span>(31) 99999-0000</span></p>
               </div>
             </section>
-
+            
             <section class="next-class" id="aula" aria-labelledby="next-class-title">
               <span class="info-icon">□</span>
               <div class="next-class-copy">
@@ -90,7 +89,7 @@
                     <label class="faq-close" for="faq-monitoria">Sair</label>
                   </div>
                 </div>
-
+                
                 <input class="faq-toggle" type="checkbox" id="faq-materiais" />
                 <label class="faq-question" for="faq-materiais">Onde encontro os materiais?<span>+</span></label>
                 <div class="faq-popup">
@@ -105,7 +104,8 @@
             </details>
             </div>
           </details>
-      </main>
-    </div>
-  </body>
-</html>
+        </main>
+      </div>
+      <script src="assets/js/dm.js" ></script>
+    </body>
+    </html>

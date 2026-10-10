@@ -1,4 +1,5 @@
-body{ /*divide o body em 2 colunas e 3 linhas*/
+/* Organiza a página principal e aplica o fundo em degradê. */
+body{ /* divide o body em duas colunas e três linhas */
     display: flex;
     flex-direction: row;
 background: #020024;
@@ -6,11 +7,11 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 }
 
 .navbar{
-    /*ocupa a primera coluna inteira e todo o espaço vertical do vh*/
+    /* Ocupa a primeira coluna e todo o espaço vertical disponível. */
     grid-column: span 1;
 
 
-     /*tamanhos das divs*/
+     /* Define as dimensões da barra lateral. */
     height: auto;
     width: 5vw;
 
@@ -23,7 +24,8 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 
 }
 
-.wrap{
+/* Mantém o conteúdo principal ao lado da barra lateral. */
+.wrap{ /* conteúdo ao lado da sidebar */
     width: 90vw;
     height: 98vh;
     display: flex;
@@ -36,7 +38,8 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 
 }
 
-.header{ 
+/* Área superior do chat, com título e status da conversa. */
+.header{  /* alinha o título e o status do chat */
     height: 9vh;
     padding: 20px;
     width: auto;
@@ -45,7 +48,9 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 }
 
 
-.content{
+
+/* Divide a área central entre a conversa e as informações do usuário. */
+.content{ /* recebe o chat e as informações do usuário */
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 18px;
@@ -58,8 +63,9 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     border: solid 1px #a78ace41;
 }
 
+/* Estilo comum dos painéis de conversa e de informações. */
 .content .chatwindow,
-.content .sideinfo {
+.content .sideinfo { /*estilo para a janela de chat e barra de informações do usuário */
     min-height: 0;
     border: 1px solid #ffffff21;
     border-radius: 16px;
@@ -67,6 +73,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: #9c91aa;
 }
 
+/* Estrutura vertical da janela de conversa. */
 .content .chatwindow {
     display: flex;
     flex-direction: column;
@@ -74,6 +81,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: #593f81;
 }
 
+/* Cabeçalho da conversa com avatar, identificação e ações. */
 .content .chat-title {
     display: flex;
     align-items: center;
@@ -124,6 +132,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: #9d55fc;
 }
 
+/* Avatar circular usado no cabeçalho e nas informações do usuário. */
 .content .chat-avatar,
 .content .usrimg {
     display: grid;
@@ -159,6 +168,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     font-size: 1 rem;
 }
 
+/* Área rolável que contém as mensagens da conversa. */
 .content .chat {
     display: flex;
     min-height: 0;
@@ -180,6 +190,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     font-size: 0.68rem;
 }
 
+/* Mensagens recebidas ficam alinhadas à esquerda por padrão. */
 .content .message {
     align-self: flex-start;
     max-width: min(78%, 470px);
@@ -234,6 +245,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     text-decoration: underline;
 }
 
+/* Mensagens enviadas são alinhadas à direita e recebem outra cor. */
 .content .message-sent {
     align-self: flex-end;
 }
@@ -249,6 +261,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     color: #efe6fad8;
 }
 
+/* Rodapé com campo de texto e controles de envio. */
 .content .chatinput {
     display: flex;
     min-height: 68px;
@@ -294,6 +307,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     font-size: 0.72rem;
 }
 
+/* Painel lateral oculto até que o elemento details seja aberto. */
 .content .sideinfo {
     display: none;
     width: min(300px, 30vw);
@@ -349,6 +363,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     opacity: 1;
 }
 
+/* Rótulos pequenos usados para identificar as seções do painel. */
 .content .section-kicker {
     display: block;
     margin-bottom: 3px;
@@ -359,6 +374,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     text-transform: uppercase;
 }
 
+/* Identificação resumida do usuário da conversa. */
 .content .usrinfo {
     display: flex;
     align-items: center;
@@ -375,6 +391,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     flex: 1;
 }
 
+/* Cartão com a próxima aula ou compromisso relacionado ao usuário. */
 .content .next-class {
     display: flex;
     align-items: flex-start;
@@ -424,6 +441,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     font-size: 0.62rem;
 }
 
+/* Cartão com os dados de contato do usuário ou responsável. */
 .content .contact-box {
     padding: 12px;
     border: 1px solid #221435;
@@ -479,6 +497,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     overflow-wrap: anywhere;
 }
 
+/* Destaque visual para valores numéricos dos cartões informativos. */
 .content .info-card b {
     color: #35007a;
     font-size: 1.2rem;
@@ -501,6 +520,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: #35007a;
 }
 
+/* Seção expansível com a lista de dúvidas frequentes. */
 .content .duvidas {
     display: block;
     border: 1px solid #221435;
@@ -552,6 +572,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: #9c91aa;
 }
 
+/* Esconde o controle nativo e mantém o estado da pergunta acessível. */
 .content .faq-toggle {
     position: absolute;
     width: 1px;
@@ -587,6 +608,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     color: #ffffff;
 }
 
+/* Modal exibido quando uma pergunta frequente é selecionada. */
 .content .faq-popup {
     display: none;
     position: fixed;
@@ -649,6 +671,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     display: flex;
 }
 
+/* Oculta elementos visualmente sem removê-los dos leitores de tela. */
 .content .visually-hidden {
     position: absolute;
     width: 1px;
@@ -660,6 +683,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     border: 0;
 }
 
+/* Reorganiza os painéis para telas menores que 960px. */
 @media (max-width: 960px) {
     .content {
         height: auto;
@@ -695,4 +719,3 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
         min-height: 520px;
     }
 }
-
