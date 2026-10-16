@@ -4,7 +4,7 @@
   "description": "Template da disciplina de Trabalho Interdisciplinar 2 - Front End com backend baseado no JSON Server",
   "main": "",
   "scripts": {
-   "start": "npx json-server@0.17.4 ./db/db.json --static ./codigo/public --port 3000 --host 0.0.0.0"
+   "start": "npx json-server@0.17.4 codigo/db/db.json --static ./codigo/public --port 3000 --host 0.0.0.0"
   },
   "keywords": [],
   "author": "Ciência da Computação - PUC Minas",
