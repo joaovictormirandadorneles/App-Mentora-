@@ -315,7 +315,7 @@ function aplicarTema(tema, salvar = false) {
 const acoes = {
   "novo-agendamento":        () => alert("Abrir tela de novo agendamento"),
   "novo-lembrete":           abrirFormularioLembrete,
-  "editar-notificacoes":        abrirSelecaoLembrete,
+  "editar-lembretes":        abrirSelecaoLembrete,
   "disciplinas-disponiveis": () => alert("Ir para a lista de disciplinas disponíveis"),
 };
 
@@ -357,13 +357,13 @@ function valorDataLocal(data) {
 }
 
 function abrirSelecaoLembrete() {
-  const notificacoes = tarefasAtuais.filter(tarefa => tarefa.tipo === "lembrete");
-  const lista = document.getElementById("lista-edicao-notificacoes");
-  const vazio = document.getElementById("notificacoes-sem-itens");
+  const lembretes = tarefasAtuais.filter(tarefa => tarefa.tipo === "lembrete");
+  const lista = document.getElementById("lista-edicao-lembretes");
+  const vazio = document.getElementById("lembretes-sem-itens");
   lista.replaceChildren();
-  vazio.hidden = notificacoes.length > 0;
+  vazio.hidden = lembretes.length > 0;
 
-  notificacoes
+  lembretes
     .sort((a, b) => new Date(a.data) - new Date(b.data))
     .forEach(lembrete => {
       const botao = document.createElement("button");
