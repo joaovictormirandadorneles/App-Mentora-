@@ -81,13 +81,13 @@ async function carregarDados() {
     api(`/notificacoes?id_usuario=${usuario.id}&status=${encodeURIComponent("Nao Lida")}`),
   ]);
 
-  let lembretes = [];
-  let erroLembretes = null;
+  let notificacoes = [];
+  let erronotificacoes = null;
   try {
-    lembretes = await api(`/lembretes?id_usuario=${usuario.id}`);
+    notificacoes = await api(`/notificacoes?id_usuario=${usuario.id}`);
   } catch (erro) {
-    erroLembretes = erro;
-    console.error("Não foi possível carregar os lembretes:", erro);
+    erronotificacoes = erro;
+    console.error("Não foi possível carregar os notificacoes:", erro);
   }
 
   let tagsNotificacao = [];
@@ -96,7 +96,7 @@ async function carregarDados() {
     tagsNotificacao = await api("/tags_notificacao");
   } catch (erro) {
     erroTagsNotificacao = erro;
-    console.error("Não foi possível carregar as categorias dos lembretes:", erro);
+    console.error("Não foi possível carregar as categorias dos notificacoes:", erro);
   }
 
   const chats = [...chatsA, ...chatsB];
@@ -138,7 +138,7 @@ async function carregarDados() {
       };
     });
 
-  const tarefasLembretes = lembretes.map(lembrete => ({
+  const tarefasnotificacoes = notificacoes.map(lembrete => ({
     id: lembrete.id,
     tipo: "lembrete",
     descricao: lembrete.titulo,
@@ -151,9 +151,9 @@ async function carregarDados() {
   return {
     usuario,
     cards,
-    tarefas: [...tarefas, ...tarefasLembretes],
+    tarefas: [...tarefas, ...tarefasnotificacoes],
     naoLidas: naoLidas.length,
-    erroLembretes,
+    erronotificacoes,
     tagsNotificacao,
     erroTagsNotificacao,
   };
@@ -266,7 +266,7 @@ async function excluirLembrete(id, botao) {
 
   botao.disabled = true;
   try {
-    await api(`/lembretes/${encodeURIComponent(id)}`, { method: "DELETE" });
+    await api(`/notificacoes/${encodeURIComponent(id)}`, { method: "DELETE" });
     tarefasAtuais = tarefasAtuais.filter(
       t => !(t.tipo === "lembrete" && String(t.id) === String(id)),
     );
@@ -278,11 +278,11 @@ async function excluirLembrete(id, botao) {
   }
 }
 
-function mostrarAvisoLembretes(erro) {
-  console.warn("Os demais dados foram carregados, mas os lembretes estão indisponíveis.", erro);
+function mostrarAvisonotificacoes(erro) {
+  console.warn("Os demais dados foram carregados, mas os notificacoes estão indisponíveis.", erro);
   const aviso = document.createElement("li");
   aviso.className = "tarefas__aviso";
-  aviso.textContent = "Não foi possível carregar os lembretes. Verifique o servidor e atualize a página.";
+  aviso.textContent = "Não foi possível carregar os notificacoes. Verifique o servidor e atualize a página.";
   document.getElementById("lista-tarefas").appendChild(aviso);
 }
 
@@ -315,7 +315,7 @@ function aplicarTema(tema, salvar = false) {
 const acoes = {
   "novo-agendamento":        () => alert("Abrir tela de novo agendamento"),
   "novo-lembrete":           abrirFormularioLembrete,
-  "editar-lembretes":        abrirSelecaoLembrete,
+  "editar-notificacoes":        abrirSelecaoLembrete,
   "disciplinas-disponiveis": () => alert("Ir para a lista de disciplinas disponíveis"),
 };
 
@@ -357,13 +357,13 @@ function valorDataLocal(data) {
 }
 
 function abrirSelecaoLembrete() {
-  const lembretes = tarefasAtuais.filter(tarefa => tarefa.tipo === "lembrete");
-  const lista = document.getElementById("lista-edicao-lembretes");
-  const vazio = document.getElementById("lembretes-sem-itens");
+  const notificacoes = tarefasAtuais.filter(tarefa => tarefa.tipo === "lembrete");
+  const lista = document.getElementById("lista-edicao-notificacoes");
+  const vazio = document.getElementById("notificacoes-sem-itens");
   lista.replaceChildren();
-  vazio.hidden = lembretes.length > 0;
+  vazio.hidden = notificacoes.length > 0;
 
-  lembretes
+  notificacoes
     .sort((a, b) => new Date(a.data) - new Date(b.data))
     .forEach(lembrete => {
       const botao = document.createElement("button");
@@ -444,8 +444,8 @@ async function salvarLembrete(evento) {
     };
     const lembrete = await api(
       lembreteEmEdicao
-        ? `/lembretes/${encodeURIComponent(lembreteEmEdicao.id)}`
-        : "/lembretes",
+        ? `/notificacoes/${encodeURIComponent(lembreteEmEdicao.id)}`
+        : "/notificacoes",
       {
         method: lembreteEmEdicao ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
@@ -671,7 +671,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       cards,
       tarefas,
       naoLidas,
-      erroLembretes,
+      erronotificacoes,
       tagsNotificacao,
       erroTagsNotificacao: erroCategorias,
     } = await carregarDados();
@@ -682,7 +682,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderCabecalho(usuario);
     renderDisciplinas(cards);
     renderTarefas(tarefas);
-    if (erroLembretes) mostrarAvisoLembretes(erroLembretes);
+    if (erronotificacoes) mostrarAvisonotificacoes(erronotificacoes);
     // atualizarNotificacoes(naoLidas);
   } catch (erro) {
     console.error(erro);
