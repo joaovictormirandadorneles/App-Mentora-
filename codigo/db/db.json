@@ -165,11 +165,19 @@
     },
     {
       "id_usuario": 1,
-      "titulo": "cscs",
-      "descricao": "dwadaw",
-      "data": "2026-10-02T13:24:00.000Z",
+      "titulo": "Duplex Trex",
+      "descricao": "AUuuuuUAUUAUUUu",
+      "data": "2026-10-22T14:22:00.000Z",
       "tag": "prova",
-      "id": 6
+      "id": 7
+    },
+    {
+      "id_usuario": 1,
+      "titulo": "Claudao 2",
+      "descricao": "",
+      "data": "2026-10-21T14:53:00.000Z",
+      "tag": "aviso",
+      "id": 8
     }
   ],
   "eventos": [

@@ -598,9 +598,21 @@ async function carregarNotificacoes() {
           const encontrados = eventosPorTitulo.get(titulo) || [];
           if (encontrados.length === 1) [evento] = encontrados;
         }
-        return evento
-          ? { ...notificacao, ...evento, id: notificacao.id, status: notificacao.status || "Nao Lida" }
-          : null;
+        if (evento) {
+          return {
+            ...notificacao,
+            ...evento,
+            id: notificacao.id,
+            status: notificacao.status || "Nao Lida",
+          };
+        }
+        if (Number(notificacao.id_usuario) !== Number(idUsuario)) return null;
+        return {
+          ...notificacao,
+          data_hora: notificacao.data_hora || notificacao.data,
+          mensagem: notificacao.mensagem || notificacao.descricao || "",
+          status: notificacao.status || "Nao Lida",
+        };
       })
       .filter(Boolean)
       .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
