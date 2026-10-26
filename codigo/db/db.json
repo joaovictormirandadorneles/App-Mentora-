@@ -69,22 +69,22 @@
     {
       "id": 1,
       "id_monitor": 3,
-      "dia_semana": "Dia da semana",
+      "dia_semana": "Teste",
       "hora_inicio": "00:00",
       "hora_termino": "00:00"
     }
   ],
   "agendamentos": [
     {
-      "id": 1,
       "id_aluno": 1,
       "id_monitor": 3,
       "codigo_disciplina": "CODIGO-01",
-      "data": "AAAA-MM-DD",
+      "data": "2026-10-26",
       "horario": "00:00",
-      "modalidade": "Online",
+      "modalidade": "Predio X sala Y",
       "status": "Pendente",
-      "descricao": "Descrição do agendamento"
+      "descricao": "minha duvida",
+      "id": 2
     }
   ],
   "tags": [

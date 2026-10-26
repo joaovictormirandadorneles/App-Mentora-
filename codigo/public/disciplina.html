@@ -7,6 +7,7 @@
     <title>Disciplina-Home</title>
     <link rel="stylesheet" href="assets/css/disciplina.css">
     <script src="https://kit.fontawesome.com/7493f3a611.js" crossorigin="anonymous"></script>
+
 </head>
 
 <body>
@@ -22,7 +23,7 @@
                 <i class="fa-solid fa-circle"></i>
             </a>
         </nav>
-    </aside >
+    </aside>
 
     <main class="caixa-principal" id="caixa-principal">
 
@@ -53,25 +54,9 @@
 
             <aside class="side-eventos" id="side-eventos">
 
-                <section class="info-monitor">
-                    <h3>Nome do Monitor 1</h3>
-                    <p class="prox-horario">Próx. horário disponível</p>
-                    <div class="acoes-monitor">
-                        <button type="button" class="btn-horarios">Ver Horários</button>
-                        <a href="#" class="btn-mensagem">Mensagem</a>
-                        <a href="#" class="btn-perfil">Perfil</a>
-                    </div>
-                </section>
-
-                <section class="info-monitor">
-                    <h3>Nome do Monitor 2</h3>
-                    <p class="prox-horario">Próx. horário disponível</p>
-                    <div class="acoes-monitor">
-                        <button type="button" class="btn-horarios">Ver Horários</button>
-                        <a href="#" class="btn-mensagem">Mensagem</a>
-                        <a href="#" class="btn-perfil">Perfil</a>
-                    </div>
-                </section>
+                <div id="container-monitores">
+                    <!-- Os monitores serão carregados aqui pelo JS -->
+                </div>
 
                 <section class="info-adicional" id="info-adicional">
 
@@ -104,14 +89,15 @@
             </aside>
         </div>
     </main>
-    
+
     <!-- PopUp para adicionar novo evento -->
-    
+
     <div id="PopUp" class="PopUp-overlay" style="display: none;">
         <div class="PopUp-conteudo">
             <div class="PopUp-header">
                 <h3>Novo Evento</h3>
-                <button type="button" id="btn-fechar-PopUp" class="btn-fechar"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" id="btn-fechar-PopUp" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="form-novo-evento">
                 <div class="form-grupo">
@@ -134,30 +120,42 @@
         </div>
     </div>
 
+    <!-- PopUp 1: Lista de Horários Disponíveis  -->
+    <div id="PopUp-lista-horarios" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo" style="max-width: 600px;">
+            <div class="PopUp-header">
+                <h3>Horários - <span id="nome-monitor-selecionado">Monitor</span></h3>
+                <button type="button" id="btn-fechar-lista" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="container-disponibilidades" style="max-height: 400px; overflow-y: auto;">
+                <!-- Os horários serão renderizados aqui pelo JS -->
+            </div>
+        </div>
+    </div>
+
     <!-- PopUp para Agendamento de Horários -->
     <div id="PopUp-agendamento" class="PopUp-overlay" style="display: none;">
         <div class="PopUp-conteudo">
             <div class="PopUp-header">
-                <h3>Agendar Monitoria</h3>
-                <button type="button" id="btn-fechar-agendamento" class="btn-fechar"><i class="fa-solid fa-xmark"></i></button>
+                <h3>Confirmar Agendamento</h3>
+                <button type="button" id="btn-fechar-agendamento" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="form-novo-agendamento">
-                <!-- Seletor de Monitor (Baseado na estrutura do db.json) -->
-                <div class="form-grupo">
-                    <label for="input-monitor">Monitor:</label>
-                    <select id="input-monitor" required>
-                        <option value="3">Monitor Teste</option>
-                    </select>
-                </div>
-                
-                <div class="form-grupo">
-                    <label for="input-data-agendamento">Data:</label>
-                    <input type="date" id="input-data-agendamento" required>
-                </div>
+                <input type="hidden" id="input-monitor" value="3">
+                <input type="hidden" id="input-id-agendamento-edit">
 
-                <div class="form-grupo">
-                    <label for="input-hora-agendamento">Horário (Hora:Minuto):</label>
-                    <input type="time" id="input-hora-agendamento" required>
+                <div class="form-grupo" style="display: flex; gap: 15px; margin-bottom: 15px;">
+                    <div style="flex: 1;">
+                        <label for="input-data-agendamento">Data:</label>
+                        <input type="date" id="input-data-agendamento" required style="width: 100%;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="display-horario">Horário:</label>
+                        <input type="time" id="display-horario" required style="width: 100%;">
+                    </div>
                 </div>
 
                 <div class="form-grupo">
@@ -167,12 +165,13 @@
 
                 <div class="form-grupo">
                     <label for="input-descricao-agendamento">Descrição / Dúvida:</label>
-                    <textarea id="input-descricao-agendamento" rows="3" required placeholder="Descreva sua dúvida..."></textarea>
+                    <textarea id="input-descricao-agendamento" rows="3" required
+                        placeholder="Descreva sua dúvida..."></textarea>
                 </div>
 
                 <div class="PopUp-acoes">
-                    <button type="button" id="btn-cancelar-agendamento" class="btn-secundario">Cancelar</button>
-                    <button type="submit" class="btn-primario">Agendar</button>
+                    <button type="button" id="btn-voltar-lista" class="btn-secundario">Voltar</button>
+                    <button type="submit" class="btn-primario">Confirmar</button>
                 </div>
             </form>
         </div>
