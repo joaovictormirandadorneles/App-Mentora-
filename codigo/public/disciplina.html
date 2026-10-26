@@ -104,10 +104,9 @@
             </aside>
         </div>
     </main>
-    <script src="assets/js/disciplina.js"></script>
-
+    
     <!-- PopUp para adicionar novo evento -->
-
+    
     <div id="PopUp" class="PopUp-overlay" style="display: none;">
         <div class="PopUp-conteudo">
             <div class="PopUp-header">
@@ -134,6 +133,52 @@
             </form>
         </div>
     </div>
+
+    <!-- PopUp para Agendamento de Horários -->
+    <div id="PopUp-agendamento" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo">
+            <div class="PopUp-header">
+                <h3>Agendar Monitoria</h3>
+                <button type="button" id="btn-fechar-agendamento" class="btn-fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-novo-agendamento">
+                <!-- Seletor de Monitor (Baseado na estrutura do db.json) -->
+                <div class="form-grupo">
+                    <label for="input-monitor">Monitor:</label>
+                    <select id="input-monitor" required>
+                        <option value="3">Monitor Teste</option>
+                    </select>
+                </div>
+                
+                <div class="form-grupo">
+                    <label for="input-data-agendamento">Data:</label>
+                    <input type="date" id="input-data-agendamento" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="input-hora-agendamento">Horário (Hora:Minuto):</label>
+                    <input type="time" id="input-hora-agendamento" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="input-modalidade">Modalidade / Local:</label>
+                    <input type="text" id="input-modalidade" required placeholder="Ex: Online, Prédio X Sala Y">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="input-descricao-agendamento">Descrição / Dúvida:</label>
+                    <textarea id="input-descricao-agendamento" rows="3" required placeholder="Descreva sua dúvida..."></textarea>
+                </div>
+
+                <div class="PopUp-acoes">
+                    <button type="button" id="btn-cancelar-agendamento" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-primario">Agendar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="assets/js/disciplina.js"></script>
+    <script src="assets/js/agendamentos.js"></script>
 </body>
 
 </html>
