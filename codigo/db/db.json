@@ -6,7 +6,12 @@
       "nome": "Aluno Teste",
       "email": "aluno@teste.com",
       "senha": "123456",
-      "cargo": "aluno"
+      "cargo": "aluno",
+      "apelido": "Bernardo",
+      "matricula": "808080",
+      "curso": "Ciências da Computação",
+      "campus": "Praça da liberdade",
+      "disciplinasCursadas": "Cálculo 2, Algoritmo e Estrutura de Dados 2, Banco de dados"
     },
     {
       "id": 2,
@@ -14,7 +19,11 @@
       "nome": "Professor Teste",
       "email": "professor@teste.com",
       "senha": "123456",
-      "cargo": "professor"
+      "cargo": "professor",
+      "matricula": "707070",
+      "curso": "Ciências da Computação e Engenharia de Software",
+      "campus": "Praça da liberdade",
+      "disciplinasEnsinadas": "Engenharia de software"
     },
     {
       "id": 3,
@@ -22,7 +31,12 @@
       "nome": "Monitor Teste",
       "email": "monitor@teste.com",
       "senha": "123456",
-      "cargo": "monitor"
+      "cargo": "monitor",
+      "matricula": "909090",
+      "curso": "Ciências da Computação",
+      "campus": "Praça da liberdade",
+      "disciplinasCursadas": "Cálculo 2, Algoritmo e Estrutura de Dados 2, Banco de dados",
+      "disciplinasEnsinadas": "Cálculo 1"
     },
     {
       "id": 4,
@@ -30,7 +44,10 @@
       "nome": "Administrador Teste",
       "email": "admin@teste.com",
       "senha": "123456",
-      "cargo": "administrador"
+      "cargo": "administrador",
+      "matricula": "101010",
+      "curso": "Ciências da Computação",
+      "campus": "Praça da liberdade"
     }
   ],
   "cargos": [
@@ -169,7 +186,8 @@
       "descricao": "AUuuuuUAUUAUUUu",
       "data": "2026-10-22T14:22:00.000Z",
       "tag": "prova",
-      "id": 7
+      "id": 7,
+      "status": "Lida"
     },
     {
       "id_usuario": 1,
