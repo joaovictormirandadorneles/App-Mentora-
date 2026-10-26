@@ -23,6 +23,9 @@ function getUsuarioId() {
   return Number(localStorage.getItem("usuarioId")) || 1;
 }
 
+// O pop-up de perfil (perfil.js) usa o mesmo usuário logado desta tela.
+if (window.Perfil) Perfil.definirResolvedorUsuario(getUsuarioId);
+
 let usuarioAtual = null;
 let tarefasAtuais = [];
 let erroTagsNotificacao = null;
@@ -106,7 +109,10 @@ async function carregarDados() {
   const monitores = idsMonitores.length
     ? await api("/usuarios?" + idsMonitores.map(id => `id=${id}`).join("&"))
     : [];
-  const nomePorId = Object.fromEntries(monitores.map(m => [m.id, m.nome]));
+  // mostra o apelido do monitor quando existir; senão, o nome completo
+  const nomePorId = Object.fromEntries(
+    monitores.map(m => [m.id, window.Perfil ? Perfil.nomeExibicao(m) : m.nome]),
+  );
 
   // cards de disciplinas
   const cards = codigosDasDisciplinas(usuario, { agendamentos, chats, monitorias, disciplinas })
@@ -170,9 +176,11 @@ function saudacaoPorHorario() {
 }
 
 function renderCabecalho(usuario) {
-  const primeiroNome = usuario.nome.split(" ")[0];
-  document.getElementById("saudacao").textContent = `${saudacaoPorHorario()}, ${primeiroNome}!`;
-  document.getElementById("perfil-inicial").textContent = usuario.nome.charAt(0).toUpperCase();
+  // saudação usa o apelido; sem apelido, cai para o primeiro nome
+  const tratamento = window.Perfil ? Perfil.apelidoExibicao(usuario) : usuario.nome.split(" ")[0];
+  document.getElementById("saudacao").textContent = `${saudacaoPorHorario()}, ${tratamento}!`;
+  document.getElementById("perfil-inicial").textContent =
+    (window.Perfil ? Perfil.obterIniciais(usuario.nome) : "") || usuario.nome.charAt(0).toUpperCase();
   if (usuario.foto) { // campo opcional: adicione "foto" em usuarios quando quiser
     const img = document.getElementById("perfil-foto");
     img.src = usuario.foto; img.alt = `Foto de ${usuario.nome}`; img.hidden = false;
@@ -633,6 +641,18 @@ async function carregarNotificacoes() {
   }
 }
 
+async function atualizarAposMudancaDeApelido() {
+  try {
+    // nova consulta à API: a fonte de dados continua sendo a única verdade
+    const { usuario, cards } = await carregarDados();
+    usuarioAtual = usuario;
+    renderCabecalho(usuario);
+    renderDisciplinas(cards);
+  } catch (erro) {
+    console.error("Não foi possível atualizar o apelido na tela:", erro);
+  }
+}
+
 function iniciarAcoes() {
   aplicarTema(localStorage.getItem("tema-interface") || "escuro");
   document.getElementById("btn-tema").addEventListener("click", () => {
@@ -642,6 +662,8 @@ function iniciarAcoes() {
   document.querySelectorAll(".acao").forEach(btn => {
     btn.addEventListener("click", () => acoes[btn.dataset.acao]?.());
   });
+  // apelido salvo no pop-up de perfil (nesta aba ou em outra): atualiza saudação e cards de monitores
+  document.addEventListener("perfil:apelido-atualizado", atualizarAposMudancaDeApelido);
   document.getElementById("btn-notif").addEventListener("click", () => {
     dialogoNotificacoes.showModal();
     carregarNotificacoes();

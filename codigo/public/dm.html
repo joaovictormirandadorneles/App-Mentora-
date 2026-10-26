@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Seu sistema de gestão de monitorias" />
     <link rel="stylesheet" href="assets/css/dm.css" />
+    <link rel="stylesheet" href="assets/css/perfil.css" />
     <title>Mentora - Chat</title>
   </head>
 
@@ -16,7 +17,7 @@
       <main class="content">
         <article class="chatwindow">
           <header class="chat-title">
-            <div class="chat-avatar">AM</div>
+            <div class="chat-avatar" data-perfil-contato data-perfil-usuario="" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver perfil do contato" title="Ver perfil">AM</div>
             <div class="chat-title-copy">
               <h1>Ana Martins</h1>
               <p>Monitora de Algoritmos</p>
@@ -48,6 +49,7 @@
               <div class="usrinfo-copy">
                 <h2>Ana Martins</h2>
                 <p>Monitora de Algoritmos</p>
+                <button class="perfil-link-btn" type="button" data-perfil-contato data-perfil-usuario="" aria-haspopup="dialog">Ver perfil</button>
               </div>
             </section>
             <section class="contact-box" id="contatos" aria-labelledby="contact-title">
@@ -106,6 +108,7 @@
           </details>
         </main>
       </div>
+      <script src="assets/js/perfil.js"></script>
       <script src="assets/js/dm.js" ></script>
     </body>
     </html>

@@ -75,17 +75,32 @@ async function carregarPerfilContato() { // informa os contatos do usuário loga
 	const cargo = formatarCargo(contato.cargo);
 	const iniciais = obterIniciais(nome);
 
-	document.querySelector(".chat-title h1").textContent = nome;
+	// o contato é exibido pelo apelido, quando ele tiver definido um; senão, pelo nome completo
+	const nomeExibido = window.Perfil ? Perfil.nomeExibicao(contato) || nome : nome;
+
+	document.querySelector(".chat-title h1").textContent = nomeExibido;
 	document.querySelector(".chat-title p").textContent = cargo;
 	document.querySelector(".chat-avatar").textContent = iniciais;
-	document.querySelector(".usrinfo h2").textContent = nome;
+	document.querySelector(".usrinfo h2").textContent = nomeExibido;
 	document.querySelector(".usrinfo p").textContent = cargo;
 	document.querySelector(".usrimg").textContent = iniciais;
 	document.querySelector(".contact-copy p:nth-child(1) span").textContent = contato.email || "Não informado";
 	document.querySelector(".contact-copy p:nth-child(2) span").textContent = contato.telefone || "Não informado";
-	document.querySelector(".next-class-value").textContent = `Acompanhamento com ${nome}`;
+	document.querySelector(".next-class-value").textContent = `Acompanhamento com ${nomeExibido}`;
 	document.querySelector(".next-class-meta").textContent = `Contato vinculado ao usuário ${contato.id}`;
+
+	// aponta os gatilhos de perfil do chat para o contato atual (o pop-up em si fica em perfil.js)
+	document.querySelectorAll("[data-perfil-contato]").forEach((gatilho) => {
+		gatilho.setAttribute("data-perfil-usuario", String(contato.id));
+	});
 }
+
+// Apelido do contato alterado (nesta aba ou em outra): recarrega o cabeçalho na próxima verificação.
+document.addEventListener("perfil:apelido-atualizado", (evento) => {
+	if (evento.detail && Number(evento.detail.id) === destinatarioAtual) {
+		perfilContatoCarregado = null;
+	}
+});
 
 function toggle(elemento) {  // toggle element para o i de informações do chat e mostrar mais/menos das mensagens
 	if (!elemento) {

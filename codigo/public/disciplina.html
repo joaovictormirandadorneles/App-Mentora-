@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Disciplina-Home</title>
     <link rel="stylesheet" href="assets/css/disciplina.css">
+    <link rel="stylesheet" href="assets/css/perfil.css">
     <script src="https://kit.fontawesome.com/7493f3a611.js" crossorigin="anonymous"></script>
 </head>
 
@@ -29,7 +30,7 @@
         <header class="caixa-header" id="caixa-header">
             <nav>
                 <ul>
-                    <li><a href="#">Perfil</a></li>
+                    <li><a href="#" data-perfil-usuario="proprio" aria-haspopup="dialog">Perfil</a></li>
                     <li>
                         <h1>Disciplina - Home</h1>
                     </li>
@@ -59,7 +60,7 @@
                     <div class="acoes-monitor">
                         <button type="button" class="btn-horarios">Ver Horários</button>
                         <a href="#" class="btn-mensagem">Mensagem</a>
-                        <a href="#" class="btn-perfil">Perfil</a>
+                        <a href="#" class="btn-perfil" data-perfil-usuario="3" aria-haspopup="dialog">Perfil</a>
                     </div>
                 </section>
 
@@ -69,7 +70,7 @@
                     <div class="acoes-monitor">
                         <button type="button" class="btn-horarios">Ver Horários</button>
                         <a href="#" class="btn-mensagem">Mensagem</a>
-                        <a href="#" class="btn-perfil">Perfil</a>
+                        <a href="#" class="btn-perfil" data-perfil-usuario="" aria-haspopup="dialog">Perfil</a>
                     </div>
                 </section>
 
@@ -104,6 +105,7 @@
             </aside>
         </div>
     </main>
+    <script src="assets/js/perfil.js"></script>
     <script src="assets/js/disciplina.js"></script>
 
     <!-- PopUp para adicionar novo evento -->

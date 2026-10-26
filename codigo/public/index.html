@@ -6,22 +6,26 @@
   <title>Mentora | Início</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/perfil.css">
 </head>
 <body>
   <div class="layout">
 
     <!-- CABEÇALHO -->
     <header class="topo">
-        <a href="#" class="perfil" aria-label="Meu perfil">
+        <button type="button" class="perfil" id="btn-perfil" data-perfil-usuario="proprio" aria-label="Meu perfil" aria-haspopup="dialog">
          <img id="perfil-foto" src="" alt="" hidden>
          <span id="perfil-inicial">U</span>
-        </a>
+        </button>
       <h1 class="saudacao" id="saudacao">Olá!</h1>
       <button class="tema-toggle" id="btn-tema" type="button" aria-label="Ativar modo claro" aria-pressed="false">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>
       </button>
       <button class="notif" id="btn-notif" aria-label="Notificações">
         <i class="fa-solid fa-bell" aria-hidden="true"></i>
+      </button>
+      <button class="notif" id="btn-perfil-topo" type="button" data-perfil-usuario="proprio" aria-label="Meu perfil" aria-haspopup="dialog" title="Meu perfil">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
       </button>
     </header>
 
@@ -117,6 +121,7 @@
     </div>
   </dialog>
 
+  <script src="./assets/js/perfil.js" defer></script>
   <script src="./assets/js/mentora.js" defer></script>
 </body>
 </html>
