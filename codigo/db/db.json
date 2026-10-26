@@ -23,7 +23,8 @@
       "matricula": "707070",
       "curso": "Ciências da Computação e Engenharia de Software",
       "campus": "Praça da liberdade",
-      "disciplinasEnsinadas": "Engenharia de software"
+      "disciplinasEnsinadas": "Engenharia de software",
+      "apelido": "Six sevenaldo da silva"
     },
     {
       "id": 3,
@@ -36,7 +37,8 @@
       "curso": "Ciências da Computação",
       "campus": "Praça da liberdade",
       "disciplinasCursadas": "Cálculo 2, Algoritmo e Estrutura de Dados 2, Banco de dados",
-      "disciplinasEnsinadas": "Cálculo 1"
+      "disciplinasEnsinadas": "Cálculo 1",
+      "apelido": "Neitan monitor"
     },
     {
       "id": 4,
@@ -47,7 +49,8 @@
       "cargo": "administrador",
       "matricula": "101010",
       "curso": "Ciências da Computação",
-      "campus": "Praça da liberdade"
+      "campus": "Praça da liberdade",
+      "apelido": "Dictador"
     }
   ],
   "cargos": [
