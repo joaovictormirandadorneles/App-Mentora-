@@ -493,6 +493,8 @@ async function salvarLembrete(evento) {
 const dialogoNotificacoes = document.getElementById("notificacoes");
 const listaNotificacoes = document.querySelector(".lista-notificacoes");
 const estadoNotificacoes = document.getElementById("estado-notificacoes");
+const filtroNotificacoes = document.getElementById("filtro-notificacoes-tag");
+let notificacoesCarregadas = []; // guarda tudo que veio da api pra filtrar sem buscar de novo
 
 function notificacaoEstaLida(notificacao) {
   const status = String(notificacao.status || "Nao Lida")
@@ -578,15 +580,41 @@ function renderNotificacao(notificacao) {
   listaNotificacoes.appendChild(artigo);
 }
 
+function preencherFiltroNotificacoes(tags) {
+  // sempre volta pra "Todas" quando o pop-up reabre
+  filtroNotificacoes.replaceChildren(new Option("Todas as tags", ""));
+  tags.forEach(tag => filtroNotificacoes.add(new Option(tag.nome, tag.nome)));
+}
+
+function mostrarNotificacoes() {
+  const tagEscolhida = filtroNotificacoes.value.toLocaleLowerCase("pt-BR");
+  const visiveis = tagEscolhida
+    ? notificacoesCarregadas.filter(n => String(n.tag || "aviso").toLocaleLowerCase("pt-BR") === tagEscolhida)
+    : notificacoesCarregadas;
+
+  listaNotificacoes.replaceChildren();
+  if (visiveis.length === 0) {
+    const vazio = document.createElement("p");
+    vazio.className = "mensagem-vazia";
+    vazio.textContent = tagEscolhida
+      ? `Nenhuma notificação com a tag "${filtroNotificacoes.value}".`
+      : "Você não tem notificações cadastradas.";
+    listaNotificacoes.appendChild(vazio);
+    return;
+  }
+  visiveis.forEach(renderNotificacao);
+}
+
 async function carregarNotificacoes() {
   listaNotificacoes.replaceChildren(estadoNotificacoes);
   estadoNotificacoes.textContent = "Carregando notificações...";
 
   try {
     const idUsuario = usuarioAtual?.id || getUsuarioId();
-    const [eventos, todasNotificacoes] = await Promise.all([
+    const [eventos, todasNotificacoes, tagsDisponiveis] = await Promise.all([
       api(`/eventos?id_usuario=${idUsuario}`),
       api("/notificacoes"),
+      api("/tags_notificacao").catch(() => []), // se falhar, o filtro só fica sem opções
     ]);
     const eventosPorId = new Map(eventos.map(evento => [String(evento.id), evento]));
     const eventosPorTitulo = new Map();
@@ -625,15 +653,9 @@ async function carregarNotificacoes() {
       .filter(Boolean)
       .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
 
-    listaNotificacoes.replaceChildren();
-    if (notificacoes.length === 0) {
-      const vazio = document.createElement("p");
-      vazio.className = "mensagem-vazia";
-      vazio.textContent = "Você não tem notificações cadastradas.";
-      listaNotificacoes.appendChild(vazio);
-      return;
-    }
-    notificacoes.forEach(renderNotificacao);
+    notificacoesCarregadas = notificacoes;
+    preencherFiltroNotificacoes(tagsDisponiveis);
+    mostrarNotificacoes();
   } catch (erro) {
     console.error("Não foi possível carregar as notificações:", erro);
     estadoNotificacoes.textContent = "Não foi possível carregar as notificações. Verifique se o servidor está ativo.";
@@ -671,6 +693,7 @@ function iniciarAcoes() {
   document.getElementById("fechar-notificacoes").addEventListener("click", () => {
     dialogoNotificacoes.close();
   });
+  filtroNotificacoes.addEventListener("change", mostrarNotificacoes);
   document.getElementById("form-lembrete").addEventListener("submit", salvarLembrete);
   document.getElementById("fechar-lembrete").addEventListener("click", () => {
     document.getElementById("dialog-lembrete").close();
