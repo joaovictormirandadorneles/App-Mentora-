@@ -13,10 +13,10 @@
 
     <!-- CABEÇALHO -->
     <header class="topo">
-        <button type="button" class="perfil" id="btn-perfil" data-perfil-usuario="proprio" aria-label="Meu perfil" aria-haspopup="dialog">
-         <img id="perfil-foto" src="" alt="" hidden>
-         <span id="perfil-inicial">U</span>
-        </button>
+      <button type="button" class="perfil" id="btn-perfil" data-perfil-usuario="proprio" aria-label="Meu perfil" aria-haspopup="dialog">
+        <img id="perfil-foto" src="" alt="" hidden>
+        <span id="perfil-inicial">U</span>
+      </button>
       <h1 class="saudacao" id="saudacao">Olá!</h1>
       <button class="tema-toggle" id="btn-tema" type="button" aria-label="Ativar modo claro" aria-pressed="false">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>
@@ -55,18 +55,34 @@
     </main>
   </div>
 
+  <!-- POP-UP DE NOTIFICAÇÕES -->
   <div class="notificacoes-app">
     <dialog class="pop-up" id="notificacoes" aria-labelledby="titulo-notificacoes">
       <header class="cabecalho">
         <h1 id="titulo-notificacoes">Notificações</h1>
         <button class="voltar" id="fechar-notificacoes" type="button" aria-label="Fechar notificações">×</button>
       </header>
+
+      <!-- DUPLO FILTRO: Categoria e Tag -->
       <div class="filtro-notificacoes">
-        <label for="filtro-notificacoes-tag">Filtrar por tag</label>
-        <select id="filtro-notificacoes-tag">
-          <option value="">Todas as tags</option>
-        </select>
+        <div class="campo-filtro">
+          <label for="filtro-notificacoes-categoria">Categoria</label>
+          <select id="filtro-notificacoes-categoria">
+            <option value="">Todas as categorias</option>
+            <option value="lembrete">Lembrete</option>
+            <option value="evento">Evento</option>
+            <option value="tarefa">Tarefa</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtro-notificacoes-tag">Tag</label>
+          <select id="filtro-notificacoes-tag">
+            <option value="">Todas as tags</option>
+          </select>
+        </div>
       </div>
+
       <div class="wrap">
         <section class="lista-notificacoes" aria-label="Notificações recebidas">
           <p id="estado-notificacoes" role="status">Abra as notificações para carregar.</p>
@@ -75,6 +91,7 @@
     </dialog>
   </div>
 
+  <!-- FORMULÁRIO DE LEMBRETE -->
   <dialog class="lembrete-dialog" id="dialog-lembrete" aria-labelledby="titulo-dialog-lembrete">
     <form class="lembrete-form" id="form-lembrete">
       <div class="lembrete-form__cabecalho">
@@ -108,6 +125,7 @@
     </form>
   </dialog>
 
+  <!-- EDIÇÃO DE LEMBRETE -->
   <dialog class="lembrete-dialog" id="dialog-selecionar-lembrete" aria-labelledby="titulo-selecao-lembrete">
     <div class="lembrete-form">
       <div class="lembrete-form__cabecalho">
