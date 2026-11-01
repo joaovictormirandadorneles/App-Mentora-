@@ -407,6 +407,21 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     font-size: 0.72rem;
 }
 
+.content .chatinput .edit-save-button,
+.content .chatinput .edit-cancel-button {
+    min-width: 66px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+}
+
+.content .chatinput .edit-save-button {
+    background-color: #35007a;
+}
+
+.content .chatinput .edit-cancel-button {
+    background-color: #5a4a68;
+}
+
 /* Painel lateral oculto até que o elemento details seja aberto. */
 .content .sideinfo {
     display: none;

@@ -4,6 +4,7 @@ const campoMensagem = document.querySelector("#message");
 const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longas. quantidade > limite mostra botão "mostrar mais" para expandir a mensagem.
 const LIMITE_EXCLUSAO_MENSAGEM = 15 * 60 * 1000;
 const API_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
+let mensagemEmEdicao = null;
 let chatAtual = null;
 let destinatarioAtual = null;
 let assinaturaMensagens = "";
@@ -183,12 +184,77 @@ function alternarMenuMensagem(mensagem) {
 	menuMensagemAberto = mensagem;
 }
 
-async function excluirMensagem(mensagem, controle) {
-	const idMensagem = mensagem?.dataset.mensagemId;
+function mensagemPodeSerAlterada(mensagem) {
 	const enviadaEm = Date.parse(mensagem?.dataset.dataHora || "");
-	const podeExcluir = mensagem?.dataset.status !== "Apagada"
+	return mensagem?.dataset.status !== "Apagada"
 		&& !Number.isNaN(enviadaEm)
 		&& Date.now() - enviadaEm <= LIMITE_EXCLUSAO_MENSAGEM;
+}
+
+function atualizarModoEdicao(ativo) {
+	const botaoEnviar = formularioChat?.querySelector(".send-button");
+	const botaoSalvar = formularioChat?.querySelector(".edit-save-button");
+	const botaoCancelar = formularioChat?.querySelector(".edit-cancel-button");
+	if (!botaoEnviar || !botaoSalvar || !botaoCancelar) {
+		return;
+	}
+
+	botaoEnviar.hidden = ativo;
+	botaoSalvar.hidden = !ativo;
+	botaoCancelar.hidden = !ativo;
+	campoMensagem.placeholder = ativo ? "Edite sua mensagem..." : "Escreva uma mensagem...";
+}
+
+function cancelarEdicao() {
+	mensagemEmEdicao = null;
+	campoMensagem.value = "";
+	atualizarModoEdicao(false);
+	campoMensagem.focus();
+}
+
+function iniciarEdicao(mensagem) {
+	if (!mensagemPodeSerAlterada(mensagem)) {
+		return;
+	}
+
+	mensagemEmEdicao = mensagem;
+	campoMensagem.value = mensagem.querySelector(".message-bubble p")?.textContent || "";
+	atualizarModoEdicao(true);
+	campoMensagem.focus();
+}
+
+async function salvarEdicao() {
+	const texto = campoMensagem.value.trim();
+	const idMensagem = mensagemEmEdicao?.dataset.mensagemId;
+	if (!texto || !idMensagem || !mensagemPodeSerAlterada(mensagemEmEdicao)) {
+		console.error("A mensagem não pode mais ser editada.");
+		return;
+	}
+
+	const botaoSalvar = formularioChat.querySelector(".edit-save-button");
+	botaoSalvar.disabled = true;
+	try {
+		const resposta = await fetch(`${API_URL}/mensagens/${idMensagem}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ texto, status: "Editada" })
+		});
+		await lerRespostaJson(resposta, "Falha ao editar mensagem");
+		mensagemEmEdicao = null;
+		atualizarModoEdicao(false);
+		campoMensagem.value = "";
+		await carregarMensagens();
+		campoMensagem.focus();
+	} catch (erro) {
+		console.error("Erro ao editar mensagem:", erro);
+	} finally {
+		botaoSalvar.disabled = false;
+	}
+}
+
+async function excluirMensagem(mensagem, controle) {
+	const idMensagem = mensagem?.dataset.mensagemId;
+	const podeExcluir = mensagemPodeSerAlterada(mensagem);
 	if (!idMensagem || !podeExcluir) {
 		controle.disabled = true;
 		console.error("A mensagem não pode mais ser excluída.");
@@ -251,6 +317,17 @@ function criarMenuMensagem(mensagem) {
 					: "A exclusão só está disponível por 15 minutos";
 			}
 			item.addEventListener("click", () => excluirMensagem(mensagem, item));
+		}
+		if (opcao === "Editar") {
+			const podeEditar = mensagemPodeSerAlterada(mensagem);
+			item.disabled = !podeEditar;
+			item.setAttribute("aria-disabled", String(!podeEditar));
+			if (!podeEditar) {
+				item.title = mensagem.dataset.status === "Apagada"
+					? "Mensagem apagada não pode ser editada"
+					: "A edição só está disponível por 15 minutos";
+			}
+			item.addEventListener("click", () => iniciarEdicao(mensagem));
 		}
 		menu.appendChild(item);
 	});
@@ -560,6 +637,8 @@ document.addEventListener("click", () => fecharMenuMensagem(menuMensagemAberto))
 
 if (formularioChat && campoMensagem && chat) { // adiciona o evento de envio de mensagem ao formulário
 	formularioChat.addEventListener("submit", enviarMensagem);
+	formularioChat.querySelector(".edit-save-button")?.addEventListener("click", salvarEdicao);
+	formularioChat.querySelector(".edit-cancel-button")?.addEventListener("click", cancelarEdicao);
 }
 
 configurarPopups();

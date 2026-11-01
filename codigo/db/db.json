@@ -114,6 +114,17 @@
       "data_hora": "2026-11-01T11:55:13.711Z",
       "status": "Apagada",
       "id": 3
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "bb",
+      "tag": null,
+      "resposta_de": null,
+      "data_hora": "2026-11-01T12:09:07.355Z",
+      "status": "Editada",
+      "id": 4
     }
   ],
   "arquivos": [
