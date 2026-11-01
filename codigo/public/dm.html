@@ -76,6 +76,31 @@
             </section>
           </div>
         </div>
+        <div class="modal fade doubt-modal" id="doubt-modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <section class="modal-content" role="dialog" aria-labelledby="doubt-title">
+              <header class="modal-header">
+                <h2 class="modal-title" id="doubt-title">Marcar como dúvida</h2>
+                <button class="btn-close" type="button" aria-label="Fechar" data-doubt-cancel></button>
+              </header>
+              <div class="modal-body">
+                <article class="doubt-message-preview">
+                  <span class="section-kicker">mensagem selecionada</span>
+                  <p data-doubt-message></p>
+                </article>
+                <label class="doubt-title-field" for="doubt-title-input">
+                  <span class="section-kicker">título da dúvida</span>
+                  <input id="doubt-title-input" type="text" maxlength="30" autocomplete="off" data-doubt-title />
+                  <small><span data-doubt-title-count>0</span>/30 caracteres</small>
+                </label>
+              </div>
+              <footer class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-doubt-cancel>Cancelar</button>
+                <button class="btn btn-primary" type="button" data-doubt-save>Confirmar dúvida</button>
+              </footer>
+            </section>
+          </div>
+        </div>
         <details class="sideinfo" id="conversation-info">
           <summary class="sideinfo-toggle">
             <span class="section-kicker">sobre a conversa</span>
@@ -113,33 +138,11 @@
             <details class="duvidas" open>
               <summary class="duvidas-toggle">
                 <div>
-                  <h2>perguntas frequentes</h2>
+                  <h2>dúvidas do chat</h2>
                 </div>
-                <span class="duvidas-count">02</span>
+                <span class="duvidas-count">00</span>
               </summary>
-              <div class="duvidas-list">
-                <input class="faq-toggle" type="checkbox" id="faq-monitoria" />
-                <label class="faq-question" for="faq-monitoria">Como funciona a monitoria?<span>+</span></label>
-                <div class="faq-popup">
-                  <div class="faq-popup-box">
-                    <span class="section-kicker">pergunta frequente</span>
-                    <h3>Como funciona a monitoria?</h3>
-                    <p>A monitoria oferece apoio para exercícios, revisão de conteúdo e orientação dos estudos.</p>
-                    <label class="faq-close" for="faq-monitoria">Sair</label>
-                  </div>
-                </div>
-                
-                <input class="faq-toggle" type="checkbox" id="faq-materiais" />
-                <label class="faq-question" for="faq-materiais">Onde encontro os materiais?<span>+</span></label>
-                <div class="faq-popup">
-                  <div class="faq-popup-box">
-                    <span class="section-kicker">pergunta frequente</span>
-                    <h3>Onde encontro os materiais?</h3>
-                    <p>Os materiais ficam disponíveis na área da disciplina e são organizados por semana.</p>
-                    <label class="faq-close" for="faq-materiais">Sair</label>
-                  </div>
-                </div>
-              </div>
+              <div class="duvidas-list" data-duvidas-list></div>
             </details>
             </div>
           </details>

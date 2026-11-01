@@ -5,6 +5,7 @@ const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longa
 const LIMITE_EXCLUSAO_MENSAGEM = 15 * 60 * 1000;
 const API_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
 let mensagemEmEdicao = null;
+let mensagemEmDuvida = null;
 let mensagemEmResposta = null;
 const nomesUsuarios = new Map();
 let chatAtual = null;
@@ -20,6 +21,95 @@ function obterIdUsuarioLogado() { // obtem o id do usuário logado para alterar 
 		return Number(usuario?.id) || null;
 	} catch {
 		return null;
+	}
+}
+
+function atualizarModoDuvida(ativo) {
+	const modal = document.querySelector(".doubt-modal");
+	if (!modal) {
+		return;
+	}
+	if (!window.bootstrap?.Modal) {
+		console.error("Bootstrap Modal não está disponível.");
+		return;
+	}
+	const instancia = bootstrap.Modal.getOrCreateInstance(modal);
+	ativo ? instancia.show() : instancia.hide();
+}
+
+function atualizarContadorTituloDuvida() {
+	const campo = document.querySelector("[data-doubt-title]");
+	const contador = document.querySelector("[data-doubt-title-count]");
+	if (campo && contador) {
+		contador.textContent = String(campo.value.length);
+	}
+}
+
+function cancelarDuvida() {
+	mensagemEmDuvida = null;
+	atualizarModoDuvida(false);
+}
+
+function iniciarDuvida(mensagem) {
+	if (!mensagem || mensagem.dataset.status === "Apagada") {
+		return;
+	}
+
+	const texto = mensagem.querySelector(".message-bubble p")?.textContent || "";
+	const campoMensagemDuvida = document.querySelector("[data-doubt-message]");
+	const campoTitulo = document.querySelector("[data-doubt-title]");
+	const tituloExistente = mensagem.dataset.tituloDuvida || "";
+	if (!campoMensagemDuvida || !campoTitulo) {
+		return;
+	}
+
+	mensagemEmDuvida = mensagem;
+	campoMensagemDuvida.textContent = texto;
+	campoTitulo.value = tituloExistente.slice(0, 30);
+	atualizarContadorTituloDuvida();
+	document.querySelector("[data-doubt-save]").textContent =
+		tituloExistente ? "Salvar título" : "Confirmar dúvida";
+	atualizarModoDuvida(true);
+	campoTitulo.focus();
+}
+
+async function salvarDuvida() {
+	const campoTitulo = document.querySelector("[data-doubt-title]");
+	const titulo = campoTitulo?.value.trim() || "";
+	const idMensagem = mensagemEmDuvida?.dataset.mensagemId;
+	if (!titulo || titulo.length > 30 || !idMensagem || mensagemEmDuvida?.dataset.status === "Apagada") {
+		console.error("Informe um título de dúvida com até 30 caracteres.");
+		campoTitulo?.focus();
+		return;
+	}
+
+	const idChat = chatAtual?.id;
+	const idDuvida = mensagemEmDuvida.dataset.idDuvida || gerarIdDuvida(idChat, idMensagem);
+	if (!idDuvida) {
+		console.error("Não foi possível gerar o ID da dúvida.");
+		return;
+	}
+
+	const botaoSalvar = document.querySelector("[data-doubt-save]");
+	botaoSalvar.disabled = true;
+	try {
+		const resposta = await fetch(`${API_URL}/mensagens/${idMensagem}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				tag: "duvidas",
+				id_duvida: idDuvida,
+				titulo_duvida: titulo
+			})
+		});
+		await lerRespostaJson(resposta, "Falha ao marcar mensagem como dúvida");
+		mensagemEmDuvida = null;
+		atualizarModoDuvida(false);
+		await carregarMensagens();
+	} catch (erro) {
+		console.error("Erro ao marcar mensagem como dúvida:", erro);
+	} finally {
+		botaoSalvar.disabled = false;
 	}
 }
 
@@ -64,6 +154,13 @@ function formatarCargo(cargo) {
 	}
 
 	return cargo.charAt(0).toUpperCase() + cargo.slice(1);
+}
+
+function gerarIdDuvida(idChat, idMensagem) {
+	if (idChat === undefined || idMensagem === undefined) {
+		return null;
+	}
+	return `${idChat}1${idMensagem}`;
 }
 
 async function lerRespostaJson(resposta, contexto) {
@@ -255,6 +352,80 @@ function criarCardResposta(dados) {
 	return card;
 }
 
+function renderizarDuvidas(mensagens) {
+	const lista = document.querySelector("[data-duvidas-list]");
+	const contador = document.querySelector(".duvidas-count");
+	if (!lista || !contador) {
+		return;
+	}
+
+	const duvidas = mensagens.filter((mensagem) =>
+		["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase())
+		&& mensagem.status !== "Apagada"
+	);
+	contador.textContent = String(duvidas.length).padStart(2, "0");
+	lista.replaceChildren();
+	if (!duvidas.length) {
+		const vazio = document.createElement("p");
+		vazio.className = "duvida-vazia";
+		vazio.textContent = "Sem dúvidas neste chat.";
+		lista.appendChild(vazio);
+		return;
+	}
+
+	duvidas.forEach((duvida) => {
+		const idDuvida = duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
+		const item = document.createElement("button");
+		item.type = "button";
+		item.className = "faq-question";
+		item.textContent = duvida.titulo_duvida || duvida.texto;
+		item.dataset.duvidaId = idDuvida || "";
+		const indicador = document.createElement("span");
+		indicador.textContent = "+";
+		item.appendChild(indicador);
+
+		item.addEventListener("click", async () => {
+			const remetente = await obterNomeUsuario(duvida.id_remetente);
+			const popup = document.createElement("div");
+			popup.className = "faq-popup";
+			popup.setAttribute("aria-hidden", "false");
+			popup.innerHTML = `
+				<div class="faq-popup-box">
+					<span class="section-kicker">dúvida ${idDuvida || ""}</span>
+					<h3></h3>
+					<p></p>
+					<button class="faq-close" type="button">Sair</button>
+				</div>
+			`;
+			popup.querySelector("h3").textContent = remetente;
+			popup.querySelector("p").textContent = duvida.texto;
+			popup.addEventListener("click", (evento) => {
+				if (evento.target === popup || evento.target.closest(".faq-close")) {
+					popup.remove();
+				}
+			});
+			document.querySelector(".content")?.appendChild(popup);
+		});
+		lista.appendChild(item);
+	});
+}
+
+async function obterNomeUsuario(idUsuario) {
+	const id = Number(idUsuario);
+	if (!id) {
+		return "Usuário";
+	}
+	let nome = nomesUsuarios.get(id);
+	if (nome) {
+		return nome;
+	}
+	const resposta = await fetch(`${API_URL}/usuarios/${id}`);
+	const usuario = await lerRespostaJson(resposta, "Falha ao carregar autor da dúvida");
+	nome = usuario.nome || "Usuário";
+	nomesUsuarios.set(id, nome);
+	return nome;
+}
+
 function atualizarModoEdicao(ativo) {
 	const modal = document.querySelector(".message-edit-modal");
 	if (!modal) {
@@ -407,6 +578,15 @@ function criarMenuMensagem(mensagem) {
 			}
 			item.addEventListener("click", () => iniciarEdicao(mensagem));
 		}
+		if (opcao === "Dúvida") {
+			const podeMarcar = mensagem.dataset.status !== "Apagada";
+			item.disabled = !podeMarcar;
+			item.setAttribute("aria-disabled", String(!podeMarcar));
+			if (!podeMarcar) {
+				item.title = "Mensagem apagada não pode ser marcada como dúvida";
+			}
+			item.addEventListener("click", () => iniciarDuvida(mensagem));
+		}
 		menu.appendChild(item);
 	});
 
@@ -537,6 +717,8 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 	}
 	mensagem.dataset.dataHora = dados.data_hora || "";
 	mensagem.dataset.status = dados.status || "Enviada";
+	mensagem.dataset.idDuvida = dados.id_duvida || "";
+	mensagem.dataset.tituloDuvida = dados.titulo_duvida || "";
 
 	const bolha = document.createElement("div");
 	bolha.className = "message-bubble";
@@ -598,6 +780,7 @@ async function enviarMensagem(evento) { // método para o envio de mensagens, qu
 				id_destinatario: destinatarioAtual,
 				texto,
 				tag: null,
+				id_duvida: null,
 				resposta_de: mensagemEmResposta?.id || null,
 				data_hora: new Date().toISOString(),
 				status: "Enviada"
@@ -651,6 +834,7 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 
 		const respostaMensagens = await fetch(`${API_URL}/mensagens?id_chat=${chatAtual.id}&_sort=data_hora&_order=asc`);
 		const mensagens = await lerRespostaJson(respostaMensagens, "Falha ao carregar mensagens");
+		renderizarDuvidas(mensagens);
 		const mensagensPorId = new Map(mensagens.map((mensagem) => [String(mensagem.id), mensagem]));
 		await Promise.all(mensagens.map(async (mensagem) => {
 			if (!mensagem.resposta_de) {
@@ -754,6 +938,14 @@ if (formularioChat && campoMensagem && chat) { // adiciona o evento de envio de 
 	document.querySelector("[data-reply-cancel]")?.addEventListener("click", cancelarResposta);
 	document.querySelector(".message-edit-modal")?.addEventListener("hidden.bs.modal", () => {
 		mensagemEmEdicao = null;
+	});
+	document.querySelector("[data-doubt-save]")?.addEventListener("click", salvarDuvida);
+	document.querySelectorAll("[data-doubt-cancel]").forEach((botao) => {
+		botao.addEventListener("click", cancelarDuvida);
+	});
+	document.querySelector("[data-doubt-title]")?.addEventListener("input", atualizarContadorTituloDuvida);
+	document.querySelector(".doubt-modal")?.addEventListener("hidden.bs.modal", () => {
+		mensagemEmDuvida = null;
 	});
 }
 

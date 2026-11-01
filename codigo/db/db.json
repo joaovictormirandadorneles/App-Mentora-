@@ -92,7 +92,9 @@
       "tag": "duvidas",
       "resposta_de": null,
       "data_hora": "AAAA-MM-DDTHH:MM:SSZ",
-      "status": "Enviada"
+      "status": "Enviada",
+      "id_duvida": "111",
+      "titulo_duvida": "Dúvida sobre o conteúdo"
     },
     {
       "id": 2,
@@ -120,11 +122,13 @@
       "id_remetente": 1,
       "id_destinatario": 2,
       "texto": "...",
-      "tag": null,
+      "tag": "duvidas",
       "resposta_de": null,
       "data_hora": "2026-11-01T12:09:07.355Z",
       "status": "Editada",
-      "id": 4
+      "id": 4,
+      "id_duvida": "114",
+      "titulo_duvida": "aasasa"
     },
     {
       "id_chat": 1,

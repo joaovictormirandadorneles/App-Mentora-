@@ -505,6 +505,69 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     filter: invert(1);
 }
 
+.doubt-modal .modal-content {
+    color: #ffffff;
+    background-color: #221435;
+    border: 1px solid #d4c4e996;
+}
+
+.doubt-modal .modal-header,
+.doubt-modal .modal-footer {
+    border-color: #d4c4e996;
+}
+
+.doubt-modal .btn-close {
+    filter: invert(1);
+}
+
+.doubt-modal .modal-dialog {
+    width: min(92vw, 560px);
+    max-width: 560px;
+}
+
+.doubt-message-preview,
+.doubt-title-field {
+    display: block;
+    padding: 14px;
+    border: 1px solid #d4c4e996;
+    border-radius: 12px;
+    background-color: #593f81;
+}
+
+.doubt-message-preview {
+    margin-bottom: 14px;
+}
+
+.doubt-message-preview p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.doubt-title-field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #d4c4e996;
+    border-radius: 8px;
+    color: #ffffff;
+    background-color: #221435;
+    caret-color: #ffffff;
+}
+
+.doubt-title-field input:focus {
+    outline: 1px solid #9d55fc;
+    outline-offset: 2px;
+}
+
+.doubt-title-field small {
+    display: block;
+    margin-top: 5px;
+    color: #c7b3e2;
+    text-align: right;
+}
+
 .message-edit-modal .modal-dialog {
     width: min(92vw, 900px);
     max-width: 900px;
@@ -868,16 +931,29 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     padding: 11px 10px;
+    border: 0;
     border-bottom: 1px solid #221435;
+    color: inherit;
+    background: transparent;
     cursor: pointer;
     font-size: 0.72rem;
     font-weight: bold;
+    text-align: left;
 }
 
 .content .faq-question:hover {
     color: #ffffff;
     background-color: #35007a;
+}
+
+.content .duvida-vazia {
+    margin: 0;
+    padding: 12px 10px;
+    color: #221435;
+    font-size: 0.72rem;
+    text-align: center;
 }
 
 .content .faq-question span {

@@ -124,7 +124,26 @@ http://localhost:3000/mensagens
 
 A mensagem também será adicionada ao arquivo `db/db.json`.
 
-## 7. Criar uma mensagem pelo Console
+## 7. Marcar uma mensagem como dúvida
+
+Abra o menu lateral da mensagem e selecione **Dúvida**. O popup exibirá o
+texto original e aceitará um título com no máximo 30 caracteres. Ao confirmar,
+a mensagem será atualizada no banco com:
+
+```json
+{
+  "tag": "duvidas",
+  "id_duvida": "id_chat1id_mensagem",
+  "titulo_duvida": "Título informado"
+}
+```
+
+O ID da dúvida é concatenado sem separadores. Para o chat `1` e a mensagem
+`1`, o valor é `111`. Uma mensagem apagada não pode ser marcada. Em uma dúvida
+existente, a ação reabre o popup para editar o título. A lista lateral usa o
+`titulo_duvida` e abre a mensagem original ao ser selecionada.
+
+## 8. Criar uma mensagem pelo Console
 
 Para testar o envio sem utilizar o formulário, execute:
 
@@ -161,7 +180,7 @@ fetch("/mensagens", {
   });
 ```
 
-## 8. Consultar os dados da API
+## 9. Consultar os dados da API
 
 ### Usuários
 
@@ -187,7 +206,7 @@ fetch("/mensagens")
   .then((mensagens) => console.table(mensagens));
 ```
 
-## 9. Alternar entre usuários
+## 10. Alternar entre usuários
 
 Para trocar a perspectiva da conversa, substitua o conteúdo da sessão:
 
@@ -208,7 +227,7 @@ location.reload();
 
 Use `id: 1` para o aluno ou `id: 2` para o professor.
 
-## 10. Limpar a sessão de teste
+## 11. Limpar a sessão de teste
 
 Para remover o usuário simulado:
 
