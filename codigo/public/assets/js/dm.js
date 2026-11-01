@@ -5,6 +5,8 @@ const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longa
 const LIMITE_EXCLUSAO_MENSAGEM = 15 * 60 * 1000;
 const API_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
 let mensagemEmEdicao = null;
+let mensagemEmResposta = null;
+const nomesUsuarios = new Map();
 let chatAtual = null;
 let destinatarioAtual = null;
 let assinaturaMensagens = "";
@@ -191,6 +193,68 @@ function mensagemPodeSerAlterada(mensagem) {
 		&& Date.now() - enviadaEm <= LIMITE_EXCLUSAO_MENSAGEM;
 }
 
+function cancelarResposta() {
+	mensagemEmResposta = null;
+	const compositor = document.querySelector("[data-reply-composer]");
+	compositor?.setAttribute("hidden", "");
+}
+
+async function iniciarResposta(mensagem) {
+	if (mensagem?.dataset.status === "Apagada" || !mensagem?.dataset.mensagemId) {
+		console.error("A mensagem apagada não pode ser respondida.");
+		return;
+	}
+
+	const idRemetente = Number(mensagem.dataset.remetenteId);
+	if (!idRemetente) {
+		console.error("Não foi possível identificar o remetente da mensagem.");
+		return;
+	}
+
+	try {
+		let nome = nomesUsuarios.get(idRemetente);
+		if (!nome) {
+			const resposta = await fetch(`${API_URL}/usuarios/${idRemetente}`);
+			const usuario = await lerRespostaJson(resposta, "Falha ao carregar remetente");
+			nome = usuario.nome || "Usuário";
+			nomesUsuarios.set(idRemetente, nome);
+		}
+
+		mensagemEmResposta = {
+			id: mensagem.dataset.mensagemId,
+			nome,
+			texto: mensagem.dataset.textoOriginal || mensagem.querySelector(".message-bubble p")?.textContent || ""
+		};
+		const compositor = document.querySelector("[data-reply-composer]");
+		const remetente = compositor?.querySelector("[data-reply-sender]");
+		const texto = compositor?.querySelector("[data-reply-text]");
+		if (!compositor || !remetente || !texto) {
+			return;
+		}
+		remetente.textContent = nome;
+		texto.textContent = mensagemEmResposta.texto;
+		compositor.removeAttribute("hidden");
+		campoMensagem.focus();
+	} catch (erro) {
+		console.error("Erro ao iniciar resposta:", erro);
+	}
+}
+
+function criarCardResposta(dados) {
+	if (!dados.resposta_de || !dados.resposta_texto) {
+		return null;
+	}
+
+	const card = document.createElement("div");
+	card.className = "message-reply-card";
+	const remetente = document.createElement("strong");
+	remetente.textContent = dados.resposta_nome || "Usuário";
+	const texto = document.createElement("p");
+	texto.textContent = dados.resposta_texto;
+	card.append(remetente, texto);
+	return card;
+}
+
 function atualizarModoEdicao(ativo) {
 	const modal = document.querySelector(".message-edit-modal");
 	if (!modal) {
@@ -313,6 +377,15 @@ function criarMenuMensagem(mensagem) {
 		item.className = "dropdown-item";
 		item.setAttribute("role", "menuitem");
 		item.textContent = opcao;
+		if (opcao === "Responder") {
+			const podeResponder = mensagem.dataset.status !== "Apagada";
+			item.disabled = !podeResponder;
+			item.setAttribute("aria-disabled", String(!podeResponder));
+			if (!podeResponder) {
+				item.title = "Mensagem apagada não pode receber resposta";
+			}
+			item.addEventListener("click", () => iniciarResposta(mensagem));
+		}
 		if (opcao === "Excluir") {
 			item.disabled = !podeExcluir;
 			item.setAttribute("aria-disabled", String(!podeExcluir));
@@ -467,6 +540,10 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 
 	const bolha = document.createElement("div");
 	bolha.className = "message-bubble";
+	const cardResposta = criarCardResposta(dados);
+	if (cardResposta) {
+		bolha.appendChild(cardResposta);
+	}
 
 	const conteudo = document.createElement("p");
 	if (dados.status === "Apagada") {
@@ -474,6 +551,7 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 	}
 	conteudo.textContent = texto;
 	bolha.appendChild(conteudo);
+	mensagem.dataset.textoOriginal = texto;
 
 	const horario = document.createElement("time");
 	horario.dateTime = dados.data_hora || new Date().toISOString();
@@ -520,7 +598,7 @@ async function enviarMensagem(evento) { // método para o envio de mensagens, qu
 				id_destinatario: destinatarioAtual,
 				texto,
 				tag: null,
-				resposta_de: null,
+				resposta_de: mensagemEmResposta?.id || null,
 				data_hora: new Date().toISOString(),
 				status: "Enviada"
 			})
@@ -530,8 +608,14 @@ async function enviarMensagem(evento) { // método para o envio de mensagens, qu
 			throw new Error(`Falha ao salvar mensagem (${resposta.status}).`);
 		}
 
-		chat.appendChild(criarMensagem(texto, await lerRespostaJson(resposta, "Falha ao salvar mensagem")));
+		const mensagemSalva = await lerRespostaJson(resposta, "Falha ao salvar mensagem");
+		if (mensagemEmResposta) {
+			mensagemSalva.resposta_texto = mensagemEmResposta.texto;
+			mensagemSalva.resposta_nome = mensagemEmResposta.nome;
+		}
+		chat.appendChild(criarMensagem(texto, mensagemSalva));
 		campoMensagem.value = "";
+		cancelarResposta();
 		chat.scrollTop = chat.scrollHeight;
 		campoMensagem.focus();
 	} catch (erro) {
@@ -567,6 +651,27 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 
 		const respostaMensagens = await fetch(`${API_URL}/mensagens?id_chat=${chatAtual.id}&_sort=data_hora&_order=asc`);
 		const mensagens = await lerRespostaJson(respostaMensagens, "Falha ao carregar mensagens");
+		const mensagensPorId = new Map(mensagens.map((mensagem) => [String(mensagem.id), mensagem]));
+		await Promise.all(mensagens.map(async (mensagem) => {
+			if (!mensagem.resposta_de) {
+				return;
+			}
+			const original = mensagensPorId.get(String(mensagem.resposta_de));
+			if (!original || original.status === "Apagada") {
+				console.error(`Mensagem original ${mensagem.resposta_de} não está disponível para resposta.`);
+				return;
+			}
+			mensagem.resposta_texto = original.texto;
+			const idRemetente = Number(original.id_remetente);
+			let nome = nomesUsuarios.get(idRemetente);
+			if (!nome) {
+				const respostaUsuario = await fetch(`${API_URL}/usuarios/${idRemetente}`);
+				const usuario = await lerRespostaJson(respostaUsuario, "Falha ao carregar remetente da resposta");
+				nome = usuario.nome || "Usuário";
+				nomesUsuarios.set(idRemetente, nome);
+			}
+			mensagem.resposta_nome = nome;
+		}));
 		mensagens.sort((mensagemA, mensagemB) => {
 			const dataA = Date.parse(mensagemA.data_hora);
 			const dataB = Date.parse(mensagemB.data_hora);
@@ -646,6 +751,7 @@ if (formularioChat && campoMensagem && chat) { // adiciona o evento de envio de 
 	document.querySelectorAll("[data-edit-cancel]").forEach((botao) => {
 		botao.addEventListener("click", cancelarEdicao);
 	});
+	document.querySelector("[data-reply-cancel]")?.addEventListener("click", cancelarResposta);
 	document.querySelector(".message-edit-modal")?.addEventListener("hidden.bs.modal", () => {
 		mensagemEmEdicao = null;
 	});

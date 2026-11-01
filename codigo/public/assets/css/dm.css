@@ -225,6 +225,39 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     color: #d6c8e7;
 }
 
+.message-reply-card,
+.reply-composer {
+    border-left: 3px solid #9d55fc;
+    background-color: #ffffff1a;
+}
+
+.message-reply-card {
+    margin-bottom: 8px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    color: #221435;
+}
+
+.message-reply-card strong {
+    display: block;
+    color: #9d55fc;
+    font-size: 0.72rem;
+}
+
+.message-reply-card p {
+    display: block;
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+    color: inherit;
+    font-size: 0.72rem;
+    line-height: 1.3;
+}
+
+.message-sent .message-reply-card {
+    color: #ffffff;
+    background-color: #ffffff1a;
+}
+
 .content .message-meta {
     display: flex;
     justify-content: flex-end;
@@ -412,6 +445,41 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     min-width: 66px;
     border-radius: 12px;
     font-size: 0.72rem;
+}
+
+.reply-composer {
+    margin: 0 16px 10px;
+    color: #ffffff;
+    background-color: #221435;
+}
+
+.reply-composer .card-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+}
+
+.reply-composer .card-body > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.reply-composer strong {
+    display: block;
+    color: #c7b3e2;
+    font-size: 0.78rem;
+}
+
+.reply-composer p {
+    margin: 3px 0 0;
+    overflow-wrap: anywhere;
+    color: #ffffff;
+    font-size: 0.75rem;
+}
+
+.reply-composer .btn-close {
+    filter: invert(1);
 }
 
 .content .chatinput .edit-save-button {

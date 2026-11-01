@@ -31,6 +31,16 @@
             <p class="chat-date">Hoje, 14 de maio</p>
           </section>
           
+          <section class="reply-composer card" data-reply-composer hidden aria-label="Mensagem respondida">
+            <div class="card-body">
+              <div>
+                <small class="section-kicker">respondendo a</small>
+                <strong data-reply-sender></strong>
+                <p data-reply-text></p>
+              </div>
+              <button class="btn-close" type="button" aria-label="Cancelar resposta" data-reply-cancel></button>
+            </div>
+          </section>
           <form class="chatinput" action="#" method="post">
             <button type="button" aria-label="Adicionar imagem">img</button>
             <button type="button" aria-label="Adicionar link">link</button>
