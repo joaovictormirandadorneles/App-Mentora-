@@ -192,24 +192,21 @@ function mensagemPodeSerAlterada(mensagem) {
 }
 
 function atualizarModoEdicao(ativo) {
-	const botaoEnviar = formularioChat?.querySelector(".send-button");
-	const botaoSalvar = formularioChat?.querySelector(".edit-save-button");
-	const botaoCancelar = formularioChat?.querySelector(".edit-cancel-button");
-	if (!botaoEnviar || !botaoSalvar || !botaoCancelar) {
+	const modal = document.querySelector(".message-edit-modal");
+	if (!modal) {
 		return;
 	}
-
-	botaoEnviar.hidden = ativo;
-	botaoSalvar.hidden = !ativo;
-	botaoCancelar.hidden = !ativo;
-	campoMensagem.placeholder = ativo ? "Edite sua mensagem..." : "Escreva uma mensagem...";
+	if (!window.bootstrap?.Modal) {
+		console.error("Bootstrap Modal não está disponível.");
+		return;
+	}
+	const instancia = bootstrap.Modal.getOrCreateInstance(modal);
+	ativo ? instancia.show() : instancia.hide();
 }
 
 function cancelarEdicao() {
 	mensagemEmEdicao = null;
-	campoMensagem.value = "";
 	atualizarModoEdicao(false);
-	campoMensagem.focus();
 }
 
 function iniciarEdicao(mensagem) {
@@ -218,20 +215,28 @@ function iniciarEdicao(mensagem) {
 	}
 
 	mensagemEmEdicao = mensagem;
-	campoMensagem.value = mensagem.querySelector(".message-bubble p")?.textContent || "";
+	const texto = mensagem.querySelector(".message-bubble p")?.textContent || "";
+	const textoAntigo = document.querySelector("[data-edit-old-text]");
+	const campoEdicao = document.querySelector("[data-edit-input]");
+	if (!textoAntigo || !campoEdicao) {
+		return;
+	}
+	textoAntigo.textContent = texto;
+	campoEdicao.value = texto;
 	atualizarModoEdicao(true);
-	campoMensagem.focus();
+	campoEdicao.focus();
 }
 
 async function salvarEdicao() {
-	const texto = campoMensagem.value.trim();
+	const campoEdicao = document.querySelector("[data-edit-input]");
+	const texto = campoEdicao?.value.trim() || "";
 	const idMensagem = mensagemEmEdicao?.dataset.mensagemId;
 	if (!texto || !idMensagem || !mensagemPodeSerAlterada(mensagemEmEdicao)) {
 		console.error("A mensagem não pode mais ser editada.");
 		return;
 	}
 
-	const botaoSalvar = formularioChat.querySelector(".edit-save-button");
+	const botaoSalvar = document.querySelector("[data-edit-save]");
 	botaoSalvar.disabled = true;
 	try {
 		const resposta = await fetch(`${API_URL}/mensagens/${idMensagem}`, {
@@ -637,8 +642,13 @@ document.addEventListener("click", () => fecharMenuMensagem(menuMensagemAberto))
 
 if (formularioChat && campoMensagem && chat) { // adiciona o evento de envio de mensagem ao formulário
 	formularioChat.addEventListener("submit", enviarMensagem);
-	formularioChat.querySelector(".edit-save-button")?.addEventListener("click", salvarEdicao);
-	formularioChat.querySelector(".edit-cancel-button")?.addEventListener("click", cancelarEdicao);
+	document.querySelector("[data-edit-save]")?.addEventListener("click", salvarEdicao);
+	document.querySelectorAll("[data-edit-cancel]").forEach((botao) => {
+		botao.addEventListener("click", cancelarEdicao);
+	});
+	document.querySelector(".message-edit-modal")?.addEventListener("hidden.bs.modal", () => {
+		mensagemEmEdicao = null;
+	});
 }
 
 configurarPopups();

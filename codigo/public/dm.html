@@ -37,10 +37,35 @@
             <label class="visually-hidden" for="message">Escreva uma mensagem</label>
             <input id="message" name="message" type="text" placeholder="Escreva uma mensagem..." />
             <button class="send-button" type="submit">Enviar</button>
-            <button class="edit-save-button" type="button" hidden>Salvar</button>
-            <button class="edit-cancel-button" type="button" hidden>Cancelar</button>
           </form>
         </article>
+        <div class="modal fade message-edit-modal" id="message-edit-modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <section class="modal-content" role="dialog" aria-labelledby="message-edit-title">
+              <header class="modal-header">
+                <h2 class="modal-title" id="message-edit-title">Editar mensagem</h2>
+                <button class="btn-close" type="button" aria-label="Fechar" data-edit-cancel></button>
+              </header>
+              <div class="modal-body">
+                <div class="message-edit-flow">
+                  <article class="message-edit-card message-edit-old">
+                    <span class="section-kicker">mensagem antiga</span>
+                    <p data-edit-old-text></p>
+                  </article>
+                  <span class="message-edit-arrow" aria-hidden="true"></span>
+                  <label class="message-edit-card message-edit-new" for="message-edit-input">
+                    <span class="section-kicker">nova mensagem</span>
+                    <textarea id="message-edit-input" rows="5" data-edit-input></textarea>
+                  </label>
+                </div>
+              </div>
+              <footer class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-edit-cancel>Cancelar</button>
+                <button class="btn btn-primary" type="button" data-edit-save>Salvar</button>
+              </footer>
+            </section>
+          </div>
+        </div>
         <details class="sideinfo" id="conversation-info">
           <summary class="sideinfo-toggle">
             <span class="section-kicker">sobre a conversa</span>
@@ -110,6 +135,7 @@
           </details>
         </main>
       </div>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
       <script src="assets/js/dm.js" ></script>
     </body>
     </html>

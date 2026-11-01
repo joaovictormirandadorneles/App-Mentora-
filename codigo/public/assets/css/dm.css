@@ -422,6 +422,106 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: #5a4a68;
 }
 
+.message-edit-modal .modal-content {
+    color: #ffffff;
+    background-color: #221435;
+    border: 1px solid #d4c4e996;
+}
+
+.message-edit-modal .modal-header,
+.message-edit-modal .modal-footer {
+    border-color: #d4c4e996;
+}
+
+.message-edit-modal .btn-close {
+    filter: invert(1);
+}
+
+.message-edit-modal .modal-dialog {
+    width: min(92vw, 900px);
+    max-width: 900px;
+}
+
+.message-edit-flow {
+    display: flex;
+    min-height: 210px;
+    align-items: center;
+    gap: 12px;
+}
+
+.message-edit-card {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 170px;
+    padding: 14px;
+    border: 1px solid #d4c4e996;
+    border-radius: 12px;
+    background-color: #593f81;
+}
+
+.message-edit-card p {
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.message-edit-new textarea {
+    box-sizing: border-box;
+    min-height: 120px;
+    width: 100%;
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #d4c4e996;
+    border-radius: 8px;
+    color: #ffffff;
+    background-color: #221435;
+    caret-color: #ffffff;
+    overflow-wrap: anywhere;
+    resize: vertical;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.message-edit-new textarea:focus {
+    outline: 1px solid #9d55fc;
+    outline-offset: 2px;
+}
+
+.message-edit-arrow {
+    width: 0;
+    height: 0;
+    flex: 0 0 auto;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 9px solid #ffffff;
+    filter: drop-shadow(0 1px 2px #221435);
+}
+
+@media (max-width: 640px) {
+    .message-edit-flow {
+        align-items: stretch;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .message-edit-card {
+        min-height: 140px;
+    }
+
+    .message-edit-arrow {
+        align-self: center;
+        border-top: 9px solid #ffffff;
+        border-right: 7px solid transparent;
+        border-bottom: 0;
+        border-left: 7px solid transparent;
+    }
+}
+
 /* Painel lateral oculto até que o elemento details seja aberto. */
 .content .sideinfo {
     display: none;
