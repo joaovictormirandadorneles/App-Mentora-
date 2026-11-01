@@ -175,6 +175,9 @@ async function carregarHorarios(idMonitor) {
                         <button class="btn-deletar-agendamento" data-id="${ag.id}" style="padding: 5px 8px; cursor: pointer; border: none; border-radius: 3px;">
                             <i class="fa-solid fa-trash"></i> 
                         </button>
+                        <button class="btn-guardar-link" data-id="${ag.id}" style="padding: 5px 8px; cursor: pointer; border: none; border-radius: 3px;">
+                            <i class="fa-solid fa-link"></i> 
+                        </button>
                     </div>
                 `;
                 containerDisponibilidades.appendChild(card);
@@ -239,6 +242,13 @@ async function carregarHorarios(idMonitor) {
             });
         });
 
+        document.querySelectorAll(".btn-guardar-link").forEach(botao => {
+            botao.addEventListener("click", (e) => {
+                const id = e.currentTarget.getAttribute("data-id");
+                abrirModalLink(id);
+            });
+        });
+
     } catch (erro) {
         console.error("Erro ao carregar horários:", erro);
         containerDisponibilidades.innerHTML = "<p>Erro ao carregar os dados.</p>";
@@ -266,3 +276,77 @@ function abrirFormularioAgendamento(hora, dadosAgendamentoExistente) {
         document.getElementById("display-horario").value = hora;
     }
 }
+
+async function abrirModalLink(idAgendamento) {
+    const popUpLink = document.getElementById("PopUp-link");
+    const inputUrl = document.getElementById("input-url-link");
+    
+    document.getElementById("input-evento-id-link").value = idAgendamento;
+    inputUrl.value = "Carregando..."; // Feedback visual enquanto busca
+
+    if (popUpLink) popUpLink.style.display = "flex";
+
+    try {
+        // Busca os dados do agendamento atual no servidor
+        const resposta = await fetch(`${API_AGENDAMENTOS}/${idAgendamento}`);
+        if (!resposta.ok) throw new Error("Erro ao carregar dados do agendamento.");
+        
+        const agendamento = await resposta.json();
+
+        // Se já existir um link salvo, preenche o input. Se não, deixa vazio.
+        inputUrl.value = agendamento.link ? agendamento.link : "";
+    } catch (erro) {
+        console.error(erro);
+        inputUrl.value = "";
+        alert("Não foi possível carregar o link salvo.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const popUpLink = document.getElementById("PopUp-link");
+    const btnFechar = document.getElementById("btn-fechar-PopUp-link");
+    const btnCancelar = document.getElementById("btn-cancelar-link");
+    const formLink = document.getElementById("form-guardar-link");
+
+    const fecharPopUpLink = () => {
+        if (popUpLink) popUpLink.style.display = "none";
+        if (formLink) formLink.reset();
+    };
+
+    if (btnFechar) btnFechar.addEventListener("click", fecharPopUpLink);
+    if (btnCancelar) btnCancelar.addEventListener("click", fecharPopUpLink);
+
+    if (formLink) {
+        formLink.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const id = document.getElementById("input-evento-id-link").value;
+            const urlLink = document.getElementById("input-url-link").value;
+
+            try {
+                // 1. Busca o evento atual para não perder os outros dados
+                const respostaBusca = await fetch(`${API_AGENDAMENTOS}/${id}`);
+                if (!respostaBusca.ok) throw new Error("Erro ao buscar evento.");
+                const evento = await respostaBusca.json();
+
+                // 2. Adiciona o link ao objeto do evento
+                evento.link = urlLink;
+
+                // 3. Atualiza no db.json via PUT
+                const respostaAtualizacao = await fetch(`${API_AGENDAMENTOS}/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(evento)
+                });
+
+                if (!respostaAtualizacao.ok) throw new Error("Erro ao salvar o link.");
+
+                alert("Link guardado com sucesso!");
+                fecharPopUpLink();
+                carregarEventos(); // Recarrega os cards para exibir o link
+            } catch (erro) {
+                console.error(erro);
+                alert("Não foi possível salvar o link.");
+            }
+        });
+    }
+});

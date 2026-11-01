@@ -176,6 +176,27 @@
             </form>
         </div>
     </div>
+
+    <div id="PopUp-link" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo">
+            <div class="PopUp-header">
+                <h3>Guardar Link da Reunião</h3>
+                <button type="button" id="btn-fechar-PopUp-link" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-guardar-link">
+                <input type="hidden" id="input-evento-id-link">
+                <div class="form-grupo">
+                    <label for="input-url-link">Cole o Link (Meet, Teams, etc.):</label>
+                    <input type="url" id="input-url-link" required placeholder="https://meet.google.com/abc-defg-hij">
+                </div>
+                <div class="PopUp-acoes">
+                    <button type="button" id="btn-cancelar-link" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-primario">Salvar Link</button>
+                </div>
+            </form>
+        </div>
+    </div>
     <script src="assets/js/disciplina.js"></script>
     <script src="assets/js/agendamentos.js"></script>
 </body>
