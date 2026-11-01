@@ -108,11 +108,11 @@
       "id_chat": 1,
       "id_remetente": 1,
       "id_destinatario": 2,
-      "texto": "a",
+      "texto": "Mensagem apagada",
       "tag": null,
       "resposta_de": null,
       "data_hora": "2026-11-01T11:55:13.711Z",
-      "status": "Enviada",
+      "status": "Apagada",
       "id": 3
     }
   ],

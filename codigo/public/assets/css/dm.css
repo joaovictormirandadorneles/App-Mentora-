@@ -2,6 +2,7 @@
 body{ /* divide o body em duas colunas e três linhas */
     display: flex;
     flex-direction: row;
+    caret-color: transparent;
 background: #020024;
 background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20, 0, 46) 100%);
 }
@@ -215,6 +216,15 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     line-height: 1.4;
 }
 
+.content .message-bubble .message-deleted {
+    color: #806f91;
+    font-style: italic;
+}
+
+.content .message-sent .message-bubble .message-deleted {
+    color: #d6c8e7;
+}
+
 .content .message-meta {
     display: flex;
     justify-content: flex-end;
@@ -343,6 +353,13 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: #35007a;
 }
 
+.content .message-menu .dropdown-item:disabled {
+    color: #a99db5;
+    background-color: transparent;
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
 /* Rodapé com campo de texto e controles de envio. */
 .content .chatinput {
     display: flex;
@@ -375,6 +392,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     border-radius: 12px;
     color: #ffffff;
     background-color: #221435;
+    caret-color: #ffffff;
 }
 
 .content .chatinput input:focus {

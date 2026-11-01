@@ -2,6 +2,7 @@ const chat = document.querySelector(".chat");
 const formularioChat = document.querySelector(".chatinput");
 const campoMensagem = document.querySelector("#message");
 const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longas. quantidade > limite mostra botão "mostrar mais" para expandir a mensagem.
+const LIMITE_EXCLUSAO_MENSAGEM = 15 * 60 * 1000;
 const API_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
 let chatAtual = null;
 let destinatarioAtual = null;
@@ -182,6 +183,37 @@ function alternarMenuMensagem(mensagem) {
 	menuMensagemAberto = mensagem;
 }
 
+async function excluirMensagem(mensagem, controle) {
+	const idMensagem = mensagem?.dataset.mensagemId;
+	const enviadaEm = Date.parse(mensagem?.dataset.dataHora || "");
+	const podeExcluir = mensagem?.dataset.status !== "Apagada"
+		&& !Number.isNaN(enviadaEm)
+		&& Date.now() - enviadaEm <= LIMITE_EXCLUSAO_MENSAGEM;
+	if (!idMensagem || !podeExcluir) {
+		controle.disabled = true;
+		console.error("A mensagem não pode mais ser excluída.");
+		return;
+	}
+
+	controle.disabled = true;
+	try {
+		const resposta = await fetch(`${API_URL}/mensagens/${idMensagem}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				texto: "Mensagem apagada",
+				status: "Apagada"
+			})
+		});
+		await lerRespostaJson(resposta, "Falha ao apagar mensagem");
+		fecharMenuMensagem(mensagem);
+		await carregarMensagens();
+	} catch (erro) {
+		console.error("Erro ao apagar mensagem:", erro);
+		controle.disabled = false;
+	}
+}
+
 function criarMenuMensagem(mensagem) {
 	const opcoes = ["Responder", "Editar", "Dúvida", "Resposta", "Excluir"];
 	const grupo = document.createElement("div");
@@ -198,12 +230,28 @@ function criarMenuMensagem(mensagem) {
 	const menu = document.createElement("div");
 	menu.className = "message-menu dropdown-menu";
 	menu.setAttribute("role", "menu");
+	const podeExcluir = mensagem.dataset.status !== "Apagada"
+		&& (() => {
+			const enviadaEm = Date.parse(mensagem.dataset.dataHora || "");
+			return !Number.isNaN(enviadaEm)
+				&& Date.now() - enviadaEm <= LIMITE_EXCLUSAO_MENSAGEM;
+		})();
 	opcoes.forEach((opcao) => {
 		const item = document.createElement("button");
 		item.type = "button";
 		item.className = "dropdown-item";
 		item.setAttribute("role", "menuitem");
 		item.textContent = opcao;
+		if (opcao === "Excluir") {
+			item.disabled = !podeExcluir;
+			item.setAttribute("aria-disabled", String(!podeExcluir));
+			if (!podeExcluir) {
+				item.title = mensagem.dataset.status === "Apagada"
+					? "Mensagem já apagada"
+					: "A exclusão só está disponível por 15 minutos";
+			}
+			item.addEventListener("click", () => excluirMensagem(mensagem, item));
+		}
 		menu.appendChild(item);
 	});
 
@@ -329,11 +377,19 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 	const foiEnviada = idRemetente === obterIdUsuarioLogado();
 	mensagem.className = `message ${foiEnviada ? "message-sent" : "message-received"}`;
 	mensagem.dataset.remetenteId = String(idRemetente);
+	if (dados.id !== undefined) {
+		mensagem.dataset.mensagemId = String(dados.id);
+	}
+	mensagem.dataset.dataHora = dados.data_hora || "";
+	mensagem.dataset.status = dados.status || "Enviada";
 
 	const bolha = document.createElement("div");
 	bolha.className = "message-bubble";
 
 	const conteudo = document.createElement("p");
+	if (dados.status === "Apagada") {
+		conteudo.className = "message-deleted";
+	}
 	conteudo.textContent = texto;
 	bolha.appendChild(conteudo);
 
