@@ -22,7 +22,10 @@
       "senha": "123456",
       "cargo": "prof",
       "periodo": null,
-      "id_disciplina": [1, 4]
+      "id_disciplina": [
+        1,
+        4
+      ]
     },
     {
       "id": 3,
@@ -129,7 +132,7 @@
   "notificacoes": [
     {
       "id": 1,
-      "id_autor":1,
+      "id_autor": 1,
       "id_disciplina": 1,
       "id_chat": 2,
       "id_mensagem": null,
@@ -138,13 +141,15 @@
       "mensagem": "3 mensagens de usuário 1",
       "data_hora": "2007-02-13T01:31:00.000Z",
       "envio": "2007-02-13T01:31:00.000Z",
-      "tags": ["privado"],
+      "tags": [
+        "privado"
+      ],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/chat/origem-da-notificacao"
     },
     {
       "id": 1,
-      "id_autor":1,
+      "id_autor": 1,
       "id_disciplina": 1,
       "id_chat": null,
       "id_mensagem": null,
@@ -153,7 +158,10 @@
       "mensagem": "é o aulao do claudao",
       "data_hora": "2007-02-13T01:31:00.000Z",
       "envio": "2007-02-13T01:31:00.000Z",
-      "tags": ["disciplina", "aulão"],
+      "tags": [
+        "disciplina",
+        "aulão"
+      ],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
     }
@@ -178,13 +186,15 @@
       "descricao": "Descrição da tarefa de exemplo",
       "prazo": "2024-06-15T10:00:00.000Z",
       "concluido": true,
-      "tags": ["urgente", "importante"]
+      "tags": [
+        "urgente",
+        "importante"
+      ]
     }
   ],
-
   "tag": {
     "not": [
-       {
+      {
         "nome": "global"
       },
       {

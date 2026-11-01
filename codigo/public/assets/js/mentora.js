@@ -493,6 +493,7 @@ const dialogoNotificacoes = document.getElementById("notificacoes");
 const listaNotificacoes = document.querySelector(".lista-notificacoes");
 const filtroCategoria = document.getElementById("filtro-notificacoes-categoria");
 const filtroTag = document.getElementById("filtro-notificacoes-tag");
+const filtroBusca = document.getElementById("filtro-notificacoes-busca");
 
 function notificacaoEstaLida(notificacao) {
   const status = String(notificacao.status || "Nao Lida").toLowerCase();
@@ -622,6 +623,27 @@ function mostrarNotificacoes() {
     return;
   }
   visiveis.forEach(renderNotificacao);
+
+  /* Reaplica o filtro de texto caso o usuário já tenha digitado algo */
+  if (filtroBusca && filtroBusca.value.trim() !== "") {
+    filtrarNotificacoesPorTexto();
+  }
+}
+
+/* Filtra os cards visíveis na tela utilizando input e querySelectorAll */
+function filtrarNotificacoesPorTexto() {
+  if (!filtroBusca) return;
+  const termo = filtroBusca.value.toLowerCase().trim();
+  const todosOsCards = document.querySelectorAll(".notificacao");
+
+  todosOsCards.forEach(card => {
+    const textoDoCard = card.textContent.toLowerCase();
+    if (textoDoCard.includes(termo)) {
+      card.style.display = "flex";
+    } else {
+      card.style.display = "none";
+    }
+  });
 }
 
 async function carregarNotificacoes() {
@@ -641,6 +663,7 @@ async function carregarNotificacoes() {
   preencherFiltroCategorias();
   if (filtroCategoria) filtroCategoria.value = "";
   preencherFiltroTags();
+  if (filtroBusca) filtroBusca.value = "";
   mostrarNotificacoes();
 }
 
@@ -671,6 +694,11 @@ function iniciarAcoes() {
   const fecharNotif = document.getElementById("fechar-notificacoes");
   if (fecharNotif && dialogoNotificacoes) {
     fecharNotif.addEventListener("click", () => dialogoNotificacoes.close());
+  }
+
+  /* Escutador de evento 'input' para pesquisar em tempo real */
+  if (filtroBusca) {
+    filtroBusca.addEventListener("input", filtrarNotificacoesPorTexto);
   }
 
   if (filtroCategoria) {
