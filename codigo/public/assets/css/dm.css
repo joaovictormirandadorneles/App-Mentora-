@@ -192,6 +192,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 
 /* Mensagens recebidas ficam alinhadas à esquerda por padrão. */
 .content .message {
+    position: relative;
     align-self: flex-start;
     max-width: min(78%, 470px);
     overflow-wrap: anywhere;
@@ -259,6 +260,82 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 .content .message-sent .message-meta time,
 .content .message-sent .message-status {
     color: #efe6fad8;
+}
+
+.content .message-menu-group {
+    position: absolute;
+    top: 50%;
+    right: -22px;
+    z-index: 3;
+    transform: translateY(-50%);
+}
+
+.content .message-sent .message-menu-group {
+    right: auto;
+    left: -22px;
+}
+
+.content .message-menu-button {
+    display: grid;
+    width: 18px;
+    height: 28px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: #ffffff;
+    background-color: transparent;
+    opacity: 0.55;
+}
+
+.content .message-menu-button:hover,
+.content .message-menu-button:focus-visible,
+.content .message-menu-open .message-menu-button {
+    color: #ffffff;
+    background-color: transparent;
+    opacity: 1;
+}
+
+.content .message-menu-indicator {
+    display: block;
+    width: 0;
+    height: 0;
+    border-top: 7px solid #ffffff;
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+    transition: transform 0.15s ease;
+    filter: drop-shadow(0 1px 2px #221435);
+}
+
+.content .message-menu-open .message-menu-indicator {
+    transform: rotate(90deg);
+}
+
+.content .message-menu {
+    min-width: 145px;
+    padding: 5px;
+    border: 1px solid #d4c4e996;
+    background-color: #221435;
+    box-shadow: 0 8px 20px #221435;
+    top: 50%;
+    left: calc(100% + 4px);
+    transform: translateY(-50%);
+}
+
+.content .message-sent .message-menu {
+    right: calc(100% + 4px);
+    left: auto;
+}
+
+.content .message-menu .dropdown-item {
+    color: #ffffff;
+    font-size: 0.75rem;
+}
+
+.content .message-menu .dropdown-item:hover,
+.content .message-menu .dropdown-item:focus {
+    color: #ffffff;
+    background-color: #35007a;
 }
 
 /* Rodapé com campo de texto e controles de envio. */

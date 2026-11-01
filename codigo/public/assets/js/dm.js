@@ -2,11 +2,13 @@ const chat = document.querySelector(".chat");
 const formularioChat = document.querySelector(".chatinput");
 const campoMensagem = document.querySelector("#message");
 const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longas. quantidade > limite mostra botão "mostrar mais" para expandir a mensagem.
-const API_URL = "";
+const API_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
 let chatAtual = null;
 let destinatarioAtual = null;
 let assinaturaMensagens = "";
 let perfilContatoCarregado = null;
+let menuMensagemAberto = null;
+let toqueMenuCancelado = false;
 
 function obterIdUsuarioLogado() { // obtem o id do usuário logado para alterar a perspectiva.
 	try {
@@ -60,17 +62,24 @@ function formatarCargo(cargo) {
 	return cargo.charAt(0).toUpperCase() + cargo.slice(1);
 }
 
+async function lerRespostaJson(resposta, contexto) {
+	const tipoConteudo = resposta.headers.get("content-type") || "";
+	if (!resposta.ok) {
+		throw new Error(`${contexto} (${resposta.status}).`);
+	}
+	if (!tipoConteudo.includes("application/json")) {
+		throw new Error(`${contexto}: o servidor não retornou JSON.`);
+	}
+	return resposta.json();
+}
+
 async function carregarPerfilContato() { // informa os contatos do usuário logado
 	if (!destinatarioAtual) {
 		return;
 	}
 
 	const resposta = await fetch(`${API_URL}/usuarios/${destinatarioAtual}`);
-	if (!resposta.ok) {
-		throw new Error(`Falha ao carregar contato (${resposta.status}).`);
-	}
-
-	const contato = await resposta.json();
+	const contato = await lerRespostaJson(resposta, "Falha ao carregar contato");
 	const nome = contato.nome || "Usuário";
 	const cargo = formatarCargo(contato.cargo);
 	const iniciais = obterIniciais(nome);
@@ -111,6 +120,129 @@ function fecharPopup(popup) {  //fechamento do popup
 
 	popup.style.display = "none";
 	popup.setAttribute("aria-hidden", "true");
+}
+
+function fecharMenuMensagem(mensagem) {
+	if (!mensagem) {
+		return;
+	}
+
+	const botao = mensagem.querySelector(".message-menu-button");
+	const menu = mensagem.querySelector(".message-menu");
+	mensagem.classList.remove("message-menu-open");
+	botao?.setAttribute("aria-expanded", "false");
+	menu?.classList.remove("show");
+
+	if (menuMensagemAberto === mensagem) {
+		menuMensagemAberto = null;
+	}
+}
+
+function alternarMenuMensagem(mensagem) {
+	if (menuMensagemAberto && menuMensagemAberto !== mensagem) {
+		fecharMenuMensagem(menuMensagemAberto);
+	}
+
+	if (menuMensagemAberto === mensagem) {
+		fecharMenuMensagem(mensagem);
+		return;
+	}
+
+	const botao = mensagem.querySelector(".message-menu-button");
+	const menu = mensagem.querySelector(".message-menu");
+	mensagem.classList.add("message-menu-open");
+	botao?.setAttribute("aria-expanded", "true");
+	menu?.classList.add("show");
+	menuMensagemAberto = mensagem;
+}
+
+function criarMenuMensagem(mensagem) {
+	const opcoes = ["Responder", "Editar", "Dúvida", "Resposta", "Excluir"];
+	const grupo = document.createElement("div");
+	grupo.className = "message-menu-group dropdown";
+
+	const botao = document.createElement("button");
+	botao.type = "button";
+	botao.className = "message-menu-button btn btn-sm";
+	botao.setAttribute("aria-label", "Abrir opções da mensagem");
+	botao.setAttribute("aria-expanded", "false");
+	botao.setAttribute("aria-haspopup", "true");
+	botao.innerHTML = '<span class="message-menu-indicator" aria-hidden="true"></span>';
+
+	const menu = document.createElement("div");
+	menu.className = "message-menu dropdown-menu";
+	menu.setAttribute("role", "menu");
+	opcoes.forEach((opcao) => {
+		const item = document.createElement("button");
+		item.type = "button";
+		item.className = "dropdown-item";
+		item.setAttribute("role", "menuitem");
+		item.textContent = opcao;
+		menu.appendChild(item);
+	});
+
+	let hoverTimer = null;
+	let toqueTimer = null;
+	const telaPequena = () => window.matchMedia("(max-width: 960px)").matches;
+	const cancelarTimers = () => {
+		window.clearTimeout(hoverTimer);
+		window.clearTimeout(toqueTimer);
+		hoverTimer = null;
+		toqueTimer = null;
+	};
+
+	const iniciarHoverMenu = () => {
+		if (!telaPequena()) {
+			window.clearTimeout(hoverTimer);
+			hoverTimer = window.setTimeout(() => alternarMenuMensagem(mensagem), 5000);
+		}
+	};
+	const encerrarHoverMenu = () => {
+		window.clearTimeout(hoverTimer);
+		hoverTimer = null;
+	};
+	mensagem.addEventListener("mouseenter", iniciarHoverMenu);
+	mensagem.addEventListener("pointerenter", iniciarHoverMenu);
+	mensagem.addEventListener("mouseleave", encerrarHoverMenu);
+	mensagem.addEventListener("pointerleave", encerrarHoverMenu);
+	mensagem.addEventListener("pointerdown", (evento) => {
+		if (evento.pointerType === "touch" && telaPequena()) {
+			toqueMenuCancelado = false;
+			toqueTimer = window.setTimeout(() => {
+				toqueMenuCancelado = true;
+				alternarMenuMensagem(mensagem);
+			}, 3000);
+		}
+	});
+	mensagem.addEventListener("pointerup", cancelarTimers);
+	mensagem.addEventListener("pointercancel", cancelarTimers);
+	mensagem.addEventListener("click", (evento) => {
+		if (evento.target.closest(".message-menu")) {
+			return;
+		}
+		evento.stopPropagation();
+		if (toqueMenuCancelado) {
+			toqueMenuCancelado = false;
+			return;
+		}
+		if (!telaPequena() || evento.detail === 0) {
+			alternarMenuMensagem(mensagem);
+		}
+	});
+	botao.addEventListener("click", (evento) => {
+		evento.stopPropagation();
+		if (toqueMenuCancelado) {
+			toqueMenuCancelado = false;
+			return;
+		}
+		if (telaPequena() && evento.detail !== 0) {
+			return;
+		}
+		alternarMenuMensagem(mensagem);
+	});
+	menu.addEventListener("click", (evento) => evento.stopPropagation());
+	grupo.append(botao, menu);
+	return grupo;
 }
 
 function configurarToggleMensagem(mensagem) {
@@ -193,7 +325,7 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 		metadados.appendChild(status);
 	}
 
-	mensagem.append(bolha, metadados);
+	mensagem.append(bolha, metadados, criarMenuMensagem(mensagem));
 	configurarToggleMensagem(mensagem);
 	return mensagem;
 }
@@ -233,7 +365,7 @@ async function enviarMensagem(evento) { // método para o envio de mensagens, qu
 			throw new Error(`Falha ao salvar mensagem (${resposta.status}).`);
 		}
 
-		chat.appendChild(criarMensagem(texto, await resposta.json()));
+		chat.appendChild(criarMensagem(texto, await lerRespostaJson(resposta, "Falha ao salvar mensagem")));
 		campoMensagem.value = "";
 		chat.scrollTop = chat.scrollHeight;
 		campoMensagem.focus();
@@ -251,7 +383,7 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 
 	try {
 		const respostaChats = await fetch(`${API_URL}/chats`);
-		const chats = await respostaChats.json();
+		const chats = await lerRespostaJson(respostaChats, "Falha ao carregar chats");
 		chatAtual = chats.find((item) =>
 			Number(item.id_usuario_1) === idUsuarioLogado || Number(item.id_usuario_2) === idUsuarioLogado
 		);
@@ -269,7 +401,7 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 		}
 
 		const respostaMensagens = await fetch(`${API_URL}/mensagens?id_chat=${chatAtual.id}&_sort=data_hora&_order=asc`);
-		const mensagens = await respostaMensagens.json();
+		const mensagens = await lerRespostaJson(respostaMensagens, "Falha ao carregar mensagens");
 		mensagens.sort((mensagemA, mensagemB) => {
 			const dataA = Date.parse(mensagemA.data_hora);
 			const dataB = Date.parse(mensagemB.data_hora);
@@ -312,6 +444,7 @@ function configurarPopups() { // configuração de popups para FAQ e informaçõ
 				if (controle?.matches(".faq-toggle")) {
 					controle.checked = false;
 				}
+
 				fecharPopup(popup);
 			}
 		});
@@ -339,6 +472,8 @@ function configurarPopups() { // configuração de popups para FAQ e informaçõ
 		});
 	});
 }
+
+document.addEventListener("click", () => fecharMenuMensagem(menuMensagemAberto));
 
 if (formularioChat && campoMensagem && chat) { // adiciona o evento de envio de mensagem ao formulário
 	formularioChat.addEventListener("submit", enviarMensagem);
