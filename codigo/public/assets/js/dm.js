@@ -73,27 +73,53 @@ async function lerRespostaJson(resposta, contexto) {
 	return resposta.json();
 }
 
-async function carregarPerfilContato() { // informa os contatos do usuário logado
-	if (!destinatarioAtual) {
+async function carregarInformacoesConversa() {
+	if (!destinatarioAtual || !chatAtual) {
 		return;
 	}
 
-	const resposta = await fetch(`${API_URL}/usuarios/${destinatarioAtual}`);
-	const contato = await lerRespostaJson(resposta, "Falha ao carregar contato");
+	const [contato, monitorias, disciplinas] = await Promise.all([
+		lerRespostaJson(
+			await fetch(`${API_URL}/usuarios/${destinatarioAtual}`),
+			"Falha ao carregar contato"
+		),
+		lerRespostaJson(
+			await fetch(`${API_URL}/monitorias?id_disciplina=${chatAtual.id_disciplina}`),
+			"Falha ao carregar monitorias"
+		),
+		lerRespostaJson(
+			await fetch(`${API_URL}/disciplinas`),
+			"Falha ao carregar disciplinas"
+		)
+	]);
+
 	const nome = contato.nome || "Usuário";
 	const cargo = formatarCargo(contato.cargo);
 	const iniciais = obterIniciais(nome);
+	const idDisciplina = Number(chatAtual.id_disciplina);
+	const disciplina = disciplinas.find((item, indice) =>
+		Number(item.id) === idDisciplina || (!item.id && indice + 1 === idDisciplina)
+	);
+	const monitoria = monitorias[0];
+	const nomeDisciplina = disciplina?.nome || "Disciplina não informada";
+	const agenda = monitoria
+		? `${monitoria.dia_semana || "Horário"} ${monitoria.hora_inicio || ""}`.trim()
+		: "Aula não agendada";
+	const detalhesAgenda = monitoria
+		? `Sala ${monitoria.sala || "não informada"} - prédio ${monitoria.predio || "não informado"}`
+		: `Chat ${chatAtual.id} sem monitoria vinculada`;
 
 	document.querySelector(".chat-title h1").textContent = nome;
 	document.querySelector(".chat-title p").textContent = cargo;
 	document.querySelector(".chat-avatar").textContent = iniciais;
+	document.querySelector(".chat-status").textContent = "conversa ativa";
 	document.querySelector(".usrinfo h2").textContent = nome;
 	document.querySelector(".usrinfo p").textContent = cargo;
 	document.querySelector(".usrimg").textContent = iniciais;
 	document.querySelector(".contact-copy p:nth-child(1) span").textContent = contato.email || "Não informado";
 	document.querySelector(".contact-copy p:nth-child(2) span").textContent = contato.telefone || "Não informado";
-	document.querySelector(".next-class-value").textContent = `Acompanhamento com ${nome}`;
-	document.querySelector(".next-class-meta").textContent = `Contato vinculado ao usuário ${contato.id}`;
+	document.querySelector(".next-class-value").textContent = `${nomeDisciplina} - ${agenda}`;
+	document.querySelector(".next-class-meta").textContent = detalhesAgenda;
 }
 
 function toggle(elemento) {  // toggle element para o i de informações do chat e mostrar mais/menos das mensagens
@@ -325,7 +351,8 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 		metadados.appendChild(status);
 	}
 
-	mensagem.append(bolha, metadados, criarMenuMensagem(mensagem));
+	mensagem.append(bolha, metadados);
+	bolha.appendChild(criarMenuMensagem(mensagem));
 	configurarToggleMensagem(mensagem);
 	return mensagem;
 }
@@ -396,7 +423,7 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 			? Number(chatAtual.id_usuario_2)
 			: Number(chatAtual.id_usuario_1);
 		if (perfilContatoCarregado !== destinatarioAtual) {
-			await carregarPerfilContato();
+			await carregarInformacoesConversa();
 			perfilContatoCarregado = destinatarioAtual;
 		}
 

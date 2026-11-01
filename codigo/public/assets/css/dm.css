@@ -199,6 +199,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 }
 
 .content .message-bubble {
+    position: relative;
     box-sizing: border-box;
     padding: 10px 13px;
     border: 1px solid #2214359d;
@@ -308,6 +309,10 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 }
 
 .content .message-menu-open .message-menu-indicator {
+    transform: rotate(-90deg);
+}
+
+.content .message-sent .message-menu-open .message-menu-indicator {
     transform: rotate(90deg);
 }
 
