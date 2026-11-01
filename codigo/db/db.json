@@ -73,7 +73,7 @@
   ],
   "chats": [
     {
-      "id": 1,
+      "id": "100010002",
       "id_usuario_1": 1,
       "id_usuario_2": 2,
       "id_disciplina": 1,
@@ -83,7 +83,7 @@
   "mensagens": [
     {
       "id": 1,
-      "id_chat": 1,
+      "id_chat": "100010002",
       "id_remetente": 1,
       "texto": "Tenho uma dúvida sobre o conteúdo da disciplina.",
       "tag": "duvidas",
@@ -93,7 +93,7 @@
     },
     {
       "id": 2,
-      "id_chat": 1,
+      "id_chat": "100010002",
       "id_remetente": 2,
       "texto": "Resposta da dúvida.",
       "tag": null,
@@ -122,7 +122,7 @@
       "data_envio": "AAAA-MM-DDTHH:MM:SSZ",
       "id_disciplina": 1,
       "id_autor": 2,
-      "id_chat": 1,
+      "id_chat": "100010002",
       "id_mensagem": 1
     }
   ],
