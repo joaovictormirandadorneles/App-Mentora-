@@ -3,15 +3,49 @@ const formularioChat = document.querySelector(".chatinput");
 const campoMensagem = document.querySelector("#message");
 const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longas. quantidade > limite mostra botão "mostrar mais" para expandir a mensagem.
 const API_URL = "";
+const TIPO_CHAT_PESSOA_PESSOA = 1;
 let chatAtual = null;
 let destinatarioAtual = null;
 let assinaturaMensagens = "";
 let perfilContatoCarregado = null;
 
+function normalizarIdUsuario(idUsuario) {
+	const id = String(idUsuario ?? "").trim();
+	return /^\d+$/.test(id) && Number(id) > 0 ? Number(id) : null;
+}
+
+function formatarIdParticipante(idUsuario) {
+	const id = normalizarIdUsuario(idUsuario);
+	return id === null || id > 9999 ? null : String(id).padStart(4, "0");
+}
+
+function gerarIdChatPessoaPessoa(idUsuarioA, idUsuarioB) {
+	const ids = [normalizarIdUsuario(idUsuarioA), normalizarIdUsuario(idUsuarioB)];
+	if (ids.some((id) => id === null) || ids[0] === ids[1]) {
+		return null;
+	}
+
+	const participantes = ids.sort((idA, idB) => idA - idB).map(formatarIdParticipante);
+	if (participantes.some((id) => id === null)) {
+		return null;
+	}
+
+	return `${TIPO_CHAT_PESSOA_PESSOA}${participantes.join("")}`;
+}
+
+function chatTemParticipantes(chatItem, idUsuarioLogado, idDestinatario) {
+	const participantes = [
+		normalizarIdUsuario(chatItem.id_usuario_1),
+		normalizarIdUsuario(chatItem.id_usuario_2)
+	].sort((idA, idB) => idA - idB);
+	const idsEsperados = [idUsuarioLogado, idDestinatario].sort((idA, idB) => idA - idB);
+	return participantes[0] === idsEsperados[0] && participantes[1] === idsEsperados[1];
+}
+
 function obterIdUsuarioLogado() { // obtem o id do usuário logado para alterar a perspectiva.
 	try {
 		const usuario = JSON.parse(sessionStorage.getItem("usuarioCorrente"));
-		return Number(usuario?.id) || null;
+		return normalizarIdUsuario(usuario?.id);
 	} catch {
 		return null;
 	}
@@ -60,17 +94,21 @@ function formatarCargo(cargo) {
 	return cargo.charAt(0).toUpperCase() + cargo.slice(1);
 }
 
+async function lerRespostaJson(resposta, contexto) {
+	if (!resposta.ok) {
+		throw new Error(`${contexto} (${resposta.status}).`);
+	}
+
+	return resposta.json();
+}
+
 async function carregarPerfilContato() { // informa os contatos do usuário logado
 	if (!destinatarioAtual) {
 		return;
 	}
 
 	const resposta = await fetch(`${API_URL}/usuarios/${destinatarioAtual}`);
-	if (!resposta.ok) {
-		throw new Error(`Falha ao carregar contato (${resposta.status}).`);
-	}
-
-	const contato = await resposta.json();
+	const contato = await lerRespostaJson(resposta, "Falha ao carregar contato");
 	const nome = contato.nome || "Usuário";
 	const cargo = formatarCargo(contato.cargo);
 	const iniciais = obterIniciais(nome);
@@ -142,6 +180,22 @@ function configurarToggleMensagem(mensagem) {
 
 function configurarMensagensLongas() {
 	document.querySelectorAll(".message").forEach(configurarToggleMensagem);
+}
+
+function atualizarDataConversa(mensagens) {
+	const marcador = chat.querySelector(".chat-date");
+	if (!marcador) {
+		return;
+	}
+
+	const datas = mensagens
+		.map((mensagem) => new Date(mensagem.data_hora))
+		.filter((data) => !Number.isNaN(data.getTime()))
+		.sort((dataA, dataB) => dataA - dataB);
+	const dataInicial = datas[0];
+	marcador.textContent = dataInicial
+		? new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(dataInicial)
+		: "Histórico da conversa";
 }
 
 function configurarToggleInformacoes() {
@@ -220,7 +274,6 @@ async function enviarMensagem(evento) { // método para o envio de mensagens, qu
 			body: JSON.stringify({
 				id_chat: chatAtual.id,
 				id_remetente: idRemetente,
-				id_destinatario: destinatarioAtual,
 				texto,
 				tag: null,
 				resposta_de: null,
@@ -229,11 +282,8 @@ async function enviarMensagem(evento) { // método para o envio de mensagens, qu
 			})
 		});
 
-		if (!resposta.ok) {
-			throw new Error(`Falha ao salvar mensagem (${resposta.status}).`);
-		}
-
-		chat.appendChild(criarMensagem(texto, await resposta.json()));
+		const mensagemSalva = await lerRespostaJson(resposta, "Falha ao salvar mensagem");
+		chat.appendChild(criarMensagem(mensagemSalva.texto, mensagemSalva));
 		campoMensagem.value = "";
 		chat.scrollTop = chat.scrollHeight;
 		campoMensagem.focus();
@@ -251,10 +301,22 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 
 	try {
 		const respostaChats = await fetch(`${API_URL}/chats`);
-		const chats = await respostaChats.json();
-		chatAtual = chats.find((item) =>
-			Number(item.id_usuario_1) === idUsuarioLogado || Number(item.id_usuario_2) === idUsuarioLogado
-		);
+		const chats = await lerRespostaJson(respostaChats, "Falha ao carregar chats");
+		chatAtual = chats.find((item) => {
+			const idUsuario1 = normalizarIdUsuario(item.id_usuario_1);
+			const idUsuario2 = normalizarIdUsuario(item.id_usuario_2);
+			if (!idUsuario1 || !idUsuario2 || idUsuario1 === idUsuario2) {
+				return false;
+			}
+
+			const idDestinatario = idUsuario1 === idUsuarioLogado ? idUsuario2 : idUsuario2 === idUsuarioLogado ? idUsuario1 : null;
+			if (!idDestinatario || !chatTemParticipantes(item, idUsuarioLogado, idDestinatario)) {
+				return false;
+			}
+
+			const idCanonico = gerarIdChatPessoaPessoa(idUsuarioLogado, idDestinatario);
+			return String(item.id) === idCanonico;
+		});
 
 		if (!chatAtual) {
 			throw new Error("Nenhum chat encontrado para o usuário logado.");
@@ -263,13 +325,17 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 		destinatarioAtual = Number(chatAtual.id_usuario_1) === idUsuarioLogado
 			? Number(chatAtual.id_usuario_2)
 			: Number(chatAtual.id_usuario_1);
+		const idCanonico = gerarIdChatPessoaPessoa(idUsuarioLogado, destinatarioAtual);
+		if (!idCanonico) {
+			throw new Error("Não foi possível gerar o identificador canônico do chat.");
+		}
 		if (perfilContatoCarregado !== destinatarioAtual) {
 			await carregarPerfilContato();
 			perfilContatoCarregado = destinatarioAtual;
 		}
 
 		const respostaMensagens = await fetch(`${API_URL}/mensagens?id_chat=${chatAtual.id}&_sort=data_hora&_order=asc`);
-		const mensagens = await respostaMensagens.json();
+		const mensagens = await lerRespostaJson(respostaMensagens, "Falha ao carregar mensagens");
 		mensagens.sort((mensagemA, mensagemB) => {
 			const dataA = Date.parse(mensagemA.data_hora);
 			const dataB = Date.parse(mensagemB.data_hora);
@@ -296,6 +362,7 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 		assinaturaMensagens = novaAssinatura;
 		chat.querySelectorAll(".message").forEach((mensagem) => mensagem.remove());
 		mensagens.forEach((mensagem) => chat.appendChild(criarMensagem(mensagem.texto, mensagem)));
+		atualizarDataConversa(mensagens);
 		chat.scrollTop = chat.scrollHeight;
 	} catch (erro) {
 		console.error("Erro ao carregar mensagens:", erro);

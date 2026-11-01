@@ -36,12 +36,12 @@ estáticos precisam ser carregados pelo JSON Server.
 Os usuários já estão cadastrados diretamente na coleção `usuarios` do arquivo
 `db/db.json`. Não é necessário criá-los pelo Console.
 
-| Perfil | Login | Senha | ID |
-|---|---|---|---:|
-| Aluno | `aluno1` | `123456` | 1 |
-| Professor | `professor1` | `123456` | 2 |
-| Monitor | `monitor1` | `123456` | 3 |
-| Administrador | `admin1` | `123456` | 4 |
+| Perfil        | Login        | Senha    |  ID |
+| ------------- | ------------ | -------- | --: |
+| Aluno         | `aluno1`     | `123456` |   1 |
+| Professor     | `professor1` | `123456` |   2 |
+| Monitor       | `monitor1`   | `123456` |   3 |
+| Administrador | `admin1`     | `123456` |   4 |
 
 O chat configurado para os testes relaciona os usuários `1` e `2`.
 
@@ -62,11 +62,7 @@ sessionStorage.setItem(
   "usuarioCorrente",
   JSON.stringify({
     id: 1,
-    login: "aluno1",
-    nome: "Aluno Teste",
-    email: "aluno@teste.com",
-    cargo: "aluno"
-  })
+  }),
 );
 
 location.reload();
@@ -81,11 +77,7 @@ sessionStorage.setItem(
   "usuarioCorrente",
   JSON.stringify({
     id: 2,
-    login: "professor1",
-    nome: "Professor Teste",
-    email: "professor@teste.com",
-    cargo: "professor"
-  })
+  }),
 );
 
 location.reload();
@@ -132,18 +124,17 @@ Para testar o envio sem utilizar o formulário, execute:
 fetch("/mensagens", {
   method: "POST",
   headers: {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    id_chat: 1,
+    id_chat: "100010002",
     id_remetente: 1,
-    id_destinatario: 2,
     texto: "Mensagem criada pelo teste.",
     tag: null,
     resposta_de: null,
     data_hora: new Date().toISOString(),
-    status: "Enviada"
-  })
+    status: "Enviada",
+  }),
 })
   .then((resposta) => {
     if (!resposta.ok) {
@@ -196,11 +187,7 @@ sessionStorage.setItem(
   "usuarioCorrente",
   JSON.stringify({
     id: 2,
-    login: "professor1",
-    nome: "Professor Teste",
-    email: "professor@teste.com",
-    cargo: "professor"
-  })
+  }),
 );
 
 location.reload();
@@ -222,9 +209,9 @@ Isso remove apenas a sessão do navegador; os dados persistidos no
 
 ## Endpoints utilizados
 
-| Recurso | Endpoint |
-|---|---|
-| Usuários | `http://localhost:3000/usuarios` |
-| Chats | `http://localhost:3000/chats` |
-| Mensagens | `http://localhost:3000/mensagens` |
-| Tela do chat | `http://localhost:3000/dm.html` |
+| Recurso      | Endpoint                          |
+| ------------ | --------------------------------- |
+| Usuários     | `http://localhost:3000/usuarios`  |
+| Chats        | `http://localhost:3000/chats`     |
+| Mensagens    | `http://localhost:3000/mensagens` |
+| Tela do chat | `http://localhost:3000/dm.html`   |
