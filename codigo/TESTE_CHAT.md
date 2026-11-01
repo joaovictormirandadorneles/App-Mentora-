@@ -143,7 +143,30 @@ O ID da dúvida é concatenado sem separadores. Para o chat `1` e a mensagem
 existente, a ação reabre o popup para editar o título. A lista lateral usa o
 `titulo_duvida` e abre a mensagem original ao ser selecionada.
 
-## 8. Criar uma mensagem pelo Console
+O popup de dúvida permite editar o título e o texto. Dúvidas não apagadas
+podem ser editadas sem o limite de 15 minutos das mensagens comuns.
+
+## 8. Responder uma dúvida
+
+Abra o menu de uma mensagem e selecione **Resposta**. No desktop, passe o
+mouse sobre essa opção; em telas pequenas, toque nela. A subseleção exibirá as
+dúvidas não apagadas do chat. Ao escolher uma dúvida no menu de uma mensagem já existente, o popup de
+resposta permite revisar e editar o texto antes da confirmação. A mensagem
+existente é atualizada, sem criar um card de citação dentro dela. O registro
+terá:
+
+```json
+{
+  "tag": "resposta",
+  "id_duvida": "111",
+  "resposta_de": null
+}
+```
+
+As dúvidas exibem um ícone `?` abaixo da mensagem, com o título ao lado do
+status. As respostas vinculadas exibem `!`.
+
+## 9. Criar uma mensagem pelo Console
 
 Para testar o envio sem utilizar o formulário, execute:
 
@@ -180,7 +203,7 @@ fetch("/mensagens", {
   });
 ```
 
-## 9. Consultar os dados da API
+## 10. Consultar os dados da API
 
 ### Usuários
 
@@ -206,7 +229,7 @@ fetch("/mensagens")
   .then((mensagens) => console.table(mensagens));
 ```
 
-## 10. Alternar entre usuários
+## 11. Alternar entre usuários
 
 Para trocar a perspectiva da conversa, substitua o conteúdo da sessão:
 
@@ -227,7 +250,7 @@ location.reload();
 
 Use `id: 1` para o aluno ou `id: 2` para o professor.
 
-## 11. Limpar a sessão de teste
+## 12. Limpar a sessão de teste
 
 Para remover o usuário simulado:
 

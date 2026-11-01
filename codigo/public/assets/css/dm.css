@@ -261,6 +261,8 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 .content .message-meta {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 3px 8px 0;
     color: #221435;
@@ -303,6 +305,37 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 .content .message-sent .message-meta,
 .content .message-sent .message-meta time,
 .content .message-sent .message-status {
+    color: #efe6fad8;
+}
+
+.content .message-topic-indicator {
+    display: inline-grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.content .message-question-indicator {
+    background-color: #9d55fc;
+}
+
+.content .message-answer-indicator {
+    background-color: #d97706;
+}
+
+.content .message-topic-title {
+    max-width: 180px;
+    overflow: hidden;
+    color: #593f81;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.content .message-sent .message-topic-title {
     color: #efe6fad8;
 }
 
@@ -391,6 +424,67 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     background-color: transparent;
     cursor: not-allowed;
     opacity: 0.55;
+}
+
+.content .message-reply-submenu-wrapper {
+    position: relative;
+}
+
+.content .message-reply-submenu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.content .message-reply-submenu {
+    position: absolute;
+    top: -5px;
+    left: calc(100% + 4px);
+    z-index: 4;
+    display: none;
+    min-width: 190px;
+    max-width: 260px;
+    padding: 5px;
+    border: 1px solid #d4c4e996;
+    background-color: #221435;
+    box-shadow: 0 8px 20px #221435;
+}
+
+.content .message-reply-submenu.show {
+    display: block;
+}
+
+.content .message-sent .message-reply-submenu {
+    right: calc(100% + 4px);
+    left: auto;
+}
+
+.content .message-reply-submenu .dropdown-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.content .message-reply-submenu-empty {
+    display: block;
+    padding: 8px 10px;
+    color: #a99db5;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+    .content .message-reply-submenu {
+        top: calc(100% + 4px);
+        right: auto;
+        left: 0;
+    }
+
+    .content .message-sent .message-reply-submenu {
+        right: 0;
+        left: auto;
+    }
 }
 
 /* Rodapé com campo de texto e controles de envio. */
@@ -566,6 +660,76 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     margin-top: 5px;
     color: #c7b3e2;
     text-align: right;
+}
+
+.doubt-message-preview textarea,
+.reply-text-field textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #d4c4e996;
+    border-radius: 8px;
+    color: #ffffff;
+    background-color: #221435;
+    caret-color: #ffffff;
+    overflow-wrap: anywhere;
+    resize: vertical;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.doubt-message-preview textarea:focus,
+.reply-text-field textarea:focus {
+    outline: 1px solid #9d55fc;
+    outline-offset: 2px;
+}
+
+.reply-modal .modal-content {
+    color: #ffffff;
+    background-color: #221435;
+    border: 1px solid #d4c4e996;
+}
+
+.reply-modal .modal-header,
+.reply-modal .modal-footer {
+    border-color: #d4c4e996;
+}
+
+.reply-modal .btn-close {
+    filter: invert(1);
+}
+
+.reply-modal .modal-dialog {
+    width: min(92vw, 620px);
+    max-width: 620px;
+}
+
+.reply-message-preview {
+    margin-bottom: 14px;
+    padding: 14px;
+    border: 1px solid #d4c4e996;
+    border-radius: 12px;
+    background-color: #593f81;
+}
+
+.reply-message-preview strong {
+    display: block;
+    color: #ffffff;
+}
+
+.reply-message-preview p {
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.reply-text-field {
+    display: block;
+    padding: 14px;
+    border: 1px solid #d4c4e996;
+    border-radius: 12px;
+    background-color: #593f81;
 }
 
 .message-edit-modal .modal-dialog {

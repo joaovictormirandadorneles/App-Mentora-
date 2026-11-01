@@ -101,10 +101,11 @@
       "id_chat": 1,
       "id_remetente": 2,
       "texto": "Resposta da dúvida.",
-      "tag": null,
-      "resposta_de": 1,
+      "tag": "resposta",
+      "resposta_de": null,
       "data_hora": "AAAA-MM-DDTHH:MM:SSZ",
-      "status": "Enviada"
+      "status": "Enviada",
+      "id_duvida": "111"
     },
     {
       "id_chat": 1,
@@ -162,6 +163,55 @@
       "data_hora": "2026-11-01T12:24:48.640Z",
       "status": "Enviada",
       "id": 7
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "aaaaaaa",
+      "tag": "resposta",
+      "id_duvida": "111",
+      "resposta_de": null,
+      "data_hora": "2026-11-01T15:12:54.740Z",
+      "status": "Enviada",
+      "id": 8
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "asdasdasd",
+      "tag": "resposta",
+      "id_duvida": "111",
+      "resposta_de": null,
+      "data_hora": "2026-11-01T15:22:21.544Z",
+      "status": "Enviada",
+      "id": 9
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "zxczxc",
+      "tag": "duvidas",
+      "id_duvida": "114",
+      "resposta_de": null,
+      "data_hora": "2026-11-01T15:22:30.681Z",
+      "status": "Enviada",
+      "id": 10,
+      "titulo_duvida": "zxczxc"
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "id_destinatario": 2,
+      "texto": "aaaaaaaa",
+      "tag": "resposta",
+      "id_duvida": "114",
+      "resposta_de": null,
+      "data_hora": "2026-11-01T15:22:45.560Z",
+      "status": "Enviada",
+      "id": 11
     }
   ],
   "arquivos": [

@@ -85,8 +85,8 @@
               </header>
               <div class="modal-body">
                 <article class="doubt-message-preview">
-                  <span class="section-kicker">mensagem selecionada</span>
-                  <p data-doubt-message></p>
+                  <label class="section-kicker" for="doubt-message-input">texto da dúvida</label>
+                  <textarea id="doubt-message-input" rows="5" data-doubt-message></textarea>
                 </article>
                 <label class="doubt-title-field" for="doubt-title-input">
                   <span class="section-kicker">título da dúvida</span>
@@ -97,6 +97,31 @@
               <footer class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-doubt-cancel>Cancelar</button>
                 <button class="btn btn-primary" type="button" data-doubt-save>Confirmar dúvida</button>
+              </footer>
+            </section>
+          </div>
+        </div>
+        <div class="modal fade reply-modal" id="reply-modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <section class="modal-content" role="dialog" aria-labelledby="reply-title">
+              <header class="modal-header">
+                <h2 class="modal-title" id="reply-title">Responder dúvida</h2>
+                <button class="btn-close" type="button" aria-label="Fechar" data-reply-modal-cancel></button>
+              </header>
+              <div class="modal-body">
+                <article class="reply-message-preview">
+                  <span class="section-kicker">dúvida selecionada</span>
+                  <strong data-reply-doubt-title></strong>
+                  <p data-reply-doubt-text></p>
+                </article>
+                <label class="reply-text-field" for="reply-message-input">
+                  <span class="section-kicker">texto da resposta</span>
+                  <textarea id="reply-message-input" rows="5" data-reply-message></textarea>
+                </label>
+              </div>
+              <footer class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-reply-modal-cancel>Cancelar</button>
+                <button class="btn btn-primary" type="button" data-reply-modal-save>Enviar resposta</button>
               </footer>
             </section>
           </div>

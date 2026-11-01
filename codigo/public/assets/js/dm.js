@@ -10,6 +10,7 @@ let mensagemEmResposta = null;
 const nomesUsuarios = new Map();
 let chatAtual = null;
 let destinatarioAtual = null;
+let mensagensAtuais = [];
 let assinaturaMensagens = "";
 let perfilContatoCarregado = null;
 let menuMensagemAberto = null;
@@ -37,6 +38,20 @@ function atualizarModoDuvida(ativo) {
 	ativo ? instancia.show() : instancia.hide();
 }
 
+function atualizarModoRespostaDuvida(ativo) {
+	const modal = document.querySelector(".reply-modal");
+	if (!modal || !window.bootstrap?.Modal) {
+		if (!modal) {
+			console.error("Popup de resposta não está disponível.");
+		} else {
+			console.error("Bootstrap Modal não está disponível.");
+		}
+		return;
+	}
+	const instancia = bootstrap.Modal.getOrCreateInstance(modal);
+	ativo ? instancia.show() : instancia.hide();
+}
+
 function atualizarContadorTituloDuvida() {
 	const campo = document.querySelector("[data-doubt-title]");
 	const contador = document.querySelector("[data-doubt-title-count]");
@@ -55,7 +70,7 @@ function iniciarDuvida(mensagem) {
 		return;
 	}
 
-	const texto = mensagem.querySelector(".message-bubble p")?.textContent || "";
+	const texto = mensagem.dataset.textoOriginal || "";
 	const campoMensagemDuvida = document.querySelector("[data-doubt-message]");
 	const campoTitulo = document.querySelector("[data-doubt-title]");
 	const tituloExistente = mensagem.dataset.tituloDuvida || "";
@@ -64,7 +79,7 @@ function iniciarDuvida(mensagem) {
 	}
 
 	mensagemEmDuvida = mensagem;
-	campoMensagemDuvida.textContent = texto;
+	campoMensagemDuvida.value = texto;
 	campoTitulo.value = tituloExistente.slice(0, 30);
 	atualizarContadorTituloDuvida();
 	document.querySelector("[data-doubt-save]").textContent =
@@ -75,11 +90,13 @@ function iniciarDuvida(mensagem) {
 
 async function salvarDuvida() {
 	const campoTitulo = document.querySelector("[data-doubt-title]");
+	const campoTexto = document.querySelector("[data-doubt-message]");
 	const titulo = campoTitulo?.value.trim() || "";
+	const texto = campoTexto?.value.trim() || "";
 	const idMensagem = mensagemEmDuvida?.dataset.mensagemId;
-	if (!titulo || titulo.length > 30 || !idMensagem || mensagemEmDuvida?.dataset.status === "Apagada") {
-		console.error("Informe um título de dúvida com até 30 caracteres.");
-		campoTitulo?.focus();
+	if (!titulo || titulo.length > 30 || !texto || !idMensagem || mensagemEmDuvida?.dataset.status === "Apagada") {
+		console.error("Informe o texto e um título de dúvida com até 30 caracteres.");
+		(!titulo ? campoTitulo : campoTexto)?.focus();
 		return;
 	}
 
@@ -97,6 +114,7 @@ async function salvarDuvida() {
 			method: "PATCH",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
+				texto,
 				tag: "duvidas",
 				id_duvida: idDuvida,
 				titulo_duvida: titulo
@@ -110,6 +128,73 @@ async function salvarDuvida() {
 		console.error("Erro ao marcar mensagem como dúvida:", erro);
 	} finally {
 		botaoSalvar.disabled = false;
+	}
+}
+
+function cancelarRespostaDuvida() {
+	mensagemEmResposta = null;
+	atualizarModoRespostaDuvida(false);
+}
+
+async function iniciarRespostaDuvida(mensagem, duvida) {
+		if (!duvida || duvida.status === "Apagada") {
+			console.error("A dúvida apagada não pode receber resposta.");
+			return;
+		}
+		const idDuvida = duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
+		if (!idDuvida) {
+			console.error("Não foi possível identificar a dúvida.");
+			return;
+		}
+		try {
+			const nome = await obterNomeUsuario(duvida.id_remetente);
+			mensagemEmResposta = {
+				id: mensagem.dataset.mensagemId,
+				idDuvida,
+				nome,
+				texto: mensagem.dataset.textoOriginal || "",
+				classificarMensagem: true
+			};
+			document.querySelector("[data-reply-doubt-title]").textContent =
+				duvida.titulo_duvida || `Dúvida ${idDuvida}`;
+			document.querySelector("[data-reply-doubt-text]").textContent = duvida.texto;
+			const campoResposta = document.querySelector("[data-reply-message]");
+			campoResposta.value = mensagemEmResposta.texto;
+			document.querySelector("[data-reply-modal-save]").textContent = "Marcar como resposta";
+			atualizarModoRespostaDuvida(true);
+			campoResposta.focus();
+		} catch (erro) {
+			console.error("Erro ao iniciar resposta da dúvida:", erro);
+		}
+}
+
+async function salvarRespostaDuvida() {
+		const texto = document.querySelector("[data-reply-message]")?.value.trim() || "";
+		const idRemetente = obterIdUsuarioLogado();
+		if (!texto || !mensagemEmResposta?.idDuvida || !mensagemEmResposta?.id) {
+			console.error("Informe o texto da resposta e verifique o chat atual.");
+			return;
+		}
+		const botao = document.querySelector("[data-reply-modal-save]");
+		botao.disabled = true;
+		try {
+			const resposta = await fetch(`${API_URL}/mensagens/${mensagemEmResposta.id}`, {
+				method: "PATCH",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					texto,
+					tag: "resposta",
+					id_duvida: mensagemEmResposta.idDuvida,
+					resposta_de: null,
+				})
+			});
+			await lerRespostaJson(resposta, "Falha ao classificar mensagem como resposta");
+			cancelarRespostaDuvida();
+			await carregarMensagens();
+		} catch (erro) {
+			console.error("Erro ao salvar resposta da dúvida:", erro);
+		} finally {
+			botao.disabled = false;
 	}
 }
 
@@ -296,7 +381,7 @@ function cancelarResposta() {
 	compositor?.setAttribute("hidden", "");
 }
 
-async function iniciarResposta(mensagem) {
+async function iniciarResposta(mensagem, opcoes = {}) {
 	if (mensagem?.dataset.status === "Apagada" || !mensagem?.dataset.mensagemId) {
 		console.error("A mensagem apagada não pode ser respondida.");
 		return;
@@ -319,6 +404,7 @@ async function iniciarResposta(mensagem) {
 
 		mensagemEmResposta = {
 			id: mensagem.dataset.mensagemId,
+			idDuvida: opcoes.idDuvida || null,
 			nome,
 			texto: mensagem.dataset.textoOriginal || mensagem.querySelector(".message-bubble p")?.textContent || ""
 		};
@@ -338,7 +424,8 @@ async function iniciarResposta(mensagem) {
 }
 
 function criarCardResposta(dados) {
-	if (!dados.resposta_de || !dados.resposta_texto) {
+	const eResposta = dados.resposta_de && dados.tag !== "resposta";
+	if (!eResposta || !dados.resposta_texto) {
 		return null;
 	}
 
@@ -557,6 +644,64 @@ function criarMenuMensagem(mensagem) {
 			}
 			item.addEventListener("click", () => iniciarResposta(mensagem));
 		}
+		if (opcao === "Resposta") {
+			const wrapper = document.createElement("div");
+			wrapper.className = "message-reply-submenu-wrapper";
+			const submenu = document.createElement("div");
+			submenu.className = "message-reply-submenu";
+			submenu.setAttribute("role", "menu");
+			const duvidas = mensagensAtuais.filter((dados) =>
+				["duvida", "duvidas"].includes(String(dados.tag).toLowerCase())
+				&& dados.status !== "Apagada"
+			);
+			if (!duvidas.length) {
+				const vazio = document.createElement("span");
+				vazio.className = "message-reply-submenu-empty";
+				vazio.textContent = "Sem dúvidas neste chat";
+				submenu.appendChild(vazio);
+			} else {
+				duvidas.forEach((duvida) => {
+					const idDuvida = duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
+					const opcaoDuvida = document.createElement("button");
+					opcaoDuvida.type = "button";
+					opcaoDuvida.className = "dropdown-item";
+					opcaoDuvida.setAttribute("role", "menuitem");
+					opcaoDuvida.textContent = duvida.titulo_duvida || duvida.texto;
+					opcaoDuvida.title = `Dúvida ${idDuvida}`;
+					opcaoDuvida.addEventListener("click", () => {
+						iniciarRespostaDuvida(mensagem, {
+							...duvida,
+							id_duvida: idDuvida
+						});
+						fecharMenuMensagem(mensagem);
+					});
+					submenu.appendChild(opcaoDuvida);
+				});
+			}
+			item.classList.add("message-reply-submenu-toggle");
+			item.setAttribute("aria-haspopup", "true");
+			item.setAttribute("aria-expanded", "false");
+			item.innerHTML = "Resposta <span aria-hidden=\"true\">›</span>";
+			const abrirSubmenu = () => {
+				submenu.classList.add("show");
+				item.setAttribute("aria-expanded", "true");
+			};
+			const fecharSubmenu = () => {
+				submenu.classList.remove("show");
+				item.setAttribute("aria-expanded", "false");
+			};
+			wrapper.addEventListener("mouseenter", abrirSubmenu);
+			wrapper.addEventListener("mouseleave", fecharSubmenu);
+			item.addEventListener("click", (evento) => {
+				evento.stopPropagation();
+				if (window.matchMedia("(max-width: 960px)").matches) {
+					submenu.classList.contains("show") ? fecharSubmenu() : abrirSubmenu();
+				}
+			});
+			wrapper.append(item, submenu);
+			menu.appendChild(wrapper);
+			return;
+		}
 		if (opcao === "Excluir") {
 			item.disabled = !podeExcluir;
 			item.setAttribute("aria-disabled", String(!podeExcluir));
@@ -742,11 +887,27 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 	const metadados = document.createElement("div");
 	metadados.className = "message-meta";
 	metadados.appendChild(horario);
+	const eDuvida = ["duvida", "duvidas"].includes(String(dados.tag).toLowerCase())
+		&& dados.status !== "Apagada";
+	const eRespostaDuvida = dados.tag === "resposta" && dados.id_duvida;
+	if (eDuvida || eRespostaDuvida) {
+		const indicador = document.createElement("span");
+		indicador.className = `message-topic-indicator ${eDuvida ? "message-question-indicator" : "message-answer-indicator"}`;
+		indicador.setAttribute("aria-label", eDuvida ? "Dúvida" : "Dúvida respondida");
+		indicador.textContent = eDuvida ? "?" : "!";
+		metadados.appendChild(indicador);
+	}
 	if (foiEnviada) {
 		const status = document.createElement("span");
 		status.className = "message-status";
 		status.textContent = dados.status || "Enviada";
 		metadados.appendChild(status);
+	}
+	if (eDuvida) {
+		const titulo = document.createElement("span");
+		titulo.className = "message-topic-title";
+		titulo.textContent = dados.titulo_duvida || `Dúvida ${dados.id_duvida || ""}`.trim();
+		metadados.appendChild(titulo);
 	}
 
 	mensagem.append(bolha, metadados);
@@ -779,9 +940,9 @@ async function enviarMensagem(evento) { // método para o envio de mensagens, qu
 				id_remetente: idRemetente,
 				id_destinatario: destinatarioAtual,
 				texto,
-				tag: null,
-				id_duvida: null,
-				resposta_de: mensagemEmResposta?.id || null,
+				tag: mensagemEmResposta?.idDuvida ? "resposta" : null,
+				id_duvida: mensagemEmResposta?.idDuvida || null,
+				resposta_de: mensagemEmResposta?.idDuvida ? null : (mensagemEmResposta?.id || null),
 				data_hora: new Date().toISOString(),
 				status: "Enviada"
 			})
@@ -836,17 +997,24 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 		const mensagens = await lerRespostaJson(respostaMensagens, "Falha ao carregar mensagens");
 		renderizarDuvidas(mensagens);
 		const mensagensPorId = new Map(mensagens.map((mensagem) => [String(mensagem.id), mensagem]));
+		const duvidasPorId = new Map(mensagens
+			.filter((mensagem) => mensagem.id_duvida)
+			.map((mensagem) => [String(mensagem.id_duvida), mensagem]));
 		await Promise.all(mensagens.map(async (mensagem) => {
-			if (!mensagem.resposta_de) {
+			const referencia = mensagem.resposta_de
+				? mensagensPorId.get(String(mensagem.resposta_de))
+				: mensagem.tag === "resposta"
+					? duvidasPorId.get(String(mensagem.id_duvida))
+					: null;
+			if (!referencia || mensagem.status === "Apagada") {
 				return;
 			}
-			const original = mensagensPorId.get(String(mensagem.resposta_de));
-			if (!original || original.status === "Apagada") {
-				console.error(`Mensagem original ${mensagem.resposta_de} não está disponível para resposta.`);
+			if (referencia.status === "Apagada") {
+				console.error(`Mensagem referenciada não está disponível para resposta.`);
 				return;
 			}
-			mensagem.resposta_texto = original.texto;
-			const idRemetente = Number(original.id_remetente);
+			mensagem.resposta_texto = referencia.texto;
+			const idRemetente = Number(referencia.id_remetente);
 			let nome = nomesUsuarios.get(idRemetente);
 			if (!nome) {
 				const respostaUsuario = await fetch(`${API_URL}/usuarios/${idRemetente}`);
@@ -856,6 +1024,7 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 			}
 			mensagem.resposta_nome = nome;
 		}));
+		mensagensAtuais = mensagens;
 		mensagens.sort((mensagemA, mensagemB) => {
 			const dataA = Date.parse(mensagemA.data_hora);
 			const dataB = Date.parse(mensagemB.data_hora);
@@ -873,7 +1042,7 @@ async function carregarMensagens() { // método para carregar as mensagens do ba
 			return dataA - dataB;
 		});
 		const novaAssinatura = mensagens.map((mensagem) =>
-			`${mensagem.id}:${mensagem.status}:${mensagem.texto}`
+			`${mensagem.id}:${mensagem.status}:${mensagem.texto}:${mensagem.tag}:${mensagem.id_duvida}:${mensagem.titulo_duvida}`
 		).join("|");
 		if (novaAssinatura === assinaturaMensagens) {
 			return;
@@ -946,6 +1115,13 @@ if (formularioChat && campoMensagem && chat) { // adiciona o evento de envio de 
 	document.querySelector("[data-doubt-title]")?.addEventListener("input", atualizarContadorTituloDuvida);
 	document.querySelector(".doubt-modal")?.addEventListener("hidden.bs.modal", () => {
 		mensagemEmDuvida = null;
+	});
+	document.querySelector("[data-reply-modal-save]")?.addEventListener("click", salvarRespostaDuvida);
+	document.querySelectorAll("[data-reply-modal-cancel]").forEach((botao) => {
+		botao.addEventListener("click", cancelarRespostaDuvida);
+	});
+	document.querySelector(".reply-modal")?.addEventListener("hidden.bs.modal", () => {
+		mensagemEmResposta = null;
 	});
 }
 
