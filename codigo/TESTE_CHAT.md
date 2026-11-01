@@ -144,27 +144,75 @@ existente, a ação reabre o popup para editar o título. A lista lateral usa o
 `titulo_duvida` e abre a mensagem original ao ser selecionada.
 
 O popup de dúvida permite editar o título e o texto. Dúvidas não apagadas
-podem ser editadas sem o limite de 15 minutos das mensagens comuns.
+podem ser editadas sem o limite de 15 minutos das mensagens comuns. Para
+testar uma mensagem recebida, altere o usuário no `sessionStorage` para um
+usuário diferente do remetente e selecione **Dúvida** nessa mensagem: o texto
+deve aparecer somente para leitura, o título deve poder ser informado e o
+salvamento não pode alterar o texto original. Para uma mensagem própria, o
+texto permanece editável.
 
 ## 8. Responder uma dúvida
 
-Abra o menu de uma mensagem e selecione **Resposta**. No desktop, passe o
-mouse sobre essa opção; em telas pequenas, toque nela. A subseleção exibirá as
-dúvidas não apagadas do chat. Ao escolher uma dúvida no menu de uma mensagem já existente, o popup de
-resposta permite revisar e editar o texto antes da confirmação. A mensagem
-existente é atualizada, sem criar um card de citação dentro dela. O registro
-terá:
+### 8.1 Criar uma dúvida e responder pela subseleção
 
-```json
-{
-  "tag": "resposta",
-  "id_duvida": "111",
-  "resposta_de": null
-}
-```
+1. Abra o menu lateral de uma mensagem e selecione **Dúvida**.
+2. Informe um título de até 30 caracteres e confirme.
+3. Abra o menu de uma mensagem e selecione **Resposta**.
+4. No desktop, passe o mouse sobre a opção **Resposta**; em telas pequenas,
+   toque nela para abrir a subseleção.
+5. Selecione a dúvida exibida na subseleção e confirme o texto no popup.
+
+No registro da mensagem de resposta, verifique `tag: "resposta"` e o mesmo
+`id_duvida` da dúvida. A mensagem já existente é classificada; nenhuma nova
+mensagem é criada.
+
+### 8.2 Classificar uma mensagem já enviada como resposta
+
+1. Envie ou selecione uma mensagem existente no chat.
+2. Abra o menu da mensagem e selecione **Resposta**.
+3. Escolha uma dúvida na subseleção.
+4. Edite o texto no popup, se necessário, e confirme.
+5. Verifique que a mensagem original recebeu `tag: "resposta"` e
+   `id_duvida`, mantendo seu próprio `id`.
+
+### 8.3 Abrir a dúvida pelos indicadores
+
+- Clique no ícone `?` exibido abaixo da mensagem da dúvida.
+- Clique no ícone `!` exibido abaixo da mensagem classificada como resposta.
+- Nos dois casos, deve abrir o mesmo popup da dúvida, com título, texto e
+  respostas vinculadas.
+
+### 8.4 Editar, desclassificar e remover
+
+Abra o popup da dúvida e verifique:
+
+- **Lápis**: habilitado somente para o autor da resposta e dentro de 15
+  minutos; salva apenas o novo texto.
+- **X** na resposta: remove a classificação sem apagar fisicamente a
+  mensagem; limpa `tag`, `id_duvida` e `resposta_de`.
+- **Lixeira** da dúvida: remove a classificação da dúvida, preservando o
+  texto da mensagem.
+- **Excluir mensagem** pelo menu: preserva o registro como `Apagada`, troca o
+  texto por `Mensagem apagada` e limpa `tag`, `id_duvida`, `titulo_duvida`,
+  `resposta_de`, `respondido` e os campos de referência.
 
 As dúvidas exibem um ícone `?` abaixo da mensagem, com o título ao lado do
-status. As respostas vinculadas exibem `!`.
+status. As respostas vinculadas exibem `!`; ambos os indicadores são
+clicáveis.
+
+Toque no ícone `?` da mensagem ou no item da dúvida no painel **Informações**
+para abrir um popup com título, texto, separador e todas as respostas. Quando
+não houver respostas, o popup exibirá `A dúvida ainda não foi respondida.`.
+
+No popup, use o lápis para editar uma resposta do próprio autor dentro de 15
+minutos e `X` para desclassificá-la sem apagar a mensagem. A dúvida pode ser
+removida preservando seu texto. Referências pertencem somente às respostas:
+use o ícone de clipe no cabeçalho da resposta para abrir um popup menor. Ao
+salvar uma referência, uma badge Bootstrap com o título aparece ao lado do
+título da dúvida. A badge é um link direto: ao clicar nela, o navegador abre a
+URL em nova aba. A edição continua disponível pelo ícone de clipe da resposta.
+O popup de edição possui o botão de sair no topo e permite criar, editar e
+remover a referência.
 
 ## 9. Criar uma mensagem pelo Console
 

@@ -80,6 +80,9 @@ function iniciarDuvida(mensagem) {
 
 	mensagemEmDuvida = mensagem;
 	campoMensagemDuvida.value = texto;
+	const eAutor = Number(mensagem.dataset.remetenteId) === obterIdUsuarioLogado();
+	campoMensagemDuvida.readOnly = !eAutor;
+	campoMensagemDuvida.setAttribute("aria-readonly", String(!eAutor));
 	campoTitulo.value = tituloExistente.slice(0, 30);
 	atualizarContadorTituloDuvida();
 	document.querySelector("[data-doubt-save]").textContent =
@@ -94,7 +97,8 @@ async function salvarDuvida() {
 	const titulo = campoTitulo?.value.trim() || "";
 	const texto = campoTexto?.value.trim() || "";
 	const idMensagem = mensagemEmDuvida?.dataset.mensagemId;
-	if (!titulo || titulo.length > 30 || !texto || !idMensagem || mensagemEmDuvida?.dataset.status === "Apagada") {
+	const eAutor = Number(mensagemEmDuvida?.dataset.remetenteId) === obterIdUsuarioLogado();
+	if (!titulo || titulo.length > 30 || (!texto && eAutor) || !idMensagem || mensagemEmDuvida?.dataset.status === "Apagada") {
 		console.error("Informe o texto e um título de dúvida com até 30 caracteres.");
 		(!titulo ? campoTitulo : campoTexto)?.focus();
 		return;
@@ -114,7 +118,7 @@ async function salvarDuvida() {
 			method: "PATCH",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
-				texto,
+				...(eAutor ? { texto } : {}),
 				tag: "duvidas",
 				id_duvida: idDuvida,
 				titulo_duvida: titulo
@@ -189,6 +193,18 @@ async function salvarRespostaDuvida() {
 				})
 			});
 			await lerRespostaJson(resposta, "Falha ao classificar mensagem como resposta");
+			const duvida = mensagensAtuais.find((mensagem) =>
+				["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase())
+				&& String(mensagem.id_duvida) === String(mensagemEmResposta.idDuvida)
+			);
+			if (duvida) {
+				const estado = await fetch(`${API_URL}/mensagens/${duvida.id}`, {
+					method: "PATCH",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ respondido: true })
+				});
+				await lerRespostaJson(estado, "Falha ao atualizar estado da dúvida");
+			}
 			cancelarRespostaDuvida();
 			await carregarMensagens();
 		} catch (erro) {
@@ -439,6 +455,355 @@ function criarCardResposta(dados) {
 	return card;
 }
 
+function criarBotaoIcone(classe, icone, titulo) {
+	const botao = document.createElement("button");
+	botao.type = "button";
+	botao.className = classe;
+	botao.title = titulo;
+	botao.setAttribute("aria-label", titulo);
+	const elementoIcone = document.createElement("i");
+	elementoIcone.className = `bi ${icone}`;
+	botao.appendChild(elementoIcone);
+	return botao;
+}
+
+function criarBadgeReferencia(mensagem, tituloPopup) {
+	if (!possuiReferenciaValida(mensagem)) {
+		return null;
+	}
+	const badge = document.createElement("a");
+	badge.className = "badge rounded-pill text-bg-secondary faq-reference-badge";
+	badge.href = mensagem.referencia_url;
+	badge.target = "_blank";
+	badge.rel = "noopener noreferrer";
+	badge.textContent = mensagem.referencia_titulo;
+	badge.title = mensagem.referencia_url;
+	badge.setAttribute("aria-label", `Abrir referência: ${mensagem.referencia_titulo}`);
+	return badge;
+}
+
+async function abrirPopupDuvida(duvida) {
+	const idDuvida = duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
+	const respostas = mensagensAtuais.filter((mensagem) =>
+		mensagem.tag === "resposta"
+		&& mensagem.id_duvida
+		&& String(mensagem.id_duvida) === String(idDuvida)
+		&& mensagem.status !== "Apagada"
+	);
+	const popup = document.createElement("div");
+	popup.className = "faq-popup";
+	popup.setAttribute("aria-hidden", "false");
+	const caixa = document.createElement("div");
+	caixa.className = "faq-popup-box";
+	const fechar = criarBotaoIcone(
+		"btn btn-sm btn-outline-secondary rounded-circle faq-close faq-icon-action",
+		"bi-x-lg",
+		"Fechar"
+	);
+	const topo = document.createElement("div");
+	topo.className = "faq-popup-topbar";
+	topo.appendChild(fechar);
+	caixa.appendChild(topo);
+
+	const identificador = document.createElement("span");
+	identificador.className = "section-kicker";
+	identificador.textContent = `dúvida ${idDuvida || ""}`;
+	const tituloLinha = document.createElement("div");
+	tituloLinha.className = "faq-popup-title-row";
+	const titulo = document.createElement("h3");
+	titulo.textContent = duvida.titulo_duvida || "Dúvida";
+	tituloLinha.append(titulo);
+	respostas
+		.map((resposta) => criarBadgeReferencia(resposta, "Referência da resposta"))
+		.filter(Boolean)
+		.forEach((badge) => tituloLinha.appendChild(badge));
+	const texto = document.createElement("p");
+	texto.className = "faq-popup-question";
+	texto.textContent = duvida.texto;
+	caixa.append(identificador, tituloLinha, texto);
+	const remover = criarBotaoIcone(
+		"btn btn-sm btn-outline-danger rounded-circle faq-remove-doubt faq-icon-action faq-inline-delete",
+		"bi-trash3",
+		"Remover dúvida"
+	);
+	remover.addEventListener("click", () => removerDuvida(duvida, popup));
+	caixa.appendChild(remover);
+
+	const separador = document.createElement("hr");
+	separador.className = "faq-popup-divider";
+	caixa.appendChild(separador);
+
+	const respostasTitulo = document.createElement("span");
+	respostasTitulo.className = "section-kicker";
+	respostasTitulo.textContent = "respostas";
+	caixa.appendChild(respostasTitulo);
+
+	if (!respostas.length) {
+		const vazio = document.createElement("p");
+		vazio.className = "faq-popup-empty";
+		vazio.textContent = "A dúvida ainda não foi respondida.";
+		caixa.appendChild(vazio);
+	} else {
+		const listaRespostas = document.createElement("div");
+		listaRespostas.className = "faq-popup-answers";
+		for (const resposta of respostas) {
+			const cabecalhoResposta = document.createElement("div");
+			cabecalhoResposta.className = "faq-popup-answer-head";
+			const autor = document.createElement("strong");
+			autor.textContent = await obterNomeUsuario(resposta.id_remetente);
+			cabecalhoResposta.append(
+				autor,
+				criarAcaoReferencia(resposta, `Referência de ${autor.textContent}`)
+			);
+			const respostaTexto = document.createElement("p");
+			respostaTexto.textContent = resposta.texto;
+			const respostaCard = document.createElement("article");
+			respostaCard.className = "faq-popup-answer";
+			const controles = document.createElement("div");
+			controles.className = "faq-popup-answer-actions";
+			const editar = criarBotaoIcone(
+				"btn btn-sm btn-outline-primary rounded-circle faq-inline-action faq-icon-action",
+				"bi-pencil",
+				"Editar resposta"
+			);
+			editar.disabled = !mensagemPodeSerAlteradaPorAutor(resposta);
+			editar.addEventListener("click", () => editarRespostaNoPopup(resposta, respostaCard));
+			const excluir = criarBotaoIcone(
+				"btn btn-sm btn-outline-danger rounded-circle faq-inline-action faq-inline-delete faq-icon-action",
+				"bi-x-lg",
+				"Remover resposta"
+			);
+			excluir.addEventListener("click", () => removerResposta(resposta, popup));
+			controles.append(editar, excluir);
+			respostaCard.append(cabecalhoResposta, respostaTexto, controles);
+			listaRespostas.appendChild(respostaCard);
+		}
+		caixa.appendChild(listaRespostas);
+	}
+
+	popup.appendChild(caixa);
+	popup.addEventListener("click", (evento) => {
+		if (evento.target === popup || evento.target.closest(".faq-close")) {
+			popup.remove();
+		}
+	});
+	document.querySelector(".content")?.appendChild(popup);
+}
+
+function mensagemPodeSerAlteradaPorAutor(mensagem) {
+	const autor = Number(mensagem.id_remetente) === obterIdUsuarioLogado();
+	const data = Date.parse(mensagem.data_hora || "");
+	return autor && !Number.isNaN(data) && Date.now() - data <= LIMITE_EXCLUSAO_MENSAGEM;
+}
+
+function possuiReferenciaValida(mensagem) {
+	return !!(mensagem.referencia_url && mensagem.referencia_titulo
+		&& /^https?:\/\//i.test(mensagem.referencia_url));
+}
+
+async function abrirDuvidaPorId(idDuvida) {
+	const duvida = mensagensAtuais.find((mensagem) =>
+		["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase())
+		&& String(mensagem.id_duvida) === String(idDuvida)
+		&& mensagem.status !== "Apagada"
+	);
+	if (!duvida) {
+		console.error("Dúvida vinculada não está disponível.");
+		return;
+	}
+	await abrirPopupDuvida(duvida);
+}
+
+function criarAcaoReferencia(mensagem, tituloPopup) {
+	const botao = document.createElement("button");
+	botao.type = "button";
+	botao.className = "btn btn-sm rounded-circle faq-reference-clip";
+	botao.title = possuiReferenciaValida(mensagem) ? "Editar referência" : "Adicionar referência";
+	botao.setAttribute("aria-label", botao.title);
+	if (possuiReferenciaValida(mensagem)) {
+		botao.classList.add("has-reference");
+	}
+	const icone = document.createElement("i");
+	icone.className = "bi bi-paperclip";
+	botao.appendChild(icone);
+	botao.addEventListener("click", () => abrirPopupReferencia(mensagem, tituloPopup));
+	return botao;
+}
+
+function abrirPopupReferencia(mensagem, tituloPopup) {
+	const popup = document.createElement("div");
+	popup.className = "faq-popup faq-reference-popup";
+	const caixa = document.createElement("div");
+	caixa.className = "faq-popup-box faq-reference-popup-box";
+	const fechar = criarBotaoIcone(
+		"btn btn-sm btn-outline-secondary rounded-circle faq-close faq-icon-action",
+		"bi-x-lg",
+		"Fechar"
+	);
+	const topo = document.createElement("div");
+	topo.className = "faq-popup-topbar";
+	topo.appendChild(fechar);
+	caixa.appendChild(topo);
+	const identificador = document.createElement("span");
+	identificador.className = "section-kicker";
+	identificador.textContent = "referência";
+	const titulo = document.createElement("h3");
+	titulo.textContent = tituloPopup || "Referência";
+	const linkOuVazio = document.createElement(possuiReferenciaValida(mensagem) ? "a" : "p");
+	linkOuVazio.className = possuiReferenciaValida(mensagem) ? "faq-reference-link" : "faq-popup-empty";
+	if (possuiReferenciaValida(mensagem)) {
+		linkOuVazio.href = mensagem.referencia_url;
+		linkOuVazio.target = "_blank";
+		linkOuVazio.rel = "noopener noreferrer";
+		linkOuVazio.textContent = mensagem.referencia_titulo;
+		linkOuVazio.title = mensagem.referencia_url;
+	} else {
+		linkOuVazio.textContent = "Nenhuma referência cadastrada.";
+	}
+	const url = document.createElement("input");
+	url.className = "form-control form-control-sm";
+	url.type = "url";
+	url.placeholder = "https://referencia";
+	url.value = mensagem.referencia_url || "";
+	url.maxLength = 500;
+	const tituloReferencia = document.createElement("input");
+	tituloReferencia.className = "form-control form-control-sm";
+	tituloReferencia.type = "text";
+	tituloReferencia.placeholder = "Título da referência";
+	tituloReferencia.value = mensagem.referencia_titulo || "";
+	tituloReferencia.maxLength = 100;
+	const acoes = document.createElement("div");
+	acoes.className = "faq-reference-actions d-flex gap-2";
+	const salvar = criarBotaoIcone("btn btn-sm btn-primary rounded-circle faq-inline-action faq-icon-action", "bi-check-lg", "Salvar");
+	const remover = criarBotaoIcone(
+		"btn btn-sm btn-outline-danger rounded-circle faq-inline-action faq-inline-delete faq-icon-action",
+		"bi-trash3",
+		"Remover referência"
+	);
+	remover.disabled = !possuiReferenciaValida(mensagem);
+	salvar.addEventListener("click", async () => {
+		const valorUrl = url.value.trim();
+		const valorTitulo = tituloReferencia.value.trim();
+		if ((valorUrl || valorTitulo) && (!valorUrl || !valorTitulo || !/^https?:\/\//i.test(valorUrl))) {
+			console.error("Informe URL http/https e título juntos.");
+			return;
+		}
+		const resposta = await fetch(`${API_URL}/mensagens/${mensagem.id}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				referencia_url: valorUrl || null,
+				referencia_titulo: valorTitulo || null
+			})
+		});
+		await lerRespostaJson(resposta, "Falha ao salvar referência");
+		popup.remove();
+		await carregarMensagens();
+	});
+
+	remover.addEventListener("click", async () => {
+		const resposta = await fetch(`${API_URL}/mensagens/${mensagem.id}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				referencia_url: null,
+				referencia_titulo: null
+			})
+		});
+		await lerRespostaJson(resposta, "Falha ao remover referência");
+		popup.remove();
+		await carregarMensagens();
+	});
+
+	acoes.append(salvar, remover);
+	caixa.append(identificador, titulo, linkOuVazio, url, tituloReferencia, acoes);
+	popup.appendChild(caixa);
+	popup.addEventListener("click", (evento) => {
+		if (evento.target === popup || evento.target.closest(".faq-close")) {
+			popup.remove();
+		}
+	});
+	document.querySelector(".content")?.appendChild(popup);
+}
+
+async function editarRespostaNoPopup(resposta, card) {
+	if (!mensagemPodeSerAlteradaPorAutor(resposta)) {
+		return;
+	}
+	const texto = card.querySelector("p");
+	const campo = document.createElement("textarea");
+	campo.value = resposta.texto;
+	campo.rows = 3;
+	const salvar = criarBotaoIcone("faq-inline-action faq-icon-action", "bi-check-lg", "Salvar");
+	const cancelar = criarBotaoIcone("faq-inline-action faq-icon-action", "bi-x-lg", "Cancelar");
+	const acoes = card.querySelector(".faq-popup-answer-actions");
+	texto.replaceWith(campo);
+	acoes.prepend(salvar, cancelar);
+	salvar.addEventListener("click", async () => {
+		const novoTexto = campo.value.trim();
+		if (!novoTexto) return;
+		const respostaApi = await fetch(`${API_URL}/mensagens/${resposta.id}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ texto: novoTexto })
+		});
+		await lerRespostaJson(respostaApi, "Falha ao editar resposta");
+		await carregarMensagens();
+		document.querySelector(".faq-popup")?.remove();
+	});
+	cancelar.addEventListener("click", () => {
+		campo.replaceWith(texto);
+		salvar.remove();
+		cancelar.remove();
+	});
+	campo.focus();
+}
+
+async function removerResposta(resposta, popup) {
+	const respostaApi = await fetch(`${API_URL}/mensagens/${resposta.id}`, {
+		method: "PATCH",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ tag: null, id_duvida: null, resposta_de: null })
+	});
+	await lerRespostaJson(respostaApi, "Falha ao remover resposta");
+	const demais = mensagensAtuais.some((mensagem) =>
+		mensagem.id !== resposta.id
+		&& mensagem.tag === "resposta"
+		&& String(mensagem.id_duvida) === String(resposta.id_duvida)
+		&& mensagem.status !== "Apagada"
+	);
+	const duvida = mensagensAtuais.find((mensagem) =>
+		String(mensagem.id_duvida) === String(resposta.id_duvida)
+		&& ["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase())
+	);
+	if (duvida) {
+		const estado = await fetch(`${API_URL}/mensagens/${duvida.id}`, {
+		method: "PATCH",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ respondido: demais })
+		});
+		await lerRespostaJson(estado, "Falha ao atualizar estado da dúvida");
+	}
+	popup.remove();
+	await carregarMensagens();
+}
+
+async function removerDuvida(duvida, popup) {
+	const resposta = await fetch(`${API_URL}/mensagens/${duvida.id}`, {
+		method: "PATCH",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({
+			tag: null,
+			id_duvida: null,
+			titulo_duvida: null,
+			respondido: false
+		})
+	});
+	await lerRespostaJson(resposta, "Falha ao remover dúvida");
+	popup.remove();
+	await carregarMensagens();
+}
+
 function renderizarDuvidas(mensagens) {
 	const lista = document.querySelector("[data-duvidas-list]");
 	const contador = document.querySelector(".duvidas-count");
@@ -471,28 +836,7 @@ function renderizarDuvidas(mensagens) {
 		indicador.textContent = "+";
 		item.appendChild(indicador);
 
-		item.addEventListener("click", async () => {
-			const remetente = await obterNomeUsuario(duvida.id_remetente);
-			const popup = document.createElement("div");
-			popup.className = "faq-popup";
-			popup.setAttribute("aria-hidden", "false");
-			popup.innerHTML = `
-				<div class="faq-popup-box">
-					<span class="section-kicker">dúvida ${idDuvida || ""}</span>
-					<h3></h3>
-					<p></p>
-					<button class="faq-close" type="button">Sair</button>
-				</div>
-			`;
-			popup.querySelector("h3").textContent = remetente;
-			popup.querySelector("p").textContent = duvida.texto;
-			popup.addEventListener("click", (evento) => {
-				if (evento.target === popup || evento.target.closest(".faq-close")) {
-					popup.remove();
-				}
-			});
-			document.querySelector(".content")?.appendChild(popup);
-		});
+		item.addEventListener("click", () => abrirPopupDuvida(duvida));
 		lista.appendChild(item);
 	});
 }
@@ -595,7 +939,14 @@ async function excluirMensagem(mensagem, controle) {
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
 				texto: "Mensagem apagada",
-				status: "Apagada"
+				status: "Apagada",
+				tag: null,
+				id_duvida: null,
+				titulo_duvida: null,
+				resposta_de: null,
+				respondido: false,
+				referencia_url: null,
+				referencia_titulo: null
 			})
 		});
 		await lerRespostaJson(resposta, "Falha ao apagar mensagem");
@@ -864,6 +1215,8 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 	mensagem.dataset.status = dados.status || "Enviada";
 	mensagem.dataset.idDuvida = dados.id_duvida || "";
 	mensagem.dataset.tituloDuvida = dados.titulo_duvida || "";
+	mensagem.dataset.referenciaUrl = dados.referencia_url || "";
+	mensagem.dataset.referenciaTitulo = dados.referencia_titulo || "";
 
 	const bolha = document.createElement("div");
 	bolha.className = "message-bubble";
@@ -886,28 +1239,40 @@ function criarMensagem(texto, dados = {}) { //criação de uma nova mensagem
 
 	const metadados = document.createElement("div");
 	metadados.className = "message-meta";
-	metadados.appendChild(horario);
 	const eDuvida = ["duvida", "duvidas"].includes(String(dados.tag).toLowerCase())
 		&& dados.status !== "Apagada";
 	const eRespostaDuvida = dados.tag === "resposta" && dados.id_duvida;
+	const foiRespondida = eDuvida && mensagensAtuais.some((mensagem) =>
+		mensagem.tag === "resposta"
+		&& String(mensagem.id_duvida) === String(dados.id_duvida)
+		&& mensagem.status !== "Apagada"
+	);
 	if (eDuvida || eRespostaDuvida) {
-		const indicador = document.createElement("span");
+		const indicador = document.createElement("button");
+		indicador.type = "button";
 		indicador.className = `message-topic-indicator ${eDuvida ? "message-question-indicator" : "message-answer-indicator"}`;
+		indicador.classList.toggle("message-question-answered", foiRespondida);
 		indicador.setAttribute("aria-label", eDuvida ? "Dúvida" : "Dúvida respondida");
 		indicador.textContent = eDuvida ? "?" : "!";
+		indicador.title = "Abrir dúvida e respostas";
+		indicador.addEventListener("click", (evento) => {
+			evento.stopPropagation();
+			abrirDuvidaPorId(dados.id_duvida);
+		});
 		metadados.appendChild(indicador);
-	}
-	if (foiEnviada) {
-		const status = document.createElement("span");
-		status.className = "message-status";
-		status.textContent = dados.status || "Enviada";
-		metadados.appendChild(status);
 	}
 	if (eDuvida) {
 		const titulo = document.createElement("span");
 		titulo.className = "message-topic-title";
 		titulo.textContent = dados.titulo_duvida || `Dúvida ${dados.id_duvida || ""}`.trim();
 		metadados.appendChild(titulo);
+	}
+	metadados.appendChild(horario);
+	if (foiEnviada) {
+		const status = document.createElement("span");
+		status.className = "message-status";
+		status.textContent = dados.status || "Enviada";
+		metadados.appendChild(status);
 	}
 
 	mensagem.append(bolha, metadados);

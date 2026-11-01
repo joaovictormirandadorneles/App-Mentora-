@@ -225,7 +225,6 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     color: #d6c8e7;
 }
 
-.message-reply-card,
 .reply-composer {
     border-left: 3px solid #9d55fc;
     background-color: #ffffff1a;
@@ -234,8 +233,10 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 .message-reply-card {
     margin-bottom: 8px;
     padding: 7px 9px;
+    border: 1px solid #9d55fc;
     border-radius: 6px;
     color: #221435;
+    background-color: transparent;
 }
 
 .message-reply-card strong {
@@ -255,7 +256,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 
 .message-sent .message-reply-card {
     color: #ffffff;
-    background-color: #ffffff1a;
+    background-color: transparent;
 }
 
 .content .message-meta {
@@ -310,21 +311,38 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 
 .content .message-topic-indicator {
     display: inline-grid;
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
+    margin: 0 3px;
+    padding: 0;
+    appearance: none;
+    border: 1px solid #9d55fc;
     place-items: center;
     border-radius: 50%;
     color: #ffffff;
-    font-size: 1rem;
+    background: transparent;
+    font-size: 0.78rem;
+    font-family: inherit;
     font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
 }
 
 .content .message-question-indicator {
-    background-color: #9d55fc;
+    border-color: #9d55fc;
+}
+
+.content .message-question-indicator:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.content .message-question-answered {
+    border-color: #77727d;
 }
 
 .content .message-answer-indicator {
-    background-color: #d97706;
+    border-color: #9d55fc;
 }
 
 .content .message-topic-title {
@@ -1133,7 +1151,7 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 
 /* Modal exibido quando uma pergunta frequente é selecionada. */
 .content .faq-popup {
-    display: none;
+    display: flex;
     position: fixed;
     z-index: 10;
     inset: 0;
@@ -1161,10 +1179,27 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     box-shadow: 0 12px 35px #000000;
 }
 
+.content .faq-popup-topbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: -12px -12px 8px;
+}
+
 .content .faq-popup-box h3 {
     margin: 0 0 12px;
     color: #ffffff;
     font-size: 1rem;
+}
+
+.content .faq-popup-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.content .faq-popup-title-row h3 {
+    margin: 0;
 }
 
 .content .faq-popup-box p {
@@ -1174,20 +1209,178 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     line-height: 1.5;
 }
 
-.content .faq-close {
-    display: inline-block;
-    padding: 9px 22px;
-    border: 1px solid #9d55fc;
-    border-radius: 10px;
-    cursor: pointer;
-    color: #ffffff;
-    background-color: #35007a;
-    font-size: 0.75rem;
-    font-weight: bold;
+.content .faq-popup-question {
+    margin-bottom: 12px;
 }
 
-.content .faq-close:hover {
-    background-color: #9d55fc;
+.content .faq-popup-divider {
+    margin: 12px 0;
+    border: 0;
+    border-top: 1px solid #d4c4e996;
+    opacity: 1;
+}
+
+.content .faq-popup-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.content .faq-popup-answer {
+    padding: 9px 10px;
+    border: 1px solid #9c91aa;
+    border-radius: 6px;
+    background-color: transparent;
+}
+
+.content .faq-popup-answer strong {
+    display: block;
+    color: #c7b3e2;
+    font-size: 0.72rem;
+}
+
+.content .faq-popup-answer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.content .faq-popup-answer p,
+.content .faq-popup-empty {
+    margin: 3px 0 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.content .faq-popup-answer {
+    position: relative;
+}
+
+.content .faq-popup-answer-actions {
+    display: flex;
+    gap: 5px;
+    margin: 10px 2px 2px;
+    padding-top: 2px;
+}
+
+.content .faq-icon-action {
+    display: inline-grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    border-width: 1px;
+    border-style: solid;
+    font-size: 0.68rem;
+}
+
+.content .faq-remove-doubt {
+    margin: 4px 2px 8px;
+}
+
+.content .faq-icon-action i {
+    pointer-events: none;
+}
+
+.content .faq-inline-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.content .faq-popup-answer textarea,
+.content .faq-reference-popup-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border: 1px solid #9d55fc;
+    border-radius: 5px;
+    color: #ffffff;
+    background: #221435;
+}
+
+.content .faq-reference-clip {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #8e58bd;
+    border-radius: 999px;
+    color: #e8d8f8;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.72rem;
+}
+
+.content .faq-reference-clip:hover {
+    color: #ffffff;
+    background: #4b286d;
+}
+
+.content .faq-reference-clip.has-reference {
+    border-color: #d4c4e9;
+    color: #ffffff;
+    background: #4b286d;
+}
+
+.content .faq-reference-badge {
+    max-width: 180px;
+    overflow: hidden;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    color: #ffffff;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.content .faq-reference-badge:hover {
+    filter: brightness(1.15);
+}
+
+.content .faq-reference-popup-box {
+    width: min(100%, 340px);
+}
+
+.content .faq-reference-popup-box input {
+    margin-bottom: 8px;
+}
+
+.content .faq-reference-link {
+    display: inline-block;
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: #9d55fc;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.content .faq-reference-link:hover {
+    color: #d4c4e9;
+}
+
+.content .faq-reference-actions {
+    display: flex;
+    gap: 6px;
+    margin: 4px 2px 2px;
+    padding-top: 2px;
+}
+
+.content .faq-close {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    margin-top: 8px;
 }
 
 .content .faq-toggle:checked + .faq-question + .faq-popup {
