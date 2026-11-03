@@ -22,7 +22,10 @@
       "senha": "123456",
       "cargo": "prof",
       "periodo": null,
-      "id_disciplina": [1, 4]
+      "id_disciplina": [
+        1,
+        4
+      ]
     },
     {
       "id": 3,
@@ -85,21 +88,70 @@
       "id": 1,
       "id_chat": "100010002",
       "id_remetente": 1,
-      "texto": "Tenho uma dúvida sobre o conteúdo da disciplina.",
-      "tag": "duvidas",
+      "texto": "aaaa",
+      "tag": null,
+      "id_duvida": null,
       "resposta_de": null,
-      "data_hora": "AAAA-MM-DDTHH:MM:SSZ",
-      "status": "Enviada"
+      "data_hora": "2026-11-01T19:26:50.271Z",
+      "status": "Enviada",
+      "id": 1,
+      "titulo_duvida": null,
+      "respondido": false
     },
     {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "texto": "Mensagem apagada",
+      "tag": null,
+      "id_duvida": null,
+      "resposta_de": null,
+      "data_hora": "2026-11-01T19:27:17.851Z",
+      "status": "Apagada",
       "id": 2,
+      "referencia_url": null,
+      "referencia_titulo": null,
+      "titulo_duvida": null,
+      "respondido": false
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "texto": "asdasd",
       "id_chat": "100010002",
       "id_remetente": 2,
       "texto": "Resposta da dúvida.",
       "tag": null,
-      "resposta_de": 1,
-      "data_hora": "AAAA-MM-DDTHH:MM:SSZ",
-      "status": "Enviada"
+      "id_duvida": null,
+      "resposta_de": null,
+      "data_hora": "2026-11-01T19:42:04.576Z",
+      "status": "Enviada",
+      "id": 3
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "texto": "aaaaaa",
+      "tag": "duvidas",
+      "id_duvida": "114",
+      "resposta_de": "1",
+      "data_hora": "2026-11-01T19:42:12.201Z",
+      "status": "Enviada",
+      "id": 4,
+      "titulo_duvida": "teste duvida",
+      "respondido": true
+    },
+    {
+      "id_chat": 1,
+      "id_remetente": 1,
+      "texto": "respondendo",
+      "tag": "resposta",
+      "id_duvida": "114",
+      "resposta_de": null,
+      "data_hora": "2026-11-01T19:42:45.965Z",
+      "status": "Enviada",
+      "id": 5,
+      "referencia_url": "https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4/issues/19",
+      "referencia_titulo": "aa"
     }
   ],
   "arquivos": [
@@ -129,7 +181,7 @@
   "notificacoes": [
     {
       "id": 1,
-      "id_autor":1,
+      "id_autor": 1,
       "id_disciplina": 1,
       "id_chat": 2,
       "id_mensagem": null,
@@ -138,13 +190,15 @@
       "mensagem": "3 mensagens de usuário 1",
       "data_hora": "2007-02-13T01:31:00.000Z",
       "envio": "2007-02-13T01:31:00.000Z",
-      "tags": ["privado"],
+      "tags": [
+        "privado"
+      ],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/chat/origem-da-notificacao"
     },
     {
       "id": 1,
-      "id_autor":1,
+      "id_autor": 1,
       "id_disciplina": 1,
       "id_chat": null,
       "id_mensagem": null,
@@ -153,7 +207,10 @@
       "mensagem": "é o aulao do claudao",
       "data_hora": "2007-02-13T01:31:00.000Z",
       "envio": "2007-02-13T01:31:00.000Z",
-      "tags": ["disciplina", "aulão"],
+      "tags": [
+        "disciplina",
+        "aulão"
+      ],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
     }
@@ -178,13 +235,15 @@
       "descricao": "Descrição da tarefa de exemplo",
       "prazo": "2024-06-15T10:00:00.000Z",
       "concluido": true,
-      "tags": ["urgente", "importante"]
+      "tags": [
+        "urgente",
+        "importante"
+      ]
     }
   ],
-
   "tag": {
     "not": [
-       {
+      {
         "nome": "global"
       },
       {
