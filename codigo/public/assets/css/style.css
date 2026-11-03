@@ -1,499 +1,8 @@
-/* Painel de notificações. */
-.notificacoes-app,
-.notificacoes-app * {
-    box-sizing: border-box;
-}
-
-.notificacoes-app {
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-.notificacoes-app button {
-    font: inherit;
-    cursor: pointer;
-}
-
-.notificacoes-app .botao-noti {
-    position: fixed;
-    z-index: 10;
-    top: 1rem;
-    right: 1rem;
-    display: grid;
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    color: #ffffff;
-    background-color: #9d55fc;
-    font-size: 24px;
-    line-height: 1;
-}
-
-.notificacoes-app .pop-up {
-    position: fixed;
-    inset: 0 0 0 auto;
-    width: min(75vw, 1100px);
-    max-width: 90vw;
-    height: 100vh;
-    max-height: 100vh;
-    margin: 0;
-    padding: clamp(1rem, 1.5vw, 1.5rem);
-    border: 0;
-    color: #ffffff;
-    background-color: #221435;
-}
-
-.notificacoes-app .pop-up::backdrop {
-    background-color: rgb(34 20 53 / 65%);
-}
-
-.notificacoes-app .pop-up[open] {
-    display: flex;
-    flex-direction: column;
-}
-
-.notificacoes-app .cabecalho {
-    display: flex;
-    min-height: 3.5rem;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 0.25rem 0.75rem;
-}
-
-.notificacoes-app .cabecalho h1 {
-    margin: 0;
-    color: #d8c9e4;
-    font-size: 1.1rem;
-    font-weight: normal;
-    text-transform: uppercase;
-}
-
-.notificacoes-app .voltar {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    border: 2px solid #9c91aa;
-    border-radius: 50%;
-    color: #ffffff;
-    background-color: #35007a;
-    font-size: 1.5rem;
-}
-
-.notificacoes-app .wrap {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    gap: 0.8rem;
-    padding: 1rem;
-    border: 12px solid rgb(156 145 170 / 75%);
-}
-
-.notificacoes-app .lista-notificacoes {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
-    align-content: start;
-    gap: 0.9rem;
-    padding: 1rem;
-    overflow-y: auto;
-    border: 2px solid #d8c9e4;
-    background-color: #382646;
-}
-
-.notificacoes-app .notificacao {
-    display: flex;
-    min-width: 0;
-    aspect-ratio: 1;
-    flex-direction: column;
-    padding: 0.8rem;
-    border: 2px solid #9d55fc;
-    color: #221435;
-    background-color: #d8c9e4;
-}
-
-.notificacoes-app .notificacao--nao-lida {
-    font-weight: 700;
-}
-
-.notificacoes-app .notificacao--lida {
-    opacity: 0.55;
-}
-
-.notificacoes-app .tag {
-    display: block;
-    width: 100%;
-    margin-bottom: 0.8rem;
-    padding: 0.35rem;
-    border: 2px solid #221435;
-    color: #ffffff;
-    background-color: #9d55fc;
-    text-align: center;
-}
-
-.notificacoes-app .titulo-notificacao {
-    margin: 0 0 0.35rem;
-    color: #221435;
-    font-size: 1rem;
-    text-align: center;
-}
-
-.notificacoes-app .data-notificacao,
-.notificacoes-app .estado-leitura {
-    margin-bottom: 0.5rem;
-    color: #221435;
-    font-size: 0.8rem;
-    text-align: center;
-}
-
-.notificacoes-app .botao-status-leitura {
-    align-self: center;
-    margin-bottom: 0.5rem;
-    padding: 0.3rem 0.5rem;
-    border: 1px solid #35007a;
-    border-radius: 0.3rem;
-    color: #ffffff;
-    background-color: #35007a;
-    font-size: 0.75rem;
-    font-weight: normal;
-}
-
-.notificacoes-app .botao-status-leitura:disabled {
-    cursor: wait;
-}
-
-.notificacoes-app .feedback-status-leitura {
-    color: #8b0000;
-    font-size: 0.7rem;
-    text-align: center;
-}
-
-.notificacoes-app .caixa-mensagem {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    align-items: center;
-    justify-content: center;
-    padding: 0.9rem;
-    border: 2px solid #221435;
-    color: #221435;
-    background-color: #d8c9e4;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-.notificacoes-app .mensagem,
-.notificacoes-app .nome-perfil,
-.notificacoes-app .cargo-perfil {
-    margin: 0;
-}
-
-.notificacoes-app .painel-perfil {
-    display: flex;
-    flex: 0 0 29%;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.8rem;
-}
-
-.notificacoes-app .perfil {
-    display: flex;
-    min-height: 5rem;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.5rem;
-    border: 2px solid #9c91aa;
-    background-color: #35007a;
-}
-
-.notificacoes-app .avatar {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    place-items: center;
-    border: 2px solid #9c91aa;
-    border-radius: 50%;
-    color: #ffffff;
-    background-color: #9d55fc;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-}
-
-.notificacoes-app .card-perfil {
-    flex: 1;
-    min-width: 0;
-    padding: 0.7rem;
-    border: 2px solid #221435;
-    color: #221435;
-    background-color: #d8c9e4;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-.notificacoes-app .cargo-perfil {
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
-}
-
-.notificacoes-app .acao {
-    flex: 1;
-    min-height: 3.5rem;
-    padding: 0.6rem;
-    border: 2px solid #9c91aa;
-    border-left-color: #35007a;
-    color: #221435;
-    background-color: #d8c9e4;
-}
-
-.notificacoes-app .mensagem-vazia {
-    margin: auto;
-    color: #d8c9e4;
-    text-align: center;
-}
-
-.notificacoes-app .dialog-lembrete {
-    width: min(92vw, 720px);
-    max-width: 92vw;
-    max-height: 90vh;
-    margin: auto;
-    padding: clamp(1.25rem, 4vw, 2.8rem);
-    overflow-y: auto;
-    border: 1px solid #ffffff;
-    border-radius: 24px;
-    color: #221435;
-    background-color: rgb(216 201 228 / 95%);
-    box-shadow: 0 1rem 3rem rgb(12 3 22 / 40%);
-}
-
-.notificacoes-app #formulario-lembrete {
-    overflow-y: hidden;
-}
-
-.notificacoes-app .dialog-lembrete::backdrop {
-    background-color: rgb(20 8 35 / 35%);
-    backdrop-filter: blur(4px);
-}
-
-.notificacoes-app .dialog-lembrete__cabecalho {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.notificacoes-app .dialog-lembrete__sobretitulo {
-    margin: 0 0 0.35rem;
-    color: #35007a;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.notificacoes-app .dialog-lembrete h2 {
-    margin: 0;
-    color: #221435;
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-}
-
-.notificacoes-app .dialog-lembrete__fechar {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    place-items: center;
-    border: 1px solid #9c91aa;
-    border-radius: 50%;
-    color: #221435;
-    background-color: #f4eff7;
-    font-size: 1.8rem;
-    line-height: 1;
-}
-
-.notificacoes-app #form-lembrete {
-    display: grid;
-    gap: 0.4rem;
-}
-
-.notificacoes-app #form-lembrete label {
-    margin-top: 0.15rem;
-    color: #221435;
-    font-weight: 700;
-}
-
-.notificacoes-app #form-lembrete input,
-.notificacoes-app #form-lembrete textarea,
-.notificacoes-app #form-lembrete select {
-    width: 100%;
-    min-height: 48px;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid #c5b7cf;
-    border-radius: 12px;
-    color: #221435;
-    background-color: #f4eff7;
-    font: inherit;
-}
-
-.notificacoes-app #form-lembrete textarea {
-    min-height: 96px;
-    resize: vertical;
-}
-
-.notificacoes-app #form-lembrete input:focus,
-.notificacoes-app #form-lembrete textarea:focus,
-.notificacoes-app #form-lembrete select:focus {
-    border-color: #9d55fc;
-    outline: 3px solid rgb(157 85 252 / 25%);
-}
-
-.notificacoes-app .dialog-lembrete__estado {
-    margin: 0.5rem 0;
-    color: #35007a;
-    font-weight: 600;
-}
-
-.notificacoes-app .dialog-lembrete__acoes {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    margin-top: 1rem;
-}
-
-.notificacoes-app .botao-secundario,
-.notificacoes-app .botao-principal {
-    min-height: 48px;
-    padding: 0.7rem 1.1rem;
-    border: 1px solid #9c91aa;
-    border-radius: 12px;
-    font: inherit;
-    font-weight: 700;
-}
-
-.notificacoes-app .botao-secundario {
-    color: #221435;
-    background-color: transparent;
-}
-
-.notificacoes-app .botao-principal {
-    border-color: #35007a;
-    color: #ffffff;
-    background-color: #35007a;
-}
-
-.notificacoes-app .lista-edicao {
-    display: grid;
-    max-height: 45vh;
-    gap: 0.75rem;
-    overflow-y: auto;
-}
-
-.notificacoes-app .lembrete-edicao {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.9rem 1rem;
-    border: 0;
-    border-left: 6px solid #35007a;
-    border-radius: 12px;
-    color: #221435;
-    background-color: #f4eff7;
-    text-align: left;
-}
-
-.notificacoes-app .lembrete-edicao__titulo {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 1.05rem;
-    font-weight: 700;
-}
-
-.notificacoes-app .lembrete-edicao__data {
-    flex: 0 0 auto;
-    color: #62566d;
-    text-align: right;
-}
-
-.notificacoes-app .lembrete-edicao:hover,
-.notificacoes-app .botao-principal:hover {
-    background-color: #9d55fc;
-}
-
-.notificacoes-app .botao-principal:hover {
-    border-color: #9d55fc;
-}
-
-@media (max-width: 700px) {
-    .notificacoes-app .pop-up {
-        width: 100%;
-        max-width: 100vw;
-        padding: 1rem;
-    }
-
-    .notificacoes-app .wrap {
-        flex-direction: column;
-        overflow-y: auto;
-    }
-
-    .notificacoes-app .lista-notificacoes {
-        min-height: 45vh;
-    }
-
-    .notificacoes-app .painel-perfil {
-        flex: 0 0 auto;
-    }
-
-    .notificacoes-app .acao {
-        flex: 0 0 auto;
-        min-height: 3rem;
-    }
-
-    .notificacoes-app .dialog-lembrete {
-        padding: 1.25rem;
-        border-radius: 18px;
-    }
-
-    .notificacoes-app #formulario-lembrete {
-        padding: 1rem;
-    }
-
-    .notificacoes-app #form-lembrete input,
-    .notificacoes-app #form-lembrete select {
-        min-height: 42px;
-        padding: 0.55rem 0.75rem;
-    }
-
-    .notificacoes-app #form-lembrete textarea {
-        min-height: 72px;
-    }
-
-    .notificacoes-app .dialog-lembrete__acoes {
-        flex-direction: column-reverse;
-    }
-
-    .notificacoes-app .dialog-lembrete__acoes button {
-        width: 100%;
-    }
-
-    .notificacoes-app .lembrete-edicao {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.35rem;
-    }
-
-    .notificacoes-app .lembrete-edicao__data {
-        text-align: left;
-    }
-}
-/* ===== Variáveis (ajuste aqui para mudar o tema) ===== */
+/* =====================================================================
+   1. VARIÁVEIS E TEMA GERAL
+   ===================================================================== */
 :root {
-   color-scheme: dark;
+  color-scheme: dark;
   --fundo: linear-gradient(180deg, #020024 0%, #0d0720 52%, #221435 100%);
   --superficie: #1e1535;
   --superficie-2: #2a1f47;
@@ -518,11 +27,6 @@
   --botao-acao: #2a1f47;
   --borda: rgba(255, 255, 255, .1);
   --sombra: 0 12px 32px rgba(2, 0, 20, .24);
-  --cor1: #221435;
-  --cor2: #35007a;
-  --cor3: #9d55fc;
-  --cor4: #9c91aa;
-  --cor5: #ffffff;
   --raio: 12px;
   --espaco: 1rem;
   --fonte: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -589,7 +93,9 @@ a {
   outline-offset: 2px;
 }
 
-/* ===== Layout geral ===== */
+/* =====================================================================
+   2. LAYOUT GERAL DA PÁGINA
+   ===================================================================== */
 .layout {
   display: grid;
   grid-template-columns: 84px 1fr;
@@ -600,7 +106,7 @@ a {
   padding: var(--espaco);
 }
 
-/* ===== Cabeçalho ===== */
+/* Cabeçalho Topo */
 .topo {
   grid-area: topo;
   display: flex;
@@ -619,6 +125,7 @@ a {
   overflow: hidden;
   font-size: 1.4rem;
   font-weight: 600;
+  border: none;
 }
 
 .perfil img {
@@ -672,21 +179,7 @@ a {
   line-height: 1;
 }
 
-/*.notif__contador {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: 10px;
-  background: #d64545;
-  color: #fff;
-  font-size: .75rem;
-  line-height: 20px;
-}*/
-
-/* ===== Conteúdo ===== */
+/* Conteúdo Principal */
 .conteudo {
   grid-area: conteudo;
   background: var(--superficie);
@@ -744,7 +237,6 @@ a {
   color: var(--texto-tarefa-suave);
 }
 
-/* Estados de carregamento / vazio / erro */
 .estado-vazio {
   grid-column: 1 / -1;
   text-align: center;
@@ -752,7 +244,7 @@ a {
   color: var(--texto-suave);
 }
 
-/* Grade principal: tarefas + ações */
+/* Grade Principal: Tarefas + Ações */
 .grade {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -896,17 +388,7 @@ a {
   padding: 2rem 0;
 }
 
-.tarefas__aviso {
-  grid-column: 1 / -1;
-  padding: .8rem 1rem;
-  border: 1px solid rgba(242, 193, 78, .45);
-  border-radius: 8px;
-  background: rgba(242, 193, 78, .12);
-  color: var(--texto-tarefa);
-  font-size: .9rem;
-}
-
-/* Ações rápidas */
+/* Ações Rápidas */
 .acoes {
   background: var(--painel-acoes);
   border: 1px solid var(--borda);
@@ -939,6 +421,155 @@ a {
   transform: translateY(-2px);
 }
 
+/* =====================================================================
+   3. PAINEL DE NOTIFICAÇÕES (ESTILOS SIMPLIFICADOS COM BOOTSTRAP)
+   ===================================================================== */
+.notificacoes-app .pop-up {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(85vw, 680px);
+  max-width: 95vw;
+  height: 100vh;
+  margin: 0;
+  padding: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--texto, #f1ecfb);
+  background-color: var(--superficie, #1e1535);
+}
+
+.notificacoes-app .pop-up::backdrop {
+  background-color: rgba(2, 0, 20, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.notificacoes-app .pop-up[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ajustes de cores dos campos Bootstrap para casar com o tema */
+.notificacoes-app .form-select,
+.notificacoes-app .form-control {
+  background-color: var(--superficie-2, #2a1f47) !important;
+  color: var(--texto, #ffffff) !important;
+  border-color: var(--borda, rgba(255, 255, 255, 0.15)) !important;
+}
+
+.notificacoes-app .form-select:focus,
+.notificacoes-app .form-control:focus {
+  border-color: var(--destaque, #c4b5fd) !important;
+  box-shadow: 0 0 0 0.25rem rgba(196, 181, 253, 0.25) !important;
+}
+
+/* Grid da Lista de Notificações */
+.notificacoes-app .lista-notificacoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  padding-right: 4px;
+  overflow-y: auto;
+}
+
+/* Cards Gerados via JavaScript */
+.notificacoes-app .notificacao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 1rem;
+  border: 1px solid var(--borda, rgba(255, 255, 255, 0.08));
+  border-radius: 12px;
+  color: var(--texto, #f1ecfb);
+  background-color: var(--superficie-2, #2a1f47);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease;
+}
+
+.notificacoes-app .notificacao:hover {
+  transform: translateY(-2px);
+}
+
+.notificacoes-app .notificacao--nao-lida {
+  border-left: none;
+}
+
+.notificacoes-app .notificacao--lida {
+  opacity: 0.65;
+}
+
+.notificacoes-app .tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: var(--destaque, #c4b5fd);
+  background-color: rgba(167, 139, 250, 0.15);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.notificacoes-app .titulo-notificacao {
+  margin: 2px 0 0 0;
+  color: var(--texto, #ffffff);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.notificacoes-app .data-notificacao {
+  color: var(--texto-suave, #b3a8cc);
+  font-size: 0.8rem;
+}
+
+.notificacoes-app .notificacao--expirada .data-notificacao {
+  color: var(--erro, #ff8d9e);
+  font-weight: 600;
+}
+
+.notificacoes-app .estado-leitura {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--destaque, #c4b5fd);
+  background-color: rgba(196, 181, 253, 0.1);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.notificacoes-app .botao-status-leitura {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--borda, rgba(255, 255, 255, 0.15));
+  border-radius: 6px;
+  color: var(--texto, #ffffff);
+  background-color: rgba(255, 255, 255, 0.05);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.notificacoes-app .botao-status-leitura:hover:not(:disabled) {
+  background-color: var(--primaria, #7c3aed);
+}
+
+.notificacoes-app .caixa-mensagem {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--texto-suave, #e2dff0);
+  background-color: rgba(0, 0, 0, 0.2);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.notificacoes-app .mensagem {
+  margin: 0;
+}
+
+/* =====================================================================
+   4. MODAL FORMULÁRIO DE LEMBRETE
+   ===================================================================== */
 .lembrete-dialog {
   width: min(520px, calc(100vw - 2rem));
   max-height: min(90vh, 760px);
@@ -963,26 +594,9 @@ a {
   padding: clamp(1.25rem, 5vw, 2rem);
 }
 
-.lembrete-form__cabecalho {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: .4rem;
-}
-
 .lembrete-form__sobretitulo {
-  margin: 0 0 .25rem;
   color: var(--destaque);
-  font-size: .78rem;
-  font-weight: 700;
   letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-.lembrete-form h2 {
-  margin: 0;
-  font-size: 1.5rem;
 }
 
 .lembrete-form__fechar {
@@ -998,81 +612,9 @@ a {
   line-height: 1;
 }
 
-.lembrete-form label {
-  margin-top: .45rem;
-  font-size: .9rem;
-  font-weight: 650;
-}
-
-.lembrete-form input,
-.lembrete-form textarea,
-.lembrete-form select {
-  width: 100%;
-  padding: .8rem .9rem;
-  border: 1px solid var(--borda);
-  border-radius: 9px;
-  background: var(--superficie-2);
-  color: var(--texto);
-  font: inherit;
-}
-
-.lembrete-form textarea {
-  min-height: 7rem;
-  resize: vertical;
-}
-
-.lembrete-form input:focus,
-.lembrete-form textarea:focus,
-.lembrete-form select:focus {
-  border-color: var(--destaque);
-  outline: 3px solid color-mix(in srgb, var(--destaque) 22%, transparent);
-}
-
-.lembrete-form select:disabled {
-  cursor: not-allowed;
-  opacity: .7;
-}
-
 .lembrete-form__erro {
   min-height: 1.2rem;
-  margin: .1rem 0 0;
   color: var(--erro);
-  font-size: .88rem;
-}
-
-.lembrete-form__acoes {
-  display: flex;
-  justify-content: flex-end;
-  gap: .75rem;
-  margin-top: .3rem;
-}
-
-.lembrete-form__acoes button {
-  min-height: 2.8rem;
-  padding: .65rem 1rem;
-  border-radius: 9px;
-  font-weight: 650;
-}
-
-.lembrete-form__cancelar {
-  border: 1px solid var(--borda);
-  background: transparent;
-  color: var(--texto);
-}
-
-.lembrete-form__salvar {
-  border: 1px solid var(--primaria);
-  background: var(--primaria);
-  color: var(--texto-primaria);
-}
-
-.lembrete-form__salvar:hover:not(:disabled) {
-  filter: brightness(1.08);
-}
-
-.lembrete-form__salvar:disabled {
-  cursor: wait;
-  opacity: .7;
 }
 
 .lembrete-selecao__lista {
@@ -1124,7 +666,9 @@ a {
   text-align: center;
 }
 
-/* ===== Responsivo ===== */
+/* =====================================================================
+   5. RESPONSIVIDADE
+   ===================================================================== */
 @media (max-width: 1000px) {
   .disciplinas__lista {
     grid-template-columns: repeat(2, 1fr);
@@ -1141,6 +685,17 @@ a {
 
   .acao {
     flex: 1 1 45%;
+  }
+}
+
+@media (max-width: 700px) {
+  .notificacoes-app .pop-up {
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .notificacoes-app .lista-notificacoes {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1165,4 +720,3 @@ a {
     transition: none !important;
   }
 }
-/* Fim do painel de notificações. */
