@@ -88,15 +88,14 @@
       "id": 1,
       "id_chat": "100010002",
       "id_remetente": 1,
-      "texto": "aaaa",
-      "tag": null,
-      "id_duvida": null,
+      "texto": "6767",
+      "tag": "duvidas",
+      "id_duvida": "10001000211",
       "resposta_de": null,
       "data_hora": "2026-11-01T19:26:50.271Z",
       "status": "Enviada",
-      "id": 1,
-      "titulo_duvida": null,
-      "respondido": false
+      "titulo_duvida": "baka ?",
+      "respondido": true
     },
     {
       "id_chat": 1,
@@ -114,18 +113,17 @@
       "respondido": false
     },
     {
-      "id_chat": 1,
-      "id_remetente": 1,
-      "texto": "asdasd",
       "id_chat": "100010002",
       "id_remetente": 2,
-      "texto": "Resposta da dúvida.",
-      "tag": null,
-      "id_duvida": null,
+      "texto": "yes",
+      "tag": "resposta",
+      "id_duvida": "10001000211",
       "resposta_de": null,
       "data_hora": "2026-11-01T19:42:04.576Z",
       "status": "Enviada",
-      "id": 3
+      "id": 3,
+      "referencia_url": "https://pucminas.instructure.com/courses/286941/assignments/1410455/submissions/369268",
+      "referencia_titulo": "baka2"
     },
     {
       "id_chat": 1,
