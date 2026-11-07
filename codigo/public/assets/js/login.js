@@ -1,138 +1,163 @@
-// Redirecionamento após o login
-const RETURN_URL = 'index.html'; 
+// URL da API 
+const API_URL = "http://localhost:3000"; 
+const RETURN_URL = "../../index.html"; 
 
-// Variáveis globais do banco de dados local
 let db_usuarios = [];
 let usuarioCorrente = {};
 
-// 1. Inicializa o banco de dados simulado no localStorage
-function initDB() {
-  let db = localStorage.getItem('db_usuarios');
-  if (!db) {
-    // Cria a conta do Admin por padrão se o banco estiver vazio
-    db_usuarios = [
-      { 
-        nome: "Administrador", 
-        login: "admin", 
-        senha: "123", 
-        email: "admin@mentora.com",
-        cargo: "admin"
-      }
-    ];
-    localStorage.setItem('db_usuarios', JSON.stringify(db_usuarios));
-  } else {
-    db_usuarios = JSON.parse(db);
+// Carrega todos os usuários da API (GET)
+async function carregarUsuarios(callback) {
+  try {
+    const resposta = await fetch(`${API_URL}/usuarios`);
+    if (!resposta.ok) throw new Error("Erro ao carregar usuários");
+
+    db_usuarios = await resposta.json();
+
+    const userSession = sessionStorage.getItem("usuarioCorrente");
+    if (userSession) {
+      usuarioCorrente = JSON.parse(userSession);
+    }
+
+    if (callback && typeof callback === "function") {
+      callback();
+    }
+  } catch (erro) {
+    console.error("Erro na comunicação com a API:", erro);
   }
 }
 
-// 2. Valida se o login e a senha estão corretos
-function loginUser(login, senha) {
-  initDB();
-  for (let i = 0; i < db_usuarios.length; i++) {
-    let user = db_usuarios[i];
-    if (user.login === login && user.senha === senha) {
-      usuarioCorrente = user;
-      // Salva a sessão do usuário logado
-      sessionStorage.setItem('usuarioCorrente', JSON.stringify(usuarioCorrente));
+// Valida o login consultando a API 
+async function loginUser(login, senha) {
+  try {
+    const resposta = await fetch(`${API_URL}/usuarios?login=${encodeURIComponent(login)}&senha=${encodeURIComponent(senha)}`);
+    if (!resposta.ok) throw new Error("Erro ao validar login");
+
+    const usuariosEncontrados = await resposta.json();
+
+    if (usuariosEncontrados.length > 0) {
+      usuarioCorrente = usuariosEncontrados[0];
+      sessionStorage.setItem("usuarioCorrente", JSON.stringify(usuarioCorrente));
       return true;
     }
+    return false;
+  } catch (erro) {
+    console.error("Erro no login:", erro);
+    return false;
   }
-  return false;
 }
 
-// 3. Cadastra o novo usuário FORÇANDO o cargo como "aluno"
-function addUser(nome, login, senha, email) {
-  initDB();
-  let novoUsuario = { 
-    nome: nome, 
-    login: login, 
-    senha: senha, 
+// Cadastra o usuário no banco de dados da API via POST
+async function addUser(nome, login, senha, email) {
+  const novoUsuario = {
+    nome: nome,
+    login: login,
+    senha: senha,
     email: email,
-    cargo: "aluno" // <-- Regra: todo mundo entra como aluno
+    cargo: "aluno" 
   };
-  db_usuarios.push(novoUsuario);
-  localStorage.setItem('db_usuarios', JSON.stringify(db_usuarios));
-}
 
-// 4. Permite ao Admin alterar o cargo de um usuário (usado no login2.html)
-function mudarCargo(loginDoUsuario, novoCargo) {
-  initDB();
-  for (let i = 0; i < db_usuarios.length; i++) {
-    if (db_usuarios[i].login === loginDoUsuario) {
-      db_usuarios[i].cargo = novoCargo;
+  try {
+    const resposta = await fetch(`${API_URL}/usuarios`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(novoUsuario)
+    });
+
+    if (resposta.ok) {
+      alert("Usuário salvo com sucesso. Proceda com o login para continuar.");
+      
+      // Oculta a janela modal e limpa o formulário automaticamente
+      const modalElement = document.getElementById("loginModal");
+      if (modalElement) {
+        bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+      }
+      const formElement = document.getElementById("register-form");
+      if (formElement) {
+        formElement.reset();
+      }
+    } else {
+      alert("Erro ao cadastrar usuário na API.");
     }
+  } catch (erro) {
+    console.error("Erro no POST:", erro);
+    alert("Não foi possível conectar ao servidor.");
   }
-  localStorage.setItem('db_usuarios', JSON.stringify(db_usuarios));
-  alert("Cargo alterado com sucesso!");
 }
 
-// 5. Função de logout
+// Atualiza o cargo de um usuário via PATCH (Usado por admin)
+async function mudarCargo(idDoUsuario, novoCargo) {
+  try {
+    const resposta = await fetch(`${API_URL}/usuarios/${idDoUsuario}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ cargo: novoCargo })
+    });
+
+    if (resposta.ok) {
+      alert("Cargo alterado com sucesso!");
+    } else {
+      alert("Erro ao alterar o cargo do usuário.");
+    }
+  } catch (erro) {
+    console.error("Erro no PATCH:", erro);
+  }
+}
+
+// Função de Logout
 function logoutUser() {
-  sessionStorage.removeItem('usuarioCorrente');
-  window.location.href = 'login.html';
+  sessionStorage.removeItem("usuarioCorrente");
+  window.location.href = "login.html";
 }
 
-// 6. Carrega os dados da sessão (usado nas páginas protegidas)
-function carregarUsuarios(callback) {
-  initDB();
-  let userSession = sessionStorage.getItem('usuarioCorrente');
+document.addEventListener("DOMContentLoaded", () => {
   
-  if (userSession) {
-    usuarioCorrente = JSON.parse(userSession);
-  } else {
-    window.location.href = 'login.html';
-    return;
-  }
-  
-  if (callback && typeof callback === 'function') {
-    callback();
-  }
-}
-
-// Escuta os eventos dos formulários assim que a tela carregar
-document.addEventListener('DOMContentLoaded', () => {
-  initDB();
-
-  // Evento de Login
-  const loginForm = document.getElementById('login-form');
+  // Clicar no botão de Login
+  const loginForm = document.getElementById("login-form");
   if (loginForm) {
-    loginForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      let username = document.getElementById('username').value;
-      let password = document.getElementById('password').value;
+    loginForm.addEventListener("submit", async function (event) {
+      event.preventDefault(); 
+      
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
 
-      if (loginUser(username, password)) {
-        window.location.href = RETURN_URL;
+      const resultadoLogin = await loginUser(username, password);
+      
+      if (resultadoLogin) {
+        window.location.href = RETURN_URL; 
       } else {
-        alert('Usuário ou senha incorretos');
+        alert("Usuário ou senha incorretos");
       }
     });
   }
 
-  // Evento de Cadastro (Botão do Modal)
-  const btnSalvar = document.getElementById('btn_salvar');
+  // Clicar no botão "Salvar" do Cadastro
+  const btnSalvar = document.getElementById("btn_salvar");
   if (btnSalvar) {
-    btnSalvar.addEventListener('click', function (event) {
+    btnSalvar.addEventListener("click", async function (event) {
       event.preventDefault();
-      let login = document.getElementById('txt_login').value;
-      let nome = document.getElementById('txt_nome').value;
-      let email = document.getElementById('txt_email').value;
-      let senha = document.getElementById('txt_senha').value;
-      let senha2 = document.getElementById('txt_senha2').value;
+      
+      const login = document.getElementById("txt_login").value;
+      const nome = document.getElementById("txt_nome").value;
+      const email = document.getElementById("txt_email").value;
+      const senha = document.getElementById("txt_senha").value;
+      const senha2 = document.getElementById("txt_senha2").value;
 
-      if (senha !== senha2) {
-        alert('As senhas informadas não conferem.');
+      if (!login || !nome || !email || !senha) {
+        alert("Preencha todos os campos!");
         return;
       }
 
-      // Adiciona o usuário com cargo de aluno
-      addUser(nome, login, senha, email);
+      if (senha !== senha2) {
+        alert("As senhas informadas não conferem.");
+        return;
+      }
 
-      alert('Conta criada com sucesso! Você foi cadastrado como ALUNO. Proceda com o login.');
-
-      // Oculta a janela modal e limpa os campos
-      bootstrap.Modal.getOrCreateInstance(document.getElementById('loginModal')).hide();
-      document.getElementById('register-form').reset();
+      // Executa a função que faz o POST na API e já fecha o modal
+      await addUser(nome, login, senha, email);
     });
   }
 });
