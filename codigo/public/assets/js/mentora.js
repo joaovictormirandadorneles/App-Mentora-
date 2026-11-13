@@ -23,6 +23,26 @@ async function api(caminho, opcoes) {
   }
   return resposta.json();
 }
+var conteudo = document.getElementById('conteudo');
+
+const criaCard = (elem) =>{
+  return `
+  <dialog class="drawer drawer-start show" open tabindex="-1" id="drawerFooter card fast-card" aria-labelledby="drawerFooterLabel">
+  <div class="drawer-header row">
+    <h5 class="drawer-title col-6" id="drawerFooterLabel">${elem.title}</h5>
+    <p class="col-2">${formatarData(elem.envio)}</p>
+  </div>
+  <div class="drawer-body">
+    <p>${elem.text}</p>
+  </div>
+  <div class="drawer-footer">
+    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="drawer">Fechar</button>
+    <button type="button" class="btn-solid theme-primary">Marcar como lido</button>
+  </div>
+</dialog>
+  
+`;
+}
 
 async function enviarJson(caminho, metodo, corpo) {
   return api(caminho, {
@@ -737,7 +757,6 @@ function iniciarAcoes() {
     cancelarSelecao.addEventListener("click", () => document.getElementById("dialog-selecionar-lembrete").close());
   }
 }
-
 document.addEventListener("DOMContentLoaded", async () => {
   iniciarAcoes();
   try {
