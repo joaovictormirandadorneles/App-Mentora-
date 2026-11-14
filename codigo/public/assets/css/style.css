@@ -279,10 +279,21 @@ a {
   letter-spacing: .04em;
 }
 
-#fast-card{
-  z-index: 3;
+dialog {
+  position: relative;
+  background-color: rgb(0, 0, 0);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  margin: 10px;
+}
 
-
+.drawer-footer button {
+  padding: 8px 16px;
+  margin-top: 10px;
+  cursor: pointer;
 }
 
 .tarefas__lista {
@@ -485,7 +496,7 @@ a {
   padding: 1rem;
   border: 1px solid var(--borda, rgba(255, 255, 255, 0.08));
   border-radius: 12px;
-  color: var(--texto, #f1ecfb);
+  color: var(--texto, #e5def4);
   background-color: var(--superficie-2, #2a1f47);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: transform 0.15s ease;
@@ -516,7 +527,7 @@ a {
 
 .notificacoes-app .titulo-notificacao {
   margin: 2px 0 0 0;
-  color: var(--texto, #ffffff);
+  color: var(--texto, #f7f4f4);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -527,7 +538,7 @@ a {
 }
 
 .notificacoes-app .notificacao--expirada .data-notificacao {
-  color: var(--erro, #ff8d9e);
+  color: var(--erro, #e70a2b);
   font-weight: 600;
 }
 

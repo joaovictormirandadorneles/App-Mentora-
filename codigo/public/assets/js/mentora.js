@@ -26,8 +26,9 @@ async function api(caminho, opcoes) {
 var conteudo = document.getElementById('conteudo');
 
 const criaCard = (elem) =>{
+ 
   return `
-  <dialog class="drawer drawer-start show" open tabindex="-1" id="drawerFooter card fast-card" aria-labelledby="drawerFooterLabel">
+  <dialog class="drawer drawer-start show" open tabindex="-1" id="drawerFooter" aria-labelledby="drawerFooterLabel">
   <div class="drawer-header row">
     <h5 class="drawer-title col-6" id="drawerFooterLabel">${elem.title}</h5>
     <p class="col-2">${formatarData(elem.envio)}</p>
@@ -37,12 +38,21 @@ const criaCard = (elem) =>{
   </div>
   <div class="drawer-footer">
     <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="drawer">Fechar</button>
-    <button type="button" class="btn-solid theme-primary">Marcar como lido</button>
-  </div>
-</dialog>
-  
-`;
-}
+    <button type="button" class="btn-solid theme-primary" onclick="atualizarEstado(${elem.id})" >Marcar como lido</button>
+  </div> 
+  </dialog> 
+  `;
+  }
+
+document.addEventListener("DOMContentLoaded", () => {
+  var conteudo = document.getElementById('conteudo');
+  if(conteudo){
+    notificacoesCarregadas.forEach(notificacao => {
+      const htmlDoCard = criaCard(notificacao);
+      conteudo.innerHTML += htmlDoCard;
+    });
+  } 
+});
 
 async function enviarJson(caminho, metodo, corpo) {
   return api(caminho, {
