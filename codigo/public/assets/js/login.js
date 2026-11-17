@@ -1,6 +1,6 @@
-// URL da API 
-const API_URL = "http://localhost:3000"; 
-const RETURN_URL = "../../index.html"; 
+// URL da API
+const API_URL = "http://localhost:3000";
+const RETURN_URL = "../../index.html";
 
 let db_usuarios = [];
 let usuarioCorrente = {};
@@ -13,7 +13,7 @@ async function carregarUsuarios(callback) {
 
     db_usuarios = await resposta.json();
 
-    const userSession = sessionStorage.getItem("usuarioCorrente");
+    const userSession = localStorage.getItem("usuarioCorrente");
     if (userSession) {
       usuarioCorrente = JSON.parse(userSession);
     }
@@ -26,17 +26,19 @@ async function carregarUsuarios(callback) {
   }
 }
 
-// Valida o login consultando a API 
+// Valida o login consultando a API
 async function loginUser(login, senha) {
   try {
-    const resposta = await fetch(`${API_URL}/usuarios?login=${encodeURIComponent(login)}&senha=${encodeURIComponent(senha)}`);
+    const resposta = await fetch(
+      `${API_URL}/usuarios?login=${login}&senha=${senha}`,
+    );
     if (!resposta.ok) throw new Error("Erro ao validar login");
 
     const usuariosEncontrados = await resposta.json();
 
     if (usuariosEncontrados.length > 0) {
       usuarioCorrente = usuariosEncontrados[0];
-      sessionStorage.setItem("usuarioCorrente", JSON.stringify(usuarioCorrente));
+      localStorage.setItem("usuarioCorrente", JSON.stringify(usuarioCorrente));
       return true;
     }
     return false;
@@ -53,21 +55,21 @@ async function addUser(nome, login, senha, email) {
     login: login,
     senha: senha,
     email: email,
-    cargo: "aluno" 
+    cargo: "aluno",
   };
 
   try {
     const resposta = await fetch(`${API_URL}/usuarios`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify(novoUsuario)
+      body: JSON.stringify(novoUsuario),
     });
 
     if (resposta.ok) {
       alert("Usuário salvo com sucesso. Proceda com o login para continuar.");
-      
+
       // Oculta a janela modal e limpa o formulário automaticamente
       const modalElement = document.getElementById("loginModal");
       if (modalElement) {
@@ -92,9 +94,9 @@ async function mudarCargo(idDoUsuario, novoCargo) {
     const resposta = await fetch(`${API_URL}/usuarios/${idDoUsuario}`, {
       method: "PATCH",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify({ cargo: novoCargo })
+      body: JSON.stringify({ cargo: novoCargo }),
     });
 
     if (resposta.ok) {
@@ -109,25 +111,24 @@ async function mudarCargo(idDoUsuario, novoCargo) {
 
 // Função de Logout
 function logoutUser() {
-  sessionStorage.removeItem("usuarioCorrente");
+  localStorage.clear();
   window.location.href = "login.html";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  
   // Clicar no botão de Login
   const loginForm = document.getElementById("login-form");
   if (loginForm) {
     loginForm.addEventListener("submit", async function (event) {
-      event.preventDefault(); 
-      
+      event.preventDefault();
+
       const username = document.getElementById("username").value;
       const password = document.getElementById("password").value;
 
       const resultadoLogin = await loginUser(username, password);
-      
+
       if (resultadoLogin) {
-        window.location.href = RETURN_URL; 
+        window.location.href = RETURN_URL;
       } else {
         alert("Usuário ou senha incorretos");
       }
@@ -139,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnSalvar) {
     btnSalvar.addEventListener("click", async function (event) {
       event.preventDefault();
-      
+
       const login = document.getElementById("txt_login").value;
       const nome = document.getElementById("txt_nome").value;
       const email = document.getElementById("txt_email").value;

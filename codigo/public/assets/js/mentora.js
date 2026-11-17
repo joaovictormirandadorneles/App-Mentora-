@@ -6,7 +6,7 @@ const ICONES = { agendamento: "📅", lembrete: "⏰", evento: "🎉" };
 const GRUPO_DA_CATEGORIA = {
   lembrete: "lembrete",
   evento: "event",
-  tarefa: "task"
+  tarefa: "task",
 };
 
 let usuarioAtual = null;
@@ -23,10 +23,9 @@ async function api(caminho, opcoes) {
   }
   return resposta.json();
 }
-var conteudo = document.getElementById('conteudo');
+var conteudo = document.getElementById("conteudo");
 
-const criaCard = (elem) =>{
- 
+const criaCard = (elem) => {
   return `
   <dialog class="drawer drawer-start show" open tabindex="-1" id="drawerFooter" aria-labelledby="drawerFooterLabel">
   <div class="drawer-header row">
@@ -42,28 +41,32 @@ const criaCard = (elem) =>{
   </div> 
   </dialog> 
   `;
-  }
+};
 
 document.addEventListener("DOMContentLoaded", () => {
-  var conteudo = document.getElementById('conteudo');
-  if(conteudo){
-    notificacoesCarregadas.forEach(notificacao => {
+  var conteudo = document.getElementById("conteudo");
+  if (conteudo) {
+    notificacoesCarregadas.forEach((notificacao) => {
       const htmlDoCard = criaCard(notificacao);
       conteudo.innerHTML += htmlDoCard;
     });
-  } 
+  }
 });
 
 async function enviarJson(caminho, metodo, corpo) {
   return api(caminho, {
     method: metodo,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(corpo)
+    body: JSON.stringify(corpo),
   });
 }
 
 function getUsuarioId() {
-  return Number(localStorage.getItem("usuarioId")) || 1;
+  let user = JSON.parse(localStorage.getItem("usuarioCorrente")) || null;
+
+  if (!user) {
+    window.location.replace(`${API}/login.html`);
+  } else return user.id;
 }
 
 if (window.Perfil) {
@@ -80,12 +83,14 @@ function nomesDeTags(categoria) {
 
   if (Array.isArray(gruposDeTags)) {
     if (chave) {
-      const grupoEncontrado = gruposDeTags.find(item => item.id === chave || item.nome === chave);
+      const grupoEncontrado = gruposDeTags.find(
+        (item) => item.id === chave || item.nome === chave,
+      );
       if (grupoEncontrado && grupoEncontrado.tags) {
         grupos.push(grupoEncontrado.tags);
       }
     } else {
-      gruposDeTags.forEach(g => {
+      gruposDeTags.forEach((g) => {
         if (g.tags) grupos.push(g.tags);
       });
     }
@@ -97,10 +102,10 @@ function nomesDeTags(categoria) {
     }
   }
 
-  grupos.forEach(grupo => {
+  grupos.forEach((grupo) => {
     if (Array.isArray(grupo)) {
-      grupo.forEach(tag => {
-        const nomeTag = typeof tag === "string" ? tag : (tag.nome || tag.id);
+      grupo.forEach((tag) => {
+        const nomeTag = typeof tag === "string" ? tag : tag.nome || tag.id;
         if (nomeTag && !nomes.includes(nomeTag)) {
           nomes.push(nomeTag);
         }
@@ -123,7 +128,7 @@ function ehLembrete(notificacao, usuarioId) {
 function lembreteParaTarefa(notificacao) {
   const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
   const tagsLembrete = nomesDeTags("lembrete");
-  let tagEncontrada = tags.find(t => tagsLembrete.includes(t));
+  let tagEncontrada = tags.find((t) => tagsLembrete.includes(t));
   if (!tagEncontrada) tagEncontrada = tags[0] || "lembrete";
 
   return {
@@ -135,7 +140,7 @@ function lembreteParaTarefa(notificacao) {
     tags: tags,
     tag: tagEncontrada,
     concluida: false,
-    notificacaoOriginal: notificacao
+    notificacaoOriginal: notificacao,
   };
 }
 
@@ -149,9 +154,14 @@ function notificacaoVisivel(notificacao, usuarioId, chats) {
   if (Number(notificacao.id_usuario) === Number(usuarioId)) return true;
 
   if (notificacao.id_chat && Array.isArray(chats)) {
-    const chat = chats.find(c => String(c.id) === String(notificacao.id_chat));
+    const chat = chats.find(
+      (c) => String(c.id) === String(notificacao.id_chat),
+    );
     if (chat) {
-      return Number(chat.id_usuario_1) === Number(usuarioId) || Number(chat.id_usuario_2) === Number(usuarioId);
+      return (
+        Number(chat.id_usuario_1) === Number(usuarioId) ||
+        Number(chat.id_usuario_2) === Number(usuarioId)
+      );
     }
   }
 
@@ -171,9 +181,13 @@ async function carregarDados() {
 
   let agendamentos = [];
   if (usuario.cargo === "alu" || usuario.cargo === "aluno") {
-    agendamentos = await api("/agendamentos?id_aluno=" + usuario.id).catch(() => []);
+    agendamentos = await api("/agendamentos?id_aluno=" + usuario.id).catch(
+      () => [],
+    );
   } else if (usuario.cargo === "mon" || usuario.cargo === "monitor") {
-    agendamentos = await api("/agendamentos?id_monitor=" + usuario.id).catch(() => []);
+    agendamentos = await api("/agendamentos?id_monitor=" + usuario.id).catch(
+      () => [],
+    );
   } else if (usuario.cargo === "adm" || usuario.cargo === "administrador") {
     agendamentos = await api("/agendamentos").catch(() => []);
   }
@@ -183,20 +197,20 @@ async function carregarDados() {
   const cards = [];
 
   const tarefasAgendamentos = agendamentos
-    .filter(a => !STATUS_OCULTOS.includes(a.status))
-    .map(a => ({
+    .filter((a) => !STATUS_OCULTOS.includes(a.status))
+    .map((a) => ({
       id: a.id,
       tipo: "agendamento",
       descricao: a.descricao || a.titulo || "Agendamento",
       detalhe: a.detalhe || a.mensagem || "",
       modalidade: a.modalidade || "",
-      data: (a.data && a.horario) ? a.data + "T" + a.horario : (a.data || ""),
-      concluida: false
+      data: a.data && a.horario ? a.data + "T" + a.horario : a.data || "",
+      concluida: false,
     }));
 
   const lembretes = todasNotificacoes
-    .filter(n => ehLembrete(n, usuario.id))
-    .map(n => lembreteParaTarefa(n));
+    .filter((n) => ehLembrete(n, usuario.id))
+    .map((n) => lembreteParaTarefa(n));
 
   return { usuario, cards, tarefas: [...tarefasAgendamentos, ...lembretes] };
 }
@@ -210,10 +224,14 @@ function saudacaoPorHorario() {
 }
 
 function renderCabecalho(usuario) {
-  const tratamento = window.Perfil ? Perfil.apelidoExibicao(usuario) : usuario.nome.split(" ")[0];
-  document.getElementById("saudacao").textContent = saudacaoPorHorario() + ", " + tratamento + "!";
+  const tratamento = window.Perfil
+    ? Perfil.apelidoExibicao(usuario)
+    : usuario.nome.split(" ")[0];
+  document.getElementById("saudacao").textContent =
+    saudacaoPorHorario() + ", " + tratamento + "!";
   document.getElementById("perfil-inicial").textContent =
-    (window.Perfil ? Perfil.obterIniciais(usuario.nome) : "") || usuario.nome.charAt(0).toUpperCase();
+    (window.Perfil ? Perfil.obterIniciais(usuario.nome) : "") ||
+    usuario.nome.charAt(0).toUpperCase();
 
   if (usuario.foto) {
     const img = document.getElementById("perfil-foto");
@@ -230,19 +248,23 @@ function renderDisciplinas(cards) {
   lista.innerHTML = "";
 
   if (cards.length === 0) {
-    lista.innerHTML = '<p class="estado-vazio">Você ainda não está em nenhuma disciplina.</p>';
+    lista.innerHTML =
+      '<p class="estado-vazio">Você ainda não está em nenhuma disciplina.</p>';
     return;
   }
 
-  cards.forEach(d => {
+  cards.forEach((d) => {
     const a = document.createElement("a");
     a.href = "disciplina.html?id=" + d.id;
     a.className = "disciplina";
     a.style.setProperty("--cor", d.cor);
-    a.innerHTML = '<span class="disciplina__nome"></span><span class="disciplina__info"></span>';
+    a.innerHTML =
+      '<span class="disciplina__nome"></span><span class="disciplina__info"></span>';
     a.querySelector(".disciplina__nome").textContent = d.nome;
     a.querySelector(".disciplina__info").textContent =
-      d.monitores && d.monitores.length ? "Monitor: " + d.monitores.join(", ") : "Sem monitor";
+      d.monitores && d.monitores.length
+        ? "Monitor: " + d.monitores.join(", ")
+        : "Sem monitor";
     lista.appendChild(a);
   });
 }
@@ -252,7 +274,12 @@ function formatarData(iso) {
   if (!iso) return "Data a definir";
   const data = new Date(iso);
   if (isNaN(data.getTime())) return "Data a definir";
-  return data.toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  return data.toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 /* Renderiza os cards na seção Próximas Tarefas */
@@ -261,7 +288,8 @@ function renderTarefas(todasTarefas) {
   lista.innerHTML = "";
 
   if (!todasTarefas || todasTarefas.length === 0) {
-    lista.innerHTML = '<li class="tarefas__vazio">Nenhuma tarefa por enquanto. Crie um lembrete ou agende uma monitoria.</li>';
+    lista.innerHTML =
+      '<li class="tarefas__vazio">Nenhuma tarefa por enquanto. Crie um lembrete ou agende uma monitoria.</li>';
     return;
   }
 
@@ -271,9 +299,11 @@ function renderTarefas(todasTarefas) {
     return isNaN(d.getTime()) ? Infinity : d.getTime();
   }
 
-  const tarefasOrdenadas = [...todasTarefas].sort((a, b) => obterTimestamp(a) - obterTimestamp(b));
+  const tarefasOrdenadas = [...todasTarefas].sort(
+    (a, b) => obterTimestamp(a) - obterTimestamp(b),
+  );
 
-  tarefasOrdenadas.forEach(t => {
+  tarefasOrdenadas.forEach((t) => {
     const li = document.createElement("li");
     li.className = "tarefa" + (t.concluida ? " is-concluida" : "");
     li.innerHTML = `
@@ -300,7 +330,8 @@ function renderTarefas(todasTarefas) {
       excluir.type = "button";
       excluir.setAttribute("aria-label", "Excluir lembrete: " + t.descricao);
       excluir.title = "Excluir lembrete";
-      excluir.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i>';
+      excluir.innerHTML =
+        '<i class="fa-solid fa-trash" aria-hidden="true"></i>';
       excluir.addEventListener("click", () => excluirLembrete(t.id, excluir));
       li.appendChild(excluir);
     }
@@ -311,15 +342,24 @@ function renderTarefas(todasTarefas) {
 
 /* Exclui um lembrete via API */
 async function excluirLembrete(id, botao) {
-  const lembrete = tarefasAtuais.find(t => t.tipo === "lembrete" && String(t.id) === String(id));
+  const lembrete = tarefasAtuais.find(
+    (t) => t.tipo === "lembrete" && String(t.id) === String(id),
+  );
   if (!lembrete) return;
 
-  if (!confirm('Tem certeza que deseja excluir o lembrete "' + lembrete.descricao + '"?')) return;
+  if (
+    !confirm(
+      'Tem certeza que deseja excluir o lembrete "' + lembrete.descricao + '"?',
+    )
+  )
+    return;
 
   if (botao) botao.disabled = true;
   try {
     await api("/notificacoes/" + encodeURIComponent(id), { method: "DELETE" });
-    tarefasAtuais = tarefasAtuais.filter(t => !(t.tipo === "lembrete" && String(t.id) === String(id)));
+    tarefasAtuais = tarefasAtuais.filter(
+      (t) => !(t.tipo === "lembrete" && String(t.id) === String(id)),
+    );
     renderTarefas(tarefasAtuais);
   } catch (erro) {
     console.error("Erro ao excluir lembrete:", erro);
@@ -337,7 +377,10 @@ function aplicarTema(tema, salvar = false) {
   if (botao) {
     const modoClaroAtivo = temaAtual === "claro";
     botao.setAttribute("aria-pressed", String(modoClaroAtivo));
-    botao.setAttribute("aria-label", "Ativar modo " + (modoClaroAtivo ? "escuro" : "claro"));
+    botao.setAttribute(
+      "aria-label",
+      "Ativar modo " + (modoClaroAtivo ? "escuro" : "claro"),
+    );
     botao.innerHTML = modoClaroAtivo
       ? '<span class="tema-toggle__sol" aria-hidden="true">☀</span>'
       : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
@@ -352,7 +395,17 @@ function valorDataLocal(data) {
   function doisDigitos(numero) {
     return String(numero).padStart(2, "0");
   }
-  return d.getFullYear() + "-" + doisDigitos(d.getMonth() + 1) + "-" + doisDigitos(d.getDate()) + "T" + doisDigitos(d.getHours()) + ":" + doisDigitos(d.getMinutes());
+  return (
+    d.getFullYear() +
+    "-" +
+    doisDigitos(d.getMonth() + 1) +
+    "-" +
+    doisDigitos(d.getDate()) +
+    "T" +
+    doisDigitos(d.getHours()) +
+    ":" +
+    doisDigitos(d.getMinutes())
+  );
 }
 
 /* Preenche o select de categorias no formulário de lembrete */
@@ -375,7 +428,7 @@ function preencherCategoriasLembrete() {
   opcaoPadrao.hidden = true;
   seletor.add(opcaoPadrao);
 
-  tags.forEach(nome => {
+  tags.forEach((nome) => {
     const nomeBonito = nome.charAt(0).toUpperCase() + nome.slice(1);
     seletor.add(new Option(nomeBonito, nome));
   });
@@ -390,7 +443,8 @@ function abrirFormularioLembrete() {
 
   preencherCategoriasLembrete();
 
-  document.getElementById("titulo-dialog-lembrete").textContent = "Novo lembrete";
+  document.getElementById("titulo-dialog-lembrete").textContent =
+    "Novo lembrete";
   document.getElementById("salvar-lembrete").textContent = "Salvar lembrete";
 
   const dialog = document.getElementById("dialog-lembrete");
@@ -402,7 +456,9 @@ function abrirFormularioLembrete() {
 }
 
 function editarLembrete(id) {
-  const lembrete = tarefasAtuais.find(t => t.tipo === "lembrete" && String(t.id) === String(id));
+  const lembrete = tarefasAtuais.find(
+    (t) => t.tipo === "lembrete" && String(t.id) === String(id),
+  );
   if (!lembrete) return;
 
   lembreteEmEdicao = lembrete;
@@ -413,10 +469,13 @@ function editarLembrete(id) {
 
   document.getElementById("lembrete-titulo").value = lembrete.descricao;
   document.getElementById("lembrete-descricao").value = lembrete.detalhe || "";
-  document.getElementById("lembrete-data").value = valorDataLocal(lembrete.data);
+  document.getElementById("lembrete-data").value = valorDataLocal(
+    lembrete.data,
+  );
   document.getElementById("lembrete-tag").value = lembrete.tag || "";
 
-  document.getElementById("titulo-dialog-lembrete").textContent = "Editar lembrete";
+  document.getElementById("titulo-dialog-lembrete").textContent =
+    "Editar lembrete";
   document.getElementById("salvar-lembrete").textContent = "Salvar alterações";
 
   document.getElementById("dialog-selecionar-lembrete").close();
@@ -425,7 +484,7 @@ function editarLembrete(id) {
 }
 
 function abrirSelecaoLembrete() {
-  const lembretes = tarefasAtuais.filter(t => t.tipo === "lembrete");
+  const lembretes = tarefasAtuais.filter((t) => t.tipo === "lembrete");
   lembretes.sort((a, b) => new Date(a.data) - new Date(b.data));
 
   const lista = document.getElementById("lista-edicao-lembretes");
@@ -433,7 +492,7 @@ function abrirSelecaoLembrete() {
   const semItens = document.getElementById("lembretes-sem-itens");
   if (semItens) semItens.hidden = lembretes.length > 0;
 
-  lembretes.forEach(lembrete => {
+  lembretes.forEach((lembrete) => {
     const botao = document.createElement("button");
     botao.className = "lembrete-selecao__item";
     botao.type = "button";
@@ -461,7 +520,9 @@ async function salvarLembrete(evento) {
   const titulo = String(dados.get("titulo") || "").trim();
   const descricao = String(dados.get("descricao") || "").trim();
   const dataInput = dados.get("data");
-  const dataHora = dataInput ? new Date(dataInput).toISOString() : new Date().toISOString();
+  const dataHora = dataInput
+    ? new Date(dataInput).toISOString()
+    : new Date().toISOString();
   const tag = String(dados.get("tag") || "");
 
   const idUsuario = usuarioAtual ? usuarioAtual.id : getUsuarioId();
@@ -470,19 +531,25 @@ async function salvarLembrete(evento) {
     if (lembreteEmEdicao) {
       const orig = lembreteEmEdicao.notificacaoOriginal || {};
       const origTags = Array.isArray(orig.tags) ? orig.tags : [];
-      const outrasTags = origTags.filter(t => t !== lembreteEmEdicao.tag);
+      const outrasTags = origTags.filter((t) => t !== lembreteEmEdicao.tag);
       if (tag && !outrasTags.includes(tag)) outrasTags.push(tag);
 
-      const lembreteSalvo = await enviarJson("/notificacoes/" + encodeURIComponent(lembreteEmEdicao.id), "PATCH", {
-        titulo: titulo,
-        mensagem: descricao,
-        data_hora: dataHora,
-        tags: outrasTags
-      });
+      const lembreteSalvo = await enviarJson(
+        "/notificacoes/" + encodeURIComponent(lembreteEmEdicao.id),
+        "PATCH",
+        {
+          titulo: titulo,
+          mensagem: descricao,
+          data_hora: dataHora,
+          tags: outrasTags,
+        },
+      );
 
       const tarefaAtualizada = lembreteParaTarefa(lembreteSalvo);
-      tarefasAtuais = tarefasAtuais.map(t =>
-        (t.tipo === "lembrete" && String(t.id) === String(lembreteSalvo.id)) ? tarefaAtualizada : t
+      tarefasAtuais = tarefasAtuais.map((t) =>
+        t.tipo === "lembrete" && String(t.id) === String(lembreteSalvo.id)
+          ? tarefaAtualizada
+          : t,
       );
     } else {
       const lembreteSalvo = await enviarJson("/notificacoes", "POST", {
@@ -497,7 +564,7 @@ async function salvarLembrete(evento) {
         envio: new Date().toISOString(),
         tags: [tag],
         status: "Nao Lida",
-        link: ""
+        link: "",
       });
       tarefasAtuais.push(lembreteParaTarefa(lembreteSalvo));
     }
@@ -515,13 +582,16 @@ const acoes = {
   "novo-agendamento": () => alert("Abrir tela de novo agendamento"),
   "novo-lembrete": abrirFormularioLembrete,
   "editar-lembretes": abrirSelecaoLembrete,
-  "disciplinas-disponiveis": () => alert("Ir para a lista de disciplinas disponíveis")
+  "disciplinas-disponiveis": () =>
+    alert("Ir para a lista de disciplinas disponíveis"),
 };
 
 /* Lógica do Pop-up de Notificações */
 const dialogoNotificacoes = document.getElementById("notificacoes");
 const listaNotificacoes = document.querySelector(".lista-notificacoes");
-const filtroCategoria = document.getElementById("filtro-notificacoes-categoria");
+const filtroCategoria = document.getElementById(
+  "filtro-notificacoes-categoria",
+);
 const filtroTag = document.getElementById("filtro-notificacoes-tag");
 const filtroBusca = document.getElementById("filtro-notificacoes-busca");
 
@@ -552,7 +622,10 @@ function renderNotificacao(notificacao) {
 
   if (!isNaN(instante.getTime())) {
     data.dateTime = instante.toISOString();
-    const dataTexto = instante.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    const dataTexto = instante.toLocaleString("pt-BR", {
+      dateStyle: "short",
+      timeStyle: "short",
+    });
     data.textContent = expirada ? dataTexto + " (Expirado)" : dataTexto;
   } else {
     data.textContent = "Data a definir";
@@ -581,14 +654,20 @@ function renderNotificacao(notificacao) {
     artigo.classList.toggle("notificacao--lida", lida);
     artigo.classList.toggle("notificacao--nao-lida", !lida);
     estado.textContent = lida ? "Lida" : "Não lida";
-    botaoEstado.textContent = lida ? "Marcar como não lida" : "Marcar como lida";
+    botaoEstado.textContent = lida
+      ? "Marcar como não lida"
+      : "Marcar como lida";
   }
 
   botaoEstado.addEventListener("click", async () => {
     const novoStatus = notificacaoEstaLida(notificacao) ? "Nao Lida" : "Lida";
     botaoEstado.disabled = true;
     try {
-      await enviarJson("/notificacoes/" + encodeURIComponent(notificacao.id), "PATCH", { status: novoStatus });
+      await enviarJson(
+        "/notificacoes/" + encodeURIComponent(notificacao.id),
+        "PATCH",
+        { status: novoStatus },
+      );
       notificacao.status = novoStatus;
       atualizarEstado();
     } catch (erro) {
@@ -620,7 +699,7 @@ function preencherFiltroTags() {
   const categoriaSelecionada = filtroCategoria ? filtroCategoria.value : "";
   const tagsDisponiveis = nomesDeTags(categoriaSelecionada);
 
-  tagsDisponiveis.forEach(nomeTag => {
+  tagsDisponiveis.forEach((nomeTag) => {
     const nomeExibido = nomeTag.charAt(0).toUpperCase() + nomeTag.slice(1);
     filtroTag.add(new Option(nomeExibido, nomeTag));
   });
@@ -632,11 +711,11 @@ function mostrarNotificacoes() {
   const tagEscolhida = filtroTag ? filtroTag.value : "";
   const tagsDaCategoria = nomesDeTags(categoria);
 
-  const visiveis = notificacoesCarregadas.filter(n => {
+  const visiveis = notificacoesCarregadas.filter((n) => {
     const tagsArr = Array.isArray(n.tags) ? n.tags : [];
 
     if (categoria && tagsDaCategoria.length > 0) {
-      const temTag = tagsArr.some(t => tagsDaCategoria.includes(t));
+      const temTag = tagsArr.some((t) => tagsDaCategoria.includes(t));
       if (!temTag) return false;
     }
 
@@ -649,7 +728,8 @@ function mostrarNotificacoes() {
 
   listaNotificacoes.innerHTML = "";
   if (visiveis.length === 0) {
-    listaNotificacoes.innerHTML = '<p class="mensagem-vazia">Nenhuma notificação por aqui.</p>';
+    listaNotificacoes.innerHTML =
+      '<p class="mensagem-vazia">Nenhuma notificação por aqui.</p>';
     return;
   }
   visiveis.forEach(renderNotificacao);
@@ -666,7 +746,7 @@ function filtrarNotificacoesPorTexto() {
   const termo = filtroBusca.value.toLowerCase().trim();
   const todosOsCards = document.querySelectorAll(".notificacao");
 
-  todosOsCards.forEach(card => {
+  todosOsCards.forEach((card) => {
     const textoDoCard = card.textContent.toLowerCase();
     if (textoDoCard.includes(termo)) {
       card.style.display = "flex";
@@ -681,13 +761,13 @@ async function carregarNotificacoes() {
   const [todas, chats, tagsResp] = await Promise.all([
     api("/notificacoes").catch(() => []),
     api("/chats").catch(() => []),
-    api("/tag").catch(() => ({}))
+    api("/tag").catch(() => ({})),
   ]);
 
   gruposDeTags = tagsResp || {};
 
   notificacoesCarregadas = (todas || [])
-    .filter(n => notificacaoVisivel(n, idUsuario, chats))
+    .filter((n) => notificacaoVisivel(n, idUsuario, chats))
     .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
 
   preencherFiltroCategorias();
@@ -704,13 +784,17 @@ function iniciarAcoes() {
   const btnTema = document.getElementById("btn-tema");
   if (btnTema) {
     btnTema.addEventListener("click", () => {
-      const proximoTema = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";
+      const proximoTema =
+        document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";
       aplicarTema(proximoTema, true);
     });
   }
 
-  document.querySelectorAll(".acao").forEach(btn => {
-    btn.addEventListener("click", () => acoes[btn.dataset.acao] && acoes[btn.dataset.acao]());
+  document.querySelectorAll(".acao").forEach((btn) => {
+    btn.addEventListener(
+      "click",
+      () => acoes[btn.dataset.acao] && acoes[btn.dataset.acao](),
+    );
   });
 
   const btnNotif = document.getElementById("btn-notif");
@@ -749,22 +833,30 @@ function iniciarAcoes() {
 
   const fecharLembrete = document.getElementById("fechar-lembrete");
   if (fecharLembrete) {
-    fecharLembrete.addEventListener("click", () => document.getElementById("dialog-lembrete").close());
+    fecharLembrete.addEventListener("click", () =>
+      document.getElementById("dialog-lembrete").close(),
+    );
   }
 
   const cancelarLembrete = document.getElementById("cancelar-lembrete");
   if (cancelarLembrete) {
-    cancelarLembrete.addEventListener("click", () => document.getElementById("dialog-lembrete").close());
+    cancelarLembrete.addEventListener("click", () =>
+      document.getElementById("dialog-lembrete").close(),
+    );
   }
 
   const fecharSelecao = document.getElementById("fechar-selecao-lembrete");
   if (fecharSelecao) {
-    fecharSelecao.addEventListener("click", () => document.getElementById("dialog-selecionar-lembrete").close());
+    fecharSelecao.addEventListener("click", () =>
+      document.getElementById("dialog-selecionar-lembrete").close(),
+    );
   }
 
   const cancelarSelecao = document.getElementById("cancelar-selecao-lembrete");
   if (cancelarSelecao) {
-    cancelarSelecao.addEventListener("click", () => document.getElementById("dialog-selecionar-lembrete").close());
+    cancelarSelecao.addEventListener("click", () =>
+      document.getElementById("dialog-selecionar-lembrete").close(),
+    );
   }
 }
 document.addEventListener("DOMContentLoaded", async () => {
