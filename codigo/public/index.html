@@ -4,18 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mentora | Início</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Estilos Customizados -->
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/perfil.css">
 </head>
 <body>
   <div class="layout">
 
     <!-- CABEÇALHO -->
     <header class="topo">
-        <a href="#" class="perfil" aria-label="Meu perfil">
-         <img id="perfil-foto" src="" alt="" hidden>
-         <span id="perfil-inicial">U</span>
-        </a>
+      <button type="button" class="perfil" id="btn-perfil" data-perfil-usuario="proprio" aria-label="Meu perfil" aria-haspopup="dialog">
+        <img id="perfil-foto" src="" alt="" hidden>
+        <span id="perfil-inicial">U</span>
+      </button>
       <h1 class="saudacao" id="saudacao">Olá!</h1>
       <button class="tema-toggle" id="btn-tema" type="button" aria-label="Ativar modo claro" aria-pressed="false">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>
@@ -23,16 +28,17 @@
       <button class="notif" id="btn-notif" aria-label="Notificações">
         <i class="fa-solid fa-bell" aria-hidden="true"></i>
       </button>
+      <button class="notif" id="btn-perfil-topo" type="button" data-perfil-usuario="proprio" aria-label="Meu perfil" aria-haspopup="dialog" title="Meu perfil">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+      </button>
     </header>
 
-    <!-- CONTEÚDO -->
-    <main class="conteudo">
-
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo" id="conteudo">
       <!-- Disciplinas do aluno -->
       <section class="disciplinas" aria-label="Minhas disciplinas">
         <div class="disciplinas__lista" id="lista-disciplinas"></div>
       </section>
-
       <div class="grade">
         <!-- Próximas tarefas -->
         <section class="tarefas" aria-labelledby="titulo-tarefas">
@@ -51,72 +57,111 @@
     </main>
   </div>
 
+  <!-- POP-UP DE NOTIFICAÇÕES -->
   <div class="notificacoes-app">
-    <dialog class="pop-up" id="notificacoes" aria-labelledby="titulo-notificacoes">
-      <header class="cabecalho">
-        <h1 id="titulo-notificacoes">Notificações</h1>
-        <button class="voltar" id="fechar-notificacoes" type="button" aria-label="Fechar notificações">×</button>
+    <dialog class="pop-up shadow-lg border-0 rounded-4" id="notificacoes" aria-labelledby="titulo-notificacoes">
+      
+      <!-- Cabeçalho -->
+      <header class="cabecalho d-flex justify-content-between align-items-center pb-3 mb-2 border-bottom border-secondary-subtle">
+        <h1 id="titulo-notificacoes" class="m-0 h5 fw-bold d-flex align-items-center gap-2">
+          <i class="fa-solid fa-bell text-warning fs-5"></i> Notificações
+        </h1>
+        <button class="voltar border-0 bg-transparent"  id="fechar-notificacoes" type="button" aria-label="Fechar notificações" >&times;</button>
       </header>
-      <div class="wrap">
+
+      <!-- BARRA DE PESQUISA E FILTROS -->
+      <div class="filtro-notificacoes row g-2 mb-3">
+        <!-- Input de Busca -->
+        <div class="campo-filtro col-12">
+          <label for="filtro-notificacoes-busca" class="form-label small text-secondary fw-semibold mb-1">Pesquisar</label>
+          <input type="text" id="filtro-notificacoes-busca" class="form-control form-control-sm bg-dark text-light border-secondary" placeholder="Digite o título ou mensagem para buscar...">
+        </div>
+
+        <!-- Categoria -->
+        <div class="campo-filtro col-6">
+          <label for="filtro-notificacoes-categoria" class="form-label small text-secondary fw-semibold mb-1">Categoria</label>
+          <select id="filtro-notificacoes-categoria" class="form-select form-select-sm bg-dark text-light border-secondary">
+            <option value="">Todas as categorias</option>
+            <option value="lembrete">Lembrete</option>
+            <option value="evento">Evento</option>
+            <option value="tarefa">Tarefa</option>
+          </select>
+        </div>
+
+        <!-- Tag -->
+        <div class="campo-filtro col-6">
+          <label for="filtro-notificacoes-tag" class="form-label small text-secondary fw-semibold mb-1">Tag</label>
+          <select id="filtro-notificacoes-tag" class="form-select form-select-sm bg-dark text-light border-secondary">
+            <option value="">Todas as tags</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="wrap border-0 p-0">
         <section class="lista-notificacoes" aria-label="Notificações recebidas">
-          <p id="estado-notificacoes" role="status">Abra as notificações para carregar.</p>
+          <p id="estado-notificacoes" class="text-secondary text-center py-4 m-0" role="status">Abra as notificações para carregar.</p>
         </section>
       </div>
     </dialog>
   </div>
 
-  <dialog class="lembrete-dialog" id="dialog-lembrete" aria-labelledby="titulo-dialog-lembrete">
+  <!-- FORMULÁRIO DE LEMBRETE -->
+  <dialog class="lembrete-dialog rounded-4 shadow-lg border-0" id="dialog-lembrete" aria-labelledby="titulo-dialog-lembrete">
     <form class="lembrete-form" id="form-lembrete">
-      <div class="lembrete-form__cabecalho">
+      <div class="lembrete-form__cabecalho d-flex justify-content-between align-items-start mb-2">
         <div>
-          <p class="lembrete-form__sobretitulo">Organize sua rotina</p>
-          <h2 id="titulo-dialog-lembrete">Novo lembrete</h2>
+          <p class="lembrete-form__sobretitulo text-uppercase small fw-bold">Organize sua rotina</p>
+          <h2 id="titulo-dialog-lembrete" class="h4 fw-bold m-0">Novo lembrete</h2>
         </div>
-        <button class="lembrete-form__fechar" id="fechar-lembrete" type="button" aria-label="Fechar formulário">&times;</button>
+        <button class="lembrete-form__fechar border-0" id="fechar-lembrete" type="button" aria-label="Fechar formulário">&times;</button>
       </div>
 
-      <label for="lembrete-titulo">Título</label>
-      <input id="lembrete-titulo" name="titulo" type="text" maxlength="120" placeholder="Ex.: Entregar trabalho de cálculo" required>
+      <label for="lembrete-titulo" class="form-label small fw-semibold">Título</label>
+      <input id="lembrete-titulo" name="titulo" type="text" class="form-control" maxlength="120" placeholder="Ex.: Entregar trabalho de cálculo" required>
 
-      <label for="lembrete-descricao">Descrição</label>
-      <textarea id="lembrete-descricao" name="descricao" rows="4" maxlength="500" placeholder="Adicione detalhes importantes"></textarea>
+      <label for="lembrete-descricao" class="form-label small fw-semibold">Descrição</label>
+      <textarea id="lembrete-descricao" name="descricao" rows="3" class="form-control" maxlength="500" placeholder="Adicione detalhes importantes"></textarea>
 
-      <label for="lembrete-data">Data e horário</label>
-      <input id="lembrete-data" name="data" type="datetime-local" required>
+      <label for="lembrete-data" class="form-label small fw-semibold">Data e horário</label>
+      <input id="lembrete-data" name="data" type="datetime-local" class="form-control" required>
 
-      <label for="lembrete-tag">Categoria</label>
-      <select id="lembrete-tag" name="tag" required disabled>
+      <label for="lembrete-tag" class="form-label small fw-semibold">Categoria</label>
+      <select id="lembrete-tag" name="tag" class="form-select" required disabled>
         <option value="" selected hidden></option>
       </select>
 
-      <p class="lembrete-form__erro" id="erro-lembrete" role="alert" aria-live="polite"></p>
+      <p class="lembrete-form__erro text-danger small m-0" id="erro-lembrete" role="alert" aria-live="polite"></p>
 
-      <div class="lembrete-form__acoes">
-        <button class="lembrete-form__cancelar" id="cancelar-lembrete" type="button">Cancelar</button>
-        <button class="lembrete-form__salvar" id="salvar-lembrete" type="submit">Salvar lembrete</button>
+      <div class="lembrete-form__acoes d-flex justify-content-end gap-2 mt-3">
+        <button class="lembrete-form__cancelar btn btn-sm btn-outline-secondary px-3" id="cancelar-lembrete" type="button">Cancelar</button>
+        <button class="lembrete-form__salvar btn btn-sm btn-primary px-3" id="salvar-lembrete" type="submit">Salvar lembrete</button>
       </div>
     </form>
   </dialog>
 
-  <dialog class="lembrete-dialog" id="dialog-selecionar-lembrete" aria-labelledby="titulo-selecao-lembrete">
+  <!-- EDIÇÃO DE LEMBRETE -->
+  <dialog class="lembrete-dialog rounded-4 shadow-lg border-0" id="dialog-selecionar-lembrete" aria-labelledby="titulo-selecao-lembrete">
     <div class="lembrete-form">
-      <div class="lembrete-form__cabecalho">
+      <div class="lembrete-form__cabecalho d-flex justify-content-between align-items-start mb-2">
         <div>
-          <p class="lembrete-form__sobretitulo">Seus lembretes</p>
-          <h2 id="titulo-selecao-lembrete">Qual deseja editar?</h2>
+          <p class="lembrete-form__sobretitulo text-uppercase small fw-bold">Seus lembretes</p>
+          <h2 id="titulo-selecao-lembrete" class="h4 fw-bold m-0">Qual deseja editar?</h2>
         </div>
-        <button class="lembrete-form__fechar" id="fechar-selecao-lembrete" type="button" aria-label="Fechar seleção">&times;</button>
+        <button class="lembrete-form__fechar border-0" id="fechar-selecao-lembrete" type="button" aria-label="Fechar seleção">&times;</button>
       </div>
 
-      <p class="lembrete-selecao__vazio" id="lembretes-sem-itens" hidden>Você ainda não tem lembretes para editar.</p>
+      <p class="lembrete-selecao__vazio text-secondary text-center my-3" id="lembretes-sem-itens" hidden>Você ainda não tem lembretes para editar.</p>
       <div class="lembrete-selecao__lista" id="lista-edicao-lembretes"></div>
 
-      <div class="lembrete-form__acoes">
-        <button class="lembrete-form__cancelar" id="cancelar-selecao-lembrete" type="button">Cancelar</button>
+      <div class="lembrete-form__acoes d-flex justify-content-end mt-3">
+        <button class="lembrete-form__cancelar btn btn-sm btn-outline-secondary px-3" id="cancelar-selecao-lembrete" type="button">Cancelar</button>
       </div>
     </div>
   </dialog>
 
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/js/perfil.js" defer></script>
   <script src="./assets/js/mentora.js" defer></script>
 </body>
 </html>

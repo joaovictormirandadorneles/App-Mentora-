@@ -1,0 +1,50 @@
+/* Configuração geral do fundo */
+body {
+  background-color: rgb(8, 8, 88); /* Fundo cinza claro acadêmico */
+}
+
+/* Centralização do conteúdo de login */
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Estilização do card principal */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Sombra para destacar o card */
+  border: none;
+  border-radius: 10px;
+}
+
+/* Cabeçalho do card de login e modal */
+.card-header {
+  background-color: #093070; /* Azul escuro igual ao do modal */
+  color: white;
+  text-align: center;
+  border-top-left-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+}
+
+/* Botões de ação principais */
+.btn-login {
+  background-color: #0d6efd; /* Azul padrão do botão */
+  border: none;
+}
+
+.btn-login:hover {
+  background-color: #0b5ed7; /* Azul um pouco mais escuro ao passar o mouse */
+}
+
+/* Link de voltar para a página inicial */
+.voltar-home {
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #4389f9;
+  font-weight: bold;
+}
