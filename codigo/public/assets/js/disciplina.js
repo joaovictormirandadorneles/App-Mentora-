@@ -49,9 +49,11 @@ function configurarPopUp() {
         const dataInput = document.getElementById("input-data").value;
 
         const dataHoraISO = new Date(dataInput).toISOString();
-
+        
         const dadosEvento = {
-            id_usuario: 1,
+            
+            id_autor: 1,
+            id_disciplina: 1,
             titulo: titulo,
             mensagem: mensagem,
             data_hora: dataHoraISO,

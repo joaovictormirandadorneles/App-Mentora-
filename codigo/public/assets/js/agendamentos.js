@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const API_DISPONIBILIDADES = "http://localhost:3000/disponibilidades";
 const API_AGENDAMENTOS = "http://localhost:3000/agendamentos";
-const API_MONITORES = "http://localhost:3000/usuarios?cargo=monitor";
+const API_MONITORES = "http://localhost:3000/usuarios?cargo=mon";
 
 async function carregarMonitoresDaDisciplina() {
     const container = document.getElementById("container-monitores");
