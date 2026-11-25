@@ -72,6 +72,28 @@
               <input type="password" name="txt_senha2" id="txt_senha2" class="form-control" placeholder="Confirmação de senha" required>
               <label for="txt_senha2">Confirmação de senha</label>
             </div>
+            <div class="form-floating mb-3">
+              <select name="txt_cargo" id="txt_cargo" class="form-select">
+                <option value="alu">Aluno</option>
+                <option value="mon">Monitor</option>
+              </select>
+              <label for="txt_cargo">Cargo</label>
+            </div>
+            <div id="campos-monitor" class="mb-3" hidden>
+              <p class="mb-1">Dias da semana</p>
+              <div id="dias-semana">
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="dia_segunda" value="segunda"><label class="form-check-label" for="dia_segunda">Seg</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="dia_terca" value="terça"><label class="form-check-label" for="dia_terca">Ter</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="dia_quarta" value="quarta"><label class="form-check-label" for="dia_quarta">Qua</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="dia_quinta" value="quinta"><label class="form-check-label" for="dia_quinta">Qui</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="dia_sexta" value="sexta"><label class="form-check-label" for="dia_sexta">Sex</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="dia_sabado" value="sábado"><label class="form-check-label" for="dia_sabado">Sáb</label></div>
+              </div>
+              <div class="form-floating mt-2">
+                <input type="number" id="txt_carga" class="form-control" placeholder="Carga horária" min="1" max="40">
+                <label for="txt_carga">Carga horária semanal (horas)</label>
+              </div>
+            </div>
           </form>
         </div>
         <div class="modal-footer">

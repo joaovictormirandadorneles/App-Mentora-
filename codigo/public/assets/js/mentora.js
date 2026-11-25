@@ -62,7 +62,7 @@ async function enviarJson(caminho, metodo, corpo) {
 }
 
 function getUsuarioId() {
-  let user = JSON.parse(localStorage.getItem("usuarioCorrente")) || null;
+  let user = JSON.parse(sessionStorage.getItem("usuarioCorrente")) || null;
 
   if (!user) {
     window.location.replace(`${API}/login.html`);
@@ -145,27 +145,19 @@ function lembreteParaTarefa(notificacao) {
 }
 
 /* Define quais notificações aparecem no pop-up do usuário */
-function notificacaoVisivel(notificacao, usuarioId, chats) {
-  if (!notificacao) return false;
-  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
+function notificacaoVisivel(notificacao, usuarioId) {
+  const tags = notificacao.tags || [];
 
+  // global vai pra todo mundo
   if (tags.includes("global")) return true;
-  if (Number(notificacao.id_autor) === Number(usuarioId)) return true;
-  if (Number(notificacao.id_usuario) === Number(usuarioId)) return true;
 
-  if (notificacao.id_chat && Array.isArray(chats)) {
-    const chat = chats.find(
-      (c) => String(c.id) === String(notificacao.id_chat),
-    );
-    if (chat) {
-      return (
-        Number(chat.id_usuario_1) === Number(usuarioId) ||
-        Number(chat.id_usuario_2) === Number(usuarioId)
-      );
-    }
+  // se tem destinatário, só ele vê (ex.: notificação de chat)
+  if (notificacao.id_destinatario) {
+    return Number(notificacao.id_destinatario) === Number(usuarioId);
   }
 
-  return false;
+  // sem destinatário, só o autor vê
+  return Number(notificacao.id_autor) === Number(usuarioId);
 }
 
 /* Carrega dados iniciais do usuário e da API */
@@ -513,6 +505,21 @@ function abrirSelecaoLembrete() {
   document.getElementById("dialog-selecionar-lembrete").showModal();
 }
 
+// id do lembrete = id do usuário + posição (ex.: "1-3"); pega a maior posição que já existe e soma 1
+async function proximoIdDeLembrete(idUsuario) {
+  const notificacoes = await api("/notificacoes?id_autor=" + idUsuario);
+  let maiorPosicao = 0;
+
+  notificacoes.forEach((n) => {
+    const partes = String(n.id).split("-");
+    if (partes[0] === String(idUsuario) && Number(partes[1]) > maiorPosicao) {
+      maiorPosicao = Number(partes[1]);
+    }
+  });
+
+  return idUsuario + "-" + (maiorPosicao + 1);
+}
+
 async function salvarLembrete(evento) {
   evento.preventDefault();
   const form = evento.currentTarget;
@@ -552,8 +559,11 @@ async function salvarLembrete(evento) {
           : t,
       );
     } else {
+      const novoId = await proximoIdDeLembrete(idUsuario);
       const lembreteSalvo = await enviarJson("/notificacoes", "POST", {
+        id: novoId,
         id_autor: idUsuario,
+        id_destinatario: idUsuario,
         id_disciplina: null,
         id_chat: null,
         id_mensagem: null,
@@ -758,16 +768,15 @@ function filtrarNotificacoesPorTexto() {
 
 async function carregarNotificacoes() {
   const idUsuario = usuarioAtual ? usuarioAtual.id : getUsuarioId();
-  const [todas, chats, tagsResp] = await Promise.all([
+  const [todas, tagsResp] = await Promise.all([
     api("/notificacoes").catch(() => []),
-    api("/chats").catch(() => []),
     api("/tag").catch(() => ({})),
   ]);
 
   gruposDeTags = tagsResp || {};
 
   notificacoesCarregadas = (todas || [])
-    .filter((n) => notificacaoVisivel(n, idUsuario, chats))
+    .filter((n) => notificacaoVisivel(n, idUsuario))
     .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
 
   preencherFiltroCategorias();
@@ -860,6 +869,9 @@ function iniciarAcoes() {
   }
 }
 document.addEventListener("DOMContentLoaded", async () => {
+  // sem login, o getUsuarioId já manda pra tela de login, então nem carrega o resto
+  if (!getUsuarioId()) return;
+
   iniciarAcoes();
   try {
     const { usuario, cards, tarefas } = await carregarDados();
