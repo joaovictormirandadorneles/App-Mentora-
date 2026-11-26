@@ -171,6 +171,29 @@
       "id_monitor": 5
     }
   ],
+  "locais": [
+    {
+      "id": 1,
+      "campus": {
+        "id_campus": 1,
+        "nome_campus": "Puc Lourdes",
+        "predios": [
+          {
+            "id_predio": 1,
+            "nome_predio": "Ed. Dom Cabral",
+            "max_andares": 6,
+            "max_sala": 5
+          },
+          {
+            "id_predio": 4,
+            "nome_predio": "Ed. Fernanda",
+            "max_andares": 15,
+            "max_sala": 4
+          }
+        ]
+      }
+    }
+  ],
   "monitores": [
     {
       "id": 1,
@@ -191,6 +214,7 @@
             "concluido": true,
             "tag": null,
             "local": {
+              "id_campus": 1,
               "id_predio": 1,
               "andar": 3,
               "sala": 302
@@ -218,9 +242,10 @@
             "concluido": true,
             "tag": "aulao",
             "local": {
+              "id_campus": 1,
               "id_predio": 1,
-              "andar": 3,
-              "sala": 302
+              "andar": 4,
+              "sala": 405
             }
           }
         ]
@@ -245,9 +270,10 @@
             "concluido": false,
             "tag": "revisao",
             "local": {
-              "id_predio": 1,
-              "andar": 3,
-              "sala": 302
+              "id_campus": 1,
+              "id_predio": 4,
+              "andar": 10,
+              "sala": 1003
             }
           }
         ]
@@ -336,13 +362,14 @@
   "notificacoes": [
     {
       "id": 1,
-      "id_autor": 1,
-      "id_disciplina": 1,
+      "id_autor": 2,
+      "id_destinatario": 1,
+      "id_disciplina": null,
       "id_chat": "1",
-      "id_mensagem": null,
-      "qtd_subNot": 3,
-      "titulo": "teste",
-      "mensagem": "3 mensagens de usuário 1",
+      "id_mensagem": 3,
+      "qtd_subNot": 1,
+      "titulo": "Nova resposta na dúvida",
+      "mensagem": "Professor Teste respondeu sua dúvida no chat",
       "data_hora": "2026-11-10T10:31:00.000Z",
       "envio": "2026-11-10T10:31:00.000Z",
       "tags": ["privado"],
@@ -351,31 +378,33 @@
     },
     {
       "id": 2,
-      "id_autor": 1,
+      "id_autor": 2,
+      "id_destinatario": null,
       "id_disciplina": 1,
       "id_chat": null,
       "id_mensagem": null,
       "qtd_subNot": 0,
-      "titulo": "teste",
-      "mensagem": "é o aulao do claudao",
+      "titulo": "Aulão de AEDs1",
+      "mensagem": "Aulão confirmado para a disciplina AEDs1",
       "data_hora": "2026-11-12T14:00:00.000Z",
       "envio": "2026-11-12T14:00:00.000Z",
-      "tags": ["global", "aulão"],
+      "tags": ["global"],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
     },
     {
       "id": 3,
       "id_autor": 1,
+      "id_destinatario": 1,
       "id_disciplina": null,
       "id_chat": null,
       "id_mensagem": null,
       "qtd_subNot": 0,
-      "titulo": "ada",
-      "mensagem": "aaa",
+      "titulo": "Lembrete de estudo",
+      "mensagem": "Revisar matéria antes da prova",
       "data_hora": "2026-11-13T13:42:55.415Z",
       "envio": "2026-11-13T13:42:55.415Z",
-      "tags": ["global"],
+      "tags": ["privado", "silencioso"],
       "status": "Nao Lida",
       "link": ""
     }
