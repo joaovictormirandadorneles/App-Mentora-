@@ -4,49 +4,66 @@
       "id": 1,
       "login": "aluno1",
       "nome": "Aluno Teste",
+      "apelido": "",
       "email": "aluno@teste.com",
       "telefone": "123456789",
       "github": "https://github.com/professor1",
       "senha": "123456",
       "cargo": "alu",
       "periodo": "1",
-      "id_disciplina": null
+      "id_disciplina": null,
+      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "logado": false,
+      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
     },
     {
       "id": 2,
       "login": "professor1",
       "nome": "Professor Teste",
+      "apelido": "",
       "email": "professor@teste.com",
       "telefone": "123456789",
       "github": "https://github.com/professor1",
       "senha": "123456",
       "cargo": "prof",
       "periodo": null,
-      "id_disciplina": [1, 4]
+      "id_disciplina": [1, 4],
+      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "logado": false,
+      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
     },
     {
       "id": 3,
       "login": "monitor1",
       "nome": "Monitor Teste",
+      "apelido": "",
       "email": "monitor@teste.com",
       "telefone": "123456789",
       "github": "https://github.com/monitor1",
       "senha": "123456",
       "cargo": "mon",
       "periodo": 3,
-      "id_disciplina": 1
+      "id_disciplina": 1,
+      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "logado": false,
+      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
     },
     {
       "id": 4,
       "login": "admin1",
       "nome": "Administrador Teste",
+      "apelido": "",
       "email": "admin@teste.com",
       "telefone": "123456789",
       "github": "https://github.com/admin1",
       "senha": "123456",
       "cargo": "adm",
+
       "periodo": null,
-      "id_disciplina": null
+      "id_disciplina": null,
+      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "logado": false,
+      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
     }
   ],
   "disciplinas": [
