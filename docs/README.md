@@ -9,7 +9,7 @@ Informações básicas do projeto.
 * **Membros da equipe:**
 * [João Victor Miranda Dorneles](https://github.com/jvmd1311-glitch) 
 * [Bernardo Gabriel De Olivera Fonseca Saldanha](https://github.com/bernardogs04)
-* [Bernardo Martins Takahashi Arruda](https://github.com/BernardoMartinsPuc)
+* [Bernardo Martins Takahashi Arruda](https://github.com/bernardomartinst)
 * [Eduardo Pires De Morais](https://github.com/epmorais-arch)
 
 
@@ -33,17 +33,31 @@ Informações básicas do projeto.
 A gestão de horários e o registro de presença dos monitores em atividades acadêmicas ainda são realizados, em muitos casos, de maneira manual e pouco organizada. O projeto busca solucionar essa dificuldade por meio de uma plataforma digital que centraliza o agendamento de horários, o controle de disponibilidade e o registro de ponto dos monitores, melhorando a organização da monitoria e a experiência de quem participa do processo.
 
 ## Problema
-Muitos centros de monitoria e laboratórios ainda dependem de processos manuais ou ineficientes para organizar os horários dos monitores e registrar a presença no atendimento. Em muitos casos, a coordenação precisa acompanhar disponibilidade de forma pouco eficiente, enquanto os próprios monitores enfrentam dificuldades para agendar turnos, confirmar horários e registrar ponto.
-Essa falta de organização pode gerar conflitos de escala, atrasos no atendimento, dificuldades na gestão de carga de trabalho e ausência de controle sobre a presença dos monitores. A partir disso, surge a necessidade de uma solução digital que centralize o agendamento de horários, simplifique a comunicação entre monitoria e estudantes e permita o registro de ponto de forma prática e segura.
-A organização da monitoria acadêmica enfrenta dificuldades quanto a gestão de horários e o controle de presença,que são feitos de forma manual, por meio de planilhas, mensagens ou registros dispersos. Esse processo pode gerar conflitos de disponibilidade, falhas no acompanhamento dos atendimentos e ausência de um controle claro sobre o tempo de trabalho dos monitores. O problema acontece no contexto em que monitores, coordenadores e estudantes dependem de um sistema eficiente para agendar horários, organizar turnos e registrar ponto de forma confiável, sem depender de processos improvisados ou pouco estruturados.
-## Objetivos
+Diversos ambientes educacionais, como escolas, faculdades e cursos preparatórios, ainda dependem de processos manuais e descentralizados para gerenciar suas atividades de monitoria. Atualmente, a organização de escalas, a confirmação de horários e o controle de ponto costumam ser feitos por meio de planilhas, mensagens informais ou anotações dispersas.
 
-O objetivo geral deste trabalho é desenvolver um site para solucionar a má gestão de horários e do registro de presença dos monitores, oferecendo uma solução digital mais organizada, acessível e eficiente para coordenadores, monitores e estudantes.Temos em vista também melhorar a organização dos horários e turnos de monitoria, permitindo o agendamento de forma centralizada e com menor risco de conflitos de disponibilidade.Facilitar o controle de presença dos monitores, por meio de um registro de ponto mais prático, confiável e fácil de consultar.Reduzir a necessidade de processos manuais baseados em planilhas, mensagens e registros dispersos, promovendo uma gestão mais transparente e ágil da monitoria. E contribuir para uma melhor experiência de uso, com uma interface simples e funcional, que permita que os usuários realizem tarefas de forma intuitiva e sem dificuldades operacionais.
+Essa falta de padronização gera uma série de falhas operacionais: a coordenação enfrenta dificuldades para acompanhar a disponibilidade da equipe e controlar a carga horária cumprida, enquanto os monitores lidam com conflitos de turnos e insegurança no registro de suas atividades. Para os estudantes, os obstáculos aparecem na forma de atrasos, falta de clareza sobre os horários de atendimento e falhas na comunicação com monitores e coordenadores.
+
+Diante desse cenário, torna-se evidente a necessidade de uma solução digital que centralize a gestão de horários, torne o registro de ponto prático e confiável e integre a comunicação entre coordenadores, monitores e estudantes.
+
+## Objetivos
+Desenvolver um site para solucionar a má gestão de horários e do registro de presença dos monitores, oferecendo uma solução digital mais organizada, acessível e eficiente para coordenadores, monitores e estudantes.
+
+Objetivos Específicos:
+* Melhorar a organização dos horários e turnos de monitoria, permitindo o agendamento de forma centralizada e com menor risco de conflitos de disponibilidade;
+
+* Facilitar o controle de presença dos monitores, por meio de registros mais práticos, confiáveis e de fácil consulta;
+
+* Reduzir a necessidade de processos manuais baseados em planilhas, mensagens e registros dispersos, promovendo uma gestão mais transparente e ágil da monitoria;
+
+* Contribuir para uma melhor experiência de uso, com uma interface simples e funcional que permita aos usuários realizar tarefas de forma intuitiva e sem dificuldades operacionais.
 
 
 ## Justificativa
+A escolha deste tema justifica-se pelo impacto direto que a gestão da monitoria exerce sobre a qualidade do apoio acadêmico. Quando processos administrativos dependem de controles informais, a eficiência do atendimento fica comprometida, tornando relevante o desenvolvimento de uma alternativa digital que garanta maior transparência e confiabilidade às operações diárias.
 
-A escolha deste tema se justifica pela dificuldade frequente observada na gestão de horários e no controle de presença dos monitores em atividades acadêmicas. Esse processo, quando realizado de forma manual, tende a gerar conflitos de disponibilidade, atrasos no atendimento, falhas de organização e pouca transparência na administração das monitorias. Como o problema afeta diretamente o desempenho da monitoria e a experiência de alunos, monitores e coordenadores, torna-se relevante desenvolver uma solução que torne esse processo mais eficiente e confiável.A função do projeto é criar uma plataforma digital que centralize o agendamento de horários, organize os turnos dos monitores e registre a presença de forma prática e segura. Dessa forma, a solução reduz a dependência de planilhas, mensagens e registros dispersos, promovendo uma gestão mais automatizada, clara e acessível. O sistema também contribui para melhorar a comunicação entre os envolvidos e facilitar o acompanhamento das atividades acadêmicas.O público-alvo do trabalho inclui monitores, coordenadores de monitoria e estudantes que dependem dos serviços de apoio acadêmico. Os monitores são os principais usuários do sistema, pois precisam gerenciar sua disponibilidade e registrar sua presença, os coordenadores precisam acompanhar e organizar o funcionamento geral da monitoria e os estudantes se beneficiam com atendimentos mais organizados e com acesso mais eficiente aos horários disponíveis.A base deste trabalho está fundamentada na observação direta do problema no contexto universitário, bem como na necessidade de melhorar processos acadêmicos por meio de soluções digitais. A justificativa também se apoia na relevância da tecnologia como ferramenta para otimizar atividades administrativas, reduzir falhas operacionais e melhorar a experiência dos usuários envolvidos na monitoria.
+Nesse sentido, o projeto busca cumprir a função de centralizar a rotina operacional da monitoria em um único ambiente acessível, contribuindo com três grupos: os monitores, que ganham autonomia e segurança para gerenciar turnos e registros de ponto; os coordenadores, que passam a contar com dados claros para acompanhar o processo como um todo; e os estudantes, que utilizam de um atendimento mais controlado e organizado.
+
+Por fim, a proposta se fundamenta na observação prática dos desafios enfrentados no cotidiano universitário, por alunos e monitores, e reforça a importância da tecnologia como ferramenta para otimizar processos administrativos e melhorar a experiência dos usuários no ambiente educacional.
 
 <img src="images/questionario.png" alt="perguntas">
 
@@ -52,15 +66,17 @@ A escolha deste tema se justifica pela dificuldade frequente observada na gestã
 
 
 ## Público-Alvo
-O público-alvo do sistema são principalmente por pessoas diretamente envolvidas na organização e execução da monitoria acadêmica. O principal grupo de usuários são os monitores, que precisam gerenciar seus horários, confirmar disponibilidade e registrar presença durante os atendimentos. Esses usuários possuem conhecimento básico de tecnologia e utilizam ferramentas digitais de forma prática, mas exigem uma interface simples e intuitiva para realizar suas atividades sem dificuldades.Além dos monitores, o sistema também é voltado para coordenadores de monitoria e responsáveis pela gestão das atividades acadêmicas. Esse perfil é responsável por acompanhar a disponibilidade dos monitores, organizar os horarios e validar registros de presença.É relevante considerar os estudantes que utilizam os serviços de monitoria, pois dependem dos horários e da disponibilidade dos monitores. Embora seu contato direto com o sistema possa ser mais limitado, eles são parte do processo, pois o funcionamento da monitoria e a qualidade do atendimento influenciam diretamente sua experiência acadêmica. Dessa forma, o produto atende diferentes perfis com necessidades distintas, mas todos ligados à mesma finalidade, organizar melhor o processo de monitoria e facilitar o acesso ao atendimento.
+O sistema é voltado principalmente para quem participa da organização e da rotina da monitoria diretamente. O grupo principal de usuários é formado pelos monitores, que gerenciam seus horários, confirmar disponibilidade e registrar presença durante os atendimentos. Eles costumam ter conhecimento básico de tecnologia e usam ferramentas digitais no dia a dia, mas precisam de uma interface simples e intuitiva para fazer tudo sem complicação e de forma rápida.
+
+Além deles, o sistema atende os coordenadores de monitoria e outros responsáveis pela gestão acadêmica, que os permite acompanharo processo como um todo. Além disso, outro grupo que fará uso da platafrma, são estudantes que procuram a monitoria: mesmo que usem o sistema de forma mais direta ou limitada, eles necessitam de formas de acessar horários e da disponibilidade dos monitores, e a organização do atendimento impacta diretamente a experiência deles.
+
+Assim, a plataforma atende perfis com necessidades diferentes, mas todos conectados ao mesmo objetivo: deixar a monitoria mais bem organizada e facilitar o acesso aos atendimentos.
 
 <img src="images/mapastake.png" alt="mapa-de-stakeholders">
 
-
-
 # Product Discovery
 
-Nesta etapa, aprofundamos a compreensão do problema escolhido a partir da perspectiva de quem o vivencia. O grupo levanta evidências de campo — não suposições — e as converte em artefatos que sustentam as decisões de produto tomadas na etapa de Product Design.
+Nesta etapa, aprofundamos a compreensão do problema escolhido a partir da perspectiva de quem o vivencia. O grupo levantou evidências concretas de campo, e as converte em artefatos que sustentam as decisões de produto realizadas na etapa de Product Design.
 
 ## Mapa de Stakeholders
 
@@ -77,7 +93,7 @@ Nesta etapa, aprofundamos a compreensão do problema escolhido a partir da persp
 <img src="images/questionario.png" alt="perguntas">
 <img src="images/questionario2.png" alt="respostas">
 
-A pesquisa de campo revelou que a organização dos horários e o registro de presença dos monitores ainda são feitos de forma manual e pouco eficiente, gerando conflitos de disponibilidade, dificuldade de comunicação e falta de controle sobre os atendimentos. Esses achados foram essenciais para orientar o desenvolvimento das personas e as decisões de produto, em vez de basear-se apenas em suposições da equipe.
+A pesquisa de campo confirmou na prática que a gestão dos horários e o controle de presença dos monitores ainda dependem de rotinas manuais e pouco estruturadas, provocando conflitos de escala, falhas de comunicação e pouca visibilidade sobre os atendimentos. Em vez de partir apenas de suposições da equipe, esses resultados ajudaram a moldar os perfis de usuários e a definir as prioridades do sistema com base na realidade de quem participa da monitoria no dia a dia.
 
 ## Personas
 
@@ -185,16 +201,11 @@ Assim, o **MVP corresponde à Sprint 1**, pois entrega o fluxo essencial de aces
 
 ## Projeto de Interface
 
-Artefatos relacionados com a interface e a interacão do us
-
-## Projeto de Interface
-
 Artefatos relacionados com a interface e a interacão do usuário na proposta de solução.
 
 ### Wireframes
 
-Estes são os protótipos de telas do sistema.
-<br>
+Estes são os protótipos de telas do sistema:
 <br>
 
 **Tela de login**
@@ -303,15 +314,12 @@ Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página 
 
 ![User Flow](images/user-flow.png)
 
-
-
-
 ### Protótipo Interativo
 
 ✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/1d1e1ae9)  
 
 
-<iframe src="https://marvelapp.com/prototype/1d1e1ae9" width="100%" height="auto"></iframe>
+<!-- <iframe src="https://marvelapp.com/prototype/1d1e1ae9" width="100%" height="auto"></iframe> -->
 
 # Metodologia
 
@@ -326,10 +334,11 @@ Relação de ferramentas empregadas pelo grupo durante o projeto.
 | Processo de Design Thinking | Miro | [Board de Design Thinking](https://miro.com/app/board/uXjVHy5TQHE=/) |
 | Repositório e versionamento do código | GitHub | [Repositório do projeto](https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4) |
 | Desenvolvimento da aplicação | Visual Studio Code, HTML, CSS e JavaScript | [Código da aplicação](../codigo/) |
-| HOSPEDAGEM DO SITE...
-| Protótipos de interface | Xournal++ | [Página principal](https://xournalpp.github.io) |
+| Hospedagem do Site | Render | [Página principal](https://render.com/)
+| Protótipos de Interface | Xournal++ | [Página principal](https://xournalpp.github.io) |
+| Protótipos de Interativo | Marvel APP | [Página principal](https://marvelapp.com/) |
 
-O Miro foi utilizado para organizar as atividades de Design Thinking e os artefatos de descoberta e ideação. O GitHub foi utilizado para armazenar e versionar o código do projeto. **hospedagem do site**. Os protótipos de interface foram registrados nos wireframes incluídos neste documento, feitos manualmente pelo programa Xournal++ disponível para MacOs, Windows e Linux e estão disponíveis na pasta [wireframes](images/wireframes) desse repositório.
+As atividades de Design Thinking e os artefatos de descoberta e ideação foram organizados no Miro, enquanto o armazenamento e o versionamento do código ficaram a cargo do GitHub. Para a hospedagem do site foi utilizado o Render, e o protótipo interativo do sistema foi desenvolvido no Marvel App. Já os wireframes de interface foram desenhados à mão no Xournal++ (disponível para macOS, Windows e Linux), incluídos neste documento e salvos na pasta [wireframes](images/wireframes) deste repositório.
 
 ## Gerenciamento do Projeto
 
@@ -339,13 +348,28 @@ Divisão de papéis no grupo e apresentação da estrutura da ferramenta de cont
 
 O desenvolvimento do projeto foi organizado em duas etapas principais. Na fase de Design Thinking, o grupo investigou o problema da organização das monitorias acadêmicas, identificou os principais stakeholders e perfis de usuários, realizou a pesquisa de campo e estruturou personas, proposta de valor, histórias de usuário e requisitos. Esses artefatos orientaram a definição das funcionalidades e do MVP.
 
-Na fase de Implementação, o grupo utilizou o framework Scrum para organizar o desenvolvimento em três sprints. A **Sprint 1** concentrou o desenvolvimento de interfaces e o início do desenvolvimento da estrutura de dados, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas.
+Na fase de Implementação, o grupo utilizou o framework Scrum para organizar o desenvolvimento em três sprints. A **Sprint 1** concentrou o desenvolvimento de interfaces e o início do desenvolvimento da estrutura de dados, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas, e uniu todas as funcionalidades.
 
 O acompanhamento das tarefas foi realizado por meio de um quadro Kanban, apresentado acima. As atividades foram organizadas nas colunas **A fazer**, **Em andamento** e **Completo**, permitindo visualizar o progresso do trabalho e identificar as próximas entregas. Cada cartão contém a tarefa, a prioridade e, quando aplicável, o integrante responsável, facilitando a divisão de responsabilidades e o acompanhamento do status da solução.
 
 # Solução Implementada
 
-Esta seção apresenta todos os detalhes da solução criada no projeto.
+O Mentora é uma aplicação web que centraliza a rotina da monitoria acadêmica: cadastro e acesso por cargo, agenda e lembretes pessoais, notificações, divulgação de eventos por disciplina, agendamento de atendimentos com monitores e um chat direto com marcação e resposta de dúvidas. A aplicação é composta por um front end em HTML, CSS e JavaScript puro (com Bootstrap) e um back end simplificado em Node.js + JSON Server, que expõe uma API RESTful a partir do arquivo codigo/db/db.json.
+
+##  Arquitetura da solução
+
+┌──────────────────────────────┐        HTTP / JSON (fetch)        ┌──────────────────────────────┐
+│   FRONT END (codigo/public)  │ ────────────────────────────────▶ │  BACK END (JSON Server 0.17) │
+│  HTML + CSS + JS + Bootstrap │ ◀──────────────────────────────── │  API REST: /usuarios,        │
+│                              │                                   │  /mensagens, /notificacoes…  │
+│  sessionStorage: sessão      │                                   │                              │
+│  localStorage:   tema        │                                   │  Persistência: db/db.json    │
+└──────────────────────────────┘                                   └──────────────────────────────┘
+
+Front end: páginas estáticas servidas pelo próprio JSON Server. Cada tela tem seu script: login.js, mentora.js, perfil.js, disciplina.js, agendamentos.js e dm.js.
+Back end / banco de dados: o JSON Server transforma cada chave de nível superior do db.json em uma coleção com rotas GET, POST, PUT, PATCH e DELETE.
+Sessão: o usuário autenticado é guardado em sessionStorage.usuarioCorrente; a preferência de tema (claro/escuro) fica em localStorage.
+Comunicação em tempo quase real: o chat consulta a API a cada 2 segundos; a atualização de apelido entre abas usa BroadcastChannel.
 
 ## Vídeo do Projeto
 
@@ -388,60 +412,225 @@ Inclua, para cada funcionalidade, itens como: (1) título e descrição da funci
 
 ## Minimundo
 
-**✳️✳️✳️ DESCREVA AQUI O MINIMUNDO DO SEU NEGÓCIO ✳️✳️✳️**
+* O Mentora organiza a monitoria acadêmica de uma instituição de ensino. Usuários possuem login, senha, nome, e-mail, telefone e um cargo: aluno, monitor, professor ou administrador. Alunos têm um período; professores podem lecionar várias disciplinas; monitores atuam em uma disciplina e, ao se cadastrar, informam os dias da semana em que atendem e sua carga horária semanal.
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+* Cada disciplina tem um período, um professor responsável e um monitor. O monitor oferece monitorias, que são encontros recorrentes definidos por dia da semana, hora de início e término, capacidade de alunos e local (prédio, andar e sala). Os monitores também publicam disponibilidades, e o aluno reserva um horário criando um agendamento, que informa data, hora, modalidade (online ou local), descrição da dúvida, status (por exemplo, Pendente) e, opcionalmente, o link da reunião.
 
-O minimundo é uma descrição textual do negócio por trás da sua aplicação: quais são as principais entidades envolvidas (por exemplo, usuários, produtos, pedidos), como elas se relacionam entre si e quais regras de negócio existem. É a partir dessa descrição que o grupo desenha o modelo de dados apresentado na seção seguinte.
+* A comunicação ocorre por chats entre dois usuários, vinculados a uma disciplina. Cada chat contém mensagens; uma mensagem pode ser respondida, editada, apagada ou classificada como dúvida (com título) ou como resposta a uma dúvida (com referência opcional em link). Arquivos e materiais de uma disciplina podem ser associados a um autor, a um chat ou a uma mensagem.
 
-</details>
+* O sistema ainda gera notificações (que podem ser globais, privadas ou silenciosas, e ter data, tags e status de leitura), eventos da disciplina (aulões, comunicados, monitorias) e tarefas/lembretes pessoais. Todas essas informações são classificadas por tags, agrupadas por tipo (notificação, evento, tarefa, mensagem e lembrete).
+
+Regras de negócio principais:
+
+- Todo acesso exige usuário e senha cadastrados; páginas protegidas redirecionam ao login sem sessão.
+- Monitores devem informar ao menos um dia de atendimento e carga horária maior que zero.
+- Um usuário só altera o próprio apelido; dados sensíveis de terceiros (e-mail, matrícula, senha) não são exibidos.
+- Notificações globais valem para todos; as demais só são vistas pelo destinatário ou, na ausência dele, pelo autor.
+- Mensagens só podem ser editadas ou apagadas pelo autor em até 15 minutos; mensagens apagadas não recebem respostas nem viram dúvida.
+- O título de uma dúvida tem no máximo 30 caracteres; o apelido, de 2 a 30.
+- Agendamentos cancelados ou concluídos deixam de aparecer nas próximas tarefas.
 
 ## Estruturas de Dados
 
-Descrição das estruturas de dados utilizadas na solução, com exemplos no formato JSON. No projeto, os dados ficam armazenados no arquivo `codigo/db/db.json` e são servidos automaticamente pelo **JSON Server**: cada chave de nível superior desse arquivo vira uma coleção com sua própria API RESTful (`GET`, `POST`, `PUT`, `DELETE`), sem que seja necessário programar um banco de dados à parte.
+Os dados ficam em codigo/db/db.json e são servidos automaticamente pelo JSON Server: cada chave de nível superior vira uma coleção com API RESTful (GET, POST, PUT, PATCH, DELETE).
 
-### Estrutura de Dados - Contatos ⚠️ EXEMPLO ⚠️
+### Estrutura de Dados - Usuários
+Usuários do sistema, usados no login, no perfil e como remetentes/destinatários no chat. Campos dias_semana e carga_horaria existem apenas para monitores; apelido é preenchido pela edição de perfil.
 
-Contatos da aplicação
+```json
+{
+  "id": 3,
+  "login": "monitor1",
+  "nome": "Monitor Teste",
+  "email": "monitor@teste.com",
+  "telefone": "123456789",
+  "github": "https://github.com/monitor1",
+  "senha": "123456",
+  "cargo": "mon",
+  "periodo": 3,
+  "id_disciplina": 1,
+  "apelido": "Moni",
+  "dias_semana": ["segunda", "quarta"],
+  "carga_horaria": 12
+}
+```
+### Estrutura de Dados - Disciplinas
+```json
+{
+  "id": 1,
+  "nome": "Nome da disciplina",
+  "periodo": "1",
+  "id_professor": 2,
+  "id_monitor": 3
+}
+```
+### Estrutura de Dados - Monitorias
+Encontros recorrentes oferecidos por um monitor, com local e capacidade.
 
 ```json
 {
   "id": 1,
-  "nome": "Leanne Graham",
-  "cidade": "Belo Horizonte",
-  "categoria": "amigos",
-  "email": "Sincere@april.biz",
-  "telefone": "1-770-736-8031",
-  "website": "hildegard.org"
+  "id_monitor": 3,
+  "id_disciplina": 1,
+  "dia_semana": "Dia da semana",
+  "hora_inicio": "00:00",
+  "hora_termino": "00:00",
+  "capacidade": 10,
+  "andar": 1,
+  "sala": "101",
+  "predio": 4
 }
 ```
-
-### Estrutura de Dados - Usuários ⚠️ EXEMPLO ⚠️
-
-Registro dos usuários do sistema, utilizado para login e para o perfil do sistema
+### Estrutura de Dados - Disponibilidades
+Janelas de horário publicadas pelo monitor, consultadas na tela de agendamento.
 
 ```json
 {
   "id": 1,
-  "login": "admin",
-  "senha": "123",
-  "nome": "Administrador do Sistema",
-  "email": "admin@abc.com"
+  "id_monitor": 3,
+  "dia_semana": "segunda",
+  "hora_inicio": "14:00",
+  "hora_termino": "16:00"
 }
 ```
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+### Estrutura de Dados - Agendamentos
+Reserva feita pelo aluno em um horário de monitor. O campo link é opcional.
 
-Apresente as estruturas de dados utilizadas na solução, tanto para os dados que fazem parte da essência da aplicação quanto outras estruturas criadas para algum tipo de configuração. Nomeie a estrutura, coloque uma descrição sucinta e apresente um exemplo em formato JSON correspondente a uma das coleções do `db.json`.
+```json
+{
+  "id": 1,
+  "id_aluno": 1,
+  "id_monitor": 3,
+  "codigo_disciplina": "CODIGO-01",
+  "data": "2026-11-30",
+  "horario": "14:00",
+  "modalidade": "Online",
+  "status": "Pendente",
+  "descricao": "Dúvida sobre ponteiros",
+  "link": "https://meet.google.com/abc-defg-hij"
+}
+```
+### Estrutura de Dados - Chats
+Conversa entre dois usuários, vinculada a uma disciplina.
 
-**Orientações:**
+```json
+{
+  "id": "100010002",
+  "id_usuario_1": 1,
+  "id_usuario_2": 2,
+  "id_disciplina": 1,
+  "mensagens acumuladas": 2
+}
+```
+### Estrutura de Dados - Mensagens
+Mensagens do chat. A classificação como dúvida ou resposta é feita por tag e id_duvida (formado por idChat + "1" + idMensagem). Uma mensagem apagada mantém o registro com status: "Apagada".
 
-- [JSON Introduction](https://www.w3schools.com/js/js_json_intro.asp)
-- [Trabalhando com JSON - Aprendendo desenvolvimento web | MDN](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/Objects/JSON)
+```json
+{
+  "id": 3,
+  "id_chat": "100010002",
+  "id_remetente": 2,
+  "texto": "yes",
+  "tag": "resposta",
+  "id_duvida": "10001000211",
+  "resposta_de": null,
+  "data_hora": "2026-11-01T19:42:04.576Z",
+  "status": "Enviada",
+  "referencia_url": "https://exemplo.com/material",
+  "referencia_titulo": "Material de apoio"
+}
+```
 
-</details>
+### Estrutura de Dados - Notificações (e lembretes)
+Avisos para o usuário. Lembretes pessoais são notificações em que id_autor e id_destinatario são o mesmo usuário.
+
+```json
+{
+  "id": "1-3",
+  "id_autor": 1,
+  "id_destinatario": 1,
+  "id_disciplina": null,
+  "id_chat": null,
+  "id_mensagem": null,
+  "qtd_subNot": 0,
+  "titulo": "Entregar trabalho",
+  "mensagem": "Enviar o TI2 até as 23h",
+  "data_hora": "2026-11-30T23:00:00.000Z",
+  "envio": "2026-11-26T13:42:55.415Z",
+  "tags": ["trabalho"],
+  "status": "Nao Lida",
+  "link": ""
+}
+```
+### Estrutura de Dados - Eventos
+Eventos e avisos publicados na página da disciplina.
+
+```json
+{
+  "id": 4,
+  "id_disciplina": 1,
+  "id_autor": 1,
+  "titulo": "Aulão de revisão",
+  "mensagem": "Revisão para a prova final",
+  "data_hora": "2026-12-02T18:00:00.000Z",
+  "tag": "aviso"
+}
+```
+### Estrutura de Dados - Arquivos
+Materiais associados a uma disciplina, a um chat ou a uma mensagem.
+
+```json
+{
+  "id": 1,
+  "nome_arquivo": "lista-1.pdf",
+  "url": "https://drive.google.com/arquivo",
+  "tipo_arquivo": "application/pdf",
+  "data_envio": "2026-11-20T10:00:00Z",
+  "id_disciplina": 1,
+  "id_autor": 2,
+  "id_chat": null,
+  "id_mensagem": null
+}
+```
+### Estrutura de Dados - Tarefas
+```json
+{
+  "id": 1,
+  "id_autor": 1,
+  "id_disciplina": 1,
+  "titulo": "Tarefa de exemplo",
+  "descricao": "Descrição da tarefa",
+  "prazo": "2026-12-01T10:00:00.000Z",
+  "concluido": false,
+  "tags": ["urgente", "importante"]
+}
+```
+### Estrutura de Dados - Tags
+Catálogo de tags agrupado por tipo; alimenta os filtros de notificações e a categoria dos lembretes.
+
+```json
+{
+  "not": [{ "nome": "global" }, { "nome": "privado" }, { "nome": "silencioso" }],
+  "event": [{ "nome": "comunicado" }, { "nome": "aulão" }, { "nome": "monitoria" }],
+  "task": [{ "nome": "urgente" }, { "nome": "importante" }, { "nome": "opcional" }],
+  "message": [{ "nome": "duvidas" }, { "nome": "resposta" }, { "nome": "anexo" }],
+  "lembrete": [{ "nome": "pessoal" }, { "nome": "prova" }, { "nome": "estudos" }, { "nome": "trabalho" }]
+}
+```
+### Endpoints da API
+| Recurso | EndPoint | Uso Principal |
+| -------- | ---------- | -------------- |
+|Usuários |	/usuarios |	login (?login=&senha=), cadastro, perfil, apelido, cargo
+|Disciplinas |	/disciplinas |	informações do chat e do perfil
+|Monitorias |	/monitorias |	próxima aula exibida no chat
+|Disponibilidades |	/disponibilidades | horários livres dos monitores
+|Agendamentos |	/agendamentos | CRUD de agendamentos e link da reunião
+|Eventos	| /eventos |	CRUD de eventos da disciplina
+|Notificações |	/notificacoes |	notificações, lembretes e status de leitura
+|Tags	| /tag |	catálogos de categorias e filtros
+|Chats |	/chats |	conversa do usuário logado
+|Mensagens|	/mensagens |	envio, edição, dúvidas e respostas
 
 ## Módulos e APIs
 
