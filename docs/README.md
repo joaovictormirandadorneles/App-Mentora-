@@ -325,15 +325,11 @@ Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página 
 
 Detalhes sobre a organização do grupo e o ferramental empregado.
 
-### Ferramentas
-
-* As ferramentas utilizadas (Miro, GitHub, Visual Studio Code, Xournal++ e Rest) estão listadas na tabela abaixo.
-
 ### Gerenciamento do Projeto
 
 O grupo combinou duas abordagens, cada uma aplicada onde fazia mais sentido: Scrum para a cadência de revisões e o alinhamento da equipe e Extreme Programming (XP) para a entrega final.
 
-* Scrum: revisões semanais e alinhamento
+#### Scrum: revisões semanais e alinhamento
 
 O desenvolvimento foi dividido nas três sprints já descritas no User Story Map. Do Scrum, o grupo adotou principalmente as reuniões semanais de revisão e alinhamento, nas quais a equipe:
 
@@ -343,7 +339,7 @@ O desenvolvimento foi dividido nas três sprints já descritas no User Story Map
 
 Assim, todos tinham a mesma visão do estado do produto e os problemas eram tratados cedo, antes de comprometer a entrega da sprint.
 
-* Extreme Programming: entrega final
+#### Extreme Programming: entrega final
 
 Para a entrega final, o grupo adotou práticas de XP voltadas à qualidade do código e à estabilização do produto:
 
