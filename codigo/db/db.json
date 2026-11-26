@@ -10,9 +10,6 @@
       "senha": "123456",
       "cargo": "alu",
       "periodo": "1",
-      "matricula": "202600001",
-      "curso": "Ciência da Computação",
-      "campus": "Coração Eucarístico",
       "id_disciplina": null
     },
     {
@@ -37,11 +34,6 @@
       "senha": "123456",
       "cargo": "mon",
       "periodo": 3,
-      "matricula": "202300003",
-      "curso": "Ciência da Computação",
-      "campus": "Coração Eucarístico",
-      "dias_semana": ["segunda", "quarta"],
-      "carga_horaria": 10,
       "id_disciplina": 1
     },
     {
@@ -158,7 +150,6 @@
       "referencia_titulo": "aa"
     }
   ],
-
   "duvida": [
     {
       "id_chat": 1,
@@ -169,7 +160,6 @@
       "texto_resposta": "toxto da resposta"
     }
   ],
-
   "arquivos": [
     {
       "id": 1,
@@ -198,9 +188,8 @@
     {
       "id": 1,
       "id_autor": 1,
-      "id_destinatario": 2,
       "id_disciplina": 1,
-      "id_chat": "100010002",
+      "id_chat": 2,
       "id_mensagem": null,
       "qtd_subNot": 3,
       "titulo": "teste",
@@ -212,9 +201,8 @@
       "link": "https://www.mentora.com/chat/origem-da-notificacao"
     },
     {
-      "id": 2,
+      "id": 1,
       "id_autor": 1,
-      "id_destinatario": null,
       "id_disciplina": 1,
       "id_chat": null,
       "id_mensagem": null,
@@ -228,9 +216,7 @@
       "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
     },
     {
-      "id": "1-1",
       "id_autor": 1,
-      "id_destinatario": 1,
       "id_disciplina": null,
       "id_chat": null,
       "id_mensagem": null,
@@ -241,7 +227,8 @@
       "envio": "2026-11-13T13:42:55.415Z",
       "tags": ["prova"],
       "status": "Nao Lida",
-      "link": ""
+      "link": "",
+      "id": 2
     }
   ],
   "eventos": [
