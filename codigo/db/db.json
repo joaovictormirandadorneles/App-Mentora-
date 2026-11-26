@@ -1,21 +1,38 @@
 {
   "usuarios": [
     {
+      "id": 0,
+      "login": "admin1",
+      "nome": "Administrador Teste",
+      "apelido": "",
+      "email": "admin@teste.com",
+      "telefone": "123456789",
+      "github": "https://github.com/admin1",
+      "senha": "123456",
+      "cargo": "adm",
+      "periodo": null,
+      "cursos": [1],
+      "id_disciplinas": [],
+      "hora_login": "2026-11-26T20:00:00Z",
+      "logado": false,
+      "hora_logout": "2026-11-26T20:30:00Z"
+    },
+    {
       "id": 1,
       "login": "aluno1",
       "nome": "Aluno Teste",
       "apelido": "",
       "email": "aluno@teste.com",
       "telefone": "123456789",
-      "github": "https://github.com/professor1",
+      "github": "https://github.com/aluno1",
       "senha": "123456",
       "cargo": "alu",
       "periodo": 1,
-      "curso": 1,
-      "id_disciplina": null,
-      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "cursos": [1],
+      "id_disciplinas": [],
+      "hora_login": "2026-11-26T18:00:00Z",
       "logado": false,
-      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
+      "hora_logout": "2026-11-26T19:00:00Z"
     },
     {
       "id": 2,
@@ -28,11 +45,11 @@
       "senha": "123456",
       "cargo": "prof",
       "periodo": null,
-      "curso": [1, 2],
-      "id_disciplina": [1, 4],
-      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "cursos": [1, 2],
+      "id_disciplinas": [1, 4],
+      "hora_login": "2026-11-26T17:00:00Z",
       "logado": false,
-      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
+      "hora_logout": "2026-11-26T18:30:00Z"
     },
     {
       "id": 3,
@@ -45,72 +62,57 @@
       "senha": "123456",
       "cargo": "mon",
       "periodo": 3,
-      "curso": 1,
-      "id_disciplina": 1,
-      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "cursos": [1],
+      "id_disciplinas": [5],
+      "hora_login": "2026-11-26T14:00:00Z",
       "logado": false,
-      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
+      "hora_logout": "2026-11-26T16:00:00Z"
     },
     {
       "id": 4,
       "login": "monitor2",
       "nome": "Ana Mendes",
       "apelido": "",
-      "email": "monitor@teste.com",
+      "email": "monitor2@teste.com",
       "telefone": "123456789",
       "github": "https://github.com/monitor2",
       "senha": "123456",
       "cargo": "mon",
       "periodo": 2,
-      "curso": 1,
-      "id_disciplina": 1,
-      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "cursos": [1],
+      "id_disciplinas": [1],
+      "hora_login": "2026-11-26T15:00:00Z",
       "logado": false,
-      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
+      "hora_logout": "2026-11-26T17:00:00Z"
     },
     {
       "id": 5,
       "login": "monitor3",
       "nome": "Alan Amaro",
       "apelido": "",
-      "email": "monitor4@teste.com",
+      "email": "monitor3@teste.com",
       "telefone": "123456789",
       "github": "https://github.com/monitor3",
       "senha": "123456",
       "cargo": "mon",
       "periodo": 2,
-      "curso": 1,
-      "id_disciplina": 1,
-      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
+      "cursos": [1],
+      "id_disciplinas": [6],
+      "hora_login": "2026-11-26T13:00:00Z",
       "logado": false,
-      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
-    },
-    {
-      "id": 0,
-      "login": "admin1",
-      "nome": "Administrador Teste",
-      "apelido": "",
-      "email": "admin@teste.com",
-      "telefone": "123456789",
-      "github": "https://github.com/admin1",
-      "senha": "123456",
-      "cargo": "adm",
-      "curso": 1,
-      "periodo": null,
-      "id_disciplina": null,
-      "hora_login": "AAAA-MM-DDTHH:MM:SSZ",
-      "logado": false,
-      "hora_logout": "AAAA-MM-DDTHH:MM:SSZ"
+      "hora_logout": "2026-11-26T15:00:00Z"
     }
   ],
-
   "cursos": [
     {
-      "id_curso": 1,
-      "nome_curso": "Ciencia da computação"
+      "id": 1,
+      "nome": "Ciência da Computação"
+    },
+    {
+      "id": 2,
+      "nome": "Engenharia de Software"
     }
   ],
-
   "disciplinas": [
     {
       "id": 1,
@@ -118,11 +120,11 @@
       "alias": "AEDs1",
       "periodo": 1,
       "id_professor": 2,
-      "id_monitor": 3
+      "id_monitor": 4
     },
     {
       "id": 2,
-      "nome": "Matemática Discreta e computabilidade",
+      "nome": "Matemática Discreta e Computabilidade",
       "alias": "MaTD",
       "periodo": 1,
       "id_professor": 2,
@@ -130,7 +132,7 @@
     },
     {
       "id": 3,
-      "nome": "Calculo 1",
+      "nome": "Cálculo 1",
       "alias": "Calc1",
       "periodo": 1,
       "id_professor": 2,
@@ -154,34 +156,35 @@
     },
     {
       "id": 6,
-      "nome": "Trabalho interdisciplinar 1: Programação",
+      "nome": "Trabalho Interdisciplinar 1: Programação",
       "alias": "TI1",
       "periodo": 1,
       "id_professor": 2,
-      "id_monitor": 3
+      "id_monitor": 5
     },
     {
-      "nome": "Trabalho interdisciplinar 2: Front-end",
-      "alias": "TI1",
+      "id": 7,
+      "nome": "Trabalho Interdisciplinar 2: Front-end",
+      "alias": "TI2",
       "periodo": 2,
       "id_professor": 2,
-      "id_monitor": 3
+      "id_monitor": 5
     }
   ],
-
-  "monitor": [
+  "monitores": [
     {
+      "id": 1,
       "id_monitor": 3,
-      "disciplina": 5,
+      "id_disciplina": 5,
       "descricao": "Monitor de BD 1",
       "carga_horaria": 10,
       "horas_concluidas": 2,
       "monitorias": {
         "dias": [
           {
-            "data": "AAAA-MM-DD",
+            "data": "2026-11-30",
             "dia": "seg",
-            "hora_inicio": "00:00",
+            "hora_inicio": "14:00",
             "duracao": 2,
             "capacidade": 10,
             "inscritos": 3,
@@ -197,17 +200,18 @@
       }
     },
     {
+      "id": 2,
       "id_monitor": 4,
-      "disciplina": 3,
+      "id_disciplina": 1,
       "descricao": "Monitora de AEDs1",
       "carga_horaria": 10,
       "horas_concluidas": 2,
       "monitorias": {
         "dias": [
           {
-            "data": "AAAA-MM-DD",
-            "dia": "seg",
-            "hora_inicio": "00:00",
+            "data": "2026-12-01",
+            "dia": "ter",
+            "hora_inicio": "16:00",
             "duracao": 2,
             "capacidade": 10,
             "inscritos": 3,
@@ -223,17 +227,18 @@
       }
     },
     {
+      "id": 3,
       "id_monitor": 5,
-      "disciplina": 6,
+      "id_disciplina": 6,
       "descricao": "Monitor de TI1",
       "carga_horaria": 10,
       "horas_concluidas": 0,
       "monitorias": {
         "dias": [
           {
-            "data": "AAAA-MM-DD",
-            "dia": "seg",
-            "hora_inicio": "00:00",
+            "data": "2026-12-02",
+            "dia": "qua",
+            "hora_inicio": "10:00",
             "duracao": 2,
             "capacidade": 10,
             "inscritos": 3,
@@ -249,24 +254,22 @@
       }
     }
   ],
-
   "chats": [
     {
-      "id": "100010002",
+      "id": "1",
       "id_usuario_1": 1,
       "id_usuario_2": 2,
-      "id_disciplina": 1,
       "mensagens_acumuladas": 2
     }
   ],
   "mensagens": [
     {
       "id": 1,
-      "id_chat": "100010002",
+      "id_chat": "1",
       "id_remetente": 1,
       "texto": "6767",
       "tag": "duvidas",
-      "id_duvida": "10001000211",
+      "id_duvida": 101,
       "resposta_de": null,
       "data_hora": "2026-11-01T19:26:50.271Z",
       "status": "Enviada",
@@ -275,36 +278,44 @@
     },
     {
       "id": 3,
-      "id_chat": "100010002",
+      "id_chat": "1",
       "id_remetente": 2,
       "texto": "yes",
       "tag": "resposta",
-      "id_duvida": "10001000211",
-      "resposta_de": null,
+      "id_duvida": 101,
+      "resposta_de": 1,
       "data_hora": "2026-11-01T19:42:04.576Z",
       "status": "Enviada",
+      "titulo_duvida": null,
+      "respondido": true
+    }
+  ],
+  "duvidas": [
+    {
+      "id": 101,
+      "id_chat": "1",
+      "texto": "aa",
+      "id_mensagem_origem": 1,
+      "id_mensagem_resposta": 3
+    }
+  ],
+  "respostas": [
+    {
+      "id": 1,
+      "id_duvida": 101,
+      "id_mensagem": 3,
+      "texto_resposta": "aaa",
       "referencia_url": "https://pucminas.instructure.com/courses/286941/assignments/1410455/submissions/369268",
       "referencia_titulo": "baka2"
     }
   ],
-  "duvida": [
-    {
-      "id_chat": "100010002",
-      "id_duvida": 101,
-      "texto": "aa",
-      "origem": "1",
-      "resposta": "1",
-      "texto_resposta": "texto da resposta"
-    }
-  ],
-
   "arquivos": [
     {
       "id": 1,
       "nome_arquivo": "nome-do-arquivo.ext",
       "url": "https://drive.google.com/arquivo-placeholder",
       "tipo_arquivo": "application/pdf",
-      "data_envio": "AAAA-MM-DDTHH:MM:SSZ",
+      "data_envio": "2026-11-20T14:00:00Z",
       "id_disciplina": 1,
       "id_autor": 2,
       "id_chat": null,
@@ -315,10 +326,10 @@
       "nome_arquivo": "anexo-da-mensagem.ext",
       "url": "https://drive.google.com/anexo-placeholder",
       "tipo_arquivo": "image/png",
-      "data_envio": "AAAA-MM-DDTHH:MM:SSZ",
+      "data_envio": "2026-11-01T19:26:50.271Z",
       "id_disciplina": 1,
       "id_autor": 2,
-      "id_chat": "100010002",
+      "id_chat": "1",
       "id_mensagem": 1
     }
   ],
@@ -327,19 +338,19 @@
       "id": 1,
       "id_autor": 1,
       "id_disciplina": 1,
-      "id_chat": 2,
+      "id_chat": "1",
       "id_mensagem": null,
       "qtd_subNot": 3,
       "titulo": "teste",
       "mensagem": "3 mensagens de usuário 1",
-      "data_hora": "2007-02-13T01:31:00.000Z",
-      "envio": "2007-02-13T01:31:00.000Z",
+      "data_hora": "2026-11-10T10:31:00.000Z",
+      "envio": "2026-11-10T10:31:00.000Z",
       "tags": ["privado"],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/chat/origem-da-notificacao"
     },
     {
-      "id": 1,
+      "id": 2,
       "id_autor": 1,
       "id_disciplina": 1,
       "id_chat": null,
@@ -347,13 +358,14 @@
       "qtd_subNot": 0,
       "titulo": "teste",
       "mensagem": "é o aulao do claudao",
-      "data_hora": "2007-02-13T01:31:00.000Z",
-      "envio": "2007-02-13T01:31:00.000Z",
-      "tags": ["disciplina", "aulão"],
+      "data_hora": "2026-11-12T14:00:00.000Z",
+      "envio": "2026-11-12T14:00:00.000Z",
+      "tags": ["global", "aulão"],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
     },
     {
+      "id": 3,
       "id_autor": 1,
       "id_disciplina": null,
       "id_chat": null,
@@ -361,12 +373,11 @@
       "qtd_subNot": 0,
       "titulo": "ada",
       "mensagem": "aaa",
-      "data_hora": "1222-12-12T15:18:28.000Z",
+      "data_hora": "2026-11-13T13:42:55.415Z",
       "envio": "2026-11-13T13:42:55.415Z",
-      "tags": ["prova"],
+      "tags": ["global"],
       "status": "Nao Lida",
-      "link": "",
-      "id": 2
+      "link": ""
     }
   ],
   "eventos": [
@@ -376,8 +387,8 @@
       "id_autor": 1,
       "titulo": "Aulao do Claudao",
       "mensagem": "é o aulao do claudaos",
-      "data_hora": "2007-02-13T03:31:00.000Z",
-      "tag": "aviso"
+      "data_hora": "2026-11-20T18:30:00.000Z",
+      "tag": "comunicado"
     }
   ],
   "tarefas": [
@@ -387,13 +398,13 @@
       "id_disciplina": 1,
       "titulo": "Tarefa de exemplo",
       "descricao": "Descrição da tarefa de exemplo",
-      "prazo": "2024-06-15T10:00:00.000Z",
+      "prazo": "2026-12-05T10:00:00.000Z",
       "concluido": true,
       "tags": ["urgente", "importante"]
     }
   ],
-  "tag": {
-    "not": [
+  "tags": {
+    "notificacoes": [
       {
         "nome": "global"
       },
@@ -404,7 +415,7 @@
         "nome": "silencioso"
       }
     ],
-    "event": [
+    "eventos": [
       {
         "nome": "comunicado"
       },
@@ -415,7 +426,7 @@
         "nome": "monitoria"
       }
     ],
-    "task": [
+    "tarefas": [
       {
         "nome": "urgente"
       },
@@ -426,7 +437,7 @@
         "nome": "opcional"
       }
     ],
-    "message": [
+    "mensagens": [
       {
         "nome": "duvidas"
       },
@@ -437,7 +448,7 @@
         "nome": "anexo"
       }
     ],
-    "lembrete": [
+    "lembretes": [
       {
         "nome": "pessoal"
       },
