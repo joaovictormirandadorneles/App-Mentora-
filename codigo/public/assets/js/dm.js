@@ -19,7 +19,7 @@ let toqueMenuCancelado = false;
 function obterIdUsuarioLogado() {
   // obtem o id do usuário logado para alterar a perspectiva.
   try {
-    const usuario = JSON.parse(localStorage.getItem("usuarioCorrente"));
+    const usuario = JSON.parse(sessionStorage.getItem("usuarioCorrente"));
     return Number(usuario?.id) || null;
   } catch {
     return null;
