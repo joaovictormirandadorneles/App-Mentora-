@@ -323,7 +323,7 @@ Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página 
 
 # Metodologia
 
-Detalhes sobre a organização do grupo e o ferramental empregado.
+Detalhes sobre a organização do grupo.
 
 ### Gerenciamento do Projeto
 
