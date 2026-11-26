@@ -325,6 +325,34 @@ Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página 
 
 Detalhes sobre a organização do grupo e o ferramental empregado.
 
+### Ferramentas
+
+* As ferramentas utilizadas (Miro, GitHub, Visual Studio Code, Xournal++ e Rest) estão listadas na tabela abaixo.
+
+### Gerenciamento do Projeto
+
+O grupo combinou duas abordagens, cada uma aplicada onde fazia mais sentido: Scrum para a cadência de revisões e o alinhamento da equipe e Extreme Programming (XP) para a entrega final.
+
+* Scrum: revisões semanais e alinhamento
+
+O desenvolvimento foi dividido nas três sprints já descritas no User Story Map. Do Scrum, o grupo adotou principalmente as reuniões semanais de revisão e alinhamento, nas quais a equipe:
+
+ - Revisava o que havia sido concluído desde o encontro anterior e mostrava o resultado aos colegas;
+ - discutia dúvidas, dificuldades e dependências entre os integrantes;
+ - ajustava prioridades e definia as tarefas da semana seguinte a partir do backlog.
+
+Assim, todos tinham a mesma visão do estado do produto e os problemas eram tratados cedo, antes de comprometer a entrega da sprint.
+
+* Extreme Programming: entrega final
+
+Para a entrega final, o grupo adotou práticas de XP voltadas à qualidade do código e à estabilização do produto:
+
+ - Entregas pequenas e frequentes, com integração contínua ao repositório.
+ - Revisão de código por outro integrante, por meio de pull requests, antes de incorporar as mudanças.
+ - Testes frequentes, com roteiros escritos pelo grupo, como os do chat e dos filtros de notificação.
+ - Código simples e refatoração, eliminando duplicações e melhorando a legibilidade.
+ - Propriedade coletiva do código e programação em par nos pontos mais difíceis.
+
 ## Ferramentas
 
 Relação de ferramentas empregadas pelo grupo durante o projeto.
@@ -358,6 +386,7 @@ O Mentora é uma aplicação web que centraliza a rotina da monitoria acadêmica
 
 ##  Arquitetura da solução
 
+```text
 ┌──────────────────────────────┐        HTTP / JSON (fetch)        ┌──────────────────────────────┐
 │   FRONT END (codigo/public)  │ ────────────────────────────────▶ │  BACK END (JSON Server 0.17) │
 │  HTML + CSS + JS + Bootstrap │ ◀──────────────────────────────── │  API REST: /usuarios,        │
@@ -365,11 +394,12 @@ O Mentora é uma aplicação web que centraliza a rotina da monitoria acadêmica
 │  sessionStorage: sessão      │                                   │                              │
 │  localStorage:   tema        │                                   │  Persistência: db/db.json    │
 └──────────────────────────────┘                                   └──────────────────────────────┘
+```
 
-Front end: páginas estáticas servidas pelo próprio JSON Server. Cada tela tem seu script: login.js, mentora.js, perfil.js, disciplina.js, agendamentos.js e dm.js.
-Back end / banco de dados: o JSON Server transforma cada chave de nível superior do db.json em uma coleção com rotas GET, POST, PUT, PATCH e DELETE.
-Sessão: o usuário autenticado é guardado em sessionStorage.usuarioCorrente; a preferência de tema (claro/escuro) fica em localStorage.
-Comunicação em tempo quase real: o chat consulta a API a cada 2 segundos; a atualização de apelido entre abas usa BroadcastChannel.
+- Front end: páginas estáticas servidas pelo próprio JSON Server. Cada tela tem seu script: login.js, mentora.js, perfil.js, disciplina.js, agendamentos.js e dm.js.
+- Back end / banco de dados: o JSON Server transforma cada chave de nível superior do db.json em uma coleção com rotas GET, POST, PUT, PATCH e DELETE.
+- Sessão: o usuário autenticado é guardado em sessionStorage.usuarioCorrente; a preferência de tema (claro/escuro) fica em localStorage.
+- Comunicação em tempo quase real: o chat consulta a API a cada 2 segundos; a atualização de apelido entre abas usa BroadcastChannel.
 
 ## Vídeo do Projeto
 
@@ -636,25 +666,27 @@ Catálogo de tags agrupado por tipo; alimenta os filtros de notificações e a c
 
 Esta seção apresenta os módulos e APIs utilizados na solução.
 
-**Images**:
+### Back end:
 
-* Unsplash - [https://unsplash.com/](https://unsplash.com/) ⚠️ EXEMPLO ⚠️
+* Node.js - https://nodejs.org/
+* JSON Server 0.17.4 - https://github.com/typicode/json-server (API REST sobre db.json)
+* Express - https://expressjs.com/ (dependência declarada no package.json)
 
-**Fonts:**
+### Estilos e componentes:
 
-* Icons Font Face - [https://fontawesome.com/](https://fontawesome.com/) ⚠️ EXEMPLO ⚠️
+* Bootstrap 5.3.3 (CSS e JS) - https://getbootstrap.com/
+* Bootstrap Icons 1.11.3 - https://icons.getbootstrap.com/
 
-**Scripts:**
+### Fonts / ícones:
 
-* jQuery - [http://www.jquery.com/](http://www.jquery.com/) ⚠️ EXEMPLO ⚠️
-* Bootstrap 4 - [http://getbootstrap.com/](http://getbootstrap.com/) ⚠️ EXEMPLO ⚠️
+* Font Awesome 6.7.2 (CDN cdnjs) e Font Awesome Kit - https://fontawesome.com/
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+### APIs nativas do navegador:
 
-Apresente os módulos e APIs utilizados no desenvolvimento da solução. Inclua itens como: (1) frameworks, bibliotecas, módulos, etc. utilizados no desenvolvimento da solução; (2) APIs utilizadas para acesso a dados, serviços, etc.
-
-</details>
+* fetch (consumo da API REST)
+* sessionStorage (sessão do usuário) e localStorage (tema)
+* Elemento <dialog> (notificações, lembretes e perfil)
+* BroadcastChannel (sincronização do apelido entre abas)
 
 ---
 
