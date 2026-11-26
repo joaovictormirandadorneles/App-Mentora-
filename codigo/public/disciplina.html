@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disciplina-Home</title>
+    <link rel="stylesheet" href="assets/css/disciplina.css">
+    <script src="https://kit.fontawesome.com/7493f3a611.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-item" title="Item 1">
+                <i class="fa-solid fa-circle"></i>
+            </a>
+            <a href="#" class="sidebar-item" title="Item 2">
+                <i class="fa-solid fa-circle"></i>
+            </a>
+            <a href="#" class="sidebar-item" title="Item 3">
+                <i class="fa-solid fa-circle"></i>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="caixa-principal" id="caixa-principal">
+
+        <header class="caixa-header" id="caixa-header">
+            <nav>
+                <ul>
+                    <li><a href="#">Perfil</a></li>
+                    <li>
+                        <h1>Disciplina - Home</h1>
+                    </li>
+                    <li><button type="button" id="btn-notificacoes"><i class="fa-solid fa-bell"></i></button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="conteudo-grid">
+            <section class="caixa-eventos" id="caixa-eventos">
+                <div class="caixa-eventos-header">
+                    <h2>Próximos Eventos</h2>
+                    <button type="button" id="btn-adicionar-evento" class="btn-primario">
+                        <i class="fa-solid fa-plus"></i> Novo Evento
+                    </button>
+                </div>
+                <div class="eventos-container" id="eventos-container">
+                    <!-- Eventos serão carregados aqui com JS -->
+                </div>
+            </section>
+
+            <aside class="side-eventos" id="side-eventos">
+
+                <div id="container-monitores">
+                    <!-- Os monitores serão carregados aqui pelo JS -->
+                </div>
+
+                <section class="info-adicional" id="info-adicional">
+
+                    <div class="avaliacoes-arquivos" id="avaliacoes-arquivos">
+                        <ul>
+                            <li>
+                                <i class="fa-solid fa-check icone"></i>
+                                <a href="#">Avaliações</a>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-envelope icone"></i>
+                                <a href="#">Arquivos</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="links-container" id="links-container">
+
+                        <i class="fa-solid fa-link icone-link"></i>
+                        <div class="links-grupo">
+                            <div class="botoes-links">
+                                <a href="#" class="btn-link">> Drive Externo</a>
+                                <a href="#" class="btn-link">> Plano de Ensino</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- PopUp para adicionar novo evento -->
+
+    <div id="PopUp" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo">
+            <div class="PopUp-header">
+                <h3>Novo Evento</h3>
+                <button type="button" id="btn-fechar-PopUp" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-novo-evento">
+                <div class="form-grupo">
+                    <label for="input-titulo">Título:</label>
+                    <input type="text" id="input-titulo" required placeholder="Ex: Aulão de Cálculo">
+                </div>
+                <div class="form-grupo">
+                    <label for="input-mensagem">Mensagem / Descrição:</label>
+                    <textarea id="input-mensagem" rows="3" required placeholder="Descrição do evento..."></textarea>
+                </div>
+                <div class="form-grupo">
+                    <label for="input-data">Data e Hora:</label>
+                    <input type="datetime-local" id="input-data" required>
+                </div>
+                <div class="PopUp-acoes">
+                    <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-primario">Salvar Evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PopUp 1: Lista de Horários Disponíveis  -->
+    <div id="PopUp-lista-horarios" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo" style="max-width: 600px;">
+            <div class="PopUp-header">
+                <h3>Horários - <span id="nome-monitor-selecionado">Monitor</span></h3>
+                <button type="button" id="btn-fechar-lista" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="container-disponibilidades" style="max-height: 400px; overflow-y: auto;">
+                <!-- Os horários serão renderizados aqui pelo JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PopUp para Agendamento de Horários -->
+    <div id="PopUp-agendamento" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo">
+            <div class="PopUp-header">
+                <h3>Confirmar Agendamento</h3>
+                <button type="button" id="btn-fechar-agendamento" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-novo-agendamento">
+                <input type="hidden" id="input-monitor" value="3">
+                <input type="hidden" id="input-id-agendamento-edit">
+
+                <div class="form-grupo" style="display: flex; gap: 15px; margin-bottom: 15px;">
+                    <div style="flex: 1;">
+                        <label for="input-data-agendamento">Data:</label>
+                        <input type="date" id="input-data-agendamento" required style="width: 100%;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="display-horario">Horário:</label>
+                        <input type="time" id="display-horario" required style="width: 100%;">
+                    </div>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="input-modalidade">Modalidade / Local:</label>
+                    <input type="text" id="input-modalidade" required placeholder="Ex: Online, Prédio X Sala Y">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="input-descricao-agendamento">Descrição / Dúvida:</label>
+                    <textarea id="input-descricao-agendamento" rows="3" required
+                        placeholder="Descreva sua dúvida..."></textarea>
+                </div>
+
+                <div class="PopUp-acoes">
+                    <button type="button" id="btn-voltar-lista" class="btn-secundario">Voltar</button>
+                    <button type="submit" class="btn-primario">Confirmar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="PopUp-link" class="PopUp-overlay" style="display: none;">
+        <div class="PopUp-conteudo">
+            <div class="PopUp-header">
+                <h3>Guardar Link da Reunião</h3>
+                <button type="button" id="btn-fechar-PopUp-link" class="btn-fechar"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-guardar-link">
+                <input type="hidden" id="input-evento-id-link">
+                <div class="form-grupo">
+                    <label for="input-url-link">Cole o Link (Meet, Teams, etc.):</label>
+                    <input type="url" id="input-url-link" required placeholder="https://meet.google.com/abc-defg-hij">
+                </div>
+                <div class="PopUp-acoes">
+                    <button type="button" id="btn-cancelar-link" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-primario">Salvar Link</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="assets/js/disciplina.js"></script>
+    <script src="assets/js/agendamentos.js"></script>
+</body>
+
+</html>
