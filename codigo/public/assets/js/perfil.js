@@ -13,6 +13,12 @@
     professor: "Professor",
     administrador: "Administrador",
   };
+  const ALIASES_CARGO = {
+    alu: "aluno",
+    mon: "monitor",
+    prof: "professor",
+    adm: "administrador",
+  };
 
   const CARACTERES_VALIDOS = /^[\p{L}\p{M}\p{N} ._'’-]+$/u;
   const TEM_LETRA_OU_NUMERO = /[\p{L}\p{N}]/u;
@@ -102,8 +108,14 @@
   function obterClasse(usuario) {
     const bruto = textoOuNulo(usuario.cargo) || textoOuNulo(usuario.classe);
     if (!bruto) return null;
-    const chave = bruto.toLocaleLowerCase("pt-BR");
-    return { chave, rotulo: CLASSES[chave] || bruto.charAt(0).toLocaleUpperCase("pt-BR") + bruto.slice(1) };
+    const cargo = bruto.toLocaleLowerCase("pt-BR");
+    const chave = ALIASES_CARGO[cargo] || cargo;
+    return {
+      chave,
+      rotulo:
+        CLASSES[chave] ||
+        bruto.charAt(0).toLocaleUpperCase("pt-BR") + bruto.slice(1),
+    };
   }
 
   function el(tag, props, ...filhos) {
@@ -127,7 +139,9 @@
     idLogado: null,
     editando: false,
     salvando: false,
+    cursos: [],
     disciplinas: [],
+    disciplinasEnsinadas: [],
     pedido: 0,
     abertoPor: null,
     timerSucesso: null,
@@ -288,7 +302,7 @@
       adicionarLinhaSeTemValor(itens, "E-mail institucional:", usuario.email);
       adicionarLinhaSeTemValor(itens, "Matrícula:", usuario.matricula);
     }
-    adicionarLinhaSeTemValor(itens, "Curso:", usuario.curso);
+    adicionarLinhaSeTemValor(itens, "Curso:", estado.cursos);
     adicionarLinhaSeTemValor(itens, "Campus:", usuario.campus);
     adicionarLinhaSeTemValor(itens, "Disciplinas cursadas:", estado.disciplinas);
     adicionarLinhaSeTemValor(itens, "Disciplinas ensinadas:", estado.disciplinasEnsinadas);
@@ -427,7 +441,13 @@
   }
 
   function listaDisciplinas(valor) {
-    const itens = Array.isArray(valor) ? valor : typeof valor === "string" ? valor.split(",") : [];
+    const itens = Array.isArray(valor)
+      ? valor
+      : typeof valor === "string"
+        ? valor.split(",")
+        : valor == null
+          ? []
+          : [valor];
     return itens.map(textoOuNulo).filter(Boolean);
   }
 
@@ -436,25 +456,47 @@
     return [...new Set(codigos.map((item) => String(item).trim()).filter(Boolean))];
   }
 
-  async function carregarDisciplinasDeCampo(valor, usuario) {
+  function resolverCursos(valor, cursos) {
+    const porId = new Map(
+      cursos
+        .filter((curso) => curso.id !== undefined && curso.id !== null)
+        .map((curso) => [String(curso.id), textoOuNulo(curso.nome)]),
+    );
+    return listarDisciplinasDeCampo(valor).map((id) => porId.get(id) || id);
+  }
+
+  async function carregarDisciplinasDeCampo(valor, usuario, disciplinas) {
     let codigos = listarDisciplinasDeCampo(valor);
     const classe = obterClasse(usuario);
 
-    try {
-      if (codigos.length === 0 && classe && classe.chave === "monitor") {
-        const monitorias = await requisitar(`/monitorias?id_monitor=${encodeURIComponent(usuario.id)}`);
-        codigos = monitorias.map((m) => textoOuNulo(m.codigo_disciplina)).filter(Boolean);
-      }
-      if (codigos.length === 0) return [];
-      const todas = await requisitar("/disciplinas");
-      const porCodigo = new Map(todas.map((d) => [String(d.codigo), d.nome]));
-      return [...new Set(codigos)].map((codigo) => {
-        const nome = textoOuNulo(porCodigo.get(codigo));
-        return nome ? `${codigo} — ${nome}` : codigo;
-      });
-    } catch (e) {
-      return [...new Set(codigos)];
+    if (codigos.length === 0 && classe && classe.chave === "monitor") {
+      const monitores = await requisitar(
+        `/monitores?id_monitor=${encodeURIComponent(usuario.id)}`,
+      );
+      codigos = monitores
+        .map((monitor) => textoOuNulo(monitor.id_disciplina))
+        .filter(Boolean);
     }
+
+    const porId = new Map(
+      disciplinas
+        .filter((disciplina) => disciplina.id !== undefined && disciplina.id !== null)
+        .map((disciplina) => [String(disciplina.id), disciplina]),
+    );
+    const porCodigo = new Map(
+      disciplinas
+        .filter((disciplina) => textoOuNulo(disciplina.codigo))
+        .map((disciplina) => [String(disciplina.codigo), disciplina]),
+    );
+
+    return [...new Set(codigos)].map((codigo) => {
+      const disciplina = porId.get(codigo);
+      if (disciplina) return textoOuNulo(disciplina.nome) || codigo;
+
+      const disciplinaLegada = porCodigo.get(codigo);
+      const nome = textoOuNulo(disciplinaLegada && disciplinaLegada.nome);
+      return nome ? `${codigo} — ${nome}` : codigo;
+    });
   }
 
   async function abrir(idUsuario, opcoes) {
@@ -481,7 +523,11 @@
     mostrarEstado("Carregando perfil...", false);
 
     try {
-      const bruto = await requisitar(`/usuarios/${encodeURIComponent(idAlvo)}`);
+      const [bruto, cursos, disciplinas] = await Promise.all([
+        requisitar(`/usuarios/${encodeURIComponent(idAlvo)}`),
+        requisitar("/cursos"),
+        requisitar("/disciplinas"),
+      ]);
       if (pedido !== estado.pedido) return;
 
       const proprio = Number(bruto.id) === idLogado;
@@ -489,12 +535,43 @@
       estado.usuario = proprio ? (({ senha: _s, ...resto }) => resto)(bruto) : publico;
       estado.proprio = proprio;
       estado.idLogado = idLogado;
+      const cursosDoUsuario =
+        Array.isArray(estado.usuario.cursos) && estado.usuario.cursos.length > 0
+          ? estado.usuario.cursos
+          : estado.usuario.curso;
+      estado.cursos = resolverCursos(cursosDoUsuario, cursos);
 
-      const campoCursadas = estado.usuario.disciplinasCursadas ?? estado.usuario.disciplinas;
-      const campoEnsinadas = estado.usuario.disciplinasEnsinadas ?? estado.usuario.disciplinas;
+      if (estado.usuario.id_disciplinas !== undefined) {
+        const vinculadas = await carregarDisciplinasDeCampo(
+          estado.usuario.id_disciplinas,
+          estado.usuario,
+          disciplinas,
+        );
+        const classe = obterClasse(estado.usuario);
+        if (classe && ["monitor", "professor"].includes(classe.chave)) {
+          estado.disciplinas = [];
+          estado.disciplinasEnsinadas = vinculadas;
+        } else {
+          estado.disciplinas = vinculadas;
+          estado.disciplinasEnsinadas = [];
+        }
+      } else {
+        const campoCursadas =
+          estado.usuario.disciplinasCursadas ?? estado.usuario.disciplinas;
+        const campoEnsinadas =
+          estado.usuario.disciplinasEnsinadas ?? estado.usuario.disciplinas;
 
-      estado.disciplinas = await carregarDisciplinasDeCampo(campoCursadas, estado.usuario);
-      estado.disciplinasEnsinadas = await carregarDisciplinasDeCampo(campoEnsinadas, estado.usuario);
+        estado.disciplinas = await carregarDisciplinasDeCampo(
+          campoCursadas,
+          estado.usuario,
+          disciplinas,
+        );
+        estado.disciplinasEnsinadas = await carregarDisciplinasDeCampo(
+          campoEnsinadas,
+          estado.usuario,
+          disciplinas,
+        );
+      }
       if (pedido !== estado.pedido) return;
 
       mostrarEstado("", false);
@@ -521,6 +598,7 @@
     estado.editando = false;
     estado.salvando = false;
     estado.usuario = null;
+    estado.cursos = [];
     estado.disciplinas = [];
     estado.disciplinasEnsinadas = [];
     limparSucesso();
@@ -567,4 +645,11 @@
     validarApelido,
     EVENTO_APELIDO,
   };
+
+  const idUsuarioNaUrl = new URLSearchParams(global.location.search).get(
+    "id_usuario",
+  );
+  if (idUsuarioNaUrl) {
+    abrir(idUsuarioNaUrl, { idLogado: obterIdUsuarioLogado() });
+  }
 })(window);

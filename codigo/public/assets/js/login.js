@@ -48,78 +48,200 @@ async function loginUser(login, senha) {
   }
 }
 
-// Cadastra o usuário no banco de dados da API via POST
-async function addUser(nome, login, senha, email, cargo, dias, carga) {
-  const novoUsuario = {
-    nome: nome,
-    login: login,
-    senha: senha,
-    email: email,
-    cargo: cargo,
-  };
+async function requisitarJson(url, opcoes) {
+  const resposta = await fetch(url, opcoes);
+  if (!resposta.ok) {
+    throw new Error(`Erro HTTP ${resposta.status} em ${url}`);
+  }
+  if (resposta.status === 204) return null;
+  return resposta.json();
+}
 
-  // só monitor tem dias da semana e carga horária
-  if (cargo === "mon") {
-    novoUsuario.dias_semana = dias;
-    novoUsuario.carga_horaria = carga;
+function opcoesJson(method, dados) {
+  return {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dados),
+  };
+}
+
+function criarRelacaoMonitor(idMonitor, dias, carga) {
+  const diasValidos = Array.isArray(dias)
+    ? [...new Set(dias.map((dia) => String(dia).trim()).filter(Boolean))]
+    : [];
+  const cargaValida = Number(carga);
+  if (diasValidos.length === 0 || !Number.isFinite(cargaValida) || cargaValida <= 0) {
+    throw new Error("Monitor precisa informar dias da semana e carga horária.");
   }
 
+  return {
+    id_monitor: Number(idMonitor),
+    id_disciplina: null,
+    descricao: "",
+    carga_horaria: cargaValida,
+    dias_semana: diasValidos,
+    horas_concluidas: 0,
+    monitorias: { dias: [] },
+  };
+}
+
+async function restaurarRelacoesMonitor(relacoes) {
+  const erros = [];
+  for (const relacao of relacoes) {
+    try {
+      await requisitarJson(
+        `${API_URL}/monitores`,
+        opcoesJson("POST", relacao),
+      );
+    } catch (erro) {
+      erros.push(erro);
+    }
+  }
+  return erros;
+}
+
+// Cadastra usuário e, para monitores, cria a relação depois que a API atribui o ID.
+async function addUser(nome, login, senha, email, cargo, dias, carga) {
+  const novoUsuario = {
+    nome,
+    login,
+    senha,
+    email,
+    cargo,
+    cursos: [],
+    id_disciplinas: [],
+  };
+
+  let usuarioCriado = null;
   try {
-    const resposta = await fetch(`${API_URL}/usuarios`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(novoUsuario),
-    });
+    usuarioCriado = await requisitarJson(
+      `${API_URL}/usuarios`,
+      opcoesJson("POST", novoUsuario),
+    );
+    if (usuarioCriado?.id === undefined || usuarioCriado?.id === null) {
+      throw new Error("A API não retornou o ID do usuário criado.");
+    }
 
-    if (resposta.ok) {
-      alert("Usuário salvo com sucesso. Proceda com o login para continuar.");
+    if (cargo === "mon") {
+      try {
+        await requisitarJson(
+          `${API_URL}/monitores`,
+          opcoesJson(
+            "POST",
+            criarRelacaoMonitor(usuarioCriado.id, dias, carga),
+          ),
+        );
+      } catch (erroRelacao) {
+        try {
+          await requisitarJson(
+            `${API_URL}/usuarios/${encodeURIComponent(usuarioCriado.id)}`,
+            { method: "DELETE" },
+          );
+        } catch (erroReversao) {
+          throw new Error(
+            `Falha ao criar a relação do monitor (${erroRelacao.message}); ` +
+              `também não foi possível remover o usuário criado (${erroReversao.message}).`,
+          );
+        }
+        throw erroRelacao;
+      }
+    }
 
-      // Oculta a janela modal e limpa o formulário automaticamente
-      const modalElement = document.getElementById("loginModal");
-      if (modalElement) {
-        bootstrap.Modal.getOrCreateInstance(modalElement).hide();
-      }
-      const formElement = document.getElementById("register-form");
-      if (formElement) {
-        formElement.reset();
-        document.getElementById("campos-monitor").hidden = true;
-      }
-    } else {
-      alert("Erro ao cadastrar usuário na API.");
+    alert("Usuário salvo com sucesso. Proceda com o login para continuar.");
+
+    const modalElement = document.getElementById("loginModal");
+    if (modalElement) {
+      bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+    }
+    const formElement = document.getElementById("register-form");
+    if (formElement) {
+      formElement.reset();
+      document.getElementById("campos-monitor").hidden = true;
     }
   } catch (erro) {
-    console.error("Erro no POST:", erro);
-    alert("Não foi possível conectar ao servidor.");
+    console.error("Erro ao cadastrar usuário:", erro);
+    alert(`Não foi possível cadastrar o usuário: ${erro.message}`);
   }
 }
 
-// Atualiza o cargo de um usuário via PATCH (Usado por admin)
+// Atualiza o cargo e mantém o vínculo de monitor sincronizado com /monitores.
 async function mudarCargo(idDoUsuario, novoCargo, dias, carga) {
-  // quem deixa de ser monitor perde os dias e a carga horária
-  const dados = { cargo: novoCargo, dias_semana: null, carga_horaria: null };
-  if (novoCargo === "mon") {
-    dados.dias_semana = dias;
-    dados.carga_horaria = carga;
-  }
+  const id = encodeURIComponent(idDoUsuario);
+  const dadosUsuario = {
+    cargo: novoCargo,
+    dias_semana: null,
+    carga_horaria: null,
+  };
 
   try {
-    const resposta = await fetch(`${API_URL}/usuarios/${idDoUsuario}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(dados),
-    });
+    const [, relacoes] = await Promise.all([
+      requisitarJson(`${API_URL}/usuarios/${id}`),
+      requisitarJson(`${API_URL}/monitores?id_monitor=${id}`),
+    ]);
 
-    if (resposta.ok) {
-      alert("Cargo alterado com sucesso!");
+    if (novoCargo === "mon") {
+      let relacaoCriada = null;
+      if (relacoes.length === 0) {
+        relacaoCriada = await requisitarJson(
+          `${API_URL}/monitores`,
+          opcoesJson(
+            "POST",
+            criarRelacaoMonitor(idDoUsuario, dias, carga),
+          ),
+        );
+      }
+
+      try {
+        await requisitarJson(
+          `${API_URL}/usuarios/${id}`,
+          opcoesJson("PATCH", dadosUsuario),
+        );
+      } catch (erroUsuario) {
+        if (relacaoCriada?.id !== undefined && relacaoCriada?.id !== null) {
+          try {
+            await requisitarJson(
+              `${API_URL}/monitores/${encodeURIComponent(relacaoCriada.id)}`,
+              { method: "DELETE" },
+            );
+          } catch (erroReversao) {
+            throw new Error(
+              `Falha ao atualizar o usuário (${erroUsuario.message}); ` +
+                `também não foi possível remover a relação criada (${erroReversao.message}).`,
+            );
+          }
+        }
+        throw erroUsuario;
+      }
     } else {
-      alert("Erro ao alterar o cargo do usuário.");
+      const relacoesRemovidas = [];
+      try {
+        for (const relacao of relacoes) {
+          await requisitarJson(
+            `${API_URL}/monitores/${encodeURIComponent(relacao.id)}`,
+            { method: "DELETE" },
+          );
+          relacoesRemovidas.push(relacao);
+        }
+        await requisitarJson(
+          `${API_URL}/usuarios/${id}`,
+          opcoesJson("PATCH", dadosUsuario),
+        );
+      } catch (erroOperacao) {
+        const errosReversao = await restaurarRelacoesMonitor(relacoesRemovidas);
+        if (errosReversao.length > 0) {
+          throw new Error(
+            `Falha ao alterar o cargo (${erroOperacao.message}); ` +
+              `não foi possível restaurar ${errosReversao.length} relação(ões) de monitor.`,
+          );
+        }
+        throw erroOperacao;
+      }
     }
+
+    alert("Cargo alterado com sucesso!");
   } catch (erro) {
-    console.error("Erro no PATCH:", erro);
+    console.error("Erro ao alterar cargo:", erro);
+    alert(`Não foi possível alterar o cargo: ${erro.message}`);
   }
 }
 

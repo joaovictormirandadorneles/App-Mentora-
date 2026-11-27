@@ -1,10 +1,61 @@
 document.addEventListener("DOMContentLoaded", () => {
+  carregarDisciplinaAtual();
   carregarEventos();
   configurarPopUp();
 });
 
 let idEventoEditando = null;
+let eventoEmEdicao = null;
 const API_EVENTOS = "http://localhost:3000/eventos";
+const API_DISCIPLINAS = "http://localhost:3000/disciplinas";
+const TAG_EVENTO_PADRAO = "comunicado";
+
+function obterIdDisciplina() {
+  const parametros = new URLSearchParams(window.location.search);
+  const valor = parametros.get("id_disciplina") || parametros.get("id");
+  const id = Number(valor);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+function obterIdUsuarioLogado() {
+  try {
+    const usuario = JSON.parse(sessionStorage.getItem("usuarioCorrente") || "null");
+    const id = Number(usuario && usuario.id);
+    return Number.isInteger(id) && id >= 0 ? id : null;
+  } catch (erro) {
+    console.error("Não foi possível ler o usuário da sessão:", erro);
+    return null;
+  }
+}
+
+async function requisitarJson(url, opcoes) {
+  const resposta = await fetch(url, opcoes);
+  if (!resposta.ok) {
+    throw new Error(`Erro HTTP ${resposta.status} em ${url}`);
+  }
+  return resposta.json();
+}
+
+async function carregarDisciplinaAtual() {
+  const titulo = document.querySelector(".caixa-header h1");
+  const idDisciplina = obterIdDisciplina();
+  if (!titulo) return;
+
+  if (!idDisciplina) {
+    titulo.textContent = "Disciplina não identificada";
+    return;
+  }
+
+  try {
+    const disciplina = await requisitarJson(
+      `${API_DISCIPLINAS}/${encodeURIComponent(idDisciplina)}`,
+    );
+    titulo.textContent = `Disciplina - ${disciplina.nome || disciplina.alias || idDisciplina}`;
+  } catch (erro) {
+    console.error("Não foi possível carregar a disciplina:", erro);
+    titulo.textContent = `Disciplina ${idDisciplina}`;
+  }
+}
 
 function configurarPopUp() {
   const popUp = document.getElementById("PopUp");
@@ -13,12 +64,21 @@ function configurarPopUp() {
   const btnCancelar = document.getElementById("btn-cancelar");
   const form = document.getElementById("form-novo-evento");
 
+  if (!popUp || !form) return;
+
+  if (btnAbrir && !obterIdDisciplina()) {
+    btnAbrir.disabled = true;
+    btnAbrir.title = "Abra uma disciplina para criar um evento.";
+  }
+
   if (btnAbrir) {
     btnAbrir.addEventListener("click", () => {
+      form.reset();
+      idEventoEditando = null;
+      eventoEmEdicao = null;
       popUp.style.display = "flex";
       const tituloPopUp = document.querySelector(".PopUp-header h3");
       if (tituloPopUp) tituloPopUp.textContent = "Novo Evento";
-      idEventoEditando = null;
     });
   }
 
@@ -26,6 +86,7 @@ function configurarPopUp() {
     popUp.style.display = "none";
     form.reset();
     idEventoEditando = null;
+    eventoEmEdicao = null;
     const tituloPopUp = document.querySelector(".PopUp-header h3");
     if (tituloPopUp) tituloPopUp.textContent = "Novo Evento";
   };
@@ -33,106 +94,150 @@ function configurarPopUp() {
   if (btnFechar) btnFechar.addEventListener("click", fecharPopUp);
   if (btnCancelar) btnCancelar.addEventListener("click", fecharPopUp);
 
-  window.addEventListener("click", (e) => {
-    if (e.target === popUp) {
+  window.addEventListener("click", (evento) => {
+    if (evento.target === popUp) {
       fecharPopUp();
     }
   });
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  form.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
 
     const titulo = document.getElementById("input-titulo").value;
     const mensagem = document.getElementById("input-mensagem").value;
     const dataInput = document.getElementById("input-data").value;
 
-    const dataHoraISO = new Date(dataInput).toISOString();
-
-    const dadosEvento = {
-      id_autor: 1,
-      id_disciplina: 1,
-      titulo: titulo,
-      mensagem: mensagem,
-      data_hora: dataHoraISO,
-      tag: "aviso",
-    };
-
     try {
-      let resposta;
-
-      if (idEventoEditando) {
-        resposta = await fetch(`${API_EVENTOS}/${idEventoEditando}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(dadosEvento),
-        });
-      } else {
-        resposta = await fetch(API_EVENTOS, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(dadosEvento),
-        });
+      const idDisciplina = obterIdDisciplina();
+      const idAutorSessao = obterIdUsuarioLogado();
+      const dataEvento = new Date(dataInput);
+      if (Number.isNaN(dataEvento.getTime())) {
+        throw new Error("Informe uma data e hora válidas para o evento.");
       }
 
-      if (!resposta.ok) {
-        throw new Error("Erro ao cadastrar evento.");
+      if (idEventoEditando === null && !idDisciplina) {
+        throw new Error("Abra uma disciplina antes de criar um evento.");
       }
+
+      const dadosEvento = {
+        id_autor:
+          idEventoEditando !== null && eventoEmEdicao?.id_autor != null
+            ? eventoEmEdicao.id_autor
+            : idAutorSessao,
+        id_disciplina:
+          idEventoEditando !== null
+            ? eventoEmEdicao?.id_disciplina ?? null
+            : idDisciplina,
+        titulo: titulo.trim(),
+        mensagem: mensagem.trim(),
+        data_hora: dataEvento.toISOString(),
+        tag: eventoEmEdicao?.tag || TAG_EVENTO_PADRAO,
+      };
+
+      if (dadosEvento.id_autor === null || dadosEvento.id_autor === undefined) {
+        throw new Error("Entre na sua conta antes de salvar um evento.");
+      }
+
+      const url =
+        idEventoEditando !== null
+          ? `${API_EVENTOS}/${encodeURIComponent(idEventoEditando)}`
+          : API_EVENTOS;
+      await requisitarJson(
+        url,
+        {
+          method: idEventoEditando !== null ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dadosEvento),
+        },
+      );
 
       fecharPopUp();
-      carregarEventos();
+      await carregarEventos();
     } catch (erro) {
       console.error("Erro ao salvar:", erro);
-      alert("Não foi possível salvar o evento.");
+      alert(`Não foi possível salvar o evento: ${erro.message}`);
     }
   });
 }
 
 async function carregarEventos() {
   const container = document.getElementById("eventos-container");
+  if (!container) return;
 
   try {
-    const resposta = await fetch(API_EVENTOS);
+    const eventos = await requisitarJson(API_EVENTOS);
+    const idDisciplina = obterIdDisciplina();
+    const eventosDaDisciplina = eventos.filter(
+      (evento) =>
+        evento.id_disciplina === null ||
+        evento.id_disciplina === undefined ||
+        (idDisciplina !== null &&
+          Number(evento.id_disciplina) === idDisciplina),
+    );
+    container.replaceChildren();
 
-    if (!resposta.ok) {
-      throw new Error(`Erro na requisição: ${resposta.status}`);
-    }
-
-    const eventos = await resposta.json();
-    container.innerHTML = "";
-
-    if (eventos.length === 0) {
-      container.innerHTML = "<p>Nenhum evento encontrado.</p>";
+    if (eventosDaDisciplina.length === 0) {
+      const vazio = document.createElement("p");
+      vazio.textContent = "Nenhum evento encontrado.";
+      container.appendChild(vazio);
       return;
     }
 
-    eventos.forEach((evento) => {
+    eventosDaDisciplina.forEach((evento) => {
       const card = document.createElement("div");
       card.classList.add("card-evento");
 
       const dataObj = new Date(evento.data_hora);
-      const dataFormatada = dataObj.toLocaleDateString("pt-BR");
-      const horaFormatada = dataObj.toLocaleTimeString("pt-BR", {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
+      const dataValida = !Number.isNaN(dataObj.getTime());
+      const dataFormatada = dataValida
+        ? dataObj.toLocaleDateString("pt-BR")
+        : "Data não informada";
+      const horaFormatada = dataValida
+        ? dataObj.toLocaleTimeString("pt-BR", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })
+        : "";
 
-      card.innerHTML = `
-                <div class="card-header">
-                    <div class="titulo-area">
-                        <h3>${evento.titulo}</h3>
-                        <span class="data-evento">${dataFormatada} ${horaFormatada ? "às " + horaFormatada : ""}</span>
-                    </div>
-                    <div class="acoes-card">
-                        <button type="button" class="btn-editar" data-id="${evento.id}" title="Editar evento">
-                            <i class="fa-solid fa-pen"></i>
-                        </button>
-                        <button type="button" class="btn-deletar" data-id="${evento.id}" title="Deletar evento">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-                <p class="descricao-evento">${evento.mensagem}</p>
-            `;
+      const cabecalho = document.createElement("div");
+      cabecalho.classList.add("card-header");
+      const tituloArea = document.createElement("div");
+      tituloArea.classList.add("titulo-area");
+      const titulo = document.createElement("h3");
+      titulo.textContent = evento.titulo || "Evento";
+      const data = document.createElement("span");
+      data.classList.add("data-evento");
+      data.textContent = `${dataFormatada}${horaFormatada ? ` às ${horaFormatada}` : ""}`;
+      tituloArea.append(titulo, data);
+
+      const acoes = document.createElement("div");
+      acoes.classList.add("acoes-card");
+      const botaoEditar = document.createElement("button");
+      botaoEditar.type = "button";
+      botaoEditar.classList.add("btn-editar");
+      botaoEditar.dataset.id = evento.id;
+      botaoEditar.title = "Editar evento";
+      botaoEditar.setAttribute("aria-label", "Editar evento");
+      const iconeEditar = document.createElement("i");
+      iconeEditar.classList.add("fa-solid", "fa-pen");
+      botaoEditar.appendChild(iconeEditar);
+
+      const botaoDeletar = document.createElement("button");
+      botaoDeletar.type = "button";
+      botaoDeletar.classList.add("btn-deletar");
+      botaoDeletar.dataset.id = evento.id;
+      botaoDeletar.title = "Deletar evento";
+      botaoDeletar.setAttribute("aria-label", "Deletar evento");
+      const iconeDeletar = document.createElement("i");
+      iconeDeletar.classList.add("fa-solid", "fa-trash");
+      botaoDeletar.appendChild(iconeDeletar);
+      acoes.append(botaoEditar, botaoDeletar);
+      cabecalho.append(tituloArea, acoes);
+
+      const mensagem = document.createElement("p");
+      mensagem.classList.add("descricao-evento");
+      mensagem.textContent = evento.mensagem || "";
+      card.append(cabecalho, mensagem);
 
       container.appendChild(card);
     });
@@ -152,23 +257,31 @@ async function carregarEventos() {
     });
   } catch (erro) {
     console.error("Erro ao carregar eventos:", erro);
-    container.innerHTML =
-      "<p>Erro ao carregar os eventos. Verifique se o JSON Server está rodando.</p>";
+    container.textContent =
+      "Erro ao carregar os eventos. Verifique se o JSON Server está rodando.";
   }
 }
 
 async function abrirEdicaoEvento(id) {
   try {
-    const resposta = await fetch(`${API_EVENTOS}/${id}`);
-    if (!resposta.ok) throw new Error("Erro ao buscar dados do evento.");
-    const evento = await resposta.json();
+    const evento = await requisitarJson(
+      `${API_EVENTOS}/${encodeURIComponent(id)}`,
+    );
+    eventoEmEdicao = evento;
 
     document.getElementById("input-titulo").value = evento.titulo;
     document.getElementById("input-mensagem").value = evento.mensagem;
 
     if (evento.data_hora) {
-      const dataLocal = new Date(evento.data_hora).toISOString().slice(0, 16);
-      document.getElementById("input-data").value = dataLocal;
+      const dataLocal = new Date(evento.data_hora);
+      if (!Number.isNaN(dataLocal.getTime())) {
+        dataLocal.setMinutes(
+          dataLocal.getMinutes() - dataLocal.getTimezoneOffset(),
+        );
+        document.getElementById("input-data").value = dataLocal
+          .toISOString()
+          .slice(0, 16);
+      }
     }
 
     idEventoEditando = id;
@@ -188,7 +301,7 @@ async function deletarEvento(id) {
   if (!confirm("Tem certeza que deseja excluir este evento?")) return;
 
   try {
-    const resposta = await fetch(`${API_EVENTOS}/${id}`, {
+    const resposta = await fetch(`${API_EVENTOS}/${encodeURIComponent(id)}`, {
       method: "DELETE",
     });
 
@@ -196,7 +309,7 @@ async function deletarEvento(id) {
       throw new Error("Erro ao deletar o evento.");
     }
 
-    carregarEventos();
+    await carregarEventos();
   } catch (erro) {
     console.error(erro);
     alert("Não foi possível excluir o evento.");

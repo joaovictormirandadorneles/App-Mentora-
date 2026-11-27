@@ -3,82 +3,77 @@ document.addEventListener("DOMContentLoaded", () => {
   carregarMonitoresDaDisciplina();
 });
 
-const API_DISPONIBILIDADES = "http://localhost:3000/disponibilidades";
-const API_AGENDAMENTOS = "http://localhost:3000/agendamentos";
-const API_MONITORES = "http://localhost:3000/usuarios?cargo=mon";
+const API_MONITORES_REL = "http://localhost:3000/monitores";
+const API_USUARIOS = "http://localhost:3000/usuarios";
 
 async function carregarMonitoresDaDisciplina() {
   const container = document.getElementById("container-monitores");
 
   try {
-    const resposta = await fetch(API_MONITORES);
-    const monitores = await resposta.json();
+    const params = new URLSearchParams(window.location.search);
+    const idDisciplina =
+      params.get("id_disciplina") || params.get("id");
 
-    container.innerHTML = ""; // Limpa o container
+    let urlMonitores = API_MONITORES_REL;
+    if (idDisciplina) {
+      urlMonitores += `?id_disciplina=${encodeURIComponent(idDisciplina)}`;
+    }
 
-    if (monitores.length === 0) {
-      container.innerHTML =
-        "<p style='color: white;'>Nenhum monitor encontrado.</p>";
+    const resposta = await fetch(urlMonitores);
+    const monitoresRel = await resposta.json();
+
+    container.innerHTML = "";
+
+    if (monitoresRel.length === 0) {
+      container.innerHTML = "<p style='color: white;'>Nenhum monitor encontrado.</p>";
       return;
     }
 
-    const monitoresComHorarios = await Promise.all(
-      monitores.map(async (monitor) => {
-        try {
-          const resDisp = await fetch(
-            `${API_DISPONIBILIDADES}?id_monitor=${monitor.id}`,
-          );
-          const disponibilidades = await resDisp.json();
+    for (const rel of monitoresRel) {
+      try {
+        const resUser = await fetch(`${API_USUARIOS}/${rel.id_monitor}`);
+        const usuario = await resUser.json();
 
-          // Pega o primeiro horário retornado ou define uma mensagem padrão
-          let textoHorario = "Sem horários cadastrados";
-          if (disponibilidades.length > 0) {
-            const prime = disponibilidades[0];
-            textoHorario = `Próx: ${prime.dia_semana} (${prime.hora_inicio}h às ${prime.hora_termino}h)`;
-          }
-
-          return { ...monitor, proximoHorario: textoHorario };
-        } catch (e) {
-          return { ...monitor, proximoHorario: "Erro ao carregar horário" };
+        let textoHorario = "Sem horários cadastrados";
+        if (rel.monitorias && rel.monitorias.dias && rel.monitorias.dias.length > 0) {
+          const prox = rel.monitorias.dias.find(d => !d.concluido) || rel.monitorias.dias[0];
+          textoHorario = `Próx: ${prox.dia} (${prox.hora_inicio}h - ${prox.data})`;
         }
-      }),
-    );
 
-    monitoresComHorarios.forEach((monitor) => {
-      const section = document.createElement("section");
-      section.className = "info-monitor";
-      section.innerHTML = `
-                <h3>${monitor.nome}</h3>
-                <p class="prox-horario" style="font-size: 0.9em; margin-bottom: 8px;">${monitor.proximoHorario}</p>
-                <div class="acoes-monitor">
-                    <button type="button" class="btn-horarios" data-id="${monitor.id}" data-nome="${monitor.nome}">Ver Horários</button>
-                    <a href="#" class="btn-mensagem">Mensagem</a>
-                    <a href="#" class="btn-perfil">Perfil</a>
-                </div>
-            `;
-      container.appendChild(section);
-    });
+        const section = document.createElement("section");
+        section.className = "info-monitor";
+        section.innerHTML = `
+                  <h3>${usuario.nome}</h3>
+                  <p class="prox-horario" style="font-size: 0.9em; margin-bottom: 8px;">${textoHorario}</p>
+                  <div class="acoes-monitor">
+                      <button type="button" class="btn-horarios" data-id="${rel.id}" data-nome="${usuario.nome}">Ver Horários</button>
+                      <a href="#" class="btn-mensagem">Mensagem</a>
+                      <a href="#" class="btn-perfil">Perfil</a>
+                  </div>
+              `;
+        container.appendChild(section);
+      } catch (e) {
+        console.error("Erro ao carregar dados do monitor", rel.id_monitor, e);
+      }
+    }
 
-    // Evento de clique nos botões "Ver Horários" gerados
     document.querySelectorAll(".btn-horarios").forEach((botao) => {
       botao.addEventListener("click", async (e) => {
         const popUpLista = document.getElementById("PopUp-lista-horarios");
         popUpLista.style.display = "flex";
 
-        const idMonitor = parseInt(e.currentTarget.getAttribute("data-id"));
+        const idRel = parseInt(e.currentTarget.getAttribute("data-id"));
         const nomeMonitor = e.currentTarget.getAttribute("data-nome");
 
-        document.getElementById("nome-monitor-selecionado").textContent =
-          nomeMonitor;
-        document.getElementById("input-monitor").value = idMonitor;
+        document.getElementById("nome-monitor-selecionado").textContent = nomeMonitor;
+        document.getElementById("input-monitor").value = idRel;
 
-        await carregarHorarios(idMonitor);
+        await carregarHorarios(idRel);
       });
     });
   } catch (erro) {
     console.error("Erro ao carregar monitores:", erro);
-    container.innerHTML =
-      "<p style='color: white;'>Erro ao carregar monitores.</p>";
+    container.innerHTML = "<p style='color: white;'>Erro ao carregar monitores.</p>";
   }
 }
 
@@ -86,120 +81,97 @@ function configurarFluxoAgendamento() {
   const popUpLista = document.getElementById("PopUp-lista-horarios");
   const popUpForm = document.getElementById("PopUp-agendamento");
 
-  // Configuração dos botões de fechar e voltar
-  document
-    .getElementById("btn-fechar-lista")
-    .addEventListener("click", () => (popUpLista.style.display = "none"));
-  document
-    .getElementById("btn-fechar-agendamento")
-    .addEventListener("click", () => (popUpForm.style.display = "none"));
+  document.getElementById("btn-fechar-lista").addEventListener("click", () => (popUpLista.style.display = "none"));
+  document.getElementById("btn-fechar-agendamento").addEventListener("click", () => (popUpForm.style.display = "none"));
   document.getElementById("btn-voltar-lista").addEventListener("click", () => {
     popUpForm.style.display = "none";
     popUpLista.style.display = "flex";
   });
 
-  // Submissão do formulário
-  document
-    .getElementById("form-novo-agendamento")
-    .addEventListener("submit", async (e) => {
-      e.preventDefault();
+  document.getElementById("form-novo-agendamento").addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-      const idAluno = 1; // Mock do aluno logado
-      const idMonitor = parseInt(
-        document.getElementById("input-monitor").value,
-      );
-      const idEdit = document.getElementById("input-id-agendamento-edit").value;
+    const idAluno = 1; // shortcut: implementar busca do usuário logado real
+    const idRel = parseInt(document.getElementById("input-monitor").value);
+    const dataSel = document.getElementById("input-data-agendamento").value;
+    const horaSel = document.getElementById("display-horario").value;
 
-      const dadosAgendamento = {
-        id_aluno: idAluno,
-        id_monitor: idMonitor,
-        codigo_disciplina: "CODIGO-01",
-        data: document.getElementById("input-data-agendamento").value,
-        horario: document.getElementById("display-horario").value,
-        modalidade: document.getElementById("input-modalidade").value,
-        status: "Pendente",
-        descricao: document.getElementById("input-descricao-agendamento").value,
-      };
+    try {
+      const resRel = await fetch(`${API_MONITORES_REL}/${idRel}`);
+      const rel = await resRel.json();
 
-      try {
-        let resposta;
+      const diaIndex = rel.monitorias.dias.findIndex(d => d.data === dataSel && d.hora_inicio === horaSel);
 
-        if (idEdit) {
-          resposta = await fetch(`${API_AGENDAMENTOS}/${idEdit}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(dadosAgendamento),
-          });
-        } else {
-          resposta = await fetch(API_AGENDAMENTOS, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(dadosAgendamento),
-          });
+      if (diaIndex !== -1) {
+        const dia = rel.monitorias.dias[diaIndex];
+
+        if (dia.inscritos >= dia.capacidade) {
+            alert("Esta sessão já atingiu a capacidade máxima.");
+            return;
         }
 
-        if (resposta.ok) {
-          alert(
-            idEdit
-              ? "Agendamento atualizado com sucesso!"
-              : "Agendamento efetuado com sucesso!",
-          );
+        if (!dia.alunos_inscritos) dia.alunos_inscritos = [];
+
+        if (dia.alunos_inscritos.includes(idAluno)) {
+            alert("Você já está inscrito nesta sessão.");
+            return;
+        }
+
+        dia.alunos_inscritos.push(idAluno);
+        dia.inscritos = dia.alunos_inscritos.length;
+
+        const resUpd = await fetch(`${API_MONITORES_REL}/${idRel}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ monitorias: rel.monitorias })
+        });
+
+        if (resUpd.ok) {
+          alert("Agendamento efetuado com sucesso!");
           popUpForm.style.display = "none";
           document.getElementById("form-novo-agendamento").reset();
-
           popUpLista.style.display = "flex";
-          await carregarHorarios(idMonitor);
+          await carregarHorarios(idRel);
         }
-      } catch (erro) {
-        console.error("Erro:", erro);
-        alert("Ocorreu um erro ao processar o agendamento.");
       }
-    });
+    } catch (erro) {
+      console.error("Erro:", erro);
+      alert("Ocorreu um erro ao processar o agendamento.");
+    }
+  });
 }
 
-// Função movida para fora para poder ser chamada por qualquer parte do código
-async function carregarHorarios(idMonitor) {
-  const containerDisponibilidades = document.getElementById(
-    "container-disponibilidades",
-  );
+async function carregarHorarios(idRel) {
+  const containerDisponibilidades = document.getElementById("container-disponibilidades");
   containerDisponibilidades.innerHTML = "Carregando...";
 
   const idAluno = 1;
 
   try {
-    const resAgendamentos = await fetch(
-      `${API_AGENDAMENTOS}?id_monitor=${idMonitor}&id_aluno=${idAluno}`,
-    );
-    const agendamentos = await resAgendamentos.json();
-
-    const resDisponibilidades = await fetch(
-      `${API_DISPONIBILIDADES}?id_monitor=${idMonitor}`,
-    );
-    const disponibilidades = await resDisponibilidades.json();
+    const resRel = await fetch(`${API_MONITORES_REL}/${idRel}`);
+    const rel = await resRel.json();
 
     containerDisponibilidades.innerHTML = "";
 
-    // Renderizar Agendamentos Existentes
+    const agendamentos = rel.monitorias.dias.filter(d => d.alunos_inscritos && d.alunos_inscritos.includes(idAluno));
+    const disponibilidades = rel.monitorias.dias.filter(d => !d.concluido && (!d.alunos_inscritos || !d.alunos_inscritos.includes(idAluno)));
+
     if (agendamentos.length > 0) {
       containerDisponibilidades.innerHTML += `<h4 style="margin-bottom: 10px;">Meus Agendamentos</h4>`;
       agendamentos.forEach((ag) => {
         const card = document.createElement("div");
-        card.style.cssText =
-          "background: #b5b5b5; border: 1px solid #333; margin-bottom: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-radius: 5px;";
+        card.style.cssText = "background: #b5b5b5; border: 1px solid #333; margin-bottom: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-radius: 5px;";
         card.innerHTML = `
                     <div>
-                        <strong>Agendado para:</strong> ${ag.data} - <span>${ag.horario}</span><br>
-                        <small>Local: ${ag.modalidade}</small>
+                        <strong>Agendado para:</strong> ${ag.data} - <span>${ag.hora_inicio}</span><br>
+                        <small>Local: ${ag.local ? `Prédio ${ag.local.id_predio}, Sala ${ag.local.sala}` : 'N/A'}</small>
                     </div>
                     <div>
-                        <button class="btn-editar-agendamento" data-agendamento='${JSON.stringify(ag)}' style="padding: 5px 8px; cursor: pointer; border: none; border-radius: 3px;">
-                            <i class="fa-solid fa-pen"></i>
+                        <button class="btn-deletar-agendamento" data-data="${ag.data}" data-hora="${ag.hora_inicio}" style="padding: 5px 8px; cursor: pointer; border: none; border-radius: 3px;">
+                            <i class="fa-solid fa-trash"></i>
                         </button>
-                        <button class="btn-deletar-agendamento" data-id="${ag.id}" style="padding: 5px 8px; cursor: pointer; border: none; border-radius: 3px;">
-                            <i class="fa-solid fa-trash"></i> 
-                        </button>
-                        <button class="btn-guardar-link" data-id="${ag.id}" style="padding: 5px 8px; cursor: pointer; border: none; border-radius: 3px;">
-                            <i class="fa-solid fa-link"></i> 
+                        <button class="btn-guardar-link" data-data="${ag.data}" data-hora="${ag.hora_inicio}" style="padding: 5px 8px; cursor: pointer; border: none; border-radius: 3px;">
+                            <i class="fa-solid fa-link"></i>
                         </button>
                     </div>
                 `;
@@ -207,65 +179,59 @@ async function carregarHorarios(idMonitor) {
       });
     }
 
-    // Renderizar Horários Disponíveis
     containerDisponibilidades.innerHTML += `<h4 style="margin-top: 20px; margin-bottom: 10px; color: #fff;">Horários Disponíveis</h4>`;
     if (disponibilidades.length === 0) {
       containerDisponibilidades.innerHTML += "<p>Nenhum horário livre.</p>";
     } else {
       disponibilidades.forEach((disp) => {
         const card = document.createElement("div");
-        card.style.cssText =
-          "background: #ccc; margin-bottom: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-radius: 5px;";
+        card.style.cssText = "background: #ccc; margin-bottom: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-radius: 5px;";
         card.innerHTML = `
                     <div>
-                        <strong>${disp.dia_semana}</strong> - <span>${disp.hora_inicio} às ${disp.hora_termino}</span><br>
-                        <small>Disponível para agendamento</small>
+                        <strong>${disp.dia} (${disp.data})</strong> - <span>${disp.hora_inicio} (${disp.duracao}h)</span><br>
+                        <small>Vagas: ${disp.capacidade - (disp.inscritos || 0)}</small>
                     </div>
                     <div>
-                        <button class="btn-agendar-slot" data-hora="${disp.hora_inicio}" style="padding: 8px 15px; cursor: pointer;">Agendar</button>
+                        <button class="btn-agendar-slot" data-data="${disp.data}" data-hora="${disp.hora_inicio}" style="padding: 8px 15px; cursor: pointer;">Agendar</button>
                     </div>
                 `;
         containerDisponibilidades.appendChild(card);
       });
     }
 
-    // Eventos dos botões dos cards
     document.querySelectorAll(".btn-agendar-slot").forEach((btn) => {
       btn.addEventListener("click", (e) => {
-        const horaSelecionada = e.target.getAttribute("data-hora");
-        abrirFormularioAgendamento(horaSelecionada, null);
-      });
-    });
-
-    document.querySelectorAll(".btn-editar-agendamento").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        const dadosAgendamento = JSON.parse(
-          e.currentTarget.getAttribute("data-agendamento"),
-        );
-        abrirFormularioAgendamento(dadosAgendamento.horario, dadosAgendamento);
+        const dataSel = e.target.getAttribute("data-data");
+        const horaSel = e.target.getAttribute("data-hora");
+        abrirFormularioAgendamento(dataSel, horaSel);
       });
     });
 
     document.querySelectorAll(".btn-deletar-agendamento").forEach((btn) => {
       btn.addEventListener("click", async (e) => {
-        const idAgendamento = e.currentTarget.getAttribute("data-id");
+        const dataSel = e.currentTarget.getAttribute("data-data");
+        const horaSel = e.currentTarget.getAttribute("data-hora");
 
         if (confirm("Tem certeza que deseja cancelar este agendamento?")) {
           try {
-            const resposta = await fetch(
-              `${API_AGENDAMENTOS}/${idAgendamento}`,
-              {
-                method: "DELETE",
-              },
-            );
+            const resRel = await fetch(`${API_MONITORES_REL}/${idRel}`);
+            const rel = await resRel.json();
+            const dia = rel.monitorias.dias.find(d => d.data === dataSel && d.hora_inicio === horaSel);
 
-            if (resposta.ok) {
-              alert("Agendamento cancelado com sucesso!");
-              await carregarHorarios(idMonitor);
+            if (dia && dia.alunos_inscritos) {
+                dia.alunos_inscritos = dia.alunos_inscritos.filter(id => id !== idAluno);
+                dia.inscritos = dia.alunos_inscritos.length;
+
+                await fetch(`${API_MONITORES_REL}/${idRel}`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ monitorias: rel.monitorias })
+                });
+                alert("Agendamento cancelado!");
+                await carregarHorarios(idRel);
             }
           } catch (erro) {
             console.error("Erro ao deletar:", erro);
-            alert("Erro ao tentar cancelar o agendamento.");
           }
         }
       });
@@ -273,8 +239,9 @@ async function carregarHorarios(idMonitor) {
 
     document.querySelectorAll(".btn-guardar-link").forEach((botao) => {
       botao.addEventListener("click", (e) => {
-        const id = e.currentTarget.getAttribute("data-id");
-        abrirModalLink(id);
+        const dataSel = e.currentTarget.getAttribute("data-data");
+        const horaSel = e.currentTarget.getAttribute("data-hora");
+        abrirModalLink(idRel, dataSel, horaSel);
       });
     });
   } catch (erro) {
@@ -283,57 +250,35 @@ async function carregarHorarios(idMonitor) {
   }
 }
 
-function abrirFormularioAgendamento(hora, dadosAgendamentoExistente) {
+function abrirFormularioAgendamento(data, hora) {
   document.getElementById("PopUp-lista-horarios").style.display = "none";
   document.getElementById("PopUp-agendamento").style.display = "flex";
 
-  if (dadosAgendamentoExistente) {
-    document.querySelector("#PopUp-agendamento h3").textContent =
-      "Editar Agendamento";
-    document.getElementById("input-id-agendamento-edit").value =
-      dadosAgendamentoExistente.id;
-    document.getElementById("input-data-agendamento").value =
-      dadosAgendamentoExistente.data;
-    document.getElementById("display-horario").value =
-      dadosAgendamentoExistente.horario;
-    document.getElementById("input-modalidade").value =
-      dadosAgendamentoExistente.modalidade;
-    document.getElementById("input-descricao-agendamento").value =
-      dadosAgendamentoExistente.descricao;
-  } else {
-    document.querySelector("#PopUp-agendamento h3").textContent =
-      "Confirmar Agendamento";
-    document.getElementById("form-novo-agendamento").reset();
-    document.getElementById("input-id-agendamento-edit").value = "";
-
-    const dataHoje = new Date().toISOString().split("T")[0];
-    document.getElementById("input-data-agendamento").value = dataHoje;
-    document.getElementById("display-horario").value = hora;
-  }
+  document.querySelector("#PopUp-agendamento h3").textContent = "Confirmar Agendamento";
+  document.getElementById("form-novo-agendamento").reset();
+  document.getElementById("input-id-agendamento-edit").value = "";
+  document.getElementById("input-data-agendamento").value = data;
+  document.getElementById("display-horario").value = hora;
 }
 
-async function abrirModalLink(idAgendamento) {
+async function abrirModalLink(idRel, data, hora) {
   const popUpLink = document.getElementById("PopUp-link");
   const inputUrl = document.getElementById("input-url-link");
 
-  document.getElementById("input-evento-id-link").value = idAgendamento;
-  inputUrl.value = "Carregando..."; // Feedback visual enquanto busca
+  document.getElementById("input-evento-id-link").value = idRel;
+  document.getElementById("input-evento-id-link").setAttribute("data-data", data);
+  document.getElementById("input-evento-id-link").setAttribute("data-hora", hora);
 
+  inputUrl.value = "Carregando...";
   if (popUpLink) popUpLink.style.display = "flex";
 
   try {
-    // Busca os dados do agendamento atual no servidor
-    const resposta = await fetch(`${API_AGENDAMENTOS}/${idAgendamento}`);
-    if (!resposta.ok) throw new Error("Erro ao carregar dados do agendamento.");
-
-    const agendamento = await resposta.json();
-
-    // Se já existir um link salvo, preenche o input. Se não, deixa vazio.
-    inputUrl.value = agendamento.link ? agendamento.link : "";
+    const resposta = await fetch(`${API_MONITORES_REL}/${idRel}`);
+    const rel = await resposta.json();
+    const dia = rel.monitorias.dias.find(d => d.data === data && d.hora_inicio === hora);
+    inputUrl.value = (dia && dia.link) ? dia.link : "";
   } catch (erro) {
-    console.error(erro);
     inputUrl.value = "";
-    alert("Não foi possível carregar o link salvo.");
   }
 }
 
@@ -354,33 +299,29 @@ document.addEventListener("DOMContentLoaded", () => {
   if (formLink) {
     formLink.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = document.getElementById("input-evento-id-link").value;
+      const idRel = document.getElementById("input-evento-id-link").value;
+      const data = document.getElementById("input-evento-id-link").getAttribute("data-data");
+      const hora = document.getElementById("input-evento-id-link").getAttribute("data-hora");
       const urlLink = document.getElementById("input-url-link").value;
 
       try {
-        // 1. Busca o evento atual para não perder os outros dados
-        const respostaBusca = await fetch(`${API_AGENDAMENTOS}/${id}`);
-        if (!respostaBusca.ok) throw new Error("Erro ao buscar evento.");
-        const evento = await respostaBusca.json();
+        const resRel = await fetch(`${API_MONITORES_REL}/${idRel}`);
+        const rel = await resRel.json();
+        const dia = rel.monitorias.dias.find(d => d.data === data && d.hora_inicio === hora);
 
-        // 2. Adiciona o link ao objeto do evento
-        evento.link = urlLink;
-
-        // 3. Atualiza no db.json via PUT
-        const respostaAtualizacao = await fetch(`${API_AGENDAMENTOS}/${id}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(evento),
-        });
-
-        if (!respostaAtualizacao.ok) throw new Error("Erro ao salvar o link.");
-
-        alert("Link guardado com sucesso!");
-        fecharPopUpLink();
-        carregarEventos(); // Recarrega os cards para exibir o link
+        if (dia) {
+            dia.link = urlLink;
+            await fetch(`${API_MONITORES_REL}/${idRel}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ monitorias: rel.monitorias })
+            });
+            alert("Link guardado!");
+            fecharPopUpLink();
+            await carregarHorarios(idRel);
+        }
       } catch (erro) {
-        console.error(erro);
-        alert("Não foi possível salvar o link.");
+        alert("Erro ao salvar link.");
       }
     });
   }

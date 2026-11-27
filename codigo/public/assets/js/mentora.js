@@ -120,7 +120,7 @@ function nomesDeTags(categoria) {
 function ehLembrete(notificacao, usuarioId) {
   if (!notificacao) return false;
   const ehAutor = Number(notificacao.id_autor) === Number(usuarioId);
-  const ehDestinatario = Number(notificacao.id_usuario) === Number(usuarioId);
+  const ehDestinatario = Number(notificacao.id_destinatario) === Number(usuarioId);
   return ehAutor || ehDestinatario;
 }
 
@@ -166,29 +166,29 @@ async function carregarDados() {
   usuarioAtual = usuario;
 
   try {
-    gruposDeTags = await api("/tag");
+    gruposDeTags = await api("/tags");
   } catch (erro) {
     gruposDeTags = {};
   }
 
-  let agendamentos = [];
+  let monitores = [];
   if (usuario.cargo === "alu" || usuario.cargo === "aluno") {
-    agendamentos = await api("/agendamentos?id_aluno=" + usuario.id).catch(
+    monitores = await api("/monitores?id_aluno=" + usuario.id).catch(
       () => [],
     );
   } else if (usuario.cargo === "mon" || usuario.cargo === "monitor") {
-    agendamentos = await api("/agendamentos?id_monitor=" + usuario.id).catch(
+    monitores = await api("/monitores?id_monitor=" + usuario.id).catch(
       () => [],
     );
   } else if (usuario.cargo === "adm" || usuario.cargo === "administrador") {
-    agendamentos = await api("/agendamentos").catch(() => []);
+    monitores = await api("/monitores").catch(() => []);
   }
 
   const todasNotificacoes = await api("/notificacoes").catch(() => []);
 
   const cards = [];
 
-  const tarefasAgendamentos = agendamentos
+  const tarefasMonitores = monitores
     .filter((a) => !STATUS_OCULTOS.includes(a.status))
     .map((a) => ({
       id: a.id,
@@ -204,7 +204,7 @@ async function carregarDados() {
     .filter((n) => ehLembrete(n, usuario.id))
     .map((n) => lembreteParaTarefa(n));
 
-  return { usuario, cards, tarefas: [...tarefasAgendamentos, ...lembretes] };
+  return { usuario, cards, tarefas: [...tarefasMonitores, ...lembretes] };
 }
 
 /* Renderiza o cabeçalho com saudação e dados de perfil */
@@ -770,7 +770,7 @@ async function carregarNotificacoes() {
   const idUsuario = usuarioAtual ? usuarioAtual.id : getUsuarioId();
   const [todas, tagsResp] = await Promise.all([
     api("/notificacoes").catch(() => []),
-    api("/tag").catch(() => ({})),
+    api("/tags").catch(() => ({})),
   ]);
 
   gruposDeTags = tagsResp || {};

@@ -308,14 +308,14 @@ async function carregarInformacoesConversa() {
     return;
   }
 
-  const [contato, monitorias, disciplinas] = await Promise.all([
+  const [contato, monitoresRel, disciplinas] = await Promise.all([
     lerRespostaJson(
       await fetch(`${API_URL}/usuarios/${destinatarioAtual}`),
       "Falha ao carregar contato",
     ),
     lerRespostaJson(
       await fetch(
-        `${API_URL}/monitorias?id_disciplina=${chatAtual.id_disciplina}`,
+        `${API_URL}/monitores?id_disciplina=${chatAtual.id_disciplina}`,
       ),
       "Falha ao carregar monitorias",
     ),
@@ -334,13 +334,19 @@ async function carregarInformacoesConversa() {
       Number(item.id) === idDisciplina ||
       (!item.id && indice + 1 === idDisciplina),
   );
-  const monitoria = monitorias[0];
+  const monitorRel = monitoresRel[0];
   const nomeDisciplina = disciplina?.nome || "Disciplina não informada";
-  const agenda = monitoria
-    ? `${monitoria.dia_semana || "Horário"} ${monitoria.hora_inicio || ""}`.trim()
+
+  const diasMonitoria = monitorRel?.monitorias?.dias;
+  const diaMonitoria = Array.isArray(diasMonitoria)
+    ? diasMonitoria.find((dia) => !dia.concluido) || diasMonitoria[0]
+    : null;
+
+  const agenda = diaMonitoria
+    ? `${diaMonitoria.dia || "Horário"} ${diaMonitoria.hora_inicio || ""}`.trim()
     : "Aula não agendada";
-  const detalhesAgenda = monitoria
-    ? `Sala ${monitoria.sala || "não informada"} - prédio ${monitoria.predio || "não informado"}`
+  const detalhesAgenda = diaMonitoria?.local
+    ? `Sala ${diaMonitoria.local.sala || "não informada"} - prédio ${diaMonitoria.local.id_predio || "não informado"}`
     : `Chat ${chatAtual.id} sem monitoria vinculada`;
 
   document.querySelector(".chat-title h1").textContent = nome;
