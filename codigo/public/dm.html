@@ -30,8 +30,18 @@
             <button class="notificacoes-trigger" type="button" aria-label="Notificações" data-notificacoes-trigger>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
             </button>
+            <button class="new-chat-trigger" type="button" aria-label="Iniciar nova conversa" data-new-chat-open>
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              <span>Novo chat</span>
+            </button>
             <button class="info-toggle" type="button" aria-label="Mostrar informações da conversa" aria-controls="conversation-info" aria-expanded="false" title="Informações">i</button>
           </header>
+          <div class="chat-selection-bar">
+            <label for="chat-selector">Conversas</label>
+            <select id="chat-selector" data-chat-selector aria-label="Selecionar conversa">
+              <option value="">Carregando conversas…</option>
+            </select>
+          </div>
           
           <section class="chat" aria-label="Histórico da conversa">
             <p class="chat-state" role="status" aria-live="polite">Estamos buscando suas mensagens…</p>
@@ -128,6 +138,24 @@
               <footer class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-reply-modal-cancel>Cancelar</button>
                 <button class="btn btn-primary" type="button" data-reply-modal-save>Enviar resposta</button>
+              </footer>
+            </section>
+          </div>
+        </div>
+        <div class="modal fade new-chat-modal" id="new-chat-modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <section class="modal-content" role="dialog" aria-labelledby="new-chat-title">
+              <header class="modal-header">
+                <h2 class="modal-title" id="new-chat-title">Iniciar nova conversa</h2>
+                <button class="btn-close" type="button" aria-label="Fechar" data-new-chat-close></button>
+              </header>
+              <div class="modal-body">
+                <p class="new-chat-description">Escolha um usuário com quem você ainda não tem uma conversa.</p>
+                <p class="new-chat-state" data-new-chat-state role="status">Carregando usuários…</p>
+                <div class="new-chat-users" data-new-chat-users></div>
+              </div>
+              <footer class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-new-chat-close>Fechar</button>
               </footer>
             </section>
           </div>

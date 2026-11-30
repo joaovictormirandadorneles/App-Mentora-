@@ -9,6 +9,8 @@ let mensagemEmDuvida = null;
 let mensagemEmResposta = null;
 const nomesUsuarios = new Map();
 let chatAtual = null;
+let conversasDisponiveis = [];
+let assinaturaConversas = "";
 let destinatarioAtual = null;
 let mensagensAtuais = [];
 let duvidasAtuais = [];
@@ -150,6 +152,14 @@ async function salvarDuvida() {
       id_mensagem_origem: Number(idMensagem),
       id_mensagem_resposta: duvidaAtual?.id_mensagem_resposta ?? null,
     };
+    const corpoAnteriorDuvida = duvidaAtual
+      ? {
+          id_chat: duvidaAtual.id_chat,
+          texto: duvidaAtual.texto,
+          id_mensagem_origem: duvidaAtual.id_mensagem_origem,
+          id_mensagem_resposta: duvidaAtual.id_mensagem_resposta ?? null,
+        }
+      : null;
     let duvidaSalva = duvidaAtual;
     if (duvidaAtual) {
       const respostaDuvida = await fetch(
@@ -195,14 +205,30 @@ async function salvarDuvida() {
         "Falha ao vincular a mensagem à dúvida",
       );
     } catch (erro) {
-      if (!duvidaAtual) {
-        const respostaRemocao = await fetch(
-          `${API_URL}/duvidas/${encodeURIComponent(duvidaSalva.id)}`,
-          { method: "DELETE" },
-        );
+      try {
+        const respostaReversao = duvidaAtual
+          ? await fetch(
+              `${API_URL}/duvidas/${encodeURIComponent(duvidaSalva.id)}`,
+              {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(corpoAnteriorDuvida),
+              },
+            )
+          : await fetch(
+              `${API_URL}/duvidas/${encodeURIComponent(duvidaSalva.id)}`,
+              { method: "DELETE" },
+            );
         await lerRespostaJson(
-          respostaRemocao,
-          "Falha ao reverter a criação da dúvida",
+          respostaReversao,
+          duvidaAtual
+            ? "Falha ao restaurar a dúvida anterior"
+            : "Falha ao reverter a criação da dúvida",
+        );
+      } catch (erroReversao) {
+        console.error(
+          "Falha ao reverter a dúvida após erro no vínculo:",
+          erroReversao,
         );
       }
       throw erro;
@@ -1881,6 +1907,222 @@ async function enviarMensagem(evento) {
   campoMensagem.focus();
 }
 
+function chatsEntreUsuarios(chat, idUsuario1, idUsuario2) {
+  const primeiro = Number(chat.id_usuario_1);
+  const segundo = Number(chat.id_usuario_2);
+  return (
+    (primeiro === idUsuario1 && segundo === idUsuario2) ||
+    (primeiro === idUsuario2 && segundo === idUsuario1)
+  );
+}
+
+async function atualizarSeletorConversas(chats, idUsuarioLogado) {
+  const seletor = document.querySelector("[data-chat-selector]");
+  if (!seletor) return;
+
+  conversasDisponiveis = chats.filter(
+    (item) =>
+      Number(item.id_usuario_1) === idUsuarioLogado ||
+      Number(item.id_usuario_2) === idUsuarioLogado,
+  );
+  const assinatura = conversasDisponiveis
+    .map((item) => `${item.id}:${item.id_usuario_1}:${item.id_usuario_2}`)
+    .sort()
+    .join("|");
+
+  if (assinatura !== assinaturaConversas) {
+    const opcoes = await Promise.all(
+      conversasDisponiveis.map(async (conversa) => {
+        const idContato =
+          Number(conversa.id_usuario_1) === idUsuarioLogado
+            ? Number(conversa.id_usuario_2)
+            : Number(conversa.id_usuario_1);
+        let nome = `Conversa ${conversa.id}`;
+        try {
+          nome = await obterNomeUsuario(idContato);
+        } catch (erro) {
+          console.error("Não foi possível carregar o nome da conversa:", erro);
+        }
+
+        const opcao = document.createElement("option");
+        opcao.value = String(conversa.id);
+        opcao.textContent = nome;
+        return opcao;
+      }),
+    );
+
+    if (opcoes.length === 0) {
+      const opcaoVazia = document.createElement("option");
+      opcaoVazia.value = "";
+      opcaoVazia.textContent = "Você ainda não tem conversas";
+      opcoes.push(opcaoVazia);
+    }
+
+    seletor.replaceChildren(...opcoes);
+    seletor.disabled = conversasDisponiveis.length === 0;
+    assinaturaConversas = assinatura;
+  }
+
+  if (chatAtual) {
+    seletor.value = String(chatAtual.id);
+  }
+}
+
+function definirEstadoNovoChat(texto) {
+  const estado = document.querySelector("[data-new-chat-state]");
+  if (estado) {
+    estado.textContent = texto;
+    estado.hidden = !texto;
+  }
+}
+
+async function carregarUsuariosNovoChat() {
+  const idUsuarioLogado = obterIdUsuarioLogado();
+  if (idUsuarioLogado === null) return;
+
+  document.querySelector("[data-new-chat-users]")?.replaceChildren();
+  definirEstadoNovoChat("Carregando usuários…");
+  try {
+    const [respostaUsuarios, respostaChats] = await Promise.all([
+      fetch(`${API_URL}/usuarios`),
+      fetch(`${API_URL}/chats`),
+    ]);
+    const [usuarios, chats] = await Promise.all([
+      lerRespostaJson(respostaUsuarios, "Falha ao carregar usuários"),
+      lerRespostaJson(respostaChats, "Falha ao carregar chats"),
+    ]);
+    const idsComChat = new Set(
+      chats
+        .filter((item) => Number(item.id_usuario_1) === idUsuarioLogado)
+        .map((item) => Number(item.id_usuario_2))
+        .concat(
+          chats
+            .filter((item) => Number(item.id_usuario_2) === idUsuarioLogado)
+            .map((item) => Number(item.id_usuario_1)),
+        ),
+    );
+    const usuariosElegiveis = [
+      ...new Map(
+        usuarios
+          .filter((usuario) => {
+            const id = Number(usuario.id);
+            return (
+              Number.isInteger(id) &&
+              id >= 0 &&
+              id !== idUsuarioLogado &&
+              !idsComChat.has(id)
+            );
+          })
+          .map((usuario) => [Number(usuario.id), usuario]),
+      ).values(),
+    ];
+    const lista = document.querySelector("[data-new-chat-users]");
+    if (!lista) return;
+    lista.replaceChildren();
+
+    if (usuariosElegiveis.length === 0) {
+      definirEstadoNovoChat(
+        "Não há usuários disponíveis sem uma conversa existente.",
+      );
+      return;
+    }
+    definirEstadoNovoChat("");
+
+    usuariosElegiveis
+      .sort((a, b) =>
+        String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR"),
+      )
+      .forEach((usuario) => {
+        const botao = document.createElement("button");
+        botao.className = "new-chat-user";
+        botao.type = "button";
+        botao.dataset.userId = String(usuario.id);
+        const nome = document.createElement("strong");
+        nome.textContent = usuario.nome || "Usuário";
+        const cargo = document.createElement("span");
+        cargo.textContent = formatarCargo(usuario.cargo);
+        botao.append(nome, cargo);
+        botao.addEventListener("click", () =>
+          iniciarNovoChat(Number(usuario.id), botao),
+        );
+        lista.appendChild(botao);
+      });
+  } catch (erro) {
+    console.error("Erro ao carregar usuários disponíveis:", erro);
+    definirEstadoNovoChat(
+      "Não conseguimos carregar os usuários. Feche e tente novamente.",
+    );
+  }
+}
+
+async function iniciarNovoChat(idDestinatario, botao) {
+  const idUsuarioLogado = obterIdUsuarioLogado();
+  if (
+    idUsuarioLogado === null ||
+    !Number.isInteger(idDestinatario) ||
+    idDestinatario === idUsuarioLogado
+  ) {
+    return;
+  }
+
+  const botoes = document.querySelectorAll(".new-chat-user");
+  botoes.forEach((item) => {
+    item.disabled = true;
+  });
+  botao?.setAttribute("aria-busy", "true");
+  definirEstadoNovoChat("Verificando conversa existente…");
+
+  try {
+    // Revalida antes de criar: a lista pode ter ficado aberta enquanto outro
+    // usuário ou outra aba iniciava a conversa.
+    const chatsAtuais = await lerRespostaJson(
+      await fetch(`${API_URL}/chats`),
+      "Falha ao verificar conversas existentes",
+    );
+    const conversaExistente = chatsAtuais.find((item) =>
+      chatsEntreUsuarios(item, idUsuarioLogado, idDestinatario),
+    );
+    if (conversaExistente) {
+      chatAtual = conversaExistente;
+      assinaturaMensagens = "";
+      bootstrap.Modal.getOrCreateInstance(
+        document.querySelector("#new-chat-modal"),
+      ).hide();
+      await carregarMensagens();
+      return;
+    }
+
+    definirEstadoNovoChat("Criando conversa…");
+    const resposta = await fetch(`${API_URL}/chats`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id_usuario_1: idUsuarioLogado,
+        id_usuario_2: idDestinatario,
+      }),
+    });
+    const novoChat = await lerRespostaJson(resposta, "Falha ao criar chat");
+    chatAtual = novoChat;
+    destinatarioAtual = idDestinatario;
+    perfilContatoCarregado = null;
+    assinaturaMensagens = "";
+    bootstrap.Modal.getOrCreateInstance(
+      document.querySelector("#new-chat-modal"),
+    ).hide();
+    await carregarMensagens();
+  } catch (erro) {
+    console.error("Erro ao iniciar conversa:", erro);
+    definirEstadoNovoChat(
+      "Não conseguimos iniciar a conversa. Tente novamente.",
+    );
+    botoes.forEach((item) => {
+      item.disabled = false;
+    });
+  } finally {
+    botao?.removeAttribute("aria-busy");
+  }
+}
+
 async function carregarMensagens() {
   // método para carregar as mensagens do backend e atualizar a tela.
   const idUsuarioLogado = obterIdUsuarioLogado();
@@ -1895,14 +2137,27 @@ async function carregarMensagens() {
       respostaChats,
       "Falha ao carregar chats",
     );
-    chatAtual = chats.find(
+    const chatSelecionado =
+      chatAtual &&
+      chats.find((item) => String(item.id) === String(chatAtual.id));
+    chatAtual = chatSelecionado || chats.find(
       (item) =>
         Number(item.id_usuario_1) === idUsuarioLogado ||
         Number(item.id_usuario_2) === idUsuarioLogado,
     );
+    await atualizarSeletorConversas(chats, idUsuarioLogado);
 
     if (!chatAtual) {
-      throw new Error("Nenhum chat encontrado para o usuário logado.");
+      assinaturaMensagens = "";
+      chat.querySelectorAll(".message, .chat-state").forEach((item) =>
+        item.remove(),
+      );
+      atualizarEstadoConversa(
+        "Você ainda não tem conversas. Use “Novo chat” para iniciar uma.",
+      );
+      document.querySelector(".chat-status").textContent =
+        "sem conversas";
+      return;
     }
 
     destinatarioAtual =
@@ -2112,6 +2367,36 @@ function configurarPopups() {
 document.addEventListener("click", () =>
   fecharMenuMensagem(menuMensagemAberto),
 );
+
+document
+  .querySelector("[data-new-chat-open]")
+  ?.addEventListener("click", () => {
+    const modal = document.querySelector("#new-chat-modal");
+    if (!modal || !window.bootstrap?.Modal) return;
+    bootstrap.Modal.getOrCreateInstance(modal).show();
+  });
+  document
+    .querySelector("[data-chat-selector]")
+    ?.addEventListener("change", async (evento) => {
+      const conversa = conversasDisponiveis.find(
+        (item) => String(item.id) === evento.currentTarget.value,
+      );
+      if (!conversa || String(conversa.id) === String(chatAtual?.id)) return;
+      chatAtual = conversa;
+      assinaturaMensagens = "";
+      await carregarMensagens();
+    });
+document
+  .querySelector("#new-chat-modal")
+  ?.addEventListener("shown.bs.modal", carregarUsuariosNovoChat);
+document.querySelectorAll("[data-new-chat-close]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    const modal = document.querySelector("#new-chat-modal");
+    if (modal && window.bootstrap?.Modal) {
+      bootstrap.Modal.getOrCreateInstance(modal).hide();
+    }
+  });
+});
 
 if (formularioChat && campoMensagem && chat) {
   // adiciona o evento de envio de mensagem ao formulário

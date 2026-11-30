@@ -11,7 +11,9 @@
       "senha": "123456",
       "cargo": "adm",
       "periodo": null,
-      "cursos": [1],
+      "cursos": [
+        1
+      ],
       "id_disciplinas": [],
       "hora_login": "2026-11-26T20:00:00Z",
       "logado": false,
@@ -28,8 +30,12 @@
       "senha": "123456",
       "cargo": "alu",
       "periodo": 1,
-      "cursos": [1],
-      "id_disciplinas": [],
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        4
+      ],
       "hora_login": "2026-11-26T18:00:00Z",
       "logado": false,
       "hora_logout": "2026-11-26T19:00:00Z"
@@ -45,8 +51,14 @@
       "senha": "123456",
       "cargo": "prof",
       "periodo": null,
-      "cursos": [1, 2],
-      "id_disciplinas": [1, 4],
+      "cursos": [
+        1,
+        2
+      ],
+      "id_disciplinas": [
+        1,
+        4
+      ],
       "hora_login": "2026-11-26T17:00:00Z",
       "logado": false,
       "hora_logout": "2026-11-26T18:30:00Z"
@@ -62,8 +74,12 @@
       "senha": "123456",
       "cargo": "mon",
       "periodo": 3,
-      "cursos": [1],
-      "id_disciplinas": [5],
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        5
+      ],
       "hora_login": "2026-11-26T14:00:00Z",
       "logado": false,
       "hora_logout": "2026-11-26T16:00:00Z"
@@ -79,8 +95,12 @@
       "senha": "123456",
       "cargo": "mon",
       "periodo": 2,
-      "cursos": [1],
-      "id_disciplinas": [1],
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        1
+      ],
       "hora_login": "2026-11-26T15:00:00Z",
       "logado": false,
       "hora_logout": "2026-11-26T17:00:00Z"
@@ -96,8 +116,12 @@
       "senha": "123456",
       "cargo": "mon",
       "periodo": 2,
-      "cursos": [1],
-      "id_disciplinas": [6],
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        6
+      ],
       "hora_login": "2026-11-26T13:00:00Z",
       "logado": false,
       "hora_logout": "2026-11-26T15:00:00Z"
@@ -372,7 +396,9 @@
       "mensagem": "Professor Teste respondeu sua dúvida no chat",
       "data_hora": "2026-11-10T10:31:00.000Z",
       "envio": "2026-11-10T10:31:00.000Z",
-      "tags": ["privado"],
+      "tags": [
+        "privado"
+      ],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/chat/origem-da-notificacao"
     },
@@ -388,7 +414,9 @@
       "mensagem": "Aulão confirmado para a disciplina AEDs1",
       "data_hora": "2026-11-12T14:00:00.000Z",
       "envio": "2026-11-12T14:00:00.000Z",
-      "tags": ["global"],
+      "tags": [
+        "global"
+      ],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
     },
@@ -404,7 +432,10 @@
       "mensagem": "Revisar matéria antes da prova",
       "data_hora": "2026-11-13T13:42:55.415Z",
       "envio": "2026-11-13T13:42:55.415Z",
-      "tags": ["privado", "silencioso"],
+      "tags": [
+        "privado",
+        "silencioso"
+      ],
       "status": "Nao Lida",
       "link": ""
     }
@@ -430,7 +461,10 @@
       "descricao": "Descrição da tarefa de exemplo",
       "prazo": "2026-12-05T10:00:00.000Z",
       "concluido": true,
-      "tags": ["urgente", "importante"]
+      "tags": [
+        "urgente",
+        "importante"
+      ]
     }
   ],
   "tags": {

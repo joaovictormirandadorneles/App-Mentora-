@@ -54,7 +54,7 @@
           <button class="acao" data-acao="novo-agendamento">Novo agendamento</button>
           <button class="acao" data-acao="novo-lembrete">Novo lembrete</button>
           <button class="acao" data-acao="editar-lembretes">Editar lembretes</button>
-          <button class="acao" data-acao="disciplinas-disponiveis">Disciplinas disponíveis</button>
+          <button class="acao" data-acao="disciplinas-disponiveis">Gerenciar disciplinas</button>
         </aside>
       </div>
     </main>
@@ -110,6 +110,35 @@
 
       <div class="lembrete-form__acoes d-flex justify-content-end mt-3">
         <button class="lembrete-form__cancelar btn btn-sm btn-outline-secondary px-3" id="cancelar-selecao-lembrete" type="button">Cancelar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- GERENCIAMENTO DE DISCIPLINAS -->
+  <dialog class="lembrete-dialog disciplinas-disponiveis-dialog rounded-4 shadow-lg border-0" id="dialog-disciplinas-disponiveis" aria-labelledby="titulo-disciplinas-disponiveis">
+    <div class="lembrete-form disciplinas-gerenciar">
+      <div class="lembrete-form__cabecalho d-flex justify-content-between align-items-start mb-2">
+        <div>
+          <p class="lembrete-form__sobretitulo text-uppercase small fw-bold">Organize sua jornada</p>
+          <h2 id="titulo-disciplinas-disponiveis" class="h4 fw-bold m-0">Gerenciar disciplinas</h2>
+        </div>
+        <button class="lembrete-form__fechar border-0" id="fechar-disciplinas-disponiveis" type="button" aria-label="Fechar gerenciamento de disciplinas">&times;</button>
+      </div>
+
+      <p class="disciplinas-gerenciar__status" id="estado-disciplinas-disponiveis" role="status" aria-live="polite" hidden></p>
+      <section class="disciplinas-gerenciar__cadastradas" aria-labelledby="titulo-disciplinas-cadastradas">
+        <h3 id="titulo-disciplinas-cadastradas" class="disciplinas-gerenciar__titulo">Já cadastradas</h3>
+        <div id="carrossel-disciplinas-cadastradas"></div>
+      </section>
+      <section class="disciplinas-gerenciar__disponiveis" aria-labelledby="titulo-disciplinas-para-adicionar">
+        <h3 id="titulo-disciplinas-para-adicionar" class="disciplinas-gerenciar__titulo">Escolha um período</h3>
+        <div class="periodo-seletor" id="seletor-periodos" role="group" aria-label="Selecionar período"></div>
+        <p class="periodo-seletor__selecionado" id="periodo-selecionado" aria-live="polite"></p>
+        <div id="carrossel-disciplinas-disponiveis"></div>
+      </section>
+
+      <div class="lembrete-form__acoes d-flex justify-content-end mt-3">
+        <button class="lembrete-form__cancelar btn btn-sm btn-outline-secondary px-3" id="fechar-lista-disciplinas" type="button">Concluir</button>
       </div>
     </div>
   </dialog>

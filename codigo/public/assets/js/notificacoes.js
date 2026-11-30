@@ -66,10 +66,10 @@
   function notificacaoVisivel(notificacao, usuarioId) {
     const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
     if (tags.includes("global")) return true;
-    if (notificacao.id_destinatario != null) {
-      return Number(notificacao.id_destinatario) === Number(usuarioId);
-    }
-    return Number(notificacao.id_autor) === Number(usuarioId);
+    return (
+      notificacao.id_destinatario != null &&
+      Number(notificacao.id_destinatario) === Number(usuarioId)
+    );
   }
 
   function getUsuarioId() {

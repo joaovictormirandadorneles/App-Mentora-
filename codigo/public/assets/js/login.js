@@ -2,9 +2,16 @@
 const API_URL =
   window.location.port === "3000" ? "" : "http://localhost:3000";
 const RETURN_URL = "../../index.html";
+const REGEX_LOGIN = /^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/;
+const MENSAGEM_FORMATO_LOGIN =
+  "Use de 3 a 30 caracteres. Comece com uma letra ou número e use apenas letras, números, ponto, hífen ou sublinhado.";
 
 let db_usuarios = [];
 let usuarioCorrente = {};
+
+function validarFormatoLogin(login) {
+  return REGEX_LOGIN.test(String(login ?? "").trim());
+}
 
 // Carrega todos os usuários da API (GET)
 async function carregarUsuarios(callback) {
@@ -29,8 +36,11 @@ async function carregarUsuarios(callback) {
 
 // Valida o login consultando a API
 async function loginUser(login, senha) {
+  const identificador = String(login ?? "").trim();
+  if (!validarFormatoLogin(identificador)) return false;
+
   try {
-    const parametros = new URLSearchParams({ login, senha });
+    const parametros = new URLSearchParams({ login: identificador, senha });
     const resposta = await fetch(`${API_URL}/usuarios?${parametros}`);
     if (!resposta.ok) throw new Error("Erro ao validar login");
 
@@ -73,6 +83,12 @@ const MENSAGEM_MONITORIA_INCOMPLETA =
 
 // Cria apenas usuários com os campos relacionais definidos no modelo atual.
 async function addUser(nome, login, senha, email, cargo) {
+  const identificador = String(login ?? "").trim();
+  if (!validarFormatoLogin(identificador)) {
+    alert(MENSAGEM_FORMATO_LOGIN);
+    return false;
+  }
+
   if (cargo === "mon") {
     alert(MENSAGEM_MONITORIA_INCOMPLETA);
     return false;
@@ -85,7 +101,7 @@ async function addUser(nome, login, senha, email, cargo) {
 
   const novoUsuario = {
     nome,
-    login,
+    login: identificador,
     senha,
     email,
     cargo,
@@ -222,8 +238,14 @@ document.addEventListener("DOMContentLoaded", () => {
     loginForm.addEventListener("submit", async function (event) {
       event.preventDefault();
 
-      const username = document.getElementById("username").value;
+      const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value;
+
+      if (!validarFormatoLogin(username)) {
+        alert(MENSAGEM_FORMATO_LOGIN);
+        document.getElementById("username").focus();
+        return;
+      }
 
       const resultadoLogin = await loginUser(username, password);
 

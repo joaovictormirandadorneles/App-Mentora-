@@ -31,7 +31,7 @@
       <div class="card-body">
         <form id="login-form" class="form">
           <div class="form-floating mb-3">
-            <input type="text" name="username" id="username" class="form-control" placeholder="Seu usuário" autocomplete="username" required>
+            <input type="text" name="username" id="username" class="form-control" placeholder="Seu usuário" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,29}" title="Use de 3 a 30 caracteres: letras, números, ponto, hífen ou sublinhado." required>
             <label for="username">Usuário</label>
           </div>
           <div class="form-floating mb-4">
@@ -58,7 +58,7 @@
         <div class="modal-body">
           <form id="register-form" class="form">
             <div class="form-floating mb-3">
-              <input type="text" name="txt_login" id="txt_login" class="form-control" placeholder="Usuário" required>
+              <input type="text" name="txt_login" id="txt_login" class="form-control" placeholder="Usuário" minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,29}" title="Use de 3 a 30 caracteres: letras, números, ponto, hífen ou sublinhado." required>
               <label for="txt_login">Usuário</label>
             </div>
             <div class="form-floating mb-3">

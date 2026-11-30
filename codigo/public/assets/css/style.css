@@ -537,6 +537,179 @@ dialog {
   text-align: center;
 }
 
+.disciplinas-disponiveis-dialog {
+  width: min(840px, calc(100vw - 1.25rem));
+  max-height: min(92vh, 700px);
+  overflow: hidden;
+}
+
+.disciplinas-gerenciar {
+  box-sizing: border-box;
+  gap: .55rem;
+  overflow: hidden;
+  padding: clamp(.75rem, 2.5vw, 1.4rem);
+}
+
+.disciplinas-gerenciar__status {
+  margin: 0;
+  padding: .25rem .4rem;
+  color: var(--texto-suave);
+  font-size: .82rem;
+  text-align: center;
+}
+
+.disciplinas-gerenciar__status[role="alert"] {
+  color: var(--erro);
+}
+
+.disciplinas-gerenciar__cadastradas {
+  flex: 0 0 auto;
+  padding: .65rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--superficie-2);
+}
+
+.disciplinas-gerenciar__titulo {
+  margin: 0 0 .45rem;
+  color: var(--texto);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.disciplinas-gerenciar__disponiveis {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+}
+
+.periodo-seletor {
+  display: grid;
+  width: min(100%, 520px);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: .4rem;
+  margin: 0 auto;
+}
+
+.periodo-seletor__botao {
+  width: min(2.65rem, 100%);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.periodo-seletor__botao[aria-pressed="true"] {
+  border-color: var(--destaque);
+  background: var(--destaque);
+  color: var(--texto-primaria);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 24%, transparent);
+}
+
+.periodo-seletor__botao:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.periodo-seletor__selecionado {
+  margin: .15rem 0 .25rem;
+  color: var(--texto-suave);
+  font-size: .8rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.disciplinas-carousel {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr) 2.35rem;
+  align-items: stretch;
+  gap: .45rem;
+}
+
+.disciplinas-carousel__navegacao {
+  align-self: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.disciplinas-carousel__card {
+  display: flex;
+  min-width: 0;
+  min-height: 4.5rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: .55rem .75rem;
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  text-align: center;
+}
+
+.disciplinas-carousel__nome {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 .25rem;
+  font-size: .95rem;
+  font-weight: 700;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.disciplinas-carousel__detalhes {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: .76rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.disciplinas-carousel__acao {
+  display: block;
+  margin: .4rem auto 0;
+  padding: .4rem .85rem;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.disciplinas-carousel__acao--adicionar {
+  border-color: var(--destaque);
+  background: var(--destaque);
+  color: var(--texto-primaria);
+}
+
+.disciplinas-carousel__acao:disabled,
+.disciplinas-carousel__navegacao:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.disciplinas-carousel__vazio {
+  margin: 0;
+  padding: .6rem;
+  border: 1px dashed var(--borda);
+  border-radius: 8px;
+  color: var(--texto-suave);
+  font-size: .82rem;
+  text-align: center;
+}
+
 /* =====================================================================
    5. RESPONSIVIDADE
    ===================================================================== */
@@ -560,6 +733,29 @@ dialog {
 }
 
 @media (max-width: 640px) {
+  .disciplinas-disponiveis-dialog {
+    width: calc(100vw - 1rem);
+    max-height: 94vh;
+  }
+
+  .disciplinas-gerenciar {
+    padding: .7rem;
+  }
+
+  .periodo-seletor {
+    gap: .2rem;
+  }
+
+  .disciplinas-carousel {
+    grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+    gap: .25rem;
+  }
+
+  .disciplinas-carousel__navegacao {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
   .layout {
     grid-template-columns: 1fr;
     grid-template-areas: "topo" "conteudo";

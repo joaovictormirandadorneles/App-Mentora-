@@ -9,8 +9,13 @@ const ICONES = {
 
 let usuarioAtual = null;
 let tarefasAtuais = [];
+let disciplinasAtuais = [];
+let usuariosAtuais = [];
 let lembreteEmEdicao = null;
 let gruposDeTags = {};
+let periodoDisciplinaSelecionado = null;
+let indicesCarrosselDisciplinas = {};
+let salvandoDisciplina = false;
 
 /* Funções de comunicação com a API */
 async function api(caminho, opcoes) {
@@ -104,11 +109,13 @@ async function carregarDados() {
   if (disciplinasResult.status === "rejected") {
     console.error("Erro ao carregar /disciplinas:", disciplinasResult.reason);
   }
+  disciplinasAtuais = Array.isArray(disciplinas) ? disciplinas : [];
   const usuarios =
     usuariosResult.status === "fulfilled" ? usuariosResult.value : [];
   if (usuariosResult.status === "rejected") {
     console.error("Erro ao carregar /usuarios:", usuariosResult.reason);
   }
+  usuariosAtuais = Array.isArray(usuarios) ? usuarios : [];
   const locais = locaisResult.status === "fulfilled" ? locaisResult.value : [];
   if (locaisResult.status === "rejected") {
     console.error("Erro ao carregar /locais:", locaisResult.reason);
@@ -362,6 +369,346 @@ function renderTarefas(todasTarefas) {
 
     lista.appendChild(li);
   });
+}
+
+function periodoNumerico(valor) {
+  if (valor == null || valor === "") return null;
+  const periodo = Number(valor);
+  return Number.isFinite(periodo) ? periodo : null;
+}
+
+function obterDisciplinasGerenciaveis() {
+  const idsCadastrados = Array.isArray(usuarioAtual.id_disciplinas)
+    ? [...new Set(usuarioAtual.id_disciplinas.map(String))]
+    : [];
+  const disciplinaPorId = new Map(
+    disciplinasAtuais.map((disciplina) => [String(disciplina.id), disciplina]),
+  );
+  const cadastradas = idsCadastrados.map(
+    (id) =>
+      disciplinaPorId.get(id) || {
+        id,
+        nome: `Disciplina ${id} (não encontrada no catálogo)`,
+      },
+  );
+  const idsCadastradosSet = new Set(idsCadastrados);
+  const disponiveis = disciplinasAtuais
+    .filter(
+      (disciplina) =>
+        disciplina.id != null && !idsCadastradosSet.has(String(disciplina.id)),
+    )
+    .sort((a, b) => {
+      const periodoA = periodoNumerico(a.periodo);
+      const periodoB = periodoNumerico(b.periodo);
+      if (periodoA !== null && periodoB !== null && periodoA !== periodoB) {
+        return periodoA - periodoB;
+      }
+      if ((periodoA !== null) !== (periodoB !== null)) {
+        return periodoA !== null ? -1 : 1;
+      }
+      return String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR");
+    });
+
+  return { cadastradas, disponiveis };
+}
+
+function criarCardDisciplina(disciplina) {
+  const card = document.createElement("article");
+  card.className = "disciplinas-carousel__card";
+
+  const titulo = document.createElement("h4");
+  titulo.className = "disciplinas-carousel__nome";
+  titulo.textContent = disciplina.nome || "Disciplina sem nome";
+
+  const detalhes = [];
+  if (disciplina.alias) detalhes.push(disciplina.alias);
+  const periodo = periodoNumerico(disciplina.periodo);
+  if (periodo !== null) detalhes.push(`${periodo}º período`);
+  const professor = usuariosAtuais.find(
+    (usuario) => String(usuario.id) === String(disciplina.id_professor),
+  );
+  if (professor) detalhes.push(`Professor: ${professor.apelido || professor.nome}`);
+  const monitor = usuariosAtuais.find(
+    (usuario) => String(usuario.id) === String(disciplina.id_monitor),
+  );
+  if (monitor) detalhes.push(`Monitor: ${monitor.apelido || monitor.nome}`);
+
+  const descricao = document.createElement("p");
+  descricao.className = "disciplinas-carousel__detalhes";
+  descricao.textContent = detalhes.join(" · ") || "Detalhes não informados";
+
+  card.append(titulo, descricao);
+  return card;
+}
+
+function renderizarCarrosselDisciplinas(container, chave, disciplinas, acao) {
+  container.replaceChildren();
+  if (disciplinas.length === 0) {
+    const vazio = document.createElement("p");
+    vazio.className = "disciplinas-carousel__vazio";
+    vazio.textContent =
+      acao === "remover"
+        ? "Você ainda não cadastrou disciplinas."
+        : "Nenhuma disciplina disponível neste período.";
+    container.appendChild(vazio);
+    indicesCarrosselDisciplinas[chave] = 0;
+    return;
+  }
+
+  const indice = Math.min(
+    indicesCarrosselDisciplinas[chave] || 0,
+    disciplinas.length - 1,
+  );
+  indicesCarrosselDisciplinas[chave] = indice;
+
+  const carrossel = document.createElement("div");
+  carrossel.className = "disciplinas-carousel";
+  const anterior = document.createElement("button");
+  anterior.type = "button";
+  anterior.className = "disciplinas-carousel__navegacao";
+  anterior.setAttribute("aria-label", "Disciplina anterior");
+  anterior.textContent = "‹";
+  anterior.disabled = disciplinas.length < 2 || salvandoDisciplina;
+  anterior.addEventListener("click", () => {
+    indicesCarrosselDisciplinas[chave] =
+      (indice - 1 + disciplinas.length) % disciplinas.length;
+    renderizarCarrosselDisciplinas(container, chave, disciplinas, acao);
+  });
+
+  const proxima = document.createElement("button");
+  proxima.type = "button";
+  proxima.className = "disciplinas-carousel__navegacao";
+  proxima.setAttribute("aria-label", "Próxima disciplina");
+  proxima.textContent = "›";
+  proxima.disabled = disciplinas.length < 2 || salvandoDisciplina;
+  proxima.addEventListener("click", () => {
+    indicesCarrosselDisciplinas[chave] = (indice + 1) % disciplinas.length;
+    renderizarCarrosselDisciplinas(container, chave, disciplinas, acao);
+  });
+
+  carrossel.append(
+    anterior,
+    criarCardDisciplina(disciplinas[indice]),
+    proxima,
+  );
+
+  const acaoBotao = document.createElement("button");
+  acaoBotao.type = "button";
+  acaoBotao.className = `disciplinas-carousel__acao disciplinas-carousel__acao--${acao}`;
+  acaoBotao.textContent = acao === "adicionar" ? "Adicionar disciplina" : "Remover disciplina";
+  acaoBotao.disabled = salvandoDisciplina;
+  acaoBotao.addEventListener("click", () =>
+    alterarDisciplinaUsuario(disciplinas[indice].id, acao),
+  );
+
+  container.append(carrossel, acaoBotao);
+}
+
+function renderizarGerenciadorDisciplinas(mensagem = "", erro = false) {
+  const cadastradasContainer = document.getElementById(
+    "carrossel-disciplinas-cadastradas",
+  );
+  const seletorPeriodos = document.getElementById("seletor-periodos");
+  const periodoSelecionado = document.getElementById("periodo-selecionado");
+  const disponiveisContainer = document.getElementById(
+    "carrossel-disciplinas-disponiveis",
+  );
+  const estado = document.getElementById("estado-disciplinas-disponiveis");
+  if (
+    !cadastradasContainer ||
+    !seletorPeriodos ||
+    !periodoSelecionado ||
+    !disponiveisContainer ||
+    !estado ||
+    !usuarioAtual
+  ) {
+    return;
+  }
+
+  const { cadastradas, disponiveis } = obterDisciplinasGerenciaveis();
+  renderizarCarrosselDisciplinas(
+    cadastradasContainer,
+    "cadastradas",
+    cadastradas,
+    "remover",
+  );
+  seletorPeriodos.replaceChildren();
+  for (let periodo = 1; periodo <= 8; periodo += 1) {
+    const disciplinasDoPeriodo = disponiveis.filter(
+      (disciplina) => periodoNumerico(disciplina.periodo) === periodo,
+    );
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "periodo-seletor__botao";
+    botao.id = `seletor-periodo-${periodo}`;
+    botao.textContent = String(periodo);
+    botao.title = `${disciplinasDoPeriodo.length} disciplinas disponíveis`;
+    botao.setAttribute(
+      "aria-label",
+      `Selecionar ${periodo}º período, ${disciplinasDoPeriodo.length} disciplinas disponíveis`,
+    );
+    botao.setAttribute(
+      "aria-pressed",
+      String(periodo === periodoDisciplinaSelecionado),
+    );
+    botao.disabled = salvandoDisciplina;
+    botao.addEventListener("click", () => {
+      periodoDisciplinaSelecionado = periodo;
+      renderizarGerenciadorDisciplinas();
+      document.getElementById(botao.id)?.focus();
+    });
+    seletorPeriodos.appendChild(botao);
+  }
+
+  periodoSelecionado.textContent = `${periodoDisciplinaSelecionado}º período`;
+  renderizarCarrosselDisciplinas(
+    disponiveisContainer,
+    `disponiveis-${periodoDisciplinaSelecionado}`,
+    disponiveis.filter(
+      (disciplina) =>
+        periodoNumerico(disciplina.periodo) === periodoDisciplinaSelecionado,
+    ),
+    "adicionar",
+  );
+
+  estado.hidden = false;
+  estado.setAttribute("role", erro ? "alert" : "status");
+  if (mensagem) {
+    estado.textContent = mensagem;
+  } else if (
+    periodoNumerico(usuarioAtual.periodo) === null ||
+    periodoNumerico(usuarioAtual.periodo) < 1 ||
+    periodoNumerico(usuarioAtual.periodo) > 8
+  ) {
+    estado.textContent =
+      "Seu período não está entre 1 e 8; selecione o período desejado.";
+  } else if (disponiveis.length === 0) {
+    estado.textContent = "Você já está cadastrado em todas as disciplinas.";
+  } else {
+    estado.hidden = true;
+    estado.textContent = "";
+  }
+}
+
+async function abrirGerenciadorDisciplinas() {
+  const dialogo = document.getElementById("dialog-disciplinas-disponiveis");
+  const estado = document.getElementById("estado-disciplinas-disponiveis");
+  if (!dialogo || !estado) return;
+
+  if (!dialogo.open) dialogo.showModal();
+  estado.hidden = false;
+  estado.setAttribute("role", "status");
+  estado.textContent = "Carregando seus dados e disciplinas...";
+  dialogo.setAttribute("aria-busy", "true");
+
+  try {
+    const idUsuario = getUsuarioId();
+    if (idUsuario === null) return;
+    const [usuario, disciplinas, usuarios] = await Promise.all([
+      api(`/usuarios/${encodeURIComponent(idUsuario)}`),
+      api("/disciplinas"),
+      api("/usuarios"),
+    ]);
+    if (!usuario || String(usuario.id) !== String(idUsuario)) {
+      throw new Error("A API não retornou o usuário corrente.");
+    }
+    if (!Array.isArray(disciplinas) || !Array.isArray(usuarios)) {
+      throw new Error("A resposta da API não contém listas válidas.");
+    }
+    usuarioAtual = usuario;
+    disciplinasAtuais = disciplinas;
+    usuariosAtuais = usuarios;
+    if (periodoDisciplinaSelecionado === null) {
+      const periodoUsuario = periodoNumerico(usuarioAtual.periodo);
+      periodoDisciplinaSelecionado =
+        periodoUsuario !== null && periodoUsuario >= 1 && periodoUsuario <= 8
+          ? periodoUsuario
+          : 1;
+    }
+    indicesCarrosselDisciplinas = {};
+    renderizarGerenciadorDisciplinas();
+  } catch (falha) {
+    console.error("Erro ao carregar dados para gerenciar disciplinas:", falha);
+    estado.hidden = false;
+    estado.setAttribute("role", "alert");
+    estado.textContent =
+      "Não foi possível carregar suas disciplinas. Tente novamente.";
+  } finally {
+    dialogo.removeAttribute("aria-busy");
+  }
+}
+
+async function alterarDisciplinaUsuario(idDisciplina, acao) {
+  if (salvandoDisciplina || !usuarioAtual) return;
+  const idsAtuais = Array.isArray(usuarioAtual.id_disciplinas)
+    ? usuarioAtual.id_disciplinas
+    : [];
+  const disciplinaJaCadastrada = idsAtuais.some(
+    (id) => String(id) === String(idDisciplina),
+  );
+  if (
+    (acao === "adicionar" && disciplinaJaCadastrada) ||
+    (acao === "remover" && !disciplinaJaCadastrada)
+  ) {
+    renderizarGerenciadorDisciplinas();
+    return;
+  }
+
+  const idsAtualizados =
+    acao === "adicionar"
+      ? [...idsAtuais, idDisciplina]
+      : idsAtuais.filter((id) => String(id) !== String(idDisciplina));
+  const dialogo = document.getElementById("dialog-disciplinas-disponiveis");
+  salvandoDisciplina = true;
+  dialogo?.setAttribute("aria-busy", "true");
+  let mensagem = "";
+  let erro = false;
+
+  try {
+    const usuarioAtualizado = await enviarJson(
+      `/usuarios/${encodeURIComponent(usuarioAtual.id)}`,
+      "PATCH",
+      { id_disciplinas: idsAtualizados },
+    );
+    if (
+      String(usuarioAtualizado.id) !== String(usuarioAtual.id) ||
+      !Array.isArray(usuarioAtualizado.id_disciplinas) ||
+      usuarioAtualizado.id_disciplinas.length !== idsAtualizados.length ||
+      !usuarioAtualizado.id_disciplinas.every(
+        (id, indice) => String(id) === String(idsAtualizados[indice]),
+      )
+    ) {
+      throw new Error("A API não confirmou as disciplinas atualizadas.");
+    }
+    usuarioAtual = usuarioAtualizado;
+    mensagem =
+      acao === "adicionar"
+        ? "Disciplina adicionada ao seu cadastro."
+        : "Disciplina removida do seu cadastro.";
+
+    try {
+      const dadosAtualizados = await carregarDados();
+      if (!dadosAtualizados.usuario) {
+        throw new Error("Não foi possível recarregar o usuário atualizado.");
+      }
+      usuarioAtual = dadosAtualizados.usuario;
+      tarefasAtuais = dadosAtualizados.tarefas;
+      renderCabecalho(usuarioAtual);
+      renderDisciplinas(dadosAtualizados.cards);
+      renderTarefas(tarefasAtuais);
+    } catch (falhaAtualizacao) {
+      console.error("Disciplina salva, mas o painel não foi atualizado:", falhaAtualizacao);
+      mensagem += " Atualize a página para sincronizar o painel.";
+    }
+  } catch (falha) {
+    console.error("Erro ao atualizar disciplinas do usuário:", falha);
+    mensagem = "Não foi possível salvar a alteração. Tente novamente.";
+    erro = true;
+  } finally {
+    salvandoDisciplina = false;
+    dialogo?.removeAttribute("aria-busy");
+    renderizarGerenciadorDisciplinas(mensagem, erro);
+  }
 }
 
 /* Exclui um lembrete via API */
@@ -630,8 +977,7 @@ const acoes = {
     alert("Em breve, você poderá agendar uma monitoria por aqui."),
   "novo-lembrete": abrirFormularioLembrete,
   "editar-lembretes": abrirSelecaoLembrete,
-  "disciplinas-disponiveis": () =>
-    alert("A lista de disciplinas disponíveis estará por aqui em breve."),
+  "disciplinas-disponiveis": abrirGerenciadorDisciplinas,
 };
 
 /* Eventos de inicialização */
@@ -686,6 +1032,17 @@ function iniciarAcoes() {
       document.getElementById("dialog-selecionar-lembrete").close(),
     );
   }
+
+  ["fechar-disciplinas-disponiveis", "fechar-lista-disciplinas"].forEach(
+    (id) => {
+      const botao = document.getElementById(id);
+      if (botao) {
+        botao.addEventListener("click", () =>
+          document.getElementById("dialog-disciplinas-disponiveis").close(),
+        );
+      }
+    },
+  );
 }
 document.addEventListener("DOMContentLoaded", async () => {
   // sem login, o getUsuarioId já manda pra tela de login, então nem carrega o resto
