@@ -411,7 +411,7 @@
   ],
   "eventos": [
     {
-      "id": 4,
+      "id": "ev-4",
       "id_disciplina": null,
       "id_autor": 1,
       "titulo": "Aulao do Claudao",
@@ -420,6 +420,7 @@
       "tag": "comunicado"
     }
   ],
+  "agendamentos": [],
   "tarefas": [
     {
       "id": 1,

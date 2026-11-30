@@ -1,7 +1,7 @@
 # Instruções para teste do chat
 
 Este guia explica como testar a tela de mensagens sem utilizar a página de
-login. O usuário será simulado pelo `sessionStorage` do navegador.
+login. O usuário será simulado pelo `localStorage` do navegador.
 
 ## 1. Iniciar o servidor
 
@@ -38,10 +38,10 @@ Os usuários já estão cadastrados diretamente na coleção `usuarios` do arqui
 
 | Perfil | Login | Senha | ID |
 |---|---|---|---:|
+| Administrador | `admin1` | `123456` | 0 |
 | Aluno | `aluno1` | `123456` | 1 |
 | Professor | `professor1` | `123456` | 2 |
 | Monitor | `monitor1` | `123456` | 3 |
-| Administrador | `admin1` | `123456` | 4 |
 
 O chat configurado para os testes relaciona os usuários `1` e `2`.
 
@@ -50,7 +50,7 @@ O chat configurado para os testes relaciona os usuários `1` e `2`.
 O chat procura o usuário atual em:
 
 ```text
-sessionStorage.usuarioCorrente
+localStorage.usuarioCorrente
 ```
 
 ### Testar como aluno
@@ -58,14 +58,14 @@ sessionStorage.usuarioCorrente
 Execute no Console:
 
 ```javascript
-sessionStorage.setItem(
+localStorage.setItem(
   "usuarioCorrente",
   JSON.stringify({
     id: 1,
     login: "aluno1",
     nome: "Aluno Teste",
     email: "aluno@teste.com",
-    cargo: "aluno"
+    cargo: "alu"
   })
 );
 
@@ -77,14 +77,14 @@ location.reload();
 Execute no Console:
 
 ```javascript
-sessionStorage.setItem(
+localStorage.setItem(
   "usuarioCorrente",
   JSON.stringify({
     id: 2,
     login: "professor1",
     nome: "Professor Teste",
     email: "professor@teste.com",
-    cargo: "professor"
+    cargo: "prof"
   })
 );
 
@@ -97,7 +97,7 @@ dois usuários podem ser usados para testar as duas perspectivas da conversa.
 Para conferir o usuário configurado:
 
 ```javascript
-JSON.parse(sessionStorage.getItem("usuarioCorrente"));
+JSON.parse(localStorage.getItem("usuarioCorrente"));
 ```
 
 ## 5. Testar a conversa
@@ -127,25 +127,27 @@ A mensagem também será adicionada ao arquivo `db/db.json`.
 ## 7. Marcar uma mensagem como dúvida
 
 Abra o menu lateral da mensagem e selecione **Dúvida**. O popup exibirá o
-texto original e aceitará um título com no máximo 30 caracteres. Ao confirmar,
-a mensagem será atualizada no banco com:
+texto original e aceitará um título com no máximo 30 caracteres. Ao confirmar, a tela cria um registro na coleção `duvidas` e vincula a mensagem
+de origem. O registro de dúvida segue o formato:
 
 ```json
 {
-  "tag": "duvidas",
-  "id_duvida": "id_chat1id_mensagem",
-  "titulo_duvida": "Título informado"
+  "id_chat": "1",
+  "texto": "Texto da dúvida",
+  "id_mensagem_origem": 1,
+  "id_mensagem_resposta": null
 }
 ```
 
-O ID da dúvida é concatenado sem separadores. Para o chat `1` e a mensagem
-`1`, o valor é `111`. Uma mensagem apagada não pode ser marcada. Em uma dúvida
-existente, a ação reabre o popup para editar o título. A lista lateral usa o
-`titulo_duvida` e abre a mensagem original ao ser selecionada.
+O servidor define o `id` da dúvida. A mensagem de origem recebe `tag: "duvidas"`,
+`id_duvida` com esse ID e `titulo_duvida` com o título informado. Uma mensagem
+apagada não pode ser marcada. Em uma dúvida existente, a ação reabre o popup
+para editar o título. A lista lateral usa `titulo_duvida` e abre a mensagem
+original ao ser selecionada.
 
 O popup de dúvida permite editar o título e o texto. Dúvidas não apagadas
 podem ser editadas sem o limite de 15 minutos das mensagens comuns. Para
-testar uma mensagem recebida, altere o usuário no `sessionStorage` para um
+testar uma mensagem recebida, altere o usuário no `localStorage` para um
 usuário diferente do remetente e selecione **Dúvida** nessa mensagem: o texto
 deve aparecer somente para leitura, o título deve poder ser informado e o
 salvamento não pode alterar o texto original. Para uma mensagem própria, o
@@ -162,9 +164,9 @@ texto permanece editável.
    toque nela para abrir a subseleção.
 5. Selecione a dúvida exibida na subseleção e confirme o texto no popup.
 
-No registro da mensagem de resposta, verifique `tag: "resposta"` e o mesmo
-`id_duvida` da dúvida. A mensagem já existente é classificada; nenhuma nova
-mensagem é criada.
+Verifique que a mensagem recebe `tag: "resposta"` e o `id_duvida` da dúvida, e
+que um registro é criado em `respostas` com `id_duvida`, `id_mensagem` e
+`texto_resposta`. A dúvida também atualiza `id_mensagem_resposta`.
 
 ### 8.2 Classificar uma mensagem já enviada como resposta
 
@@ -173,7 +175,8 @@ mensagem é criada.
 3. Escolha uma dúvida na subseleção.
 4. Edite o texto no popup, se necessário, e confirme.
 5. Verifique que a mensagem original recebeu `tag: "resposta"` e
-   `id_duvida`, mantendo seu próprio `id`.
+   `id_duvida`, mantendo seu próprio `id`, e que existe um registro relacionado
+   em `respostas`.
 
 ### 8.3 Abrir a dúvida pelos indicadores
 
@@ -188,13 +191,12 @@ Abra o popup da dúvida e verifique:
 
 - **Lápis**: habilitado somente para o autor da resposta e dentro de 15
   minutos; salva apenas o novo texto.
-- **X** na resposta: remove a classificação sem apagar fisicamente a
-  mensagem; limpa `tag`, `id_duvida` e `resposta_de`.
-- **Lixeira** da dúvida: remove a classificação da dúvida, preservando o
-  texto da mensagem.
+- **X** na resposta: remove o registro de `respostas` e desvincula a mensagem,
+  preservando seu texto.
+- **Lixeira** da dúvida: remove os registros de `duvidas` e `respostas`
+  relacionados, preservando os textos das mensagens.
 - **Excluir mensagem** pelo menu: preserva o registro como `Apagada`, troca o
-  texto por `Mensagem apagada` e limpa `tag`, `id_duvida`, `titulo_duvida`,
-  `resposta_de`, `respondido` e os campos de referência.
+  texto por `Mensagem apagada` e limpa os campos de classificação e resposta.
 
 As dúvidas exibem um ícone `?` abaixo da mensagem, com o título ao lado do
 status. As respostas vinculadas exibem `!`; ambos os indicadores são
@@ -206,7 +208,7 @@ não houver respostas, o popup exibirá `A dúvida ainda não foi respondida.`.
 
 No popup, use o lápis para editar uma resposta do próprio autor dentro de 15
 minutos e `X` para desclassificá-la sem apagar a mensagem. A dúvida pode ser
-removida preservando seu texto. Referências pertencem somente às respostas:
+removida preservando seu texto. Referências pertencem somente aos registros de `respostas`:
 use o ícone de clipe no cabeçalho da resposta para abrir um popup menor. Ao
 salvar uma referência, uma badge Bootstrap com o título aparece ao lado do
 título da dúvida. A badge é um link direto: ao clicar nela, o navegador abre a
@@ -225,9 +227,8 @@ fetch("/mensagens", {
     "Content-Type": "application/json"
   },
   body: JSON.stringify({
-    id_chat: 1,
+    id_chat: "1",
     id_remetente: 1,
-    id_destinatario: 2,
     texto: "Mensagem criada pelo teste.",
     tag: null,
     resposta_de: null,
@@ -279,17 +280,17 @@ fetch("/mensagens")
 
 ## 11. Alternar entre usuários
 
-Para trocar a perspectiva da conversa, substitua o conteúdo da sessão:
+Para trocar a perspectiva da conversa, substitua o conteúdo do `localStorage`:
 
 ```javascript
-sessionStorage.setItem(
+localStorage.setItem(
   "usuarioCorrente",
   JSON.stringify({
     id: 2,
     login: "professor1",
     nome: "Professor Teste",
     email: "professor@teste.com",
-    cargo: "professor"
+    cargo: "prof"
   })
 );
 
@@ -303,7 +304,7 @@ Use `id: 1` para o aluno ou `id: 2` para o professor.
 Para remover o usuário simulado:
 
 ```javascript
-sessionStorage.removeItem("usuarioCorrente");
+localStorage.removeItem("usuarioCorrente");
 location.reload();
 ```
 
@@ -317,4 +318,6 @@ Isso remove apenas a sessão do navegador; os dados persistidos no
 | Usuários | `http://localhost:3000/usuarios` |
 | Chats | `http://localhost:3000/chats` |
 | Mensagens | `http://localhost:3000/mensagens` |
+| Dúvidas | `http://localhost:3000/duvidas` |
+| Respostas | `http://localhost:3000/respostas` |
 | Tela do chat | `http://localhost:3000/dm.html` |

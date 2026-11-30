@@ -23,26 +23,42 @@
   const CARACTERES_VALIDOS = /^[\p{L}\p{M}\p{N} ._'’-]+$/u;
   const TEM_LETRA_OU_NUMERO = /[\p{L}\p{N}]/u;
 
+  function idValido(valor) {
+    if (valor === null || valor === undefined || String(valor).trim() === "") {
+      return null;
+    }
+    const id = Number(valor);
+    return Number.isInteger(id) && id >= 0 ? id : null;
+  }
+
   let resolvedorUsuario = function () {
     try {
-      const sessao = JSON.parse(sessionStorage.getItem("usuarioCorrente"));
-      if (sessao && Number(sessao.id)) return Number(sessao.id);
+      const sessao = JSON.parse(localStorage.getItem("usuarioCorrente"));
+      const idSessao = idValido(sessao?.id);
+      if (idSessao !== null) return idSessao;
     } catch (e) {}
     try {
-      const id = Number(localStorage.getItem("usuarioId"));
-      if (id) return id;
+      const id = idValido(localStorage.getItem("usuarioId"));
+      if (id !== null) return id;
     } catch (e) {}
-    return 1;
+    return null;
   };
 
   function obterIdUsuarioLogado() {
-    const id = Number(resolvedorUsuario());
-    return Number.isFinite(id) && id > 0 ? id : null;
+    const idEncontrado = idValido(resolvedorUsuario());
+
+    if (idEncontrado === null) {
+      global.location.replace(`${baseApi()}/login.html`);
+      return null;
+    }
+    return idEncontrado;
   }
 
   function baseApi() {
     if (typeof global.PERFIL_API_URL === "string") return global.PERFIL_API_URL;
-    return global.location && global.location.port === "3000" ? "" : "http://localhost:3000";
+    return global.location && global.location.port === "3000"
+      ? ""
+      : "http://localhost:3000";
   }
 
   async function requisitar(caminho, opcoes) {
@@ -67,7 +83,10 @@
   }
 
   function obterIniciais(nome) {
-    const partes = String(nome == null ? "" : nome).trim().split(/\s+/).filter(Boolean);
+    const partes = String(nome == null ? "" : nome)
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
     return partes
       .slice(0, 2)
       .map((parte) => Array.from(parte)[0].toLocaleUpperCase("pt-BR"))
@@ -85,7 +104,9 @@
   }
 
   function normalizarApelido(valor) {
-    return String(valor == null ? "" : valor).replace(/\s+/g, " ").trim();
+    return String(valor == null ? "" : valor)
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   function validarApelido(valor) {
@@ -95,7 +116,10 @@
 
     if (normalizado === "") {
       mensagem = "Digite um apelido.";
-    } else if (!CARACTERES_VALIDOS.test(normalizado) || !TEM_LETRA_OU_NUMERO.test(normalizado)) {
+    } else if (
+      !CARACTERES_VALIDOS.test(normalizado) ||
+      !TEM_LETRA_OU_NUMERO.test(normalizado)
+    ) {
       mensagem = "O apelido contém caracteres inválidos.";
     } else if (tamanho < APELIDO_MIN) {
       mensagem = `O apelido deve ter pelo menos ${APELIDO_MIN} caracteres.`;
@@ -150,75 +174,176 @@
   function construirModal() {
     if (ui) return ui;
 
-    const titulo = el("h2", { id: "perfil-titulo", class: "perfil-titulo", text: "Meu perfil" });
+    const titulo = el("h2", {
+      id: "perfil-titulo",
+      class: "perfil-titulo",
+      text: "Meu perfil",
+    });
     const fechar = el("button", {
-      class: "perfil-fechar", type: "button", "aria-label": "Fechar perfil", text: "×",
+      class: "perfil-fechar",
+      type: "button",
+      "aria-label": "Fechar perfil",
+      text: "×",
     });
 
-    const estadoMsg = el("p", { class: "perfil-estado", role: "status", "aria-live": "polite" });
+    const estadoMsg = el("p", {
+      class: "perfil-estado",
+      role: "status",
+      "aria-live": "polite",
+    });
 
     const avatar = el("div", { class: "perfil-avatar", "aria-hidden": "true" });
-    const nomeCompleto = el("p", { class: "perfil-nome", id: "perfil-nome-completo" });
-    const rotuloNome = el("span", { class: "perfil-rotulo", text: "Nome completo" });
-
-    const apelidoTexto = el("span", { class: "perfil-apelido", id: "perfil-apelido-texto" });
-    const editar = el("button", {
-      class: "perfil-editar", type: "button", "aria-label": "Editar apelido", title: "Editar apelido", text: "✎",
+    const nomeCompleto = el("p", {
+      class: "perfil-nome",
+      id: "perfil-nome-completo",
     });
-    const apelidoVisualizacao = el("div", { class: "perfil-apelido-linha" }, apelidoTexto, editar);
+    const rotuloNome = el("span", {
+      class: "perfil-rotulo",
+      text: "Nome completo",
+    });
+
+    const apelidoTexto = el("span", {
+      class: "perfil-apelido",
+      id: "perfil-apelido-texto",
+    });
+    const editar = el("button", {
+      class: "perfil-editar",
+      type: "button",
+      "aria-label": "Editar apelido",
+      title: "Editar apelido",
+      text: "✎",
+    });
+    const apelidoVisualizacao = el(
+      "div",
+      { class: "perfil-apelido-linha" },
+      apelidoTexto,
+      editar,
+    );
 
     const campo = el("input", {
-      class: "perfil-campo", id: "perfil-apelido-campo", type: "text", autocomplete: "off",
-      "aria-describedby": "perfil-contador perfil-erro", "aria-invalid": "false", spellcheck: "false",
+      class: "perfil-campo",
+      id: "perfil-apelido-campo",
+      type: "text",
+      autocomplete: "off",
+      "aria-describedby": "perfil-contador perfil-erro",
+      "aria-invalid": "false",
+      spellcheck: "false",
     });
-    const rotuloCampo = el("label", { class: "perfil-rotulo", for: "perfil-apelido-campo", text: "Apelido" });
-    const contador = el("span", { class: "perfil-contador", id: "perfil-contador" });
-    const erro = el("p", { class: "perfil-erro", id: "perfil-erro", role: "alert" });
-    const salvar = el("button", { class: "perfil-btn perfil-btn--primario", type: "submit", text: "Salvar" });
-    const cancelar = el("button", { class: "perfil-btn", type: "button", text: "Cancelar" });
+    const rotuloCampo = el("label", {
+      class: "perfil-rotulo",
+      for: "perfil-apelido-campo",
+      text: "Apelido",
+    });
+    const contador = el("span", {
+      class: "perfil-contador",
+      id: "perfil-contador",
+    });
+    const erro = el("p", {
+      class: "perfil-erro",
+      id: "perfil-erro",
+      role: "alert",
+    });
+    const salvar = el("button", {
+      class: "perfil-btn perfil-btn--primario",
+      type: "submit",
+      text: "Salvar",
+    });
+    const cancelar = el("button", {
+      class: "perfil-btn",
+      type: "button",
+      text: "Cancelar",
+    });
     const formulario = el(
-      "form", { class: "perfil-form", novalidate: true, autocomplete: "off" },
+      "form",
+      { class: "perfil-form", novalidate: true, autocomplete: "off" },
       rotuloCampo,
       campo,
       el("div", { class: "perfil-form-meta" }, erro, contador),
       el("div", { class: "perfil-acoes" }, cancelar, salvar),
     );
 
-    const rotuloApelido = el("span", { class: "perfil-rotulo", text: "Apelido" });
-    const blocoApelido = el("div", { class: "perfil-bloco" }, rotuloApelido, apelidoVisualizacao, formulario);
+    const rotuloApelido = el("span", {
+      class: "perfil-rotulo",
+      text: "Apelido",
+    });
+    const blocoApelido = el(
+      "div",
+      { class: "perfil-bloco" },
+      rotuloApelido,
+      apelidoVisualizacao,
+      formulario,
+    );
 
     const badge = el("span", { class: "perfil-badge" });
-    const sucesso = el("p", { class: "perfil-sucesso", role: "status", "aria-live": "polite" });
+    const sucesso = el("p", {
+      class: "perfil-sucesso",
+      role: "status",
+      "aria-live": "polite",
+    });
 
-    const tituloDados = el("h3", { class: "perfil-secao", text: "Dados pessoais" });
+    const tituloDados = el("h3", {
+      class: "perfil-secao",
+      text: "Dados pessoais",
+    });
     const lista = el("dl", { class: "perfil-dados" });
 
     const conteudo = el(
-      "div", { class: "perfil-conteudo", hidden: true },
+      "div",
+      { class: "perfil-conteudo", hidden: true },
       avatar,
       el("div", { class: "perfil-bloco" }, rotuloNome, nomeCompleto),
       blocoApelido,
-      el("div", { class: "perfil-bloco" }, el("span", {class: "perfil-rotulo"}), badge),
+      el(
+        "div",
+        { class: "perfil-bloco" },
+        el("span", { class: "perfil-rotulo" }),
+        badge,
+      ),
       sucesso,
       tituloDados,
       lista,
     );
 
     const cartao = el(
-      "div", { class: "perfil-cartao" },
+      "div",
+      { class: "perfil-cartao" },
       el("header", { class: "perfil-cabecalho" }, titulo, fechar),
       el("div", { class: "perfil-corpo" }, estadoMsg, conteudo),
     );
 
-    const dialogo = el("dialog", {
-      class: "perfil-dialog", id: "dialog-perfil", "aria-labelledby": "perfil-titulo",
-    }, cartao);
+    const dialogo = el(
+      "dialog",
+      {
+        class: "perfil-dialog",
+        id: "dialog-perfil",
+        "aria-labelledby": "perfil-titulo",
+      },
+      cartao,
+    );
     document.body.appendChild(dialogo);
 
     ui = {
-      dialogo, titulo, fechar, estadoMsg, conteudo, avatar, nomeCompleto, apelidoTexto, editar,
-      apelidoVisualizacao, rotuloApelido, formulario, campo, contador, erro, salvar, cancelar,
-      badge, sucesso, lista, tituloDados,
+      dialogo,
+      titulo,
+      fechar,
+      estadoMsg,
+      conteudo,
+      avatar,
+      nomeCompleto,
+      apelidoTexto,
+      editar,
+      apelidoVisualizacao,
+      rotuloApelido,
+      formulario,
+      campo,
+      contador,
+      erro,
+      salvar,
+      cancelar,
+      badge,
+      sucesso,
+      lista,
+      tituloDados,
     };
     ligarEventos();
     return ui;
@@ -228,7 +353,9 @@
     ui.fechar.addEventListener("click", fechar);
 
     let pressionouNoFundo = false;
-    ui.dialogo.addEventListener("pointerdown", (e) => { pressionouNoFundo = e.target === ui.dialogo; });
+    ui.dialogo.addEventListener("pointerdown", (e) => {
+      pressionouNoFundo = e.target === ui.dialogo;
+    });
     ui.dialogo.addEventListener("click", (e) => {
       if (e.target === ui.dialogo && pressionouNoFundo) fechar();
       pressionouNoFundo = false;
@@ -261,13 +388,16 @@
         dd.classList.add("perfil-valor--vazio");
       } else {
         const ul = el("ul", { class: "perfil-chips" });
-        valor.forEach((item) => ul.appendChild(el("li", { class: "perfil-chip", text: item })));
+        valor.forEach((item) =>
+          ul.appendChild(el("li", { class: "perfil-chip", text: item })),
+        );
         dd.appendChild(ul);
       }
     } else {
       const texto = textoOuNulo(valor);
       dd.textContent = texto || NAO_INFORMADO;
-      if (!texto || texto === NAO_INFORMADO) dd.classList.add("perfil-valor--vazio");
+      if (!texto || texto === NAO_INFORMADO)
+        dd.classList.add("perfil-valor--vazio");
     }
     return [el("dt", { class: "perfil-chave", text: rotulo }), dd];
   }
@@ -295,7 +425,11 @@
 
     const classe = obterClasse(usuario);
     ui.badge.textContent = classe ? classe.rotulo : NAO_INFORMADO;
-    ui.badge.className = "perfil-badge" + (classe && CLASSES[classe.chave] ? ` perfil-badge--${classe.chave}` : " perfil-badge--neutro");
+    ui.badge.className =
+      "perfil-badge" +
+      (classe && CLASSES[classe.chave]
+        ? ` perfil-badge--${classe.chave}`
+        : " perfil-badge--neutro");
 
     const itens = [];
     if (proprio) {
@@ -304,8 +438,16 @@
     }
     adicionarLinhaSeTemValor(itens, "Curso:", estado.cursos);
     adicionarLinhaSeTemValor(itens, "Campus:", usuario.campus);
-    adicionarLinhaSeTemValor(itens, "Disciplinas cursadas:", estado.disciplinas);
-    adicionarLinhaSeTemValor(itens, "Disciplinas ensinadas:", estado.disciplinasEnsinadas);
+    adicionarLinhaSeTemValor(
+      itens,
+      "Disciplinas cursadas:",
+      estado.disciplinas,
+    );
+    adicionarLinhaSeTemValor(
+      itens,
+      "Disciplinas ensinadas:",
+      estado.disciplinasEnsinadas,
+    );
 
     ui.lista.replaceChildren(...itens);
   }
@@ -350,7 +492,10 @@
   function atualizarValidacao() {
     const resultado = validarApelido(ui.campo.value);
     ui.contador.textContent = `${resultado.tamanho}/${APELIDO_MAX}`;
-    ui.contador.classList.toggle("perfil-contador--excedido", resultado.tamanho > APELIDO_MAX);
+    ui.contador.classList.toggle(
+      "perfil-contador--excedido",
+      resultado.tamanho > APELIDO_MAX,
+    );
     ui.erro.textContent = resultado.mensagem;
     ui.campo.setAttribute("aria-invalid", String(!resultado.valido));
     ui.campo.classList.toggle("perfil-campo--invalido", !resultado.valido);
@@ -391,13 +536,18 @@
     ui.erro.textContent = "";
 
     try {
-      const atualizado = await requisitar(`/usuarios/${encodeURIComponent(idAlvo)}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ apelido: resultado.normalizado }),
-      });
+      const atualizado = await requisitar(
+        `/usuarios/${encodeURIComponent(idAlvo)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ apelido: resultado.normalizado }),
+        },
+      );
 
-      if (textoOuNulo(atualizado && atualizado.apelido) !== resultado.normalizado) {
+      if (
+        textoOuNulo(atualizado && atualizado.apelido) !== resultado.normalizado
+      ) {
         throw new Error("Resposta do servidor não confirma o apelido gravado.");
       }
 
@@ -409,7 +559,8 @@
     } catch (e) {
       console.error("Não foi possível salvar o apelido:", e.message || e);
       estado.salvando = false;
-      ui.erro.textContent = "Não foi possível salvar o apelido. Verifique se o servidor está ativo e tente novamente.";
+      ui.erro.textContent =
+        "Não foi possível salvar o apelido. Verifique se o servidor está ativo e tente novamente.";
       ui.cancelar.disabled = false;
       ui.campo.readOnly = false;
       ui.campo.focus();
@@ -418,7 +569,8 @@
       ui.cancelar.disabled = false;
       ui.campo.readOnly = false;
       ui.formulario.removeAttribute("aria-busy");
-      if (estado.editando) ui.salvar.disabled = !validarApelido(ui.campo.value).valido;
+      if (estado.editando)
+        ui.salvar.disabled = !validarApelido(ui.campo.value).valido;
     }
   }
 
@@ -428,15 +580,21 @@
       canal = new BroadcastChannel("mentora-perfil");
       canal.addEventListener("message", (m) => {
         if (m.data && m.data.tipo === EVENTO_APELIDO) {
-          document.dispatchEvent(new CustomEvent(EVENTO_APELIDO, { detail: m.data.detalhe }));
+          document.dispatchEvent(
+            new CustomEvent(EVENTO_APELIDO, { detail: m.data.detalhe }),
+          );
         }
       });
     }
-  } catch (e) { canal = null; }
+  } catch (e) {
+    canal = null;
+  }
 
   function anunciarApelido(id, apelido) {
     const detalhe = { id: Number(id), apelido };
-    document.dispatchEvent(new CustomEvent(EVENTO_APELIDO, { detail: detalhe }));
+    document.dispatchEvent(
+      new CustomEvent(EVENTO_APELIDO, { detail: detalhe }),
+    );
     if (canal) canal.postMessage({ tipo: EVENTO_APELIDO, detalhe });
   }
 
@@ -453,34 +611,39 @@
 
   function listarDisciplinasDeCampo(valor) {
     const codigos = listaDisciplinas(valor);
-    return [...new Set(codigos.map((item) => String(item).trim()).filter(Boolean))];
+    return [
+      ...new Set(codigos.map((item) => String(item).trim()).filter(Boolean)),
+    ];
   }
 
-  function resolverCursos(valor, cursos) {
-    const porId = new Map(
-      cursos
-        .filter((curso) => curso.id !== undefined && curso.id !== null)
-        .map((curso) => [String(curso.id), textoOuNulo(curso.nome)]),
-    );
-    return listarDisciplinasDeCampo(valor).map((id) => porId.get(id) || id);
-  }
-
-  async function carregarDisciplinasDeCampo(valor, usuario, disciplinas) {
+  async function carregarDisciplinasDeCampo(
+    valor,
+    usuario,
+    disciplinas,
+    monitores,
+  ) {
     let codigos = listarDisciplinasDeCampo(valor);
     const classe = obterClasse(usuario);
 
     if (codigos.length === 0 && classe && classe.chave === "monitor") {
-      const monitores = await requisitar(
-        `/monitores?id_monitor=${encodeURIComponent(usuario.id)}`,
-      );
       codigos = monitores
-        .map((monitor) => textoOuNulo(monitor.id_disciplina))
+        .map((monitoria) => textoOuNulo(monitoria.id_disciplina))
+        .filter(Boolean);
+    } else if (codigos.length === 0 && classe && classe.chave === "professor") {
+      codigos = disciplinas
+        .filter(
+          (disciplina) =>
+            String(disciplina.id_professor) === String(usuario.id),
+        )
+        .map((disciplina) => textoOuNulo(disciplina.id))
         .filter(Boolean);
     }
 
     const porId = new Map(
       disciplinas
-        .filter((disciplina) => disciplina.id !== undefined && disciplina.id !== null)
+        .filter(
+          (disciplina) => disciplina.id !== undefined && disciplina.id !== null,
+        )
         .map((disciplina) => [String(disciplina.id), disciplina]),
     );
     const porCodigo = new Map(
@@ -502,75 +665,76 @@
   async function abrir(idUsuario, opcoes) {
     construirModal();
     const pedido = ++estado.pedido;
-    const idAlvo = Number(idUsuario);
-    const idLogado = Number((opcoes && opcoes.idLogado) ?? obterIdUsuarioLogado()) || null;
+    const idAlvo = idValido(idUsuario);
+    const idLogado = idValido(
+      (opcoes && opcoes.idLogado) ?? obterIdUsuarioLogado(),
+    );
 
     if (!ui.dialogo.open) {
-      estado.abertoPor = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      estado.abertoPor =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
       estado.usuario = null;
       ui.conteudo.hidden = true;
-      ui.titulo.textContent = idAlvo && idAlvo === idLogado ? "Meu perfil" : "Perfil";
+      ui.titulo.textContent =
+        idAlvo !== null && idAlvo === idLogado
+          ? "Meu perfil"
+          : "Perfil";
       ui.dialogo.showModal();
     }
     estado.editando = false;
     estado.salvando = false;
     limparSucesso();
 
-    if (!idAlvo) {
-      mostrarEstado("Não foi possível identificar o usuário deste perfil.", true);
+    if (idAlvo === null) {
+      mostrarEstado(
+        "Não foi possível identificar o usuário deste perfil.",
+        true,
+      );
       return;
     }
     mostrarEstado("Carregando perfil...", false);
 
     try {
-      const [bruto, cursos, disciplinas] = await Promise.all([
+      const [bruto, disciplinas, cursos, monitores] = await Promise.all([
         requisitar(`/usuarios/${encodeURIComponent(idAlvo)}`),
-        requisitar("/cursos"),
         requisitar("/disciplinas"),
+        requisitar("/cursos"),
+        requisitar(
+          `/monitores?id_monitor=${encodeURIComponent(idAlvo)}`,
+        ),
       ]);
       if (pedido !== estado.pedido) return;
 
       const proprio = Number(bruto.id) === idLogado;
       const { email, matricula, senha, ...publico } = bruto;
-      estado.usuario = proprio ? (({ senha: _s, ...resto }) => resto)(bruto) : publico;
+      estado.usuario = proprio
+        ? (({ senha: _s, ...resto }) => resto)(bruto)
+        : publico;
       estado.proprio = proprio;
       estado.idLogado = idLogado;
-      const cursosDoUsuario =
-        Array.isArray(estado.usuario.cursos) && estado.usuario.cursos.length > 0
-          ? estado.usuario.cursos
-          : estado.usuario.curso;
-      estado.cursos = resolverCursos(cursosDoUsuario, cursos);
+      const cursosPorId = new Map(
+        cursos.map((curso) => [String(curso.id), curso.nome || String(curso.id)]),
+      );
+      estado.cursos = listarDisciplinasDeCampo(estado.usuario.cursos).map(
+        (id) => cursosPorId.get(String(id)) || id,
+      );
 
-      if (estado.usuario.id_disciplinas !== undefined) {
-        const vinculadas = await carregarDisciplinasDeCampo(
-          estado.usuario.id_disciplinas,
-          estado.usuario,
-          disciplinas,
-        );
-        const classe = obterClasse(estado.usuario);
-        if (classe && ["monitor", "professor"].includes(classe.chave)) {
-          estado.disciplinas = [];
-          estado.disciplinasEnsinadas = vinculadas;
-        } else {
-          estado.disciplinas = vinculadas;
-          estado.disciplinasEnsinadas = [];
-        }
+      const classe = obterClasse(estado.usuario);
+      const campoDisciplinas = estado.usuario.id_disciplinas;
+      const vinculadas = await carregarDisciplinasDeCampo(
+        campoDisciplinas,
+        estado.usuario,
+        disciplinas,
+        monitores,
+      );
+      if (classe && ["monitor", "professor"].includes(classe.chave)) {
+        estado.disciplinas = [];
+        estado.disciplinasEnsinadas = vinculadas;
       } else {
-        const campoCursadas =
-          estado.usuario.disciplinasCursadas ?? estado.usuario.disciplinas;
-        const campoEnsinadas =
-          estado.usuario.disciplinasEnsinadas ?? estado.usuario.disciplinas;
-
-        estado.disciplinas = await carregarDisciplinasDeCampo(
-          campoCursadas,
-          estado.usuario,
-          disciplinas,
-        );
-        estado.disciplinasEnsinadas = await carregarDisciplinasDeCampo(
-          campoEnsinadas,
-          estado.usuario,
-          disciplinas,
-        );
+        estado.disciplinas = vinculadas;
+        estado.disciplinasEnsinadas = [];
       }
       if (pedido !== estado.pedido) return;
 
@@ -612,13 +776,18 @@
   }
 
   function aoAcionar(gatilho) {
-    const valor = String(gatilho.getAttribute("data-perfil-usuario") || "").trim();
-    const id = valor === "proprio" ? obterIdUsuarioLogado() : Number(valor);
+    const valor = String(
+      gatilho.getAttribute("data-perfil-usuario") || "",
+    ).trim();
+    const id = valor === "proprio" ? obterIdUsuarioLogado() : idValido(valor);
     abrir(id, { idLogado: obterIdUsuarioLogado() });
   }
 
   document.addEventListener("click", (e) => {
-    const gatilho = e.target instanceof Element ? e.target.closest("[data-perfil-usuario]") : null;
+    const gatilho =
+      e.target instanceof Element
+        ? e.target.closest("[data-perfil-usuario]")
+        : null;
     if (!gatilho) return;
     e.preventDefault();
     aoAcionar(gatilho);
@@ -626,8 +795,12 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
-    const gatilho = e.target instanceof Element ? e.target.closest("[data-perfil-usuario]") : null;
-    if (!gatilho || gatilho.matches("button, a[href], input, select, textarea")) return;
+    const gatilho =
+      e.target instanceof Element
+        ? e.target.closest("[data-perfil-usuario]")
+        : null;
+    if (!gatilho || gatilho.matches("button, a[href], input, select, textarea"))
+      return;
     e.preventDefault();
     aoAcionar(gatilho);
   });

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TI2 - Front End | Minha conta</title>
     <link rel="stylesheet" href="./assets/css/style.css" />
-    <script src="./assets/js/login.js"></script>
   </head>
   <body>
     <header>
@@ -26,7 +25,7 @@
     </header>
     <main class="container">
         <div class="alert alert-info">
-            Esta página é <strong>protegida</strong>: ela inclui <code>assets/js/login.js</code> no <code>&lt;head&gt;</code>, então só é exibida a quem já fez login. Os dados abaixo vêm do objeto salvo em <code>sessionStorage.usuarioCorrente</code>.
+            Esta página é <strong>protegida</strong>: os dados abaixo vêm do usuário autenticado salvo em <code>localStorage.usuarioCorrente</code>.
         </div>
 
         <div class="card shadow-sm mx-auto" style="max-width: 480px;">
@@ -57,17 +56,27 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById('nomeUsuario').textContent = usuarioCorrente.nome || '';
-            document.getElementById('loginUsuario').textContent = usuarioCorrente.login || '';
-            document.getElementById('emailUsuario').textContent = usuarioCorrente.email || '';
-            document.getElementById('navUsuario').textContent = 'Olá, ' + (usuarioCorrente.nome || '');
-        });
+            let usuario = null;
+            try {
+                usuario = JSON.parse(localStorage.getItem('usuarioCorrente') || 'null');
+            } catch (erro) {
+                console.error('Não foi possível ler o usuário da sessão:', erro);
+            }
 
-        // Ao contrário do logoutUser() padrão (que volta para a tela de login),
-        // aqui o logout devolve o usuário para a home pública do site.
-        document.getElementById('btnSair').addEventListener('click', function () {
-            sessionStorage.removeItem('usuarioCorrente');
-            window.location.href = 'index.html';
+            if (!usuario) {
+                window.location.replace('login.html');
+                return;
+            }
+
+            document.getElementById('nomeUsuario').textContent = usuario.nome || '';
+            document.getElementById('loginUsuario').textContent = usuario.login || '';
+            document.getElementById('emailUsuario').textContent = usuario.email || '';
+            document.getElementById('navUsuario').textContent = 'Olá, ' + (usuario.nome || '');
+
+            document.getElementById('btnSair').addEventListener('click', function () {
+                localStorage.removeItem('usuarioCorrente');
+                window.location.href = 'index.html';
+            });
         });
     </script>
   </body>

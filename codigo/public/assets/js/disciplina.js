@@ -19,11 +19,14 @@ function obterIdDisciplina() {
 
 function obterIdUsuarioLogado() {
   try {
-    const usuario = JSON.parse(sessionStorage.getItem("usuarioCorrente") || "null");
+    const usuario = JSON.parse(
+      localStorage.getItem("usuarioCorrente") || "null",
+    );
     const id = Number(usuario && usuario.id);
     return Number.isInteger(id) && id >= 0 ? id : null;
   } catch (erro) {
     console.error("Não foi possível ler o usuário da sessão:", erro);
+    window.location.replace("http://localhost:3000/login.html");
     return null;
   }
 }
@@ -126,7 +129,7 @@ function configurarPopUp() {
             : idAutorSessao,
         id_disciplina:
           idEventoEditando !== null
-            ? eventoEmEdicao?.id_disciplina ?? null
+            ? (eventoEmEdicao?.id_disciplina ?? null)
             : idDisciplina,
         titulo: titulo.trim(),
         mensagem: mensagem.trim(),
@@ -142,14 +145,11 @@ function configurarPopUp() {
         idEventoEditando !== null
           ? `${API_EVENTOS}/${encodeURIComponent(idEventoEditando)}`
           : API_EVENTOS;
-      await requisitarJson(
-        url,
-        {
-          method: idEventoEditando !== null ? "PUT" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(dadosEvento),
-        },
-      );
+      await requisitarJson(url, {
+        method: idEventoEditando !== null ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dadosEvento),
+      });
 
       fecharPopUp();
       await carregarEventos();

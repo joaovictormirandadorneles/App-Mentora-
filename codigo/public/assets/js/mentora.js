@@ -1,12 +1,16 @@
 /* Configuração da API e variáveis globais */
 const API = "http://localhost:3000";
-const STATUS_OCULTOS = ["Cancelado", "Concluído", "Concluido"];
-const ICONES = { agendamento: "📅", lembrete: "⏰", evento: "🎉" };
+const ICONES = {
+  agendamento: "📅",
+  lembrete: "⏰",
+  tarefa: "📝",
+  evento: "🎉",
+};
 
 const GRUPO_DA_CATEGORIA = {
-  lembrete: "lembrete",
-  evento: "event",
-  tarefa: "task",
+  evento: "eventos",
+  tarefa: "tarefas",
+  lembrete: "lembretes",
 };
 
 let usuarioAtual = null;
@@ -62,11 +66,15 @@ async function enviarJson(caminho, metodo, corpo) {
 }
 
 function getUsuarioId() {
-  let user = JSON.parse(sessionStorage.getItem("usuarioCorrente")) || null;
-
-  if (!user) {
-    window.location.replace(`${API}/login.html`);
-  } else return user.id;
+  try {
+    const user = JSON.parse(localStorage.getItem("usuarioCorrente") || "null");
+    const id = Number(user?.id);
+    if (user && Number.isInteger(id) && id >= 0) return id;
+  } catch (erro) {
+    console.error("Não foi possível ler o usuário da sessão:", erro);
+  }
+  window.location.replace(`${API}/login.html`);
+  return null;
 }
 
 if (window.Perfil) {
@@ -79,33 +87,18 @@ function nomesDeTags(categoria) {
   if (!gruposDeTags) return nomes;
 
   const chave = categoria ? GRUPO_DA_CATEGORIA[categoria] : null;
-  let grupos = [];
-
-  if (Array.isArray(gruposDeTags)) {
-    if (chave) {
-      const grupoEncontrado = gruposDeTags.find(
-        (item) => item.id === chave || item.nome === chave,
-      );
-      if (grupoEncontrado && grupoEncontrado.tags) {
-        grupos.push(grupoEncontrado.tags);
-      }
-    } else {
-      gruposDeTags.forEach((g) => {
-        if (g.tags) grupos.push(g.tags);
-      });
-    }
-  } else if (typeof gruposDeTags === "object") {
-    if (chave) {
-      if (gruposDeTags[chave]) grupos.push(gruposDeTags[chave]);
-    } else {
-      grupos = Object.values(gruposDeTags);
-    }
-  }
+  const grupos =
+    typeof gruposDeTags === "object" && !Array.isArray(gruposDeTags)
+      ? chave
+        ? [gruposDeTags[chave]]
+        : Object.values(gruposDeTags)
+      : [];
 
   grupos.forEach((grupo) => {
     if (Array.isArray(grupo)) {
       grupo.forEach((tag) => {
-        const nomeTag = typeof tag === "string" ? tag : tag.nome || tag.id;
+        const nomeTag =
+          typeof tag === "string" ? tag : tag && (tag.nome || tag.id);
         if (nomeTag && !nomes.includes(nomeTag)) {
           nomes.push(nomeTag);
         }
@@ -120,16 +113,23 @@ function nomesDeTags(categoria) {
 function ehLembrete(notificacao, usuarioId) {
   if (!notificacao) return false;
   const ehAutor = Number(notificacao.id_autor) === Number(usuarioId);
-  const ehDestinatario = Number(notificacao.id_destinatario) === Number(usuarioId);
-  return ehAutor || ehDestinatario;
+  const ehDestinatario =
+    notificacao.id_destinatario != null &&
+    Number(notificacao.id_destinatario) === Number(usuarioId);
+  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
+  const tagsLembrete = nomesDeTags("lembrete");
+  const ehCategoriaLembrete =
+    tags.includes("silencioso") ||
+    tags.some((tag) => tagsLembrete.includes(tag));
+  return (ehAutor || ehDestinatario) && ehCategoriaLembrete;
 }
 
 /* Converte a notificação no formato de card de tarefa */
 function lembreteParaTarefa(notificacao) {
   const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
   const tagsLembrete = nomesDeTags("lembrete");
-  let tagEncontrada = tags.find((t) => tagsLembrete.includes(t));
-  if (!tagEncontrada) tagEncontrada = tags[0] || "lembrete";
+  const tagEncontrada =
+    tags.find((tag) => tagsLembrete.includes(tag)) || tagsLembrete[0] || "";
 
   return {
     id: notificacao.id,
@@ -146,13 +146,13 @@ function lembreteParaTarefa(notificacao) {
 
 /* Define quais notificações aparecem no pop-up do usuário */
 function notificacaoVisivel(notificacao, usuarioId) {
-  const tags = notificacao.tags || [];
+  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
 
   // global vai pra todo mundo
   if (tags.includes("global")) return true;
 
   // se tem destinatário, só ele vê (ex.: notificação de chat)
-  if (notificacao.id_destinatario) {
+  if (notificacao.id_destinatario != null) {
     return Number(notificacao.id_destinatario) === Number(usuarioId);
   }
 
@@ -162,49 +162,195 @@ function notificacaoVisivel(notificacao, usuarioId) {
 
 /* Carrega dados iniciais do usuário e da API */
 async function carregarDados() {
-  const usuario = await api("/usuarios/" + getUsuarioId());
+  const idUsuario = getUsuarioId();
+  if (idUsuario === null) return { usuario: null, cards: [], tarefas: [] };
+
+  const usuario = await api("/usuarios/" + encodeURIComponent(idUsuario));
   usuarioAtual = usuario;
 
-  try {
-    gruposDeTags = await api("/tags");
-  } catch (erro) {
+  const [
+    tagsResult,
+    monitoresResult,
+    notificacoesResult,
+    tarefasResult,
+    disciplinasResult,
+    usuariosResult,
+    locaisResult,
+  ] =
+    await Promise.allSettled([
+      api("/tags"),
+      api("/monitores"),
+      api("/notificacoes"),
+      api("/tarefas"),
+      api("/disciplinas"),
+      api("/usuarios"),
+      api("/locais"),
+    ]);
+
+  if (tagsResult.status === "fulfilled") {
+    gruposDeTags = tagsResult.value;
+  } else {
+    console.error("Erro ao carregar /tags:", tagsResult.reason);
     gruposDeTags = {};
   }
 
   let monitores = [];
-  if (usuario.cargo === "alu" || usuario.cargo === "aluno") {
-    monitores = await api("/monitores?id_aluno=" + usuario.id).catch(
-      () => [],
-    );
-  } else if (usuario.cargo === "mon" || usuario.cargo === "monitor") {
-    monitores = await api("/monitores?id_monitor=" + usuario.id).catch(
-      () => [],
-    );
-  } else if (usuario.cargo === "adm" || usuario.cargo === "administrador") {
-    monitores = await api("/monitores").catch(() => []);
+  if (monitoresResult.status === "fulfilled") {
+    monitores = monitoresResult.value;
+  } else {
+    console.error("Erro ao carregar /monitores:", monitoresResult.reason);
   }
 
-  const todasNotificacoes = await api("/notificacoes").catch(() => []);
+  let todasNotificacoes = [];
+  if (notificacoesResult.status === "fulfilled") {
+    todasNotificacoes = notificacoesResult.value;
+  } else {
+    console.error(
+      "Erro ao carregar /notificacoes:",
+      notificacoesResult.reason,
+    );
+  }
 
-  const cards = [];
+  const tarefas = tarefasResult.status === "fulfilled" ? tarefasResult.value : [];
+  if (tarefasResult.status === "rejected") {
+    console.error("Erro ao carregar /tarefas:", tarefasResult.reason);
+  }
+  const disciplinas =
+    disciplinasResult.status === "fulfilled" ? disciplinasResult.value : [];
+  if (disciplinasResult.status === "rejected") {
+    console.error("Erro ao carregar /disciplinas:", disciplinasResult.reason);
+  }
+  const usuarios =
+    usuariosResult.status === "fulfilled" ? usuariosResult.value : [];
+  if (usuariosResult.status === "rejected") {
+    console.error("Erro ao carregar /usuarios:", usuariosResult.reason);
+  }
+  const locais = locaisResult.status === "fulfilled" ? locaisResult.value : [];
+  if (locaisResult.status === "rejected") {
+    console.error("Erro ao carregar /locais:", locaisResult.reason);
+  }
 
-  const tarefasMonitores = monitores
-    .filter((a) => !STATUS_OCULTOS.includes(a.status))
-    .map((a) => ({
-      id: a.id,
-      tipo: "agendamento",
-      descricao: a.descricao || a.titulo || "Agendamento",
-      detalhe: a.detalhe || a.mensagem || "",
-      modalidade: a.modalidade || "",
-      data: a.data && a.horario ? a.data + "T" + a.horario : a.data || "",
-      concluida: false,
+  const idsDisciplinasUsuario = Array.isArray(usuario.id_disciplinas)
+    ? usuario.id_disciplinas.map(String)
+    : [];
+  const ehMonitor =
+    usuario.cargo === "mon" || usuario.cargo === "monitor";
+  const ehAdministrador =
+    usuario.cargo === "adm" || usuario.cargo === "administrador";
+  const monitoriasDoUsuario = monitores
+    .filter((registro) =>
+      ehMonitor
+        ? String(registro.id_monitor) === String(usuario.id)
+        : ehAdministrador ||
+          idsDisciplinasUsuario.includes(String(registro.id_disciplina)),
+    )
+    .flatMap((registro) =>
+      (registro.monitorias?.dias || []).map((dia, indice) => ({
+        ...dia,
+        id: `${registro.id}-${indice}`,
+        id_monitor: registro.id_monitor,
+        id_disciplina: registro.id_disciplina,
+      })),
+    );
+
+  const idsDisciplinasPermitidas = ehMonitor
+    ? [
+        ...new Set([
+          ...idsDisciplinasUsuario,
+          ...monitores
+            .filter(
+              (registro) => String(registro.id_monitor) === String(usuario.id),
+            )
+            .map((registro) => String(registro.id_disciplina)),
+        ]),
+      ]
+    : idsDisciplinasUsuario;
+
+  const disciplinaPorId = new Map(
+    disciplinas.map((disciplina) => [String(disciplina.id), disciplina]),
+  );
+  const usuarioPorId = new Map(
+    usuarios.map((item) => [String(item.id), item]),
+  );
+  const cards = disciplinas
+    .filter(
+      (disciplina) =>
+        ehAdministrador ||
+        idsDisciplinasPermitidas.includes(String(disciplina.id)),
+    )
+    .map((disciplina) => ({
+      ...disciplina,
+      cor: "var(--cor-primaria)",
+      monitores: disciplina.id_monitor
+        ? [usuarioPorId.get(String(disciplina.id_monitor))?.nome].filter(Boolean)
+        : [],
+    }));
+
+  const locaisPorCampus = new Map(
+    locais.map((item) => [String(item.campus?.id_campus), item.campus]),
+  );
+  const formatarLocal = (local) => {
+    if (!local) return "Local não informado";
+    const campus = locaisPorCampus.get(String(local.id_campus));
+    const predio = campus?.predios?.find(
+      (item) => String(item.id_predio) === String(local.id_predio),
+    );
+    return [
+      predio?.nome_predio || (local.id_predio ? `Prédio ${local.id_predio}` : ""),
+      local.andar != null ? `${local.andar}º andar` : "",
+      local.sala != null ? `Sala ${local.sala}` : "",
+    ]
+      .filter(Boolean)
+      .join(", ") || "Local não informado";
+  };
+  const tarefasMonitorias = monitoriasDoUsuario.map((monitoria) => ({
+    id: monitoria.id,
+    tipo: "agendamento",
+    descricao:
+      "Monitoria · " +
+      (disciplinaPorId.get(String(monitoria.id_disciplina))?.nome ||
+        `Disciplina ${monitoria.id_disciplina}`),
+    detalhe: [
+      monitoria.dia,
+      monitoria.hora_inicio,
+      monitoria.duracao ? `${monitoria.duracao}h` : "",
+      formatarLocal(monitoria.local),
+      monitoria.capacidade != null
+        ? `${monitoria.inscritos || 0}/${monitoria.capacidade} inscritos`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    data: monitoria.data || "",
+    concluida: Boolean(monitoria.concluido),
+  }));
+
+  const tarefasDoUsuario = tarefas
+    .filter(
+      (tarefa) =>
+        ehAdministrador ||
+        String(tarefa.id_autor) === String(usuario.id) ||
+        (tarefa.id_disciplina != null &&
+          idsDisciplinasPermitidas.includes(String(tarefa.id_disciplina))),
+    )
+    .map((tarefa) => ({
+      id: tarefa.id,
+      tipo: "tarefa",
+      descricao: tarefa.titulo || "Tarefa",
+      detalhe: tarefa.descricao || "",
+      data: tarefa.prazo || "",
+      concluida: Boolean(tarefa.concluido),
     }));
 
   const lembretes = todasNotificacoes
     .filter((n) => ehLembrete(n, usuario.id))
     .map((n) => lembreteParaTarefa(n));
 
-  return { usuario, cards, tarefas: [...tarefasMonitores, ...lembretes] };
+  return {
+    usuario,
+    cards,
+    tarefas: [...tarefasDoUsuario, ...tarefasMonitorias, ...lembretes],
+  };
 }
 
 /* Renderiza o cabeçalho com saudação e dados de perfil */
@@ -572,7 +718,7 @@ async function salvarLembrete(evento) {
         mensagem: descricao,
         data_hora: dataHora,
         envio: new Date().toISOString(),
-        tags: [tag],
+        tags: ["privado", "silencioso", tag],
         status: "Nao Lida",
         link: "",
       });
@@ -608,6 +754,26 @@ const filtroBusca = document.getElementById("filtro-notificacoes-busca");
 function notificacaoEstaLida(notificacao) {
   const status = String(notificacao.status || "Nao Lida").toLowerCase();
   return status === "lida";
+}
+
+function categoriaNotificacao(notificacao) {
+  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
+  if (
+    tags.includes("silencioso") ||
+    tags.some((tag) => nomesDeTags("lembrete").includes(tag))
+  ) {
+    return "lembrete";
+  }
+  if (
+    tags.some((tag) => nomesDeTags("evento").includes(tag)) ||
+    (tags.includes("global") && notificacao.id_disciplina != null)
+  ) {
+    return "evento";
+  }
+  if (tags.some((tag) => nomesDeTags("tarefa").includes(tag))) {
+    return "tarefa";
+  }
+  return "";
 }
 
 /* Renderiza cada notificação no modal e marca com (Expirado) se já passou da data */
@@ -719,14 +885,12 @@ function mostrarNotificacoes() {
   if (!listaNotificacoes) return;
   const categoria = filtroCategoria ? filtroCategoria.value : "";
   const tagEscolhida = filtroTag ? filtroTag.value : "";
-  const tagsDaCategoria = nomesDeTags(categoria);
 
   const visiveis = notificacoesCarregadas.filter((n) => {
     const tagsArr = Array.isArray(n.tags) ? n.tags : [];
 
-    if (categoria && tagsDaCategoria.length > 0) {
-      const temTag = tagsArr.some((t) => tagsDaCategoria.includes(t));
-      if (!temTag) return false;
+    if (categoria && categoriaNotificacao(n) !== categoria) {
+      return false;
     }
 
     if (tagEscolhida && !tagsArr.includes(tagEscolhida)) {
@@ -768,14 +932,28 @@ function filtrarNotificacoesPorTexto() {
 
 async function carregarNotificacoes() {
   const idUsuario = usuarioAtual ? usuarioAtual.id : getUsuarioId();
-  const [todas, tagsResp] = await Promise.all([
-    api("/notificacoes").catch(() => []),
-    api("/tags").catch(() => ({})),
+  const [notificacoesResult, tagsResult] = await Promise.allSettled([
+    api("/notificacoes"),
+    api("/tags"),
   ]);
 
-  gruposDeTags = tagsResp || {};
+  let todas = [];
+  if (notificacoesResult.status === "fulfilled") {
+    todas = notificacoesResult.value;
+  } else {
+    console.error(
+      "Erro ao carregar /notificacoes:",
+      notificacoesResult.reason,
+    );
+  }
+  if (tagsResult.status === "fulfilled") {
+    gruposDeTags = tagsResult.value;
+  } else {
+    console.error("Erro ao carregar /tags:", tagsResult.reason);
+    gruposDeTags = {};
+  }
 
-  notificacoesCarregadas = (todas || [])
+  notificacoesCarregadas = (Array.isArray(todas) ? todas : [])
     .filter((n) => notificacaoVisivel(n, idUsuario))
     .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
 
@@ -870,11 +1048,12 @@ function iniciarAcoes() {
 }
 document.addEventListener("DOMContentLoaded", async () => {
   // sem login, o getUsuarioId já manda pra tela de login, então nem carrega o resto
-  if (!getUsuarioId()) return;
+  if (getUsuarioId() === null) return;
 
   iniciarAcoes();
   try {
     const { usuario, cards, tarefas } = await carregarDados();
+    if (!usuario) return;
     tarefasAtuais = tarefas;
     preencherCategoriasLembrete();
     renderCabecalho(usuario);

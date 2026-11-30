@@ -11,6 +11,8 @@ const nomesUsuarios = new Map();
 let chatAtual = null;
 let destinatarioAtual = null;
 let mensagensAtuais = [];
+let duvidasAtuais = [];
+let respostasAtuais = [];
 let assinaturaMensagens = "";
 let perfilContatoCarregado = null;
 let menuMensagemAberto = null;
@@ -19,9 +21,11 @@ let toqueMenuCancelado = false;
 function obterIdUsuarioLogado() {
   // obtem o id do usuário logado para alterar a perspectiva.
   try {
-    const usuario = JSON.parse(sessionStorage.getItem("usuarioCorrente"));
-    return Number(usuario?.id) || null;
+    const usuario = JSON.parse(localStorage.getItem("usuarioCorrente"));
+    const id = Number(usuario?.id);
+    return Number.isInteger(id) && id >= 0 ? id : null;
   } catch {
+    window.location.replace(`${API_URL}/login.html`);
     return null;
   }
 }
@@ -71,7 +75,11 @@ function iniciarDuvida(mensagem) {
     return;
   }
 
-  const texto = mensagem.dataset.textoOriginal || "";
+  const duvidaAtual = duvidasAtuais.find(
+    (item) => String(item.id) === String(mensagem.dataset.idDuvida),
+  );
+  const texto =
+    duvidaAtual?.texto || mensagem.dataset.textoOriginal || "";
   const campoMensagemDuvida = document.querySelector("[data-doubt-message]");
   const campoTitulo = document.querySelector("[data-doubt-title]");
   const tituloExistente = mensagem.dataset.tituloDuvida || "";
@@ -116,33 +124,83 @@ async function salvarDuvida() {
     return;
   }
 
-  const idChat = chatAtual?.id;
-  const idDuvida =
-    mensagemEmDuvida.dataset.idDuvida || gerarIdDuvida(idChat, idMensagem);
-  if (!idDuvida) {
-    console.error("Não foi possível gerar o ID da dúvida.");
-    return;
-  }
-
   const botaoSalvar = document.querySelector("[data-doubt-save]");
   botaoSalvar.disabled = true;
   try {
-    const resposta = await fetch(`${API_URL}/mensagens/${idMensagem}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...(eAutor ? { texto } : {}),
-        tag: "duvidas",
-        id_duvida: idDuvida,
-        titulo_duvida: titulo,
-      }),
-    });
-    await lerRespostaJson(resposta, "Falha ao marcar mensagem como dúvida");
+    const duvidaAtual = duvidasAtuais.find(
+      (item) =>
+        String(item.id) === String(mensagemEmDuvida.dataset.idDuvida),
+    );
+    const corpoDuvida = {
+      id_chat: chatAtual.id,
+      texto,
+      id_mensagem_origem: Number(idMensagem),
+      id_mensagem_resposta: duvidaAtual?.id_mensagem_resposta ?? null,
+    };
+    let duvidaSalva = duvidaAtual;
+    if (duvidaAtual) {
+      const respostaDuvida = await fetch(
+        `${API_URL}/duvidas/${encodeURIComponent(duvidaAtual.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(corpoDuvida),
+        },
+      );
+      duvidaSalva = await lerRespostaJson(
+        respostaDuvida,
+        "Falha ao atualizar dúvida",
+      );
+    } else {
+      const respostaDuvida = await fetch(`${API_URL}/duvidas`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(corpoDuvida),
+      });
+      duvidaSalva = await lerRespostaJson(
+        respostaDuvida,
+        "Falha ao criar dúvida",
+      );
+    }
+
+    try {
+      const respostaMensagem = await fetch(
+        `${API_URL}/mensagens/${encodeURIComponent(idMensagem)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...(eAutor ? { texto } : {}),
+            tag: "duvidas",
+            id_duvida: duvidaSalva.id,
+            titulo_duvida: titulo,
+          }),
+        },
+      );
+      await lerRespostaJson(
+        respostaMensagem,
+        "Falha ao vincular a mensagem à dúvida",
+      );
+    } catch (erro) {
+      if (!duvidaAtual) {
+        const respostaRemocao = await fetch(
+          `${API_URL}/duvidas/${encodeURIComponent(duvidaSalva.id)}`,
+          { method: "DELETE" },
+        );
+        await lerRespostaJson(
+          respostaRemocao,
+          "Falha ao reverter a criação da dúvida",
+        );
+      }
+      throw erro;
+    }
+
     mensagemEmDuvida = null;
     atualizarModoDuvida(false);
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao marcar mensagem como dúvida:", erro);
+    alert("Não foi possível salvar a dúvida.");
   } finally {
     botaoSalvar.disabled = false;
   }
@@ -158,22 +216,28 @@ async function iniciarRespostaDuvida(mensagem, duvida) {
     console.error("A dúvida apagada não pode receber resposta.");
     return;
   }
-  const idDuvida = duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
+  const idDuvida = duvida.id;
   if (!idDuvida) {
     console.error("Não foi possível identificar a dúvida.");
     return;
   }
   try {
-    const nome = await obterNomeUsuario(duvida.id_remetente);
+    const mensagemOrigem = mensagensAtuais.find(
+      (item) =>
+        String(item.id) === String(duvida.id_mensagem_origem),
+    );
+    if (!mensagemOrigem) {
+      throw new Error("A mensagem de origem da dúvida não foi encontrada.");
+    }
+    const nome = await obterNomeUsuario(mensagemOrigem.id_remetente);
     mensagemEmResposta = {
       id: mensagem.dataset.mensagemId,
       idDuvida,
       nome,
       texto: mensagem.dataset.textoOriginal || "",
-      classificarMensagem: true,
     };
     document.querySelector("[data-reply-doubt-title]").textContent =
-      duvida.titulo_duvida || `Dúvida ${idDuvida}`;
+      mensagemOrigem.titulo_duvida || `Dúvida ${idDuvida}`;
     document.querySelector("[data-reply-doubt-text]").textContent =
       duvida.texto;
     const campoResposta = document.querySelector("[data-reply-message]");
@@ -190,16 +254,41 @@ async function iniciarRespostaDuvida(mensagem, duvida) {
 async function salvarRespostaDuvida() {
   const texto =
     document.querySelector("[data-reply-message]")?.value.trim() || "";
-  const idRemetente = obterIdUsuarioLogado();
-  if (!texto || !mensagemEmResposta?.idDuvida || !mensagemEmResposta?.id) {
+  if (
+    !texto ||
+    !mensagemEmResposta?.idDuvida ||
+    mensagemEmResposta?.id == null
+  ) {
     console.error("Informe o texto da resposta e verifique o chat atual.");
     return;
   }
   const botao = document.querySelector("[data-reply-modal-save]");
   botao.disabled = true;
   try {
+    const registroExistente = respostasAtuais.find(
+      (item) => String(item.id_mensagem) === String(mensagemEmResposta.id),
+    );
+    const corpoResposta = {
+      id_duvida: mensagemEmResposta.idDuvida,
+      id_mensagem: Number(mensagemEmResposta.id),
+      texto_resposta: texto,
+    };
     const resposta = await fetch(
-      `${API_URL}/mensagens/${mensagemEmResposta.id}`,
+      registroExistente
+        ? `${API_URL}/respostas/${encodeURIComponent(registroExistente.id)}`
+        : `${API_URL}/respostas`,
+      {
+        method: registroExistente ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(corpoResposta),
+      },
+    );
+    const respostaSalva = await lerRespostaJson(
+      resposta,
+      "Falha ao salvar resposta",
+    );
+    const respostaMensagem = await fetch(
+      `${API_URL}/mensagens/${encodeURIComponent(mensagemEmResposta.id)}`,
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -207,31 +296,27 @@ async function salvarRespostaDuvida() {
           texto,
           tag: "resposta",
           id_duvida: mensagemEmResposta.idDuvida,
-          resposta_de: null,
         }),
       },
     );
     await lerRespostaJson(
-      resposta,
-      "Falha ao classificar mensagem como resposta",
+      respostaMensagem,
+      "Falha ao vincular a mensagem à resposta",
     );
-    const duvida = mensagensAtuais.find(
-      (mensagem) =>
-        ["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase()) &&
-        String(mensagem.id_duvida) === String(mensagemEmResposta.idDuvida),
+    const duvida = duvidasAtuais.find(
+      (item) => String(item.id) === String(mensagemEmResposta.idDuvida),
     );
-    if (duvida) {
-      const estado = await fetch(`${API_URL}/mensagens/${duvida.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ respondido: true }),
-      });
-      await lerRespostaJson(estado, "Falha ao atualizar estado da dúvida");
-    }
+    if (!duvida) throw new Error("A dúvida selecionada não foi encontrada.");
+    await atualizarReferenciaDaDuvida(
+      duvida,
+      Number(mensagemEmResposta.id),
+    );
+    if (!registroExistente) respostasAtuais.push(respostaSalva);
     cancelarRespostaDuvida();
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao salvar resposta da dúvida:", erro);
+    alert("Não foi possível salvar a resposta.");
   } finally {
     botao.disabled = false;
   }
@@ -240,7 +325,7 @@ async function salvarRespostaDuvida() {
 function aplicarPerspectiva() {
   // altera a visão para usuário logado  (destinatário ou remetente)
   const idUsuarioLogado = obterIdUsuarioLogado();
-  if (!idUsuarioLogado) {
+  if (idUsuarioLogado === null) {
     window.location.replace(`${API_URL}/login.html`);
   }
 
@@ -285,13 +370,6 @@ function formatarCargo(cargo) {
   return cargo.charAt(0).toUpperCase() + cargo.slice(1);
 }
 
-function gerarIdDuvida(idChat, idMensagem) {
-  if (idChat === undefined || idMensagem === undefined) {
-    return null;
-  }
-  return `${idChat}1${idMensagem}`;
-}
-
 async function lerRespostaJson(resposta, contexto) {
   const tipoConteudo = resposta.headers.get("content-type") || "";
   if (!resposta.ok) {
@@ -303,51 +381,101 @@ async function lerRespostaJson(resposta, contexto) {
   return resposta.json();
 }
 
+async function atualizarReferenciaDaDuvida(duvida, idMensagemResposta) {
+  const respostaDuvida = await fetch(
+    `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id_mensagem_resposta: idMensagemResposta ?? null,
+      }),
+    },
+  );
+  await lerRespostaJson(respostaDuvida, "Falha ao atualizar vínculo da dúvida");
+
+  const respostaMensagem = await fetch(
+    `${API_URL}/mensagens/${encodeURIComponent(duvida.id_mensagem_origem)}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ respondido: idMensagemResposta != null }),
+    },
+  );
+  await lerRespostaJson(
+    respostaMensagem,
+    "Falha ao atualizar estado da mensagem de dúvida",
+  );
+  duvida.id_mensagem_resposta = idMensagemResposta ?? null;
+}
+
 async function carregarInformacoesConversa() {
-  if (!destinatarioAtual || !chatAtual) {
+  if (destinatarioAtual == null || !chatAtual) {
     return;
   }
 
-  const [contato, monitoresRel, disciplinas] = await Promise.all([
-    lerRespostaJson(
-      await fetch(`${API_URL}/usuarios/${destinatarioAtual}`),
-      "Falha ao carregar contato",
-    ),
-    lerRespostaJson(
-      await fetch(
-        `${API_URL}/monitores?id_disciplina=${chatAtual.id_disciplina}`,
-      ),
-      "Falha ao carregar monitorias",
-    ),
-    lerRespostaJson(
-      await fetch(`${API_URL}/disciplinas`),
-      "Falha ao carregar disciplinas",
-    ),
-  ]);
+  const contato = await lerRespostaJson(
+    await fetch(`${API_URL}/usuarios/${encodeURIComponent(destinatarioAtual)}`),
+    "Falha ao carregar contato",
+  );
 
   const nome = contato.nome || "Usuário";
   const cargo = formatarCargo(contato.cargo);
   const iniciais = obterIniciais(nome);
-  const idDisciplina = Number(chatAtual.id_disciplina);
-  const disciplina = disciplinas.find(
-    (item, indice) =>
-      Number(item.id) === idDisciplina ||
-      (!item.id && indice + 1 === idDisciplina),
-  );
-  const monitorRel = monitoresRel[0];
-  const nomeDisciplina = disciplina?.nome || "Disciplina não informada";
+  let nomeDisciplina = "Disciplina não vinculada";
+  let agenda = "Aula não agendada";
+  let detalhesAgenda = `Chat ${chatAtual.id} sem monitoria vinculada`;
 
-  const diasMonitoria = monitorRel?.monitorias?.dias;
-  const diaMonitoria = Array.isArray(diasMonitoria)
-    ? diasMonitoria.find((dia) => !dia.concluido) || diasMonitoria[0]
-    : null;
-
-  const agenda = diaMonitoria
-    ? `${diaMonitoria.dia || "Horário"} ${diaMonitoria.hora_inicio || ""}`.trim()
-    : "Aula não agendada";
-  const detalhesAgenda = diaMonitoria?.local
-    ? `Sala ${diaMonitoria.local.sala || "não informada"} - prédio ${diaMonitoria.local.id_predio || "não informado"}`
-    : `Chat ${chatAtual.id} sem monitoria vinculada`;
+  if (chatAtual.id_disciplina != null) {
+    const parametros = new URLSearchParams({
+      id_disciplina: String(chatAtual.id_disciplina),
+    });
+    const [disciplina, registros, locais] = await Promise.all([
+      lerRespostaJson(
+        await fetch(
+          `${API_URL}/disciplinas/${encodeURIComponent(chatAtual.id_disciplina)}`,
+        ),
+        "Falha ao carregar disciplina",
+      ),
+      lerRespostaJson(
+        await fetch(`${API_URL}/monitores?${parametros}`),
+        "Falha ao carregar monitores da disciplina",
+      ),
+      lerRespostaJson(
+        await fetch(`${API_URL}/locais`),
+        "Falha ao carregar locais",
+      ),
+    ]);
+    const registro = registros.find(
+      (item) => String(item.id_monitor) === String(destinatarioAtual),
+    );
+    const monitoria = registro?.monitorias?.dias?.[0];
+    nomeDisciplina = disciplina.nome || disciplina.alias || nomeDisciplina;
+    if (monitoria) {
+      agenda = `${monitoria.dia || "Horário"} ${monitoria.data || ""} ${monitoria.hora_inicio || ""}${
+        monitoria.duracao ? ` · ${monitoria.duracao}h` : ""
+      }`.trim();
+      const campus = locais
+        .map((item) => item.campus)
+        .find(
+          (item) => String(item?.id_campus) === String(monitoria.local?.id_campus),
+        );
+      const predio = campus?.predios?.find(
+        (item) => String(item.id_predio) === String(monitoria.local?.id_predio),
+      );
+      detalhesAgenda = [
+        predio?.nome_predio || "",
+        monitoria.local?.andar != null
+          ? `${monitoria.local.andar}º andar`
+          : "",
+        monitoria.local?.sala != null
+          ? `Sala ${monitoria.local.sala}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(", ") || "Local não informado";
+    }
+  }
 
   document.querySelector(".chat-title h1").textContent = nome;
   document.querySelector(".chat-title p").textContent = cargo;
@@ -450,7 +578,7 @@ async function iniciarResposta(mensagem, opcoes = {}) {
   }
 
   const idRemetente = Number(mensagem.dataset.remetenteId);
-  if (!idRemetente) {
+  if (!Number.isInteger(idRemetente) || idRemetente < 0) {
     console.error("Não foi possível identificar o remetente da mensagem.");
     return;
   }
@@ -538,14 +666,18 @@ function criarBadgeReferencia(mensagem, tituloPopup) {
 }
 
 async function abrirPopupDuvida(duvida) {
-  const idDuvida = duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
-  const respostas = mensagensAtuais.filter(
+  const idDuvida = duvida.id;
+  const mensagemOrigem = mensagensAtuais.find(
     (mensagem) =>
-      mensagem.tag === "resposta" &&
-      mensagem.id_duvida &&
-      String(mensagem.id_duvida) === String(idDuvida) &&
-      mensagem.status !== "Apagada",
+      String(mensagem.id) === String(duvida.id_mensagem_origem),
   );
+  const respostas = respostasAtuais.filter(
+    (resposta) => String(resposta.id_duvida) === String(idDuvida),
+  );
+  if (!mensagemOrigem || mensagemOrigem.status === "Apagada") {
+    console.error("A mensagem de origem desta dúvida não está disponível.");
+    return;
+  }
   const popup = document.createElement("div");
   popup.className = "faq-popup";
   popup.setAttribute("aria-hidden", "false");
@@ -567,7 +699,7 @@ async function abrirPopupDuvida(duvida) {
   const tituloLinha = document.createElement("div");
   tituloLinha.className = "faq-popup-title-row";
   const titulo = document.createElement("h3");
-  titulo.textContent = duvida.titulo_duvida || "Dúvida";
+  titulo.textContent = mensagemOrigem.titulo_duvida || "Dúvida";
   tituloLinha.append(titulo);
   respostas
     .map((resposta) => criarBadgeReferencia(resposta, "Referência da resposta"))
@@ -603,16 +735,27 @@ async function abrirPopupDuvida(duvida) {
     const listaRespostas = document.createElement("div");
     listaRespostas.className = "faq-popup-answers";
     for (const resposta of respostas) {
+      const mensagemResposta = mensagensAtuais.find(
+        (mensagem) =>
+          String(mensagem.id) === String(resposta.id_mensagem),
+      );
+      if (!mensagemResposta || mensagemResposta.status === "Apagada") continue;
+      const respostaExibida = {
+        ...mensagemResposta,
+        ...resposta,
+        id_mensagem: mensagemResposta.id,
+        texto: resposta.texto_resposta || mensagemResposta.texto,
+      };
       const cabecalhoResposta = document.createElement("div");
       cabecalhoResposta.className = "faq-popup-answer-head";
       const autor = document.createElement("strong");
-      autor.textContent = await obterNomeUsuario(resposta.id_remetente);
+      autor.textContent = await obterNomeUsuario(mensagemResposta.id_remetente);
       cabecalhoResposta.append(
         autor,
-        criarAcaoReferencia(resposta, `Referência de ${autor.textContent}`),
+        criarAcaoReferencia(respostaExibida, `Referência de ${autor.textContent}`),
       );
       const respostaTexto = document.createElement("p");
-      respostaTexto.textContent = resposta.texto;
+      respostaTexto.textContent = respostaExibida.texto;
       const respostaCard = document.createElement("article");
       respostaCard.className = "faq-popup-answer";
       const controles = document.createElement("div");
@@ -622,16 +765,18 @@ async function abrirPopupDuvida(duvida) {
         "bi-pencil",
         "Editar resposta",
       );
-      editar.disabled = !mensagemPodeSerAlteradaPorAutor(resposta);
+      editar.disabled = !mensagemPodeSerAlteradaPorAutor(respostaExibida);
       editar.addEventListener("click", () =>
-        editarRespostaNoPopup(resposta, respostaCard),
+        editarRespostaNoPopup(respostaExibida, respostaCard),
       );
       const excluir = criarBotaoIcone(
         "btn btn-sm btn-outline-danger rounded-circle faq-inline-action faq-inline-delete faq-icon-action",
         "bi-x-lg",
         "Remover resposta",
       );
-      excluir.addEventListener("click", () => removerResposta(resposta, popup));
+      excluir.addEventListener("click", () =>
+        removerResposta(respostaExibida, popup),
+      );
       controles.append(editar, excluir);
       respostaCard.append(cabecalhoResposta, respostaTexto, controles);
       listaRespostas.appendChild(respostaCard);
@@ -667,11 +812,8 @@ function possuiReferenciaValida(mensagem) {
 }
 
 async function abrirDuvidaPorId(idDuvida) {
-  const duvida = mensagensAtuais.find(
-    (mensagem) =>
-      ["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase()) &&
-      String(mensagem.id_duvida) === String(idDuvida) &&
-      mensagem.status !== "Apagada",
+  const duvida = duvidasAtuais.find(
+    (item) => String(item.id) === String(idDuvida),
   );
   if (!duvida) {
     console.error("Dúvida vinculada não está disponível.");
@@ -769,31 +911,53 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
       console.error("Informe URL http/https e título juntos.");
       return;
     }
-    const resposta = await fetch(`${API_URL}/mensagens/${mensagem.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        referencia_url: valorUrl || null,
-        referencia_titulo: valorTitulo || null,
-      }),
-    });
-    await lerRespostaJson(resposta, "Falha ao salvar referência");
-    popup.remove();
-    await carregarMensagens();
+    salvar.disabled = true;
+    try {
+      const resposta = await fetch(
+        `${API_URL}/respostas/${encodeURIComponent(mensagem.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            referencia_url: valorUrl || null,
+            referencia_titulo: valorTitulo || null,
+          }),
+        },
+      );
+      await lerRespostaJson(resposta, "Falha ao salvar referência");
+      popup.remove();
+      await carregarMensagens();
+    } catch (erro) {
+      console.error("Erro ao salvar referência:", erro);
+      alert("Não foi possível salvar a referência da resposta.");
+    } finally {
+      salvar.disabled = false;
+    }
   });
 
   remover.addEventListener("click", async () => {
-    const resposta = await fetch(`${API_URL}/mensagens/${mensagem.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        referencia_url: null,
-        referencia_titulo: null,
-      }),
-    });
-    await lerRespostaJson(resposta, "Falha ao remover referência");
-    popup.remove();
-    await carregarMensagens();
+    remover.disabled = true;
+    try {
+      const resposta = await fetch(
+        `${API_URL}/respostas/${encodeURIComponent(mensagem.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            referencia_url: null,
+            referencia_titulo: null,
+          }),
+        },
+      );
+      await lerRespostaJson(resposta, "Falha ao remover referência");
+      popup.remove();
+      await carregarMensagens();
+    } catch (erro) {
+      console.error("Erro ao remover referência:", erro);
+      alert("Não foi possível remover a referência da resposta.");
+    } finally {
+      remover.disabled = false;
+    }
   });
 
   acoes.append(salvar, remover);
@@ -838,14 +1002,37 @@ async function editarRespostaNoPopup(resposta, card) {
   salvar.addEventListener("click", async () => {
     const novoTexto = campo.value.trim();
     if (!novoTexto) return;
-    const respostaApi = await fetch(`${API_URL}/mensagens/${resposta.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ texto: novoTexto }),
-    });
-    await lerRespostaJson(respostaApi, "Falha ao editar resposta");
-    await carregarMensagens();
-    document.querySelector(".faq-popup")?.remove();
+    salvar.disabled = true;
+    try {
+      const respostaApi = await fetch(
+        `${API_URL}/mensagens/${encodeURIComponent(resposta.id_mensagem)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ texto: novoTexto }),
+        },
+      );
+      await lerRespostaJson(respostaApi, "Falha ao editar mensagem de resposta");
+      const respostaNormalizada = await fetch(
+        `${API_URL}/respostas/${encodeURIComponent(resposta.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ texto_resposta: novoTexto }),
+        },
+      );
+      await lerRespostaJson(
+        respostaNormalizada,
+        "Falha ao editar registro da resposta",
+      );
+      await carregarMensagens();
+      document.querySelector(".faq-popup")?.remove();
+    } catch (erro) {
+      console.error("Erro ao editar resposta:", erro);
+      alert("Não foi possível editar a resposta.");
+    } finally {
+      salvar.disabled = false;
+    }
   });
   cancelar.addEventListener("click", () => {
     campo.replaceWith(texto);
@@ -856,50 +1043,93 @@ async function editarRespostaNoPopup(resposta, card) {
 }
 
 async function removerResposta(resposta, popup) {
-  const respostaApi = await fetch(`${API_URL}/mensagens/${resposta.id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ tag: null, id_duvida: null, resposta_de: null }),
-  });
-  await lerRespostaJson(respostaApi, "Falha ao remover resposta");
-  const demais = mensagensAtuais.some(
-    (mensagem) =>
-      mensagem.id !== resposta.id &&
-      mensagem.tag === "resposta" &&
-      String(mensagem.id_duvida) === String(resposta.id_duvida) &&
-      mensagem.status !== "Apagada",
-  );
-  const duvida = mensagensAtuais.find(
-    (mensagem) =>
-      String(mensagem.id_duvida) === String(resposta.id_duvida) &&
-      ["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase()),
-  );
-  if (duvida) {
-    const estado = await fetch(`${API_URL}/mensagens/${duvida.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ respondido: demais }),
-    });
-    await lerRespostaJson(estado, "Falha ao atualizar estado da dúvida");
+  try {
+    const respostaApi = await fetch(
+      `${API_URL}/mensagens/${encodeURIComponent(resposta.id_mensagem)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tag: null, id_duvida: null }),
+      },
+    );
+    await lerRespostaJson(respostaApi, "Falha ao desvincular mensagem");
+    const exclusaoResposta = await fetch(
+      `${API_URL}/respostas/${encodeURIComponent(resposta.id)}`,
+      { method: "DELETE" },
+    );
+    await lerRespostaJson(exclusaoResposta, "Falha ao remover resposta");
+    const demais = respostasAtuais.find(
+      (item) =>
+        String(item.id) !== String(resposta.id) &&
+        String(item.id_duvida) === String(resposta.id_duvida) &&
+        mensagensAtuais.some(
+          (mensagem) =>
+            String(mensagem.id) === String(item.id_mensagem) &&
+            mensagem.status !== "Apagada",
+        ),
+    );
+    const duvida = duvidasAtuais.find(
+      (item) => String(item.id) === String(resposta.id_duvida),
+    );
+    if (!duvida) throw new Error("A dúvida da resposta não foi encontrada.");
+    await atualizarReferenciaDaDuvida(duvida, demais?.id_mensagem ?? null);
+    popup.remove();
+    await carregarMensagens();
+  } catch (erro) {
+    console.error("Erro ao remover resposta:", erro);
+    alert("Não foi possível remover a resposta.");
   }
-  popup.remove();
-  await carregarMensagens();
 }
 
 async function removerDuvida(duvida, popup) {
-  const resposta = await fetch(`${API_URL}/mensagens/${duvida.id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      tag: null,
-      id_duvida: null,
-      titulo_duvida: null,
-      respondido: false,
-    }),
-  });
-  await lerRespostaJson(resposta, "Falha ao remover dúvida");
-  popup.remove();
-  await carregarMensagens();
+  try {
+    const respostas = respostasAtuais.filter(
+      (item) => String(item.id_duvida) === String(duvida.id),
+    );
+    for (const resposta of respostas) {
+      const mensagemResposta = await fetch(
+        `${API_URL}/mensagens/${encodeURIComponent(resposta.id_mensagem)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tag: null, id_duvida: null }),
+        },
+      );
+      await lerRespostaJson(
+        mensagemResposta,
+        "Falha ao desvincular mensagem de resposta",
+      );
+      const exclusaoResposta = await fetch(
+        `${API_URL}/respostas/${encodeURIComponent(resposta.id)}`,
+        { method: "DELETE" },
+      );
+      await lerRespostaJson(exclusaoResposta, "Falha ao remover resposta");
+    }
+    const mensagemOrigem = await fetch(
+      `${API_URL}/mensagens/${encodeURIComponent(duvida.id_mensagem_origem)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tag: null,
+          id_duvida: null,
+          titulo_duvida: null,
+          respondido: false,
+        }),
+      },
+    );
+    await lerRespostaJson(mensagemOrigem, "Falha ao desvincular dúvida");
+    const exclusaoDuvida = await fetch(
+      `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
+      { method: "DELETE" },
+    );
+    await lerRespostaJson(exclusaoDuvida, "Falha ao remover dúvida");
+    popup.remove();
+    await carregarMensagens();
+  } catch (erro) {
+    console.error("Erro ao remover dúvida:", erro);
+    alert("Não foi possível remover a dúvida.");
+  }
 }
 
 function renderizarDuvidas(mensagens) {
@@ -909,11 +1139,13 @@ function renderizarDuvidas(mensagens) {
     return;
   }
 
-  const duvidas = mensagens.filter(
-    (mensagem) =>
-      ["duvida", "duvidas"].includes(String(mensagem.tag).toLowerCase()) &&
-      mensagem.status !== "Apagada",
-  );
+  const duvidas = duvidasAtuais.filter((duvida) => {
+    const origem = mensagens.find(
+      (mensagem) =>
+        String(mensagem.id) === String(duvida.id_mensagem_origem),
+    );
+    return origem && origem.status !== "Apagada";
+  });
   contador.textContent = String(duvidas.length).padStart(2, "0");
   lista.replaceChildren();
   if (!duvidas.length) {
@@ -925,13 +1157,15 @@ function renderizarDuvidas(mensagens) {
   }
 
   duvidas.forEach((duvida) => {
-    const idDuvida =
-      duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
+    const origem = mensagens.find(
+      (mensagem) =>
+        String(mensagem.id) === String(duvida.id_mensagem_origem),
+    );
     const item = document.createElement("button");
     item.type = "button";
     item.className = "faq-question";
-    item.textContent = duvida.titulo_duvida || duvida.texto;
-    item.dataset.duvidaId = idDuvida || "";
+    item.textContent = origem?.titulo_duvida || duvida.texto;
+    item.dataset.duvidaId = String(duvida.id);
     const indicador = document.createElement("span");
     indicador.textContent = "+";
     item.appendChild(indicador);
@@ -943,7 +1177,7 @@ function renderizarDuvidas(mensagens) {
 
 async function obterNomeUsuario(idUsuario) {
   const id = Number(idUsuario);
-  if (!id) {
+  if (!Number.isInteger(id) || id < 0) {
     return "Usuário";
   }
   let nome = nomesUsuarios.get(id);
@@ -1000,7 +1234,11 @@ async function salvarEdicao() {
   const campoEdicao = document.querySelector("[data-edit-input]");
   const texto = campoEdicao?.value.trim() || "";
   const idMensagem = mensagemEmEdicao?.dataset.mensagemId;
-  if (!texto || !idMensagem || !mensagemPodeSerAlterada(mensagemEmEdicao)) {
+  if (
+    !texto ||
+    idMensagem == null ||
+    !mensagemPodeSerAlterada(mensagemEmEdicao)
+  ) {
     console.error("A mensagem não pode mais ser editada.");
     return;
   }
@@ -1008,12 +1246,43 @@ async function salvarEdicao() {
   const botaoSalvar = document.querySelector("[data-edit-save]");
   botaoSalvar.disabled = true;
   try {
-    const resposta = await fetch(`${API_URL}/mensagens/${idMensagem}`, {
+    const resposta = await fetch(
+      `${API_URL}/mensagens/${encodeURIComponent(idMensagem)}`,
+      {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ texto, status: "Editada" }),
-    });
+      },
+    );
     await lerRespostaJson(resposta, "Falha ao editar mensagem");
+    const duvida = duvidasAtuais.find(
+      (item) => String(item.id_mensagem_origem) === String(idMensagem),
+    );
+    if (duvida) {
+      const respostaDuvida = await fetch(
+        `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ texto }),
+        },
+      );
+      await lerRespostaJson(respostaDuvida, "Falha ao editar texto da dúvida");
+    }
+    const respostaNormalizada = respostasAtuais.find(
+      (item) => String(item.id_mensagem) === String(idMensagem),
+    );
+    if (respostaNormalizada) {
+      const respostaApi = await fetch(
+        `${API_URL}/respostas/${encodeURIComponent(respostaNormalizada.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ texto_resposta: texto }),
+        },
+      );
+      await lerRespostaJson(respostaApi, "Falha ao editar texto da resposta");
+    }
     mensagemEmEdicao = null;
     atualizarModoEdicao(false);
     campoMensagem.value = "";
@@ -1021,6 +1290,7 @@ async function salvarEdicao() {
     campoMensagem.focus();
   } catch (erro) {
     console.error("Erro ao editar mensagem:", erro);
+    alert("Não foi possível editar a mensagem.");
   } finally {
     botaoSalvar.disabled = false;
   }
@@ -1029,7 +1299,7 @@ async function salvarEdicao() {
 async function excluirMensagem(mensagem, controle) {
   const idMensagem = mensagem?.dataset.mensagemId;
   const podeExcluir = mensagemPodeSerAlterada(mensagem);
-  if (!idMensagem || !podeExcluir) {
+  if (idMensagem == null || !podeExcluir) {
     controle.disabled = true;
     console.error("A mensagem não pode mais ser excluída.");
     return;
@@ -1037,7 +1307,9 @@ async function excluirMensagem(mensagem, controle) {
 
   controle.disabled = true;
   try {
-    const resposta = await fetch(`${API_URL}/mensagens/${idMensagem}`, {
+    const resposta = await fetch(
+      `${API_URL}/mensagens/${encodeURIComponent(idMensagem)}`,
+      {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -1051,12 +1323,81 @@ async function excluirMensagem(mensagem, controle) {
         referencia_url: null,
         referencia_titulo: null,
       }),
-    });
+      },
+    );
     await lerRespostaJson(resposta, "Falha ao apagar mensagem");
+    const duvida = duvidasAtuais.find(
+      (item) => String(item.id_mensagem_origem) === String(idMensagem),
+    );
+    const respostaNormalizada = respostasAtuais.find(
+      (item) => String(item.id_mensagem) === String(idMensagem),
+    );
+    if (duvida) {
+      const respostasDaDuvida = respostasAtuais.filter(
+        (item) => String(item.id_duvida) === String(duvida.id),
+      );
+      for (const respostaDuvida of respostasDaDuvida) {
+        const mensagemResposta = await fetch(
+          `${API_URL}/mensagens/${encodeURIComponent(respostaDuvida.id_mensagem)}`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              tag: null,
+              id_duvida: null,
+              resposta_de: null,
+            }),
+          },
+        );
+        await lerRespostaJson(
+          mensagemResposta,
+          "Falha ao desvincular mensagem de resposta",
+        );
+        const exclusaoResposta = await fetch(
+          `${API_URL}/respostas/${encodeURIComponent(respostaDuvida.id)}`,
+          { method: "DELETE" },
+        );
+        await lerRespostaJson(
+          exclusaoResposta,
+          "Falha ao remover resposta da dúvida",
+        );
+      }
+      const exclusaoDuvida = await fetch(
+        `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
+        { method: "DELETE" },
+      );
+      await lerRespostaJson(exclusaoDuvida, "Falha ao remover dúvida");
+    } else if (respostaNormalizada) {
+      const exclusaoResposta = await fetch(
+        `${API_URL}/respostas/${encodeURIComponent(respostaNormalizada.id)}`,
+        { method: "DELETE" },
+      );
+      await lerRespostaJson(exclusaoResposta, "Falha ao remover resposta");
+      const respostaRestante = respostasAtuais.find(
+        (item) =>
+          String(item.id) !== String(respostaNormalizada.id) &&
+          String(item.id_duvida) === String(respostaNormalizada.id_duvida) &&
+          mensagensAtuais.some(
+            (mensagem) =>
+              String(mensagem.id) === String(item.id_mensagem) &&
+              mensagem.status !== "Apagada",
+          ),
+      );
+      const duvidaAtual = duvidasAtuais.find(
+        (item) => String(item.id) === String(respostaNormalizada.id_duvida),
+      );
+      if (duvidaAtual) {
+        await atualizarReferenciaDaDuvida(
+          duvidaAtual,
+          respostaRestante?.id_mensagem ?? null,
+        );
+      }
+    }
     fecharMenuMensagem(mensagem);
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao apagar mensagem:", erro);
+    alert("Não foi possível apagar a mensagem.");
     controle.disabled = false;
   }
 }
@@ -1108,11 +1449,13 @@ function criarMenuMensagem(mensagem) {
       const submenu = document.createElement("div");
       submenu.className = "message-reply-submenu";
       submenu.setAttribute("role", "menu");
-      const duvidas = mensagensAtuais.filter(
-        (dados) =>
-          ["duvida", "duvidas"].includes(String(dados.tag).toLowerCase()) &&
-          dados.status !== "Apagada",
-      );
+      const duvidas = duvidasAtuais.filter((duvida) => {
+        const origem = mensagensAtuais.find(
+          (dados) =>
+            String(dados.id) === String(duvida.id_mensagem_origem),
+        );
+        return origem && origem.status !== "Apagada";
+      });
       if (!duvidas.length) {
         const vazio = document.createElement("span");
         vazio.className = "message-reply-submenu-empty";
@@ -1120,19 +1463,18 @@ function criarMenuMensagem(mensagem) {
         submenu.appendChild(vazio);
       } else {
         duvidas.forEach((duvida) => {
-          const idDuvida =
-            duvida.id_duvida || gerarIdDuvida(duvida.id_chat, duvida.id);
+          const origem = mensagensAtuais.find(
+            (dados) =>
+              String(dados.id) === String(duvida.id_mensagem_origem),
+          );
           const opcaoDuvida = document.createElement("button");
           opcaoDuvida.type = "button";
           opcaoDuvida.className = "dropdown-item";
           opcaoDuvida.setAttribute("role", "menuitem");
-          opcaoDuvida.textContent = duvida.titulo_duvida || duvida.texto;
-          opcaoDuvida.title = `Dúvida ${idDuvida}`;
+          opcaoDuvida.textContent = origem?.titulo_duvida || duvida.texto;
+          opcaoDuvida.title = `Dúvida ${duvida.id}`;
           opcaoDuvida.addEventListener("click", () => {
-            iniciarRespostaDuvida(mensagem, {
-              ...duvida,
-              id_duvida: idDuvida,
-            });
+            iniciarRespostaDuvida(mensagem, duvida);
             fecharMenuMensagem(mensagem);
           });
           submenu.appendChild(opcaoDuvida);
@@ -1322,7 +1664,9 @@ function configurarToggleInformacoes() {
 function criarMensagem(texto, dados = {}) {
   //criação de uma nova mensagem
   const mensagem = document.createElement("article");
-  const idRemetente = Number(dados.id_remetente || obterIdUsuarioLogado() || 1);
+  const idRemetente = Number(
+    dados.id_remetente ?? obterIdUsuarioLogado() ?? 1,
+  );
   const foiEnviada = idRemetente === obterIdUsuarioLogado();
   mensagem.className = `message ${foiEnviada ? "message-sent" : "message-received"}`;
   mensagem.dataset.remetenteId = String(idRemetente);
@@ -1363,11 +1707,14 @@ function criarMensagem(texto, dados = {}) {
   const eRespostaDuvida = dados.tag === "resposta" && dados.id_duvida;
   const foiRespondida =
     eDuvida &&
-    mensagensAtuais.some(
-      (mensagem) =>
-        mensagem.tag === "resposta" &&
-        String(mensagem.id_duvida) === String(dados.id_duvida) &&
-        mensagem.status !== "Apagada",
+    respostasAtuais.some(
+      (resposta) =>
+        String(resposta.id_duvida) === String(dados.id_duvida) &&
+        mensagensAtuais.some(
+          (mensagem) =>
+            String(mensagem.id) === String(resposta.id_mensagem) &&
+            mensagem.status !== "Apagada",
+        ),
     );
   if (eDuvida || eRespostaDuvida) {
     const indicador = document.createElement("button");
@@ -1418,11 +1765,13 @@ async function enviarMensagem(evento) {
   }
 
   const idRemetente = obterIdUsuarioLogado();
-  if (!chatAtual || !destinatarioAtual || !idRemetente) {
+  if (!chatAtual || destinatarioAtual == null || idRemetente == null) {
     console.error("Não foi possível identificar o chat ou o usuário logado.");
     return;
   }
 
+  let mensagemSalva = null;
+  let respostaCriada = null;
   try {
     const resposta = await fetch(`${API_URL}/mensagens`, {
       method: "POST",
@@ -1430,9 +1779,8 @@ async function enviarMensagem(evento) {
       body: JSON.stringify({
         id_chat: chatAtual.id,
         id_remetente: idRemetente,
-        id_destinatario: destinatarioAtual,
         texto,
-        tag: mensagemEmResposta?.idDuvida ? "resposta" : null,
+        tag: null,
         id_duvida: mensagemEmResposta?.idDuvida || null,
         resposta_de: mensagemEmResposta?.idDuvida
           ? null
@@ -1446,28 +1794,80 @@ async function enviarMensagem(evento) {
       throw new Error(`Falha ao salvar mensagem (${resposta.status}).`);
     }
 
-    const mensagemSalva = await lerRespostaJson(
+    mensagemSalva = await lerRespostaJson(
       resposta,
       "Falha ao salvar mensagem",
     );
-    if (mensagemEmResposta) {
-      mensagemSalva.resposta_texto = mensagemEmResposta.texto;
-      mensagemSalva.resposta_nome = mensagemEmResposta.nome;
+    if (mensagemEmResposta?.idDuvida) {
+      const respostaNormalizada = await fetch(`${API_URL}/respostas`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id_duvida: mensagemEmResposta.idDuvida,
+          id_mensagem: mensagemSalva.id,
+          texto_resposta: texto,
+        }),
+      });
+      respostaCriada = await lerRespostaJson(
+        respostaNormalizada,
+        "Falha ao salvar resposta vinculada",
+      );
+      const duvida = duvidasAtuais.find(
+        (item) =>
+          String(item.id) === String(mensagemEmResposta.idDuvida),
+      );
+      if (!duvida) throw new Error("A dúvida selecionada não foi encontrada.");
+      await atualizarReferenciaDaDuvida(duvida, mensagemSalva.id);
     }
-    chat.appendChild(criarMensagem(texto, mensagemSalva));
-    campoMensagem.value = "";
-    cancelarResposta();
-    chat.scrollTop = chat.scrollHeight;
-    campoMensagem.focus();
   } catch (erro) {
+    const errosReversao = [];
+    if (respostaCriada) {
+      try {
+        const exclusaoResposta = await fetch(
+          `${API_URL}/respostas/${encodeURIComponent(respostaCriada.id)}`,
+          { method: "DELETE" },
+        );
+        await lerRespostaJson(
+          exclusaoResposta,
+          "Falha ao reverter a resposta não vinculada",
+        );
+      } catch (erroReversao) {
+        errosReversao.push(erroReversao);
+      }
+    }
+    if (mensagemSalva) {
+      try {
+        const exclusaoMensagem = await fetch(
+          `${API_URL}/mensagens/${encodeURIComponent(mensagemSalva.id)}`,
+          { method: "DELETE" },
+        );
+        await lerRespostaJson(
+          exclusaoMensagem,
+          "Falha ao reverter a mensagem não vinculada",
+        );
+      } catch (erroReversao) {
+        errosReversao.push(erroReversao);
+      }
+    }
     console.error("Erro ao salvar mensagem:", erro);
+    alert("Não foi possível salvar a mensagem.");
+    const complemento =
+      errosReversao.length > 0
+        ? ` A reversão também falhou em ${errosReversao.length} operação(ões).`
+        : "";
+    alert(`Não foi possível enviar a mensagem.${complemento}`);
   }
+  if (!mensagemSalva) return;
+  campoMensagem.value = "";
+  cancelarResposta();
+  await carregarMensagens();
+  campoMensagem.focus();
 }
 
 async function carregarMensagens() {
   // método para carregar as mensagens do backend e atualizar a tela.
   const idUsuarioLogado = obterIdUsuarioLogado();
-  if (!idUsuarioLogado) {
+  if (idUsuarioLogado === null) {
     console.error("Não foi possível identificar o usuário logado.");
     return;
   }
@@ -1497,29 +1897,73 @@ async function carregarMensagens() {
       perfilContatoCarregado = destinatarioAtual;
     }
 
-    const respostaMensagens = await fetch(
-      `${API_URL}/mensagens?id_chat=${chatAtual.id}&_sort=data_hora&_order=asc`,
-    );
-    const mensagens = await lerRespostaJson(
+    const [respostaMensagens, respostaDuvidas, respostaRespostas] =
+      await Promise.all([
+        fetch(
+          `${API_URL}/mensagens?id_chat=${encodeURIComponent(chatAtual.id)}&_sort=data_hora&_order=asc`,
+        ),
+        fetch(
+          `${API_URL}/duvidas?id_chat=${encodeURIComponent(chatAtual.id)}`,
+        ),
+        fetch(`${API_URL}/respostas`),
+      ]);
+    const mensagensOriginais = await lerRespostaJson(
       respostaMensagens,
       "Falha ao carregar mensagens",
     );
-    renderizarDuvidas(mensagens);
+    duvidasAtuais = await lerRespostaJson(
+      respostaDuvidas,
+      "Falha ao carregar dúvidas",
+    );
+    const todasRespostas = await lerRespostaJson(
+      respostaRespostas,
+      "Falha ao carregar respostas",
+    );
+    const idsDuvidas = new Set(duvidasAtuais.map((duvida) => String(duvida.id)));
+    respostasAtuais = todasRespostas.filter((resposta) =>
+      idsDuvidas.has(String(resposta.id_duvida)),
+    );
+    const duvidasPorMensagem = new Map(
+      duvidasAtuais.map((duvida) => [
+        String(duvida.id_mensagem_origem),
+        duvida,
+      ]),
+    );
+    const respostasPorMensagem = new Map(
+      respostasAtuais.map((resposta) => [
+        String(resposta.id_mensagem),
+        resposta,
+      ]),
+    );
+    const mensagens = mensagensOriginais.map((mensagem) => {
+      const duvida = duvidasPorMensagem.get(String(mensagem.id));
+      const resposta = respostasPorMensagem.get(String(mensagem.id));
+      return {
+        ...mensagem,
+        ...(duvida
+          ? {
+              tag: "duvidas",
+              id_duvida: duvida.id,
+            }
+          : {}),
+        ...(resposta
+          ? {
+              tag: "resposta",
+              id_duvida: resposta.id_duvida,
+              referencia_url: resposta.referencia_url,
+              referencia_titulo: resposta.referencia_titulo,
+            }
+          : {}),
+      };
+    });
     const mensagensPorId = new Map(
       mensagens.map((mensagem) => [String(mensagem.id), mensagem]),
-    );
-    const duvidasPorId = new Map(
-      mensagens
-        .filter((mensagem) => mensagem.id_duvida)
-        .map((mensagem) => [String(mensagem.id_duvida), mensagem]),
     );
     await Promise.all(
       mensagens.map(async (mensagem) => {
         const referencia = mensagem.resposta_de
           ? mensagensPorId.get(String(mensagem.resposta_de))
-          : mensagem.tag === "resposta"
-            ? duvidasPorId.get(String(mensagem.id_duvida))
-            : null;
+          : null;
         if (!referencia || mensagem.status === "Apagada") {
           return;
         }
@@ -1547,6 +1991,7 @@ async function carregarMensagens() {
       }),
     );
     mensagensAtuais = mensagens;
+    renderizarDuvidas(mensagens);
     mensagens.sort((mensagemA, mensagemB) => {
       const dataA = Date.parse(mensagemA.data_hora);
       const dataB = Date.parse(mensagemB.data_hora);
@@ -1568,7 +2013,14 @@ async function carregarMensagens() {
         (mensagem) =>
           `${mensagem.id}:${mensagem.status}:${mensagem.texto}:${mensagem.tag}:${mensagem.id_duvida}:${mensagem.titulo_duvida}`,
       )
-      .join("|");
+      .concat(
+        respostasAtuais
+          .map(
+            (resposta) =>
+              `${resposta.id}:${resposta.texto_resposta}:${resposta.referencia_url}:${resposta.referencia_titulo}`,
+          )
+          .join("|"),
+      );
     if (novaAssinatura === assinaturaMensagens) {
       return;
     }

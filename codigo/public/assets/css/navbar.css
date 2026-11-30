@@ -1,0 +1,117 @@
+.layout {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.mentora-navbar {
+  grid-area: nav;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.mentora-navbar__conteudo {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.mentora-navbar__logo {
+  display: block;
+  width: min(100%, 144px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.mentora-navbar__links {
+  display: grid;
+  width: 100%;
+  gap: 0.65rem;
+}
+
+.mentora-navbar__botao {
+  display: flex;
+  min-height: 3.25rem;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: var(--superficie-2);
+  color: var(--texto);
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.mentora-navbar__botao:not(:disabled):hover {
+  transform: translateY(-1px);
+  border-color: var(--destaque);
+}
+
+.mentora-navbar__botao[aria-current="page"] {
+  border-color: var(--primaria);
+  background: var(--primaria);
+  color: var(--texto-primaria);
+  font-weight: 700;
+}
+
+.mentora-navbar__botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.mentora-navbar__estado {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "nav" "topo" "conteudo";
+  }
+
+  .mentora-navbar {
+    padding: 0.65rem;
+  }
+
+  .mentora-navbar__conteudo {
+    position: static;
+    flex-direction: row;
+    gap: 0.65rem;
+  }
+
+  .mentora-navbar__logo {
+    width: 56px;
+    flex: 0 0 56px;
+  }
+
+  .mentora-navbar__links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .mentora-navbar__botao {
+    min-height: 3rem;
+    justify-content: center;
+    padding: 0.45rem 0.3rem;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  .mentora-navbar__estado {
+    display: none;
+  }
+}
