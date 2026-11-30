@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="assets/css/dm.css" />
     <link rel="stylesheet" href="assets/css/navbar.css" />
     <link rel="stylesheet" href="assets/css/notificacoes.css" />
+    <link rel="stylesheet" href="assets/css/monitoria-edicao.css" />
     <script src="assets/js/navbar.js" defer></script>
     <script src="assets/js/notificacoes.js" defer></script>
     <title>Mentora - Chat</title>
@@ -29,6 +30,9 @@
             <span class="chat-status" role="status">Conectando…</span>
             <button class="notificacoes-trigger" type="button" aria-label="Notificações" data-notificacoes-trigger>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </button>
+            <button class="new-chat-trigger" type="button" aria-label="Abrir dúvidas da conversa" title="Dúvidas" data-duvidas-open>
+              <i class="bi bi-patch-question" aria-hidden="true"></i>
             </button>
             <button class="new-chat-trigger" type="button" aria-label="Iniciar nova conversa" data-new-chat-open>
               <i class="bi bi-plus-lg" aria-hidden="true"></i>
@@ -96,7 +100,7 @@
           <div class="modal-dialog modal-dialog-centered">
             <section class="modal-content" role="dialog" aria-labelledby="doubt-title">
               <header class="modal-header">
-                <h2 class="modal-title" id="doubt-title">Marcar como dúvida</h2>
+                <h2 class="modal-title" id="doubt-title" data-doubt-heading>Nova dúvida</h2>
                 <button class="btn-close" type="button" aria-label="Fechar" data-doubt-cancel></button>
               </header>
               <div class="modal-body">
@@ -112,7 +116,7 @@
               </div>
               <footer class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-doubt-cancel>Cancelar</button>
-                <button class="btn btn-primary" type="button" data-doubt-save>Confirmar dúvida</button>
+                <button class="btn btn-primary" type="button" data-doubt-save>Criar dúvida</button>
               </footer>
             </section>
           </div>
@@ -201,6 +205,11 @@
                 </div>
                 <span class="duvidas-count">00</span>
               </summary>
+              <div class="duvidas-actions">
+                <button class="btn btn-sm btn-primary" type="button" data-duvida-nova>
+                  <i class="bi bi-plus-lg" aria-hidden="true"></i> Nova dúvida
+                </button>
+              </div>
               <div class="duvidas-list" data-duvidas-list></div>
             </details>
             </div>
@@ -208,6 +217,9 @@
         </main>
       </div>
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="assets/js/monitorias.js"></script>
+      <script src="assets/js/monitoria-edicao.js"></script>
+      <script src="assets/js/duvidas.js"></script>
       <script src="assets/js/dm.js" ></script>
     </body>
     </html>

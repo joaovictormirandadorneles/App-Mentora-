@@ -124,97 +124,68 @@ http://localhost:3000/mensagens
 
 A mensagem também será adicionada ao arquivo `db/db.json`.
 
-## 7. Marcar uma mensagem como dúvida
+## 7. Criar uma dúvida
 
-Abra o menu lateral da mensagem e selecione **Dúvida**. O popup exibirá o
-texto original e aceitará um título com no máximo 30 caracteres. Ao confirmar, a tela cria um registro na coleção `duvidas` e vincula a mensagem
-de origem. O registro de dúvida segue o formato:
+Dúvidas e respostas são independentes das mensagens: não é preciso selecionar
+nem criar mensagem, e o texto da conversa nunca muda por causa delas.
+
+1. Clique no botão **?** do cabeçalho (ou abra **Informações**) para ver o
+   painel **Dúvidas desta conversa**.
+2. Clique em **Nova dúvida**, informe o texto e um título de até 30
+   caracteres e confirme.
+
+O registro criado em `duvidas` segue o formato (o servidor define o `id`):
 
 ```json
 {
   "id_chat": "1",
+  "id_autor": 1,
+  "titulo": "Título da dúvida",
   "texto": "Texto da dúvida",
-  "id_mensagem_origem": 1,
-  "id_mensagem_resposta": null
+  "data_hora": "2026-11-30T08:01:54.256Z"
 }
 ```
 
-O servidor define o `id` da dúvida. A mensagem de origem recebe `tag: "duvidas"`,
-`id_duvida` com esse ID e `titulo_duvida` com o título informado. Uma mensagem
-apagada não pode ser marcada. Em uma dúvida existente, a ação reabre o popup
-para editar o título. A lista lateral usa `titulo_duvida` e abre a mensagem
-original ao ser selecionada.
+Confira em `http://localhost:3000/mensagens` que nada mudou. O menu da
+mensagem ainda tem o atalho **Dúvida**, que apenas abre o formulário com uma
+**cópia** do texto da mensagem; a mensagem não é vinculada nem alterada.
 
-O popup de dúvida permite editar o título e o texto. Dúvidas não apagadas
-podem ser editadas sem o limite de 15 minutos das mensagens comuns. Para
-testar uma mensagem recebida, altere o usuário no `localStorage` para um
-usuário diferente do remetente e selecione **Dúvida** nessa mensagem: o texto
-deve aparecer somente para leitura, o título deve poder ser informado e o
-salvamento não pode alterar o texto original. Para uma mensagem própria, o
-texto permanece editável.
+Somente o autor edita ou remove a própria dúvida (botões **Editar** e
+**Remover** no popup da dúvida, sem limite de 15 minutos).
 
 ## 8. Responder uma dúvida
 
-### 8.1 Criar uma dúvida e responder pela subseleção
+### 8.1 Criar uma resposta
 
-1. Abra o menu lateral de uma mensagem e selecione **Dúvida**.
-2. Informe um título de até 30 caracteres e confirme.
-3. Abra o menu de uma mensagem e selecione **Resposta**.
-4. No desktop, passe o mouse sobre a opção **Resposta**; em telas pequenas,
-   toque nela para abrir a subseleção.
-5. Selecione a dúvida exibida na subseleção e confirme o texto no popup.
+1. No painel de dúvidas, clique em **Responder** ao lado da dúvida (ou abra a
+   dúvida e use **Responder**).
+2. Escreva o texto e envie.
 
-Verifique que a mensagem recebe `tag: "resposta"` e o `id_duvida` da dúvida, e
-que um registro é criado em `respostas` com `id_duvida`, `id_mensagem` e
-`texto_resposta`. A dúvida também atualiza `id_mensagem_resposta`.
+Verifique que `respostas` ganhou `id_duvida`, `id_autor`, `texto_resposta`,
+`referencia_url`/`referencia_titulo` (`null`) e `data_hora`, sem `id_mensagem`,
+e que `/mensagens` não mudou. O atalho **Resposta** do menu da mensagem abre o
+mesmo formulário com o texto da mensagem copiado.
 
-### 8.2 Classificar uma mensagem já enviada como resposta
+### 8.2 Estado "respondida"
 
-1. Envie ou selecione uma mensagem existente no chat.
-2. Abra o menu da mensagem e selecione **Resposta**.
-3. Escolha uma dúvida na subseleção.
-4. Edite o texto no popup, se necessário, e confirme.
-5. Verifique que a mensagem original recebeu `tag: "resposta"` e
-   `id_duvida`, mantendo seu próprio `id`, e que existe um registro relacionado
-   em `respostas`.
+Não é gravado: a dúvida aparece como respondida (✓ na lista, selo
+**Respondida** no popup) enquanto existir ao menos uma resposta com o seu
+`id_duvida`. Ao remover a última resposta, volta a **Aguardando resposta**.
 
-### 8.3 Abrir a dúvida pelos indicadores
+### 8.3 Editar e remover
 
-- Clique no ícone `?` exibido abaixo da mensagem da dúvida.
-- Clique no ícone `!` exibido abaixo da mensagem classificada como resposta.
-- Nos dois casos, deve abrir o mesmo popup da dúvida, com título, texto e
-  respostas vinculadas.
+No popup da dúvida:
 
-### 8.4 Editar, desclassificar e remover
+- **Lápis** e **lixeira** da resposta: aparecem apenas para o autor da
+  resposta; editam `texto_resposta` ou removem o registro de `respostas`.
+- **Remover** a dúvida: apaga as respostas relacionadas e depois a dúvida.
+- Outro usuário (por exemplo, o professor) só vê **Responder**.
+- **Excluir mensagem** pelo menu da mensagem não afeta dúvidas nem respostas.
 
-Abra o popup da dúvida e verifique:
-
-- **Lápis**: habilitado somente para o autor da resposta e dentro de 15
-  minutos; salva apenas o novo texto.
-- **X** na resposta: remove o registro de `respostas` e desvincula a mensagem,
-  preservando seu texto.
-- **Lixeira** da dúvida: remove os registros de `duvidas` e `respostas`
-  relacionados, preservando os textos das mensagens.
-- **Excluir mensagem** pelo menu: preserva o registro como `Apagada`, troca o
-  texto por `Mensagem apagada` e limpa os campos de classificação e resposta.
-
-As dúvidas exibem um ícone `?` abaixo da mensagem, com o título ao lado do
-status. As respostas vinculadas exibem `!`; ambos os indicadores são
-clicáveis.
-
-Toque no ícone `?` da mensagem ou no item da dúvida no painel **Informações**
-para abrir um popup com título, texto, separador e todas as respostas. Quando
-não houver respostas, o popup exibirá `A dúvida ainda não foi respondida.`.
-
-No popup, use o lápis para editar uma resposta do próprio autor dentro de 15
-minutos e `X` para desclassificá-la sem apagar a mensagem. A dúvida pode ser
-removida preservando seu texto. Referências pertencem somente aos registros de `respostas`:
-use o ícone de clipe no cabeçalho da resposta para abrir um popup menor. Ao
-salvar uma referência, uma badge Bootstrap com o título aparece ao lado do
-título da dúvida. A badge é um link direto: ao clicar nela, o navegador abre a
-URL em nova aba. A edição continua disponível pelo ícone de clipe da resposta.
-O popup de edição possui o botão de sair no topo e permite criar, editar e
-remover a referência.
+Referências pertencem somente aos registros de `respostas`: use o ícone de
+clipe no cabeçalho da própria resposta para criar, editar ou remover a
+referência (URL http/https e título juntos). A badge com o título aparece ao
+lado do título da dúvida e abre a URL em nova aba.
 
 ## 9. Criar uma mensagem pelo Console
 
@@ -230,7 +201,6 @@ fetch("/mensagens", {
     id_chat: "1",
     id_remetente: 1,
     texto: "Mensagem criada pelo teste.",
-    tag: null,
     resposta_de: null,
     data_hora: new Date().toISOString(),
     status: "Enviada"

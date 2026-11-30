@@ -4,10 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const API_BASE = "http://localhost:3000";
-const API_MONITORES = `${API_BASE}/monitores`;
+const API_MONITORIAS = `${API_BASE}/monitorias`;
+const API_OCORRENCIAS_MONITORIAS = `${API_BASE}/ocorrencias_monitorias`;
 const API_USUARIOS = `${API_BASE}/usuarios`;
 const API_DISCIPLINAS_AGENDAMENTOS = `${API_BASE}/disciplinas`;
 const API_LOCAIS = `${API_BASE}/locais`;
+
+let usuarioAgendamentos = null;
 
 const LIMITACAO_AGENDAMENTO =
   "O agendamento ainda não está disponível por aqui. Estamos preparando essa etapa, " +
@@ -62,18 +65,6 @@ function obterHorario(monitoria) {
   return `${inicio} - ${termino}`;
 }
 
-function extrairHorarios(registros) {
-  return registros.flatMap((registro) =>
-    (registro.monitorias?.dias || []).map((dia, indice) => ({
-      ...dia,
-      id: `${registro.id}-${indice}`,
-      id_monitor: registro.id_monitor,
-      id_disciplina: registro.id_disciplina,
-      id_registro_monitor: registro.id,
-    })),
-  );
-}
-
 async function carregarMonitoresDaDisciplina() {
   const container = document.getElementById("container-monitores");
   if (!container) return;
@@ -86,30 +77,37 @@ async function carregarMonitoresDaDisciplina() {
     const idDisciplina = params.get("id_disciplina") || params.get("id");
     const idMonitorSelecionado = params.get("id_monitor");
 
-    const [usuarios, disciplinas, registros, locais] = await Promise.all([
-      buscarJson(`${API_USUARIOS}?cargo=mon`),
-      buscarJson(API_DISCIPLINAS_AGENDAMENTOS),
-      buscarJson(API_MONITORES),
-      buscarJson(API_LOCAIS),
-    ]);
+    const [usuarios, disciplinas, horarios, ocorrencias, locais, usuarioAtual] =
+      await Promise.all([
+        buscarJson(`${API_USUARIOS}?cargo=mon`),
+        buscarJson(API_DISCIPLINAS_AGENDAMENTOS),
+        buscarJson(API_MONITORIAS),
+        buscarJson(API_OCORRENCIAS_MONITORIAS),
+        buscarJson(API_LOCAIS),
+        window.MonitoriaEdicao.obterUsuarioAtual(),
+      ]);
+    usuarioAgendamentos = usuarioAtual;
+    // O monitor dono também recebe as já iniciadas e ainda não concluídas.
+    const monitorias = window.MonitoriaEdicao
+      .listarOcorrencias(horarios, ocorrencias, usuarioAtual)
+      .filter((monitoria) => !monitoria.concluido);
 
     const monitores = usuarios.filter((usuario) => usuario.cargo === "mon");
     const disciplinasPorId = new Map(
       disciplinas.map((disciplina) => [String(disciplina.id), disciplina])
     );
-    const registrosFiltrados = registros.filter((registro) => {
-      if (idDisciplina && !mesmoId(registro.id_disciplina, idDisciplina)) {
+    const monitoriasFiltradas = monitorias.filter((monitoria) => {
+      if (idDisciplina && !mesmoId(monitoria.id_disciplina, idDisciplina)) {
         return false;
       }
       if (
         idMonitorSelecionado &&
-        !mesmoId(registro.id_monitor, idMonitorSelecionado)
+        !mesmoId(monitoria.id_monitor, idMonitorSelecionado)
       ) {
         return false;
       }
       return true;
     });
-    const monitoriasFiltradas = extrairHorarios(registrosFiltrados);
 
     const monitoriasPorMonitor = new Map();
     for (const monitoria of monitoriasFiltradas) {
@@ -272,10 +270,20 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
   container.setAttribute("role", "status");
   try {
     const params = new URLSearchParams({ id_monitor: String(idMonitor) });
-    const registros = await buscarJson(`${API_MONITORES}?${params}`);
-    const monitorias = extrairHorarios(registros).filter(
+    const [horarios, ocorrencias, usuarioAtual] = await Promise.all([
+      buscarJson(`${API_MONITORIAS}?${params}`),
+      buscarJson(API_OCORRENCIAS_MONITORIAS),
+      usuarioAgendamentos || window.MonitoriaEdicao.obterUsuarioAtual(),
+    ]);
+    usuarioAgendamentos = usuarioAtual;
+    const monitoriasFiltradas = window.MonitoriaEdicao.listarOcorrencias(
+      horarios,
+      ocorrencias,
+      usuarioAtual,
+    ).filter(
       (monitoria) =>
-        !idDisciplina || mesmoId(monitoria.id_disciplina, idDisciplina),
+        !monitoria.concluido &&
+        (!idDisciplina || mesmoId(monitoria.id_disciplina, idDisciplina)),
     );
 
     container.replaceChildren();
@@ -285,7 +293,7 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
       "Confira os horários e as vagas disponíveis. O agendamento ainda não pode ser feito por aqui.";
     container.appendChild(aviso);
 
-    if (monitorias.length === 0) {
+    if (monitoriasFiltradas.length === 0) {
       const vazio = document.createElement("p");
       vazio.textContent = "Este monitor ainda não cadastrou horários.";
       vazio.setAttribute("role", "status");
@@ -298,17 +306,25 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
     titulo.style.margin = "16px 0 10px";
     container.appendChild(titulo);
 
-    for (const monitoria of monitorias) {
+    for (const monitoria of monitoriasFiltradas) {
       const card = document.createElement("div");
       card.style.cssText =
-        "background: #ccc; margin-bottom: 10px; padding: 15px; border-radius: 5px;";
+        "background: #2a1f47; border: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 10px; padding: 15px; border-radius: 8px;";
 
       const info = document.createElement("div");
       const horario = document.createElement("strong");
-      const data = monitoria.data
-        ? new Date(`${monitoria.data}T00:00:00`).toLocaleDateString("pt-BR")
+      const dataHora = monitoria.data
+        ? new Date(`${monitoria.data}T00:00:00`)
+        : null;
+      const dataValida =
+        dataHora && Number.isFinite(dataHora.getTime());
+      const data = dataValida
+        ? dataHora.toLocaleDateString("pt-BR")
         : "Data a combinar";
-      horario.textContent = `${monitoria.dia || "Dia a combinar"} (${data}) - ${obterHorario(monitoria)}`;
+      const dia = dataValida
+        ? dataHora.toLocaleDateString("pt-BR", { weekday: "long" })
+        : "Dia a combinar";
+      horario.textContent = `${dia} (${data}) - ${obterHorario(monitoria)}`;
       info.appendChild(horario);
 
       const detalhes = document.createElement("p");
@@ -332,7 +348,23 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
       botao.style.cssText = "margin-top: 10px; cursor: not-allowed;";
       botao.addEventListener("click", () => alert(LIMITACAO_AGENDAMENTO));
 
+      const extras = window.MonitoriaEdicao.criarDetalhes(monitoria);
+      if (extras) info.appendChild(extras);
       card.append(info, botao);
+
+      // Só o monitor dono vê Editar/Concluir; para os demais retorna null.
+      const acoesMonitoria = window.MonitoriaEdicao.criarAcoes(monitoria, {
+        usuario: usuarioAtual,
+        locais,
+        aoAtualizar: () =>
+          Promise.all([
+            carregarHorarios(idMonitor, idDisciplina, locais),
+            carregarMonitoresDaDisciplina(),
+            // um comunicado de aulão cria um evento: atualiza a lista da página
+            typeof carregarEventos === "function" ? carregarEventos() : null,
+          ]),
+      });
+      if (acoesMonitoria) card.appendChild(acoesMonitoria);
       container.appendChild(card);
     }
   } catch (erro) {

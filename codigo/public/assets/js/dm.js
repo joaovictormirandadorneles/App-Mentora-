@@ -5,18 +5,22 @@ const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longa
 const LIMITE_EXCLUSAO_MENSAGEM = 15 * 60 * 1000;
 const API_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
 let mensagemEmEdicao = null;
-let mensagemEmDuvida = null;
 let mensagemEmResposta = null;
+let duvidaEmEdicao = null;
+let respostaEmEdicao = null;
 const nomesUsuarios = new Map();
 let chatAtual = null;
 let conversasDisponiveis = [];
 let assinaturaConversas = "";
 let destinatarioAtual = null;
-let mensagensAtuais = [];
 let duvidasAtuais = [];
 let respostasAtuais = [];
 let assinaturaMensagens = "";
+let assinaturaDuvidas = "";
 let perfilContatoCarregado = null;
+let monitoriasDoBloco = [];
+let usuarioDoBloco = null;
+let locaisDoBloco = [];
 let menuMensagemAberto = null;
 let toqueMenuCancelado = false;
 
@@ -31,6 +35,11 @@ function atualizarEstadoConversa(texto) {
     chat.appendChild(estado);
   }
   estado.textContent = texto;
+}
+
+function reiniciarAssinaturas() {
+  assinaturaMensagens = "";
+  assinaturaDuvidas = "";
 }
 
 function obterIdUsuarioLogado() {
@@ -81,38 +90,36 @@ function atualizarContadorTituloDuvida() {
 }
 
 function cancelarDuvida() {
-  mensagemEmDuvida = null;
+  duvidaEmEdicao = null;
   atualizarModoDuvida(false);
 }
 
-function iniciarDuvida(mensagem) {
-  if (!mensagem || mensagem.dataset.status === "Apagada") {
-    return;
-  }
+function usuarioEAutor(item) {
+  return Number(item?.id_autor) === obterIdUsuarioLogado();
+}
 
-  const duvidaAtual = duvidasAtuais.find(
-    (item) => String(item.id) === String(mensagem.dataset.idDuvida),
-  );
-  const texto =
-    duvidaAtual?.texto || mensagem.dataset.textoOriginal || "";
-  const campoMensagemDuvida = document.querySelector("[data-doubt-message]");
+// Abre o formulário de dúvida. Com `duvida`, edita o registro existente;
+// `textoInicial` apenas pré-preenche o campo (cópia) e não cria vínculo.
+function iniciarDuvida({ duvida = null, textoInicial = "" } = {}) {
+  const campoTexto = document.querySelector("[data-doubt-message]");
   const campoTitulo = document.querySelector("[data-doubt-title]");
-  const tituloExistente = mensagem.dataset.tituloDuvida || "";
-  if (!campoMensagemDuvida || !campoTitulo) {
+  if (!campoTexto || !campoTitulo || !chatAtual) {
     return;
   }
 
-  mensagemEmDuvida = mensagem;
-  campoMensagemDuvida.value = texto;
-  const eAutor =
-    Number(mensagem.dataset.remetenteId) === obterIdUsuarioLogado();
-  campoMensagemDuvida.readOnly = !eAutor;
-  campoMensagemDuvida.setAttribute("aria-readonly", String(!eAutor));
-  campoTitulo.value = tituloExistente.slice(0, 30);
+  duvidaEmEdicao = duvida;
+  campoTexto.value = duvida ? duvida.texto : textoInicial;
+  campoTitulo.value = (duvida?.titulo || "").slice(
+    0,
+    window.Duvidas.LIMITE_TITULO,
+  );
+  document.querySelector("[data-doubt-heading]").textContent = duvida
+    ? "Editar dúvida"
+    : "Nova dúvida";
+  document.querySelector("[data-doubt-save]").textContent = duvida
+    ? "Salvar dúvida"
+    : "Criar dúvida";
   atualizarContadorTituloDuvida();
-  document.querySelector("[data-doubt-save]").textContent = tituloExistente
-    ? "Salvar título"
-    : "Confirmar dúvida";
   atualizarModoDuvida(true);
   campoTitulo.focus();
 }
@@ -120,125 +127,52 @@ function iniciarDuvida(mensagem) {
 async function salvarDuvida() {
   const campoTitulo = document.querySelector("[data-doubt-title]");
   const campoTexto = document.querySelector("[data-doubt-message]");
-  const titulo = campoTitulo?.value.trim() || "";
-  const texto = campoTexto?.value.trim() || "";
-  const idMensagem = mensagemEmDuvida?.dataset.mensagemId;
-  const eAutor =
-    Number(mensagemEmDuvida?.dataset.remetenteId) === obterIdUsuarioLogado();
-  if (
-    !titulo ||
-    titulo.length > 30 ||
-    (!texto && eAutor) ||
-    !idMensagem ||
-    mensagemEmDuvida?.dataset.status === "Apagada"
-  ) {
-    console.error(
-      "Informe o texto e um título de dúvida com até 30 caracteres.",
-    );
-    (!titulo ? campoTitulo : campoTexto)?.focus();
+  const existente = duvidaEmEdicao;
+  if (existente && !usuarioEAutor(existente)) {
+    return;
+  }
+
+  let corpo;
+  try {
+    const dados = { titulo: campoTitulo?.value, texto: campoTexto?.value };
+    corpo = existente
+      ? window.Duvidas.montarEdicaoDuvida(dados)
+      : window.Duvidas.montarDuvida({
+          ...dados,
+          id_chat: chatAtual?.id,
+          id_autor: obterIdUsuarioLogado(),
+        });
+  } catch (erro) {
+    alert(erro.message);
+    campoTitulo?.focus();
     return;
   }
 
   const botaoSalvar = document.querySelector("[data-doubt-save]");
   botaoSalvar.disabled = true;
   try {
-    const duvidaAtual = duvidasAtuais.find(
-      (item) =>
-        String(item.id) === String(mensagemEmDuvida.dataset.idDuvida),
-    );
-    const corpoDuvida = {
-      id_chat: chatAtual.id,
-      texto,
-      id_mensagem_origem: Number(idMensagem),
-      id_mensagem_resposta: duvidaAtual?.id_mensagem_resposta ?? null,
-    };
-    const corpoAnteriorDuvida = duvidaAtual
-      ? {
-          id_chat: duvidaAtual.id_chat,
-          texto: duvidaAtual.texto,
-          id_mensagem_origem: duvidaAtual.id_mensagem_origem,
-          id_mensagem_resposta: duvidaAtual.id_mensagem_resposta ?? null,
-        }
-      : null;
-    let duvidaSalva = duvidaAtual;
-    if (duvidaAtual) {
-      const respostaDuvida = await fetch(
-        `${API_URL}/duvidas/${encodeURIComponent(duvidaAtual.id)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(corpoDuvida),
-        },
-      );
-      duvidaSalva = await lerRespostaJson(
-        respostaDuvida,
-        "Falha ao atualizar dúvida",
-      );
-    } else {
-      const respostaDuvida = await fetch(`${API_URL}/duvidas`, {
-        method: "POST",
+    const resposta = await fetch(
+      existente
+        ? `${API_URL}/duvidas/${encodeURIComponent(existente.id)}`
+        : `${API_URL}/duvidas`,
+      {
+        method: existente ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(corpoDuvida),
-      });
-      duvidaSalva = await lerRespostaJson(
-        respostaDuvida,
-        "Falha ao criar dúvida",
-      );
-    }
-
-    try {
-      const respostaMensagem = await fetch(
-        `${API_URL}/mensagens/${encodeURIComponent(idMensagem)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...(eAutor ? { texto } : {}),
-            tag: "duvidas",
-            id_duvida: duvidaSalva.id,
-            titulo_duvida: titulo,
-          }),
-        },
-      );
-      await lerRespostaJson(
-        respostaMensagem,
-        "Falha ao vincular a mensagem à dúvida",
-      );
-    } catch (erro) {
-      try {
-        const respostaReversao = duvidaAtual
-          ? await fetch(
-              `${API_URL}/duvidas/${encodeURIComponent(duvidaSalva.id)}`,
-              {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(corpoAnteriorDuvida),
-              },
-            )
-          : await fetch(
-              `${API_URL}/duvidas/${encodeURIComponent(duvidaSalva.id)}`,
-              { method: "DELETE" },
-            );
-        await lerRespostaJson(
-          respostaReversao,
-          duvidaAtual
-            ? "Falha ao restaurar a dúvida anterior"
-            : "Falha ao reverter a criação da dúvida",
-        );
-      } catch (erroReversao) {
-        console.error(
-          "Falha ao reverter a dúvida após erro no vínculo:",
-          erroReversao,
-        );
-      }
-      throw erro;
-    }
-
-    mensagemEmDuvida = null;
+        body: JSON.stringify(corpo),
+      },
+    );
+    const duvidaSalva = await lerRespostaJson(
+      resposta,
+      existente ? "Falha ao atualizar dúvida" : "Falha ao criar dúvida",
+    );
+    duvidaEmEdicao = null;
     atualizarModoDuvida(false);
     await carregarMensagens();
+    if (existente) {
+      await abrirDuvidaPorId(duvidaSalva.id);
+    }
   } catch (erro) {
-    console.error("Erro ao marcar mensagem como dúvida:", erro);
+    console.error("Erro ao salvar dúvida:", erro);
     alert("Não conseguimos salvar sua dúvida agora. Tente novamente.");
   } finally {
     botaoSalvar.disabled = false;
@@ -246,113 +180,71 @@ async function salvarDuvida() {
 }
 
 function cancelarRespostaDuvida() {
-  mensagemEmResposta = null;
+  respostaEmEdicao = null;
   atualizarModoRespostaDuvida(false);
 }
 
-async function iniciarRespostaDuvida(mensagem, duvida) {
-  if (!duvida || duvida.status === "Apagada") {
-    console.error("A dúvida apagada não pode receber resposta.");
+// Abre o formulário de resposta de uma dúvida. Com `resposta`, edita o
+// registro existente; `textoInicial` apenas pré-preenche o campo.
+function iniciarRespostaDuvida({ duvida, resposta = null, textoInicial = "" }) {
+  const campoResposta = document.querySelector("[data-reply-message]");
+  if (!duvida || !campoResposta) {
     return;
   }
-  const idDuvida = duvida.id;
-  if (!idDuvida) {
-    console.error("Não foi possível identificar a dúvida.");
-    return;
-  }
-  try {
-    const mensagemOrigem = mensagensAtuais.find(
-      (item) =>
-        String(item.id) === String(duvida.id_mensagem_origem),
-    );
-    if (!mensagemOrigem) {
-      throw new Error("A mensagem de origem da dúvida não foi encontrada.");
-    }
-    const nome = await obterNomeUsuario(mensagemOrigem.id_remetente);
-    mensagemEmResposta = {
-      id: mensagem.dataset.mensagemId,
-      idDuvida,
-      nome,
-      texto: mensagem.dataset.textoOriginal || "",
-    };
-    document.querySelector("[data-reply-doubt-title]").textContent =
-      mensagemOrigem.titulo_duvida || `Dúvida ${idDuvida}`;
-    document.querySelector("[data-reply-doubt-text]").textContent =
-      duvida.texto;
-    const campoResposta = document.querySelector("[data-reply-message]");
-    campoResposta.value = mensagemEmResposta.texto;
-    document.querySelector("[data-reply-modal-save]").textContent =
-      "Marcar como resposta";
-    atualizarModoRespostaDuvida(true);
-    campoResposta.focus();
-  } catch (erro) {
-    console.error("Erro ao iniciar resposta da dúvida:", erro);
-  }
+
+  respostaEmEdicao = { duvida, resposta };
+  document.querySelector("[data-reply-doubt-title]").textContent =
+    duvida.titulo;
+  document.querySelector("[data-reply-doubt-text]").textContent = duvida.texto;
+  campoResposta.value = resposta ? resposta.texto_resposta : textoInicial;
+  document.querySelector("[data-reply-modal-save]").textContent = resposta
+    ? "Salvar resposta"
+    : "Enviar resposta";
+  atualizarModoRespostaDuvida(true);
+  campoResposta.focus();
 }
 
 async function salvarRespostaDuvida() {
-  const texto =
-    document.querySelector("[data-reply-message]")?.value.trim() || "";
-  if (
-    !texto ||
-    !mensagemEmResposta?.idDuvida ||
-    mensagemEmResposta?.id == null
-  ) {
-    console.error("Informe o texto da resposta e verifique o chat atual.");
+  const alvo = respostaEmEdicao;
+  if (!alvo || (alvo.resposta && !usuarioEAutor(alvo.resposta))) {
     return;
   }
+
+  const texto = document.querySelector("[data-reply-message]")?.value;
+  let corpo;
+  try {
+    corpo = alvo.resposta
+      ? window.Duvidas.montarEdicaoResposta({ texto_resposta: texto })
+      : window.Duvidas.montarResposta(
+          {
+            id_duvida: alvo.duvida.id,
+            id_autor: obterIdUsuarioLogado(),
+            texto_resposta: texto,
+          },
+          duvidasAtuais,
+        );
+  } catch (erro) {
+    alert(erro.message);
+    return;
+  }
+
   const botao = document.querySelector("[data-reply-modal-save]");
   botao.disabled = true;
   try {
-    const registroExistente = respostasAtuais.find(
-      (item) => String(item.id_mensagem) === String(mensagemEmResposta.id),
-    );
-    const corpoResposta = {
-      id_duvida: mensagemEmResposta.idDuvida,
-      id_mensagem: Number(mensagemEmResposta.id),
-      texto_resposta: texto,
-    };
     const resposta = await fetch(
-      registroExistente
-        ? `${API_URL}/respostas/${encodeURIComponent(registroExistente.id)}`
+      alvo.resposta
+        ? `${API_URL}/respostas/${encodeURIComponent(alvo.resposta.id)}`
         : `${API_URL}/respostas`,
       {
-        method: registroExistente ? "PATCH" : "POST",
+        method: alvo.resposta ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(corpoResposta),
+        body: JSON.stringify(corpo),
       },
     );
-    const respostaSalva = await lerRespostaJson(
-      resposta,
-      "Falha ao salvar resposta",
-    );
-    const respostaMensagem = await fetch(
-      `${API_URL}/mensagens/${encodeURIComponent(mensagemEmResposta.id)}`,
-      {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          texto,
-          tag: "resposta",
-          id_duvida: mensagemEmResposta.idDuvida,
-        }),
-      },
-    );
-    await lerRespostaJson(
-      respostaMensagem,
-      "Falha ao vincular a mensagem à resposta",
-    );
-    const duvida = duvidasAtuais.find(
-      (item) => String(item.id) === String(mensagemEmResposta.idDuvida),
-    );
-    if (!duvida) throw new Error("A dúvida selecionada não foi encontrada.");
-    await atualizarReferenciaDaDuvida(
-      duvida,
-      Number(mensagemEmResposta.id),
-    );
-    if (!registroExistente) respostasAtuais.push(respostaSalva);
+    await lerRespostaJson(resposta, "Falha ao salvar resposta");
     cancelarRespostaDuvida();
     await carregarMensagens();
+    await abrirDuvidaPorId(alvo.duvida.id);
   } catch (erro) {
     console.error("Erro ao salvar resposta da dúvida:", erro);
     alert("Não conseguimos enviar sua resposta agora. Tente novamente.");
@@ -420,34 +312,6 @@ async function lerRespostaJson(resposta, contexto) {
   return resposta.json();
 }
 
-async function atualizarReferenciaDaDuvida(duvida, idMensagemResposta) {
-  const respostaDuvida = await fetch(
-    `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
-    {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id_mensagem_resposta: idMensagemResposta ?? null,
-      }),
-    },
-  );
-  await lerRespostaJson(respostaDuvida, "Falha ao atualizar vínculo da dúvida");
-
-  const respostaMensagem = await fetch(
-    `${API_URL}/mensagens/${encodeURIComponent(duvida.id_mensagem_origem)}`,
-    {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ respondido: idMensagemResposta != null }),
-    },
-  );
-  await lerRespostaJson(
-    respostaMensagem,
-    "Falha ao atualizar estado da mensagem de dúvida",
-  );
-  duvida.id_mensagem_resposta = idMensagemResposta ?? null;
-}
-
 async function carregarInformacoesConversa() {
   if (destinatarioAtual == null || !chatAtual) {
     return;
@@ -470,7 +334,7 @@ async function carregarInformacoesConversa() {
     const parametros = new URLSearchParams({
       id_disciplina: String(chatAtual.id_disciplina),
     });
-    const [disciplina, registros, locais] = await Promise.all([
+    const [disciplina, horarios, ocorrencias, locais, usuarioLogado] = await Promise.all([
       lerRespostaJson(
         await fetch(
           `${API_URL}/disciplinas/${encodeURIComponent(chatAtual.id_disciplina)}`,
@@ -478,43 +342,46 @@ async function carregarInformacoesConversa() {
         "Falha ao carregar disciplina",
       ),
       lerRespostaJson(
-        await fetch(`${API_URL}/monitores?${parametros}`),
-        "Falha ao carregar monitores da disciplina",
+        await fetch(`${API_URL}/monitorias?${parametros}`),
+        "Falha ao carregar monitorias da disciplina",
+      ),
+      lerRespostaJson(
+        await fetch(`${API_URL}/ocorrencias_monitorias`),
+        "Falha ao carregar ocorrências de monitorias",
       ),
       lerRespostaJson(
         await fetch(`${API_URL}/locais`),
         "Falha ao carregar locais",
       ),
+      window.MonitoriaEdicao.obterUsuarioAtual(),
     ]);
-    const registro = registros.find(
+    // O monitor dono também recebe as já iniciadas e ainda não concluídas.
+    const abertas = window.MonitoriaEdicao
+      .listarOcorrencias(horarios, ocorrencias, usuarioLogado)
+      .filter((item) => item.concluido !== true && item.concluido !== "true");
+    const doContato = abertas.filter(
       (item) => String(item.id_monitor) === String(destinatarioAtual),
     );
-    const monitoria = registro?.monitorias?.dias?.[0];
+    // Se o contato não é o monitor, o monitor logado vê (e edita) as suas.
+    const proprias = abertas.filter((item) =>
+      window.MonitoriaEdicao.podeEditar(usuarioLogado, item),
+    );
+    monitoriasDoBloco = doContato.length ? doContato : proprias;
+    usuarioDoBloco = usuarioLogado;
+    locaisDoBloco = locais;
+    const monitoria = monitoriasDoBloco[0];
     nomeDisciplina = disciplina.nome || disciplina.alias || nomeDisciplina;
     if (monitoria) {
-      agenda = `${monitoria.dia || "Horário"} ${monitoria.data || ""} ${monitoria.hora_inicio || ""}${
+      const dataFormatada = monitoria.data
+        ? new Date(`${monitoria.data}T00:00:00`).toLocaleDateString("pt-BR")
+        : "Data a combinar";
+      agenda = `${dataFormatada} ${monitoria.hora_inicio || ""}${
         monitoria.duracao ? ` · ${monitoria.duracao}h` : ""
       }`.trim();
-      const campus = locais
-        .map((item) => item.campus)
-        .find(
-          (item) => String(item?.id_campus) === String(monitoria.local?.id_campus),
-        );
-      const predio = campus?.predios?.find(
-        (item) => String(item.id_predio) === String(monitoria.local?.id_predio),
-      );
-      detalhesAgenda = [
-        predio?.nome_predio || "",
-        monitoria.local?.andar != null
-          ? `${monitoria.local.andar}º andar`
-          : "",
-        monitoria.local?.sala != null
-          ? `Sala ${monitoria.local.sala}`
-          : "",
-      ]
-        .filter(Boolean)
-        .join(", ") || "Local não informado";
+      detalhesAgenda = window.MonitoriaEdicao.formatarLocal(monitoria.local, locais);
     }
+  } else {
+    monitoriasDoBloco = [];
   }
 
   document.querySelector(".chat-title h1").textContent = nome;
@@ -533,6 +400,42 @@ async function carregarInformacoesConversa() {
       ? `${nomeDisciplina} · ${agenda}`
       : "Ainda não há uma monitoria agendada.";
   document.querySelector(".next-class-meta").textContent = detalhesAgenda;
+  renderizarEdicaoMonitorias();
+}
+
+// Tag, descrição e ações de edição/conclusão no bloco "Próxima monitoria".
+// Só o monitor dono vê as ações; os demais veem apenas tag e descrição.
+function renderizarEdicaoMonitorias() {
+  const copia = document.querySelector(".next-class-copy");
+  if (!copia) return;
+  copia.querySelector(".monitoria-edicao__dm")?.remove();
+  if (!monitoriasDoBloco.length) return;
+
+  const bloco = document.createElement("div");
+  bloco.className = "monitoria-edicao__dm";
+  const extras = window.MonitoriaEdicao.criarDetalhes(monitoriasDoBloco[0]);
+  if (extras) bloco.appendChild(extras);
+
+  const contexto = {
+    usuario: usuarioDoBloco,
+    locais: locaisDoBloco,
+    aoAtualizar: carregarInformacoesConversa,
+  };
+  for (const item of monitoriasDoBloco) {
+    const acoes = window.MonitoriaEdicao.criarAcoes(item, contexto);
+    if (!acoes) continue;
+    const linha = document.createElement("div");
+    linha.className = "monitoria-edicao__dm-item";
+    const titulo = document.createElement("strong");
+    titulo.textContent = `${new Date(`${item.data}T00:00:00`).toLocaleDateString("pt-BR", {
+      weekday: "short",
+      day: "2-digit",
+      month: "2-digit",
+    })} · ${window.MonitoriaEdicao.intervalo(item.hora_inicio, item.duracao)}`;
+    linha.append(titulo, acoes);
+    bloco.appendChild(linha);
+  }
+  if (bloco.childElementCount) copia.appendChild(bloco);
 }
 
 function toggle(elemento) {
@@ -613,7 +516,7 @@ function cancelarResposta() {
   compositor?.setAttribute("hidden", "");
 }
 
-async function iniciarResposta(mensagem, opcoes = {}) {
+async function iniciarResposta(mensagem) {
   if (mensagem?.dataset.status === "Apagada" || !mensagem?.dataset.mensagemId) {
     console.error("A mensagem apagada não pode ser respondida.");
     return;
@@ -639,7 +542,6 @@ async function iniciarResposta(mensagem, opcoes = {}) {
 
     mensagemEmResposta = {
       id: mensagem.dataset.mensagemId,
-      idDuvida: opcoes.idDuvida || null,
       nome,
       texto:
         mensagem.dataset.textoOriginal ||
@@ -662,8 +564,7 @@ async function iniciarResposta(mensagem, opcoes = {}) {
 }
 
 function criarCardResposta(dados) {
-  const eResposta = dados.resposta_de && dados.tag !== "resposta";
-  if (!eResposta || !dados.resposta_texto) {
+  if (!dados.resposta_de || !dados.resposta_texto) {
     return null;
   }
 
@@ -689,37 +590,54 @@ function criarBotaoIcone(classe, icone, titulo) {
   return botao;
 }
 
-function criarBadgeReferencia(mensagem, tituloPopup) {
-  if (!possuiReferenciaValida(mensagem)) {
+function criarBadgeReferencia(resposta) {
+  if (!window.Duvidas.referenciaValida(resposta)) {
     return null;
   }
   const badge = document.createElement("a");
   badge.className = "badge rounded-pill text-bg-secondary faq-reference-badge";
-  badge.href = mensagem.referencia_url;
+  badge.href = resposta.referencia_url;
   badge.target = "_blank";
   badge.rel = "noopener noreferrer";
-  badge.textContent = mensagem.referencia_titulo;
-  badge.title = mensagem.referencia_url;
+  badge.textContent = resposta.referencia_titulo;
+  badge.title = resposta.referencia_url;
   badge.setAttribute(
     "aria-label",
-    `Abrir referência: ${mensagem.referencia_titulo}`,
+    `Abrir referência: ${resposta.referencia_titulo}`,
   );
   return badge;
 }
 
-async function abrirPopupDuvida(duvida) {
-  const idDuvida = duvida.id;
-  const mensagemOrigem = mensagensAtuais.find(
-    (mensagem) =>
-      String(mensagem.id) === String(duvida.id_mensagem_origem),
-  );
-  const respostas = respostasAtuais.filter(
-    (resposta) => String(resposta.id_duvida) === String(idDuvida),
-  );
-  if (!mensagemOrigem || mensagemOrigem.status === "Apagada") {
-    console.error("A mensagem de origem desta dúvida não está disponível.");
-    return;
+function criarBotaoRotulo(classe, icone, rotulo) {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = classe;
+  const elementoIcone = document.createElement("i");
+  elementoIcone.className = `bi ${icone}`;
+  elementoIcone.setAttribute("aria-hidden", "true");
+  botao.append(elementoIcone, ` ${rotulo}`);
+  return botao;
+}
+
+function formatarDataHora(dataHora) {
+  const data = new Date(dataHora);
+  if (Number.isNaN(data.getTime())) {
+    return "";
   }
+  return new Intl.DateTimeFormat("pt-BR", {
+    dateStyle: "short",
+    timeStyle: "short",
+  }).format(data);
+}
+
+async function abrirPopupDuvida(duvida) {
+  const respostas = window.Duvidas.respostasDaDuvida(
+    respostasAtuais,
+    duvida.id,
+  ).sort((a, b) => Date.parse(a.data_hora) - Date.parse(b.data_hora));
+  document
+    .querySelectorAll(".faq-popup")
+    .forEach((aberto) => aberto.remove());
   const popup = document.createElement("div");
   popup.className = "faq-popup";
   popup.setAttribute("aria-hidden", "false");
@@ -737,27 +655,63 @@ async function abrirPopupDuvida(duvida) {
 
   const identificador = document.createElement("span");
   identificador.className = "section-kicker";
-  identificador.textContent = `dúvida ${idDuvida || ""}`;
+  identificador.textContent = `dúvida ${duvida.id}`;
+  const situacao = document.createElement("span");
+  situacao.className = `badge rounded-pill ${respostas.length ? "text-bg-success" : "text-bg-secondary"}`;
+  situacao.textContent = respostas.length ? "Respondida" : "Aguardando resposta";
   const tituloLinha = document.createElement("div");
   tituloLinha.className = "faq-popup-title-row";
   const titulo = document.createElement("h3");
-  titulo.textContent = mensagemOrigem.titulo_duvida || "Dúvida";
-  tituloLinha.append(titulo);
+  titulo.textContent = duvida.titulo;
+  tituloLinha.append(titulo, situacao);
   respostas
-    .map((resposta) => criarBadgeReferencia(resposta, "Referência da resposta"))
+    .map(criarBadgeReferencia)
     .filter(Boolean)
     .forEach((badge) => tituloLinha.appendChild(badge));
+  const autorDuvida = document.createElement("small");
+  autorDuvida.className = "faq-popup-meta";
+  autorDuvida.textContent = [
+    await obterNomeUsuario(duvida.id_autor),
+    formatarDataHora(duvida.data_hora),
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const texto = document.createElement("p");
   texto.className = "faq-popup-question";
   texto.textContent = duvida.texto;
-  caixa.append(identificador, tituloLinha, texto);
-  const remover = criarBotaoIcone(
-    "btn btn-sm btn-outline-danger rounded-circle faq-remove-doubt faq-icon-action faq-inline-delete",
-    "bi-trash3",
-    "Remover dúvida",
+  caixa.append(identificador, tituloLinha, autorDuvida, texto);
+
+  const acoesDuvida = document.createElement("div");
+  acoesDuvida.className = "faq-popup-doubt-actions";
+  const responder = criarBotaoRotulo(
+    "btn btn-sm btn-primary",
+    "bi-reply",
+    "Responder",
   );
-  remover.addEventListener("click", () => removerDuvida(duvida, popup));
-  caixa.appendChild(remover);
+  responder.addEventListener("click", () => {
+    popup.remove();
+    iniciarRespostaDuvida({ duvida });
+  });
+  acoesDuvida.appendChild(responder);
+  if (usuarioEAutor(duvida)) {
+    const editar = criarBotaoRotulo(
+      "btn btn-sm btn-outline-primary",
+      "bi-pencil",
+      "Editar",
+    );
+    editar.addEventListener("click", () => {
+      popup.remove();
+      iniciarDuvida({ duvida });
+    });
+    const remover = criarBotaoRotulo(
+      "btn btn-sm btn-outline-danger faq-remove-doubt",
+      "bi-trash3",
+      "Remover",
+    );
+    remover.addEventListener("click", () => removerDuvida(duvida, popup));
+    acoesDuvida.append(editar, remover);
+  }
+  caixa.appendChild(acoesDuvida);
 
   const separador = document.createElement("hr");
   separador.className = "faq-popup-divider";
@@ -777,50 +731,47 @@ async function abrirPopupDuvida(duvida) {
     const listaRespostas = document.createElement("div");
     listaRespostas.className = "faq-popup-answers";
     for (const resposta of respostas) {
-      const mensagemResposta = mensagensAtuais.find(
-        (mensagem) =>
-          String(mensagem.id) === String(resposta.id_mensagem),
-      );
-      if (!mensagemResposta || mensagemResposta.status === "Apagada") continue;
-      const respostaExibida = {
-        ...mensagemResposta,
-        ...resposta,
-        id_mensagem: mensagemResposta.id,
-        texto: resposta.texto_resposta || mensagemResposta.texto,
-      };
       const cabecalhoResposta = document.createElement("div");
       cabecalhoResposta.className = "faq-popup-answer-head";
       const autor = document.createElement("strong");
-      autor.textContent = await obterNomeUsuario(mensagemResposta.id_remetente);
-      cabecalhoResposta.append(
-        autor,
-        criarAcaoReferencia(respostaExibida, `Referência de ${autor.textContent}`),
-      );
+      autor.textContent = [
+        await obterNomeUsuario(resposta.id_autor),
+        formatarDataHora(resposta.data_hora),
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      cabecalhoResposta.appendChild(autor);
       const respostaTexto = document.createElement("p");
-      respostaTexto.textContent = respostaExibida.texto;
+      respostaTexto.textContent = resposta.texto_resposta;
       const respostaCard = document.createElement("article");
       respostaCard.className = "faq-popup-answer";
-      const controles = document.createElement("div");
-      controles.className = "faq-popup-answer-actions";
-      const editar = criarBotaoIcone(
-        "btn btn-sm btn-outline-primary rounded-circle faq-inline-action faq-icon-action",
-        "bi-pencil",
-        "Editar resposta",
-      );
-      editar.disabled = !mensagemPodeSerAlteradaPorAutor(respostaExibida);
-      editar.addEventListener("click", () =>
-        editarRespostaNoPopup(respostaExibida, respostaCard),
-      );
-      const excluir = criarBotaoIcone(
-        "btn btn-sm btn-outline-danger rounded-circle faq-inline-action faq-inline-delete faq-icon-action",
-        "bi-x-lg",
-        "Remover resposta",
-      );
-      excluir.addEventListener("click", () =>
-        removerResposta(respostaExibida, popup),
-      );
-      controles.append(editar, excluir);
-      respostaCard.append(cabecalhoResposta, respostaTexto, controles);
+      respostaCard.append(cabecalhoResposta, respostaTexto);
+      if (usuarioEAutor(resposta)) {
+        cabecalhoResposta.appendChild(
+          criarAcaoReferencia(resposta, `Referência de ${autor.textContent}`),
+        );
+        const controles = document.createElement("div");
+        controles.className = "faq-popup-answer-actions";
+        const editar = criarBotaoIcone(
+          "btn btn-sm btn-outline-primary rounded-circle faq-inline-action faq-icon-action",
+          "bi-pencil",
+          "Editar resposta",
+        );
+        editar.addEventListener("click", () => {
+          popup.remove();
+          iniciarRespostaDuvida({ duvida, resposta });
+        });
+        const excluir = criarBotaoIcone(
+          "btn btn-sm btn-outline-danger rounded-circle faq-inline-action faq-inline-delete faq-icon-action",
+          "bi-trash3",
+          "Remover resposta",
+        );
+        excluir.addEventListener("click", () =>
+          removerResposta(resposta, popup),
+        );
+        controles.append(editar, excluir);
+        respostaCard.appendChild(controles);
+      }
       listaRespostas.appendChild(respostaCard);
     }
     caixa.appendChild(listaRespostas);
@@ -835,56 +786,38 @@ async function abrirPopupDuvida(duvida) {
   document.querySelector(".content")?.appendChild(popup);
 }
 
-function mensagemPodeSerAlteradaPorAutor(mensagem) {
-  const autor = Number(mensagem.id_remetente) === obterIdUsuarioLogado();
-  const data = Date.parse(mensagem.data_hora || "");
-  return (
-    autor &&
-    !Number.isNaN(data) &&
-    Date.now() - data <= LIMITE_EXCLUSAO_MENSAGEM
-  );
-}
-
-function possuiReferenciaValida(mensagem) {
-  return !!(
-    mensagem.referencia_url &&
-    mensagem.referencia_titulo &&
-    /^https?:\/\//i.test(mensagem.referencia_url)
-  );
-}
-
 async function abrirDuvidaPorId(idDuvida) {
   const duvida = duvidasAtuais.find(
     (item) => String(item.id) === String(idDuvida),
   );
   if (!duvida) {
-    console.error("Dúvida vinculada não está disponível.");
+    console.error("Dúvida não está disponível.");
     return;
   }
   await abrirPopupDuvida(duvida);
 }
 
-function criarAcaoReferencia(mensagem, tituloPopup) {
+function criarAcaoReferencia(resposta, tituloPopup) {
   const botao = document.createElement("button");
   botao.type = "button";
   botao.className = "btn btn-sm rounded-circle faq-reference-clip";
-  botao.title = possuiReferenciaValida(mensagem)
+  botao.title = window.Duvidas.referenciaValida(resposta)
     ? "Editar referência"
     : "Adicionar referência";
   botao.setAttribute("aria-label", botao.title);
-  if (possuiReferenciaValida(mensagem)) {
+  if (window.Duvidas.referenciaValida(resposta)) {
     botao.classList.add("has-reference");
   }
   const icone = document.createElement("i");
   icone.className = "bi bi-paperclip";
   botao.appendChild(icone);
   botao.addEventListener("click", () =>
-    abrirPopupReferencia(mensagem, tituloPopup),
+    abrirPopupReferencia(resposta, tituloPopup),
   );
   return botao;
 }
 
-function abrirPopupReferencia(mensagem, tituloPopup) {
+function abrirPopupReferencia(resposta, tituloPopup) {
   const popup = document.createElement("div");
   popup.className = "faq-popup faq-reference-popup";
   const caixa = document.createElement("div");
@@ -904,17 +837,17 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
   const titulo = document.createElement("h3");
   titulo.textContent = tituloPopup || "Referência";
   const linkOuVazio = document.createElement(
-    possuiReferenciaValida(mensagem) ? "a" : "p",
+    window.Duvidas.referenciaValida(resposta) ? "a" : "p",
   );
-  linkOuVazio.className = possuiReferenciaValida(mensagem)
+  linkOuVazio.className = window.Duvidas.referenciaValida(resposta)
     ? "faq-reference-link"
     : "faq-popup-empty";
-  if (possuiReferenciaValida(mensagem)) {
-    linkOuVazio.href = mensagem.referencia_url;
+  if (window.Duvidas.referenciaValida(resposta)) {
+    linkOuVazio.href = resposta.referencia_url;
     linkOuVazio.target = "_blank";
     linkOuVazio.rel = "noopener noreferrer";
-    linkOuVazio.textContent = mensagem.referencia_titulo;
-    linkOuVazio.title = mensagem.referencia_url;
+    linkOuVazio.textContent = resposta.referencia_titulo;
+    linkOuVazio.title = resposta.referencia_url;
   } else {
     linkOuVazio.textContent = "Ainda não há materiais compartilhados.";
   }
@@ -922,13 +855,13 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
   url.className = "form-control form-control-sm";
   url.type = "url";
   url.placeholder = "https://referencia";
-  url.value = mensagem.referencia_url || "";
+  url.value = resposta.referencia_url || "";
   url.maxLength = 500;
   const tituloReferencia = document.createElement("input");
   tituloReferencia.className = "form-control form-control-sm";
   tituloReferencia.type = "text";
   tituloReferencia.placeholder = "Título da referência";
-  tituloReferencia.value = mensagem.referencia_titulo || "";
+  tituloReferencia.value = resposta.referencia_titulo || "";
   tituloReferencia.maxLength = 100;
   const acoes = document.createElement("div");
   acoes.className = "faq-reference-actions d-flex gap-2";
@@ -942,33 +875,35 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
     "bi-trash3",
     "Remover referência",
   );
-  remover.disabled = !possuiReferenciaValida(mensagem);
+  remover.disabled = !window.Duvidas.referenciaValida(resposta);
+  const gravarReferencia = async (corpo, mensagemErro) => {
+    const resultado = await fetch(
+      `${API_URL}/respostas/${encodeURIComponent(resposta.id)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(corpo),
+      },
+    );
+    await lerRespostaJson(resultado, mensagemErro);
+    await carregarMensagens();
+    await abrirDuvidaPorId(resposta.id_duvida);
+  };
   salvar.addEventListener("click", async () => {
-    const valorUrl = url.value.trim();
-    const valorTitulo = tituloReferencia.value.trim();
-    if (
-      (valorUrl || valorTitulo) &&
-      (!valorUrl || !valorTitulo || !/^https?:\/\//i.test(valorUrl))
-    ) {
-      console.error("Informe URL http/https e título juntos.");
+    let corpo;
+    try {
+      corpo = window.Duvidas.montarReferencia({
+        referencia_url: url.value,
+        referencia_titulo: tituloReferencia.value,
+      });
+    } catch (erro) {
+      alert(erro.message);
       return;
     }
     salvar.disabled = true;
     try {
-      const resposta = await fetch(
-        `${API_URL}/respostas/${encodeURIComponent(mensagem.id)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            referencia_url: valorUrl || null,
-            referencia_titulo: valorTitulo || null,
-          }),
-        },
-      );
-      await lerRespostaJson(resposta, "Falha ao salvar referência");
+      await gravarReferencia(corpo, "Falha ao salvar referência");
       popup.remove();
-      await carregarMensagens();
     } catch (erro) {
       console.error("Erro ao salvar referência:", erro);
       alert("Não conseguimos guardar o link desta resposta agora.");
@@ -980,20 +915,11 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
   remover.addEventListener("click", async () => {
     remover.disabled = true;
     try {
-      const resposta = await fetch(
-        `${API_URL}/respostas/${encodeURIComponent(mensagem.id)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            referencia_url: null,
-            referencia_titulo: null,
-          }),
-        },
+      await gravarReferencia(
+        window.Duvidas.montarReferencia({}),
+        "Falha ao remover referência",
       );
-      await lerRespostaJson(resposta, "Falha ao remover referência");
       popup.remove();
-      await carregarMensagens();
     } catch (erro) {
       console.error("Erro ao remover referência:", erro);
       alert("Não conseguimos remover o link desta resposta agora.");
@@ -1020,103 +946,16 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
   document.querySelector(".content")?.appendChild(popup);
 }
 
-async function editarRespostaNoPopup(resposta, card) {
-  if (!mensagemPodeSerAlteradaPorAutor(resposta)) {
-    return;
-  }
-  const texto = card.querySelector("p");
-  const campo = document.createElement("textarea");
-  campo.value = resposta.texto;
-  campo.rows = 3;
-  const salvar = criarBotaoIcone(
-    "faq-inline-action faq-icon-action",
-    "bi-check-lg",
-    "Salvar",
-  );
-  const cancelar = criarBotaoIcone(
-    "faq-inline-action faq-icon-action",
-    "bi-x-lg",
-    "Cancelar",
-  );
-  const acoes = card.querySelector(".faq-popup-answer-actions");
-  texto.replaceWith(campo);
-  acoes.prepend(salvar, cancelar);
-  salvar.addEventListener("click", async () => {
-    const novoTexto = campo.value.trim();
-    if (!novoTexto) return;
-    salvar.disabled = true;
-    try {
-      const respostaApi = await fetch(
-        `${API_URL}/mensagens/${encodeURIComponent(resposta.id_mensagem)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ texto: novoTexto }),
-        },
-      );
-      await lerRespostaJson(respostaApi, "Falha ao editar mensagem de resposta");
-      const respostaNormalizada = await fetch(
-        `${API_URL}/respostas/${encodeURIComponent(resposta.id)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ texto_resposta: novoTexto }),
-        },
-      );
-      await lerRespostaJson(
-        respostaNormalizada,
-        "Falha ao editar registro da resposta",
-      );
-      await carregarMensagens();
-      document.querySelector(".faq-popup")?.remove();
-    } catch (erro) {
-      console.error("Erro ao editar resposta:", erro);
-      alert("Não conseguimos atualizar sua resposta agora. Tente novamente.");
-    } finally {
-      salvar.disabled = false;
-    }
-  });
-  cancelar.addEventListener("click", () => {
-    campo.replaceWith(texto);
-    salvar.remove();
-    cancelar.remove();
-  });
-  campo.focus();
-}
-
 async function removerResposta(resposta, popup) {
   try {
-    const respostaApi = await fetch(
-      `${API_URL}/mensagens/${encodeURIComponent(resposta.id_mensagem)}`,
-      {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tag: null, id_duvida: null }),
-      },
-    );
-    await lerRespostaJson(respostaApi, "Falha ao desvincular mensagem");
-    const exclusaoResposta = await fetch(
+    const exclusao = await fetch(
       `${API_URL}/respostas/${encodeURIComponent(resposta.id)}`,
       { method: "DELETE" },
     );
-    await lerRespostaJson(exclusaoResposta, "Falha ao remover resposta");
-    const demais = respostasAtuais.find(
-      (item) =>
-        String(item.id) !== String(resposta.id) &&
-        String(item.id_duvida) === String(resposta.id_duvida) &&
-        mensagensAtuais.some(
-          (mensagem) =>
-            String(mensagem.id) === String(item.id_mensagem) &&
-            mensagem.status !== "Apagada",
-        ),
-    );
-    const duvida = duvidasAtuais.find(
-      (item) => String(item.id) === String(resposta.id_duvida),
-    );
-    if (!duvida) throw new Error("A dúvida da resposta não foi encontrada.");
-    await atualizarReferenciaDaDuvida(duvida, demais?.id_mensagem ?? null);
+    await lerRespostaJson(exclusao, "Falha ao remover resposta");
     popup.remove();
     await carregarMensagens();
+    await abrirDuvidaPorId(resposta.id_duvida);
   } catch (erro) {
     console.error("Erro ao remover resposta:", erro);
     alert("Não conseguimos remover esta resposta agora. Tente novamente.");
@@ -1125,42 +964,17 @@ async function removerResposta(resposta, popup) {
 
 async function removerDuvida(duvida, popup) {
   try {
-    const respostas = respostasAtuais.filter(
-      (item) => String(item.id_duvida) === String(duvida.id),
+    const respostas = window.Duvidas.respostasDaDuvida(
+      respostasAtuais,
+      duvida.id,
     );
     for (const resposta of respostas) {
-      const mensagemResposta = await fetch(
-        `${API_URL}/mensagens/${encodeURIComponent(resposta.id_mensagem)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tag: null, id_duvida: null }),
-        },
-      );
-      await lerRespostaJson(
-        mensagemResposta,
-        "Falha ao desvincular mensagem de resposta",
-      );
       const exclusaoResposta = await fetch(
         `${API_URL}/respostas/${encodeURIComponent(resposta.id)}`,
         { method: "DELETE" },
       );
       await lerRespostaJson(exclusaoResposta, "Falha ao remover resposta");
     }
-    const mensagemOrigem = await fetch(
-      `${API_URL}/mensagens/${encodeURIComponent(duvida.id_mensagem_origem)}`,
-      {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tag: null,
-          id_duvida: null,
-          titulo_duvida: null,
-          respondido: false,
-        }),
-      },
-    );
-    await lerRespostaJson(mensagemOrigem, "Falha ao desvincular dúvida");
     const exclusaoDuvida = await fetch(
       `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
       { method: "DELETE" },
@@ -1174,47 +988,55 @@ async function removerDuvida(duvida, popup) {
   }
 }
 
-function renderizarDuvidas(mensagens) {
+function renderizarDuvidas() {
   const lista = document.querySelector("[data-duvidas-list]");
   const contador = document.querySelector(".duvidas-count");
   if (!lista || !contador) {
     return;
   }
 
-  const duvidas = duvidasAtuais.filter((duvida) => {
-    const origem = mensagens.find(
-      (mensagem) =>
-        String(mensagem.id) === String(duvida.id_mensagem_origem),
-    );
-    return origem && origem.status !== "Apagada";
-  });
+  const duvidas = window.Duvidas.resumirDuvidas(
+    duvidasAtuais,
+    respostasAtuais,
+    chatAtual?.id,
+  );
   contador.textContent = String(duvidas.length).padStart(2, "0");
   lista.replaceChildren();
   if (!duvidas.length) {
     const vazio = document.createElement("p");
     vazio.className = "duvida-vazia";
     vazio.textContent =
-      "Ainda não há dúvidas marcadas aqui. Você pode marcar uma em qualquer mensagem.";
+      "Ainda não há dúvidas nesta conversa. Use “Nova dúvida” para criar a primeira.";
     lista.appendChild(vazio);
     return;
   }
 
   duvidas.forEach((duvida) => {
-    const origem = mensagens.find(
-      (mensagem) =>
-        String(mensagem.id) === String(duvida.id_mensagem_origem),
-    );
+    const linha = document.createElement("div");
+    linha.className = "duvida-item";
     const item = document.createElement("button");
     item.type = "button";
     item.className = "faq-question";
-    item.textContent = origem?.titulo_duvida || duvida.texto;
+    item.textContent = duvida.titulo;
     item.dataset.duvidaId = String(duvida.id);
+    item.title = duvida.respondida ? "Dúvida respondida" : "Aguardando resposta";
+    item.classList.toggle("faq-question-answered", duvida.respondida);
     const indicador = document.createElement("span");
-    indicador.textContent = "+";
+    indicador.setAttribute("aria-hidden", "true");
+    indicador.textContent = duvida.respondida ? "✓" : "+";
     item.appendChild(indicador);
-
     item.addEventListener("click", () => abrirPopupDuvida(duvida));
-    lista.appendChild(item);
+
+    const responder = document.createElement("button");
+    responder.type = "button";
+    responder.className = "faq-reply-inline";
+    responder.textContent = "Responder";
+    responder.setAttribute("aria-label", `Responder dúvida ${duvida.titulo}`);
+    responder.addEventListener("click", () =>
+      iniciarRespostaDuvida({ duvida }),
+    );
+    linha.append(item, responder);
+    lista.appendChild(linha);
   });
 }
 
@@ -1298,34 +1120,6 @@ async function salvarEdicao() {
       },
     );
     await lerRespostaJson(resposta, "Falha ao editar mensagem");
-    const duvida = duvidasAtuais.find(
-      (item) => String(item.id_mensagem_origem) === String(idMensagem),
-    );
-    if (duvida) {
-      const respostaDuvida = await fetch(
-        `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ texto }),
-        },
-      );
-      await lerRespostaJson(respostaDuvida, "Falha ao editar texto da dúvida");
-    }
-    const respostaNormalizada = respostasAtuais.find(
-      (item) => String(item.id_mensagem) === String(idMensagem),
-    );
-    if (respostaNormalizada) {
-      const respostaApi = await fetch(
-        `${API_URL}/respostas/${encodeURIComponent(respostaNormalizada.id)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ texto_resposta: texto }),
-        },
-      );
-      await lerRespostaJson(respostaApi, "Falha ao editar texto da resposta");
-    }
     mensagemEmEdicao = null;
     atualizarModoEdicao(false);
     campoMensagem.value = "";
@@ -1358,84 +1152,11 @@ async function excluirMensagem(mensagem, controle) {
       body: JSON.stringify({
         texto: "Mensagem apagada",
         status: "Apagada",
-        tag: null,
-        id_duvida: null,
-        titulo_duvida: null,
         resposta_de: null,
-        respondido: false,
-        referencia_url: null,
-        referencia_titulo: null,
       }),
       },
     );
     await lerRespostaJson(resposta, "Falha ao apagar mensagem");
-    const duvida = duvidasAtuais.find(
-      (item) => String(item.id_mensagem_origem) === String(idMensagem),
-    );
-    const respostaNormalizada = respostasAtuais.find(
-      (item) => String(item.id_mensagem) === String(idMensagem),
-    );
-    if (duvida) {
-      const respostasDaDuvida = respostasAtuais.filter(
-        (item) => String(item.id_duvida) === String(duvida.id),
-      );
-      for (const respostaDuvida of respostasDaDuvida) {
-        const mensagemResposta = await fetch(
-          `${API_URL}/mensagens/${encodeURIComponent(respostaDuvida.id_mensagem)}`,
-          {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              tag: null,
-              id_duvida: null,
-              resposta_de: null,
-            }),
-          },
-        );
-        await lerRespostaJson(
-          mensagemResposta,
-          "Falha ao desvincular mensagem de resposta",
-        );
-        const exclusaoResposta = await fetch(
-          `${API_URL}/respostas/${encodeURIComponent(respostaDuvida.id)}`,
-          { method: "DELETE" },
-        );
-        await lerRespostaJson(
-          exclusaoResposta,
-          "Falha ao remover resposta da dúvida",
-        );
-      }
-      const exclusaoDuvida = await fetch(
-        `${API_URL}/duvidas/${encodeURIComponent(duvida.id)}`,
-        { method: "DELETE" },
-      );
-      await lerRespostaJson(exclusaoDuvida, "Falha ao remover dúvida");
-    } else if (respostaNormalizada) {
-      const exclusaoResposta = await fetch(
-        `${API_URL}/respostas/${encodeURIComponent(respostaNormalizada.id)}`,
-        { method: "DELETE" },
-      );
-      await lerRespostaJson(exclusaoResposta, "Falha ao remover resposta");
-      const respostaRestante = respostasAtuais.find(
-        (item) =>
-          String(item.id) !== String(respostaNormalizada.id) &&
-          String(item.id_duvida) === String(respostaNormalizada.id_duvida) &&
-          mensagensAtuais.some(
-            (mensagem) =>
-              String(mensagem.id) === String(item.id_mensagem) &&
-              mensagem.status !== "Apagada",
-          ),
-      );
-      const duvidaAtual = duvidasAtuais.find(
-        (item) => String(item.id) === String(respostaNormalizada.id_duvida),
-      );
-      if (duvidaAtual) {
-        await atualizarReferenciaDaDuvida(
-          duvidaAtual,
-          respostaRestante?.id_mensagem ?? null,
-        );
-      }
-    }
     fecharMenuMensagem(mensagem);
     await carregarMensagens();
   } catch (erro) {
@@ -1492,42 +1213,43 @@ function criarMenuMensagem(mensagem) {
       const submenu = document.createElement("div");
       submenu.className = "message-reply-submenu";
       submenu.setAttribute("role", "menu");
-      const duvidas = duvidasAtuais.filter((duvida) => {
-        const origem = mensagensAtuais.find(
-          (dados) =>
-            String(dados.id) === String(duvida.id_mensagem_origem),
+      const preencherSubmenu = () => {
+        const duvidas = window.Duvidas.resumirDuvidas(
+          duvidasAtuais,
+          respostasAtuais,
+          chatAtual?.id,
         );
-        return origem && origem.status !== "Apagada";
-      });
-      if (!duvidas.length) {
-        const vazio = document.createElement("span");
-        vazio.className = "message-reply-submenu-empty";
-        vazio.textContent = "Nenhuma dúvida por enquanto.";
-        submenu.appendChild(vazio);
-      } else {
+        submenu.replaceChildren();
+        if (!duvidas.length) {
+          const vazio = document.createElement("span");
+          vazio.className = "message-reply-submenu-empty";
+          vazio.textContent = "Nenhuma dúvida por enquanto.";
+          submenu.appendChild(vazio);
+          return;
+        }
         duvidas.forEach((duvida) => {
-          const origem = mensagensAtuais.find(
-            (dados) =>
-              String(dados.id) === String(duvida.id_mensagem_origem),
-          );
           const opcaoDuvida = document.createElement("button");
           opcaoDuvida.type = "button";
           opcaoDuvida.className = "dropdown-item";
           opcaoDuvida.setAttribute("role", "menuitem");
-          opcaoDuvida.textContent = origem?.titulo_duvida || duvida.texto;
+          opcaoDuvida.textContent = duvida.titulo;
           opcaoDuvida.title = `Dúvida ${duvida.id}`;
           opcaoDuvida.addEventListener("click", () => {
-            iniciarRespostaDuvida(mensagem, duvida);
+            iniciarRespostaDuvida({
+              duvida,
+              textoInicial: mensagem.dataset.textoOriginal || "",
+            });
             fecharMenuMensagem(mensagem);
           });
           submenu.appendChild(opcaoDuvida);
         });
-      }
+      };
       item.classList.add("message-reply-submenu-toggle");
       item.setAttribute("aria-haspopup", "true");
       item.setAttribute("aria-expanded", "false");
       item.innerHTML = 'Resposta <span aria-hidden="true">›</span>';
       const abrirSubmenu = () => {
+        preencherSubmenu();
         submenu.classList.add("show");
         item.setAttribute("aria-expanded", "true");
       };
@@ -1574,10 +1296,13 @@ function criarMenuMensagem(mensagem) {
       const podeMarcar = mensagem.dataset.status !== "Apagada";
       item.disabled = !podeMarcar;
       item.setAttribute("aria-disabled", String(!podeMarcar));
-      if (!podeMarcar) {
-        item.title = "Mensagem apagada não pode ser marcada como dúvida";
-      }
-      item.addEventListener("click", () => iniciarDuvida(mensagem));
+      item.title = podeMarcar
+        ? "Cria uma nova dúvida com uma cópia do texto desta mensagem"
+        : "Mensagem apagada não pode ser copiada para uma dúvida";
+      item.addEventListener("click", () => {
+        iniciarDuvida({ textoInicial: mensagem.dataset.textoOriginal || "" });
+        fecharMenuMensagem(mensagem);
+      });
     }
     menu.appendChild(item);
   });
@@ -1680,6 +1405,16 @@ function configurarMensagensLongas() {
   document.querySelectorAll(".message").forEach(configurarToggleMensagem);
 }
 
+function abrirPainelDuvidas() {
+  const painel = document.getElementById("conversation-info");
+  const secao = document.querySelector(".duvidas");
+  if (painel) painel.open = true;
+  if (secao) {
+    secao.open = true;
+    secao.scrollIntoView({ block: "nearest" });
+  }
+}
+
 function configurarToggleInformacoes() {
   const controle = document.querySelector(".info-toggle");
   const painel = document.getElementById("conversation-info");
@@ -1718,10 +1453,6 @@ function criarMensagem(texto, dados = {}) {
   }
   mensagem.dataset.dataHora = dados.data_hora || "";
   mensagem.dataset.status = dados.status || "Enviada";
-  mensagem.dataset.idDuvida = dados.id_duvida || "";
-  mensagem.dataset.tituloDuvida = dados.titulo_duvida || "";
-  mensagem.dataset.referenciaUrl = dados.referencia_url || "";
-  mensagem.dataset.referenciaTitulo = dados.referencia_titulo || "";
 
   const bolha = document.createElement("div");
   bolha.className = "message-bubble";
@@ -1744,45 +1475,6 @@ function criarMensagem(texto, dados = {}) {
 
   const metadados = document.createElement("div");
   metadados.className = "message-meta";
-  const eDuvida =
-    ["duvida", "duvidas"].includes(String(dados.tag).toLowerCase()) &&
-    dados.status !== "Apagada";
-  const eRespostaDuvida = dados.tag === "resposta" && dados.id_duvida;
-  const foiRespondida =
-    eDuvida &&
-    respostasAtuais.some(
-      (resposta) =>
-        String(resposta.id_duvida) === String(dados.id_duvida) &&
-        mensagensAtuais.some(
-          (mensagem) =>
-            String(mensagem.id) === String(resposta.id_mensagem) &&
-            mensagem.status !== "Apagada",
-        ),
-    );
-  if (eDuvida || eRespostaDuvida) {
-    const indicador = document.createElement("button");
-    indicador.type = "button";
-    indicador.className = `message-topic-indicator ${eDuvida ? "message-question-indicator" : "message-answer-indicator"}`;
-    indicador.classList.toggle("message-question-answered", foiRespondida);
-    indicador.setAttribute(
-      "aria-label",
-      eDuvida ? "Dúvida" : "Dúvida respondida",
-    );
-    indicador.textContent = eDuvida ? "?" : "!";
-    indicador.title = "Abrir dúvida e respostas";
-    indicador.addEventListener("click", (evento) => {
-      evento.stopPropagation();
-      abrirDuvidaPorId(dados.id_duvida);
-    });
-    metadados.appendChild(indicador);
-  }
-  if (eDuvida) {
-    const titulo = document.createElement("span");
-    titulo.className = "message-topic-title";
-    titulo.textContent =
-      dados.titulo_duvida || `Dúvida ${dados.id_duvida || ""}`.trim();
-    metadados.appendChild(titulo);
-  }
   metadados.appendChild(horario);
   if (foiEnviada) {
     const status = document.createElement("span");
@@ -1814,7 +1506,6 @@ async function enviarMensagem(evento) {
   }
 
   let mensagemSalva = null;
-  let respostaCriada = null;
   try {
     const resposta = await fetch(`${API_URL}/mensagens`, {
       method: "POST",
@@ -1823,82 +1514,19 @@ async function enviarMensagem(evento) {
         id_chat: chatAtual.id,
         id_remetente: idRemetente,
         texto,
-        tag: null,
-        id_duvida: mensagemEmResposta?.idDuvida || null,
-        resposta_de: mensagemEmResposta?.idDuvida
-          ? null
-          : mensagemEmResposta?.id || null,
+        resposta_de: mensagemEmResposta?.id || null,
         data_hora: new Date().toISOString(),
         status: "Enviada",
       }),
     });
 
-    if (!resposta.ok) {
-      throw new Error(`Falha ao salvar mensagem (${resposta.status}).`);
-    }
-
     mensagemSalva = await lerRespostaJson(
       resposta,
       "Falha ao salvar mensagem",
     );
-    if (mensagemEmResposta?.idDuvida) {
-      const respostaNormalizada = await fetch(`${API_URL}/respostas`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id_duvida: mensagemEmResposta.idDuvida,
-          id_mensagem: mensagemSalva.id,
-          texto_resposta: texto,
-        }),
-      });
-      respostaCriada = await lerRespostaJson(
-        respostaNormalizada,
-        "Falha ao salvar resposta vinculada",
-      );
-      const duvida = duvidasAtuais.find(
-        (item) =>
-          String(item.id) === String(mensagemEmResposta.idDuvida),
-      );
-      if (!duvida) throw new Error("A dúvida selecionada não foi encontrada.");
-      await atualizarReferenciaDaDuvida(duvida, mensagemSalva.id);
-    }
   } catch (erro) {
-    const errosReversao = [];
-    if (respostaCriada) {
-      try {
-        const exclusaoResposta = await fetch(
-          `${API_URL}/respostas/${encodeURIComponent(respostaCriada.id)}`,
-          { method: "DELETE" },
-        );
-        await lerRespostaJson(
-          exclusaoResposta,
-          "Falha ao reverter a resposta não vinculada",
-        );
-      } catch (erroReversao) {
-        errosReversao.push(erroReversao);
-      }
-    }
-    if (mensagemSalva) {
-      try {
-        const exclusaoMensagem = await fetch(
-          `${API_URL}/mensagens/${encodeURIComponent(mensagemSalva.id)}`,
-          { method: "DELETE" },
-        );
-        await lerRespostaJson(
-          exclusaoMensagem,
-          "Falha ao reverter a mensagem não vinculada",
-        );
-      } catch (erroReversao) {
-        errosReversao.push(erroReversao);
-      }
-    }
     console.error("Erro ao salvar mensagem:", erro);
-    alert("Não conseguimos salvar sua mensagem agora. Tente novamente.");
-    const complemento =
-      errosReversao.length > 0
-        ? ` A reversão também falhou em ${errosReversao.length} operação(ões).`
-        : "";
-    alert(`Não conseguimos enviar sua mensagem agora.${complemento}`);
+    alert("Não conseguimos enviar sua mensagem agora. Tente novamente.");
   }
   if (!mensagemSalva) return;
   campoMensagem.value = "";
@@ -2084,7 +1712,7 @@ async function iniciarNovoChat(idDestinatario, botao) {
     );
     if (conversaExistente) {
       chatAtual = conversaExistente;
-      assinaturaMensagens = "";
+      reiniciarAssinaturas();
       bootstrap.Modal.getOrCreateInstance(
         document.querySelector("#new-chat-modal"),
       ).hide();
@@ -2105,7 +1733,7 @@ async function iniciarNovoChat(idDestinatario, botao) {
     chatAtual = novoChat;
     destinatarioAtual = idDestinatario;
     perfilContatoCarregado = null;
-    assinaturaMensagens = "";
+    reiniciarAssinaturas();
     bootstrap.Modal.getOrCreateInstance(
       document.querySelector("#new-chat-modal"),
     ).hide();
@@ -2148,7 +1776,10 @@ async function carregarMensagens() {
     await atualizarSeletorConversas(chats, idUsuarioLogado);
 
     if (!chatAtual) {
-      assinaturaMensagens = "";
+      reiniciarAssinaturas();
+      duvidasAtuais = [];
+      respostasAtuais = [];
+      renderizarDuvidas();
       chat.querySelectorAll(".message, .chat-state").forEach((item) =>
         item.remove(),
       );
@@ -2179,7 +1810,7 @@ async function carregarMensagens() {
         ),
         fetch(`${API_URL}/respostas`),
       ]);
-    const mensagensOriginais = await lerRespostaJson(
+    const mensagens = await lerRespostaJson(
       respostaMensagens,
       "Falha ao carregar mensagens",
     );
@@ -2195,39 +1826,6 @@ async function carregarMensagens() {
     respostasAtuais = todasRespostas.filter((resposta) =>
       idsDuvidas.has(String(resposta.id_duvida)),
     );
-    const duvidasPorMensagem = new Map(
-      duvidasAtuais.map((duvida) => [
-        String(duvida.id_mensagem_origem),
-        duvida,
-      ]),
-    );
-    const respostasPorMensagem = new Map(
-      respostasAtuais.map((resposta) => [
-        String(resposta.id_mensagem),
-        resposta,
-      ]),
-    );
-    const mensagens = mensagensOriginais.map((mensagem) => {
-      const duvida = duvidasPorMensagem.get(String(mensagem.id));
-      const resposta = respostasPorMensagem.get(String(mensagem.id));
-      return {
-        ...mensagem,
-        ...(duvida
-          ? {
-              tag: "duvidas",
-              id_duvida: duvida.id,
-            }
-          : {}),
-        ...(resposta
-          ? {
-              tag: "resposta",
-              id_duvida: resposta.id_duvida,
-              referencia_url: resposta.referencia_url,
-              referencia_titulo: resposta.referencia_titulo,
-            }
-          : {}),
-      };
-    });
     const mensagensPorId = new Map(
       mensagens.map((mensagem) => [String(mensagem.id), mensagem]),
     );
@@ -2262,8 +1860,21 @@ async function carregarMensagens() {
         mensagem.resposta_nome = nome;
       }),
     );
-    mensagensAtuais = mensagens;
-    renderizarDuvidas(mensagens);
+    const novaAssinaturaDuvidas = [
+      duvidasAtuais
+        .map((duvida) => `${duvida.id}:${duvida.titulo}:${duvida.texto}`)
+        .join("|"),
+      respostasAtuais
+        .map(
+          (resposta) =>
+            `${resposta.id}:${resposta.id_duvida}:${resposta.texto_resposta}:${resposta.referencia_url}:${resposta.referencia_titulo}`,
+        )
+        .join("|"),
+    ].join(";");
+    if (novaAssinaturaDuvidas !== assinaturaDuvidas) {
+      assinaturaDuvidas = novaAssinaturaDuvidas;
+      renderizarDuvidas();
+    }
     mensagens.sort((mensagemA, mensagemB) => {
       const dataA = Date.parse(mensagemA.data_hora);
       const dataB = Date.parse(mensagemB.data_hora);
@@ -2280,22 +1891,12 @@ async function carregarMensagens() {
 
       return dataA - dataB;
     });
-    const novaAssinatura = [
-      "mensagens:" +
-        mensagens
-          .map(
-            (mensagem) =>
-              `${mensagem.id}:${mensagem.status}:${mensagem.texto}:${mensagem.tag}:${mensagem.id_duvida}:${mensagem.titulo_duvida}`,
-          )
-          .join("|"),
-      "respostas:" +
-        respostasAtuais
-          .map(
-            (resposta) =>
-              `${resposta.id}:${resposta.texto_resposta}:${resposta.referencia_url}:${resposta.referencia_titulo}`,
-          )
-          .join("|"),
-    ].join(";");
+    const novaAssinatura = mensagens
+      .map(
+        (mensagem) =>
+          `${mensagem.id}:${mensagem.status}:${mensagem.texto}:${mensagem.resposta_de}`,
+      )
+      .join("|");
     if (novaAssinatura === assinaturaMensagens) {
       return;
     }
@@ -2383,7 +1984,7 @@ document
       );
       if (!conversa || String(conversa.id) === String(chatAtual?.id)) return;
       chatAtual = conversa;
-      assinaturaMensagens = "";
+      reiniciarAssinaturas();
       await carregarMensagens();
     });
 document
@@ -2427,8 +2028,14 @@ if (formularioChat && campoMensagem && chat) {
   document
     .querySelector(".doubt-modal")
     ?.addEventListener("hidden.bs.modal", () => {
-      mensagemEmDuvida = null;
+      duvidaEmEdicao = null;
     });
+  document
+    .querySelector("[data-duvida-nova]")
+    ?.addEventListener("click", () => iniciarDuvida());
+  document
+    .querySelector("[data-duvidas-open]")
+    ?.addEventListener("click", abrirPainelDuvidas);
   document
     .querySelector("[data-reply-modal-save]")
     ?.addEventListener("click", salvarRespostaDuvida);
@@ -2438,7 +2045,7 @@ if (formularioChat && campoMensagem && chat) {
   document
     .querySelector(".reply-modal")
     ?.addEventListener("hidden.bs.modal", () => {
-      mensagemEmResposta = null;
+      respostaEmEdicao = null;
     });
 }
 

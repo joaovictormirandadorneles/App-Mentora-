@@ -1,4 +1,4 @@
-(() => {
+(function (root) {
   const API_URL = "http://localhost:3000";
   const GRUPO_DA_CATEGORIA = {
     evento: "eventos",
@@ -32,16 +32,19 @@
     return nomes;
   }
 
+  // Lembrete pessoal: privado cujo destinatário é o próprio autor (ou ausente).
   function ehLembrete(notificacao, usuarioId, grupos = gruposDeTags) {
     if (!notificacao) return false;
-    const ehAutor = Number(notificacao.id_autor) === Number(usuarioId);
-    const ehDestinatario =
-      notificacao.id_destinatario != null &&
-      Number(notificacao.id_destinatario) === Number(usuarioId);
     const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
+    const autor = Number(notificacao.id_autor);
+    const destinatario = notificacao.id_destinatario;
+    const pessoal =
+      tags.includes("privado") &&
+      autor === Number(usuarioId) &&
+      (destinatario == null || Number(destinatario) === autor);
     const tagsLembrete = nomesDeTags("lembrete", grupos);
     return (
-      (ehAutor || ehDestinatario) &&
+      pessoal &&
       (tags.includes("silencioso") ||
         tags.some((tag) => tagsLembrete.includes(tag)))
     );
@@ -63,23 +66,79 @@
     };
   }
 
-  function notificacaoVisivel(notificacao, usuarioId) {
-    const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
-    if (tags.includes("global")) return true;
+  function paraId(valor) {
+    if (typeof valor === "number") return Number.isInteger(valor) && valor >= 0 ? valor : null;
+    if (typeof valor === "string" && /^\d+$/.test(valor.trim())) return Number(valor);
+    return null;
+  }
+
+  function tagsDe(notificacao) {
+    return notificacao && Array.isArray(notificacao.tags) ? notificacao.tags : [];
+  }
+
+  // Privado é 1 – 1..0: id_destinatario é um único id ou null/ausente, nunca lista.
+  function destinatarioValido(notificacao) {
+    const destinatario = notificacao && notificacao.id_destinatario;
+    return destinatario == null || paraId(destinatario) !== null;
+  }
+
+  function validarNotificacao(notificacao) {
+    const erros = [];
+    const tags = tagsDe(notificacao);
+    const global = tags.includes("global");
+    const privado = tags.includes("privado");
+    if (global === privado) erros.push("A notificação deve ser global ou privada.");
+    if (global) {
+      if (paraId(notificacao.id_disciplina) === null) {
+        erros.push("Notificação global exige id_disciplina.");
+      }
+      if (notificacao.id_destinatario != null) {
+        erros.push("Notificação global não tem destinatário individual.");
+      }
+    }
+    if (privado && !destinatarioValido(notificacao)) {
+      erros.push("Notificação privada aceita no máximo um destinatário (id único ou null).");
+    }
+    return { valida: erros.length === 0, erros };
+  }
+
+  function usuarioInscrito(usuario, idDisciplina) {
+    const disciplinas = usuario && Array.isArray(usuario.id_disciplinas) ? usuario.id_disciplinas : [];
+    return disciplinas.some((id) => String(id) === String(idDisciplina));
+  }
+
+  function notificacaoVisivel(notificacao, usuario) {
+    if (!notificacao || !usuario || !validarNotificacao(notificacao).valida) return false;
+    const usuarioId = paraId(usuario.id);
+    if (usuarioId === null) return false;
+    if (tagsDe(notificacao).includes("global")) {
+      return usuarioInscrito(usuario, notificacao.id_disciplina);
+    }
     return (
-      notificacao.id_destinatario != null &&
-      Number(notificacao.id_destinatario) === Number(usuarioId)
+      paraId(notificacao.id_autor) === usuarioId ||
+      paraId(notificacao.id_destinatario) === usuarioId
     );
   }
 
-  function getUsuarioId() {
+  function getUsuarioSessao() {
     try {
       const usuario = JSON.parse(localStorage.getItem("usuarioCorrente") || "null");
-      const id = Number(usuario?.id);
-      return usuario && Number.isInteger(id) && id >= 0 ? id : null;
+      return usuario && paraId(usuario.id) !== null ? usuario : null;
     } catch (erro) {
       console.error("Não foi possível ler o usuário da sessão:", erro);
       return null;
+    }
+  }
+
+  // O usuário salvo na sessão pode estar desatualizado (id_disciplinas).
+  async function obterUsuarioAtual() {
+    const sessao = getUsuarioSessao();
+    if (!sessao) return null;
+    try {
+      return await api("/usuarios/" + encodeURIComponent(sessao.id));
+    } catch (erro) {
+      console.error("Usando usuário da sessão; falha ao buscar /usuarios:", erro);
+      return sessao;
     }
   }
 
@@ -298,8 +357,8 @@
   }
 
   async function carregarNotificacoes() {
-    const idUsuario = getUsuarioId();
-    if (idUsuario === null) {
+    const usuarioAtual = await obterUsuarioAtual();
+    if (!usuarioAtual) {
       estado.hidden = false;
       estado.textContent = "Entre na sua conta para acompanhar as novidades.";
       lista.replaceChildren();
@@ -329,7 +388,7 @@
       notificacoesCarregadas = (
         Array.isArray(notificacoesResult.value) ? notificacoesResult.value : []
       )
-        .filter((notificacao) => notificacaoVisivel(notificacao, idUsuario))
+        .filter((notificacao) => notificacaoVisivel(notificacao, usuarioAtual))
         .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
       preencherFiltroCategorias();
       filtroCategoria.value = "";
@@ -368,11 +427,20 @@
     filtroTag.addEventListener("change", mostrarNotificacoes);
   }
 
-  window.Notificacoes = {
+  const Notificacoes = {
     ehLembrete,
     lembreteParaTarefa,
     nomesDeTags,
+    notificacaoVisivel,
+    validarNotificacao,
+    destinatarioValido,
+    usuarioInscrito,
   };
 
-  document.addEventListener("DOMContentLoaded", iniciar);
-})();
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = Notificacoes;
+  } else {
+    root.Notificacoes = Notificacoes;
+    document.addEventListener("DOMContentLoaded", iniciar);
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,7 +1,7 @@
 /* Configuração da API e variáveis globais */
 const API = "http://localhost:3000";
 const ICONES = {
-  agendamento: "📅",
+  monitoria: "📅",
   lembrete: "⏰",
   tarefa: "📝",
   evento: "🎉",
@@ -11,6 +11,7 @@ let usuarioAtual = null;
 let tarefasAtuais = [];
 let disciplinasAtuais = [];
 let usuariosAtuais = [];
+let locaisAtuais = [];
 let lembreteEmEdicao = null;
 let gruposDeTags = {};
 let periodoDisciplinaSelecionado = null;
@@ -60,6 +61,8 @@ async function carregarDados() {
   const [
     tagsResult,
     monitoresResult,
+    monitoriasResult,
+    ocorrenciasResult,
     notificacoesResult,
     tarefasResult,
     disciplinasResult,
@@ -69,6 +72,8 @@ async function carregarDados() {
     await Promise.allSettled([
       api("/tags"),
       api("/monitores"),
+      api("/monitorias"),
+      api("/ocorrencias_monitorias"),
       api("/notificacoes"),
       api("/tarefas"),
       api("/disciplinas"),
@@ -88,6 +93,31 @@ async function carregarDados() {
     monitores = monitoresResult.value;
   } else {
     console.error("Erro ao carregar /monitores:", monitoresResult.reason);
+  }
+
+  let monitorias = [];
+  if (
+    monitoriasResult.status === "fulfilled" &&
+    Array.isArray(monitoriasResult.value)
+  ) {
+    monitorias = monitoriasResult.value;
+  } else if (monitoriasResult.status === "rejected") {
+    console.error("Erro ao carregar /monitorias:", monitoriasResult.reason);
+  } else {
+    console.error("A resposta de /monitorias não contém uma lista.");
+  }
+  let ocorrencias = [];
+  if (
+    ocorrenciasResult.status === "fulfilled" &&
+    Array.isArray(ocorrenciasResult.value)
+  ) {
+    ocorrencias = ocorrenciasResult.value;
+  } else if (ocorrenciasResult.status === "rejected") {
+    console.error("Erro ao carregar /ocorrencias_monitorias:", ocorrenciasResult.reason);
+    monitorias = [];
+  } else {
+    console.error("A resposta de /ocorrencias_monitorias não contém uma lista.");
+    monitorias = [];
   }
 
   let todasNotificacoes = [];
@@ -120,6 +150,7 @@ async function carregarDados() {
   if (locaisResult.status === "rejected") {
     console.error("Erro ao carregar /locais:", locaisResult.reason);
   }
+  locaisAtuais = Array.isArray(locais) ? locais : [];
 
   const idsDisciplinasUsuario = Array.isArray(usuario.id_disciplinas)
     ? usuario.id_disciplinas.map(String)
@@ -128,21 +159,18 @@ async function carregarDados() {
     usuario.cargo === "mon" || usuario.cargo === "monitor";
   const ehAdministrador =
     usuario.cargo === "adm" || usuario.cargo === "administrador";
-  const monitoriasDoUsuario = monitores
-    .filter((registro) =>
-      ehMonitor
-        ? String(registro.id_monitor) === String(usuario.id)
-        : ehAdministrador ||
-          idsDisciplinasUsuario.includes(String(registro.id_disciplina)),
-    )
-    .flatMap((registro) =>
-      (registro.monitorias?.dias || []).map((dia, indice) => ({
-        ...dia,
-        id: `${registro.id}-${indice}`,
-        id_monitor: registro.id_monitor,
-        id_disciplina: registro.id_disciplina,
-      })),
-    );
+  const horariosDoUsuario = monitorias.filter((monitoria) =>
+    ehMonitor
+      ? String(monitoria.id_monitor) === String(usuario.id)
+      : ehAdministrador ||
+        idsDisciplinasUsuario.includes(String(monitoria.id_disciplina)),
+  );
+  // O monitor dono também vê as já iniciadas e ainda não concluídas (para concluir).
+  const monitoriasDoUsuario = window.MonitoriaEdicao.listarOcorrencias(
+    horariosDoUsuario,
+    ocorrencias,
+    usuario,
+  ).filter((monitoria) => !monitoria.concluido);
 
   const idsDisciplinasPermitidas = ehMonitor
     ? [
@@ -196,24 +224,35 @@ async function carregarDados() {
   };
   const tarefasMonitorias = monitoriasDoUsuario.map((monitoria) => ({
     id: monitoria.id,
-    tipo: "agendamento",
+    tipo: "monitoria",
     descricao:
       "Monitoria · " +
       (disciplinaPorId.get(String(monitoria.id_disciplina))?.nome ||
         `Disciplina ${monitoria.id_disciplina}`),
     detalhe: [
-      monitoria.dia,
+      monitoria.data
+        ? new Date(`${monitoria.data}T00:00:00`).toLocaleDateString("pt-BR", {
+            weekday: "short",
+            day: "2-digit",
+            month: "short",
+          })
+        : "",
       monitoria.hora_inicio,
       monitoria.duracao ? `${monitoria.duracao}h` : "",
       formatarLocal(monitoria.local),
       monitoria.capacidade != null
         ? `${monitoria.inscritos || 0}/${monitoria.capacidade} inscritos`
         : "",
+      window.MonitoriaEdicao.normalizarTag(monitoria.tag)
+        ? window.MonitoriaEdicao.rotuloTag(monitoria.tag)
+        : "",
+      monitoria.descricao || "",
     ]
       .filter(Boolean)
       .join(" · "),
-    data: monitoria.data || "",
+    data: monitoria.dataHora.toISOString(),
     concluida: Boolean(monitoria.concluido),
+    ocorrencia: monitoria,
   }));
 
   const tarefasDoUsuario = tarefas
@@ -260,6 +299,8 @@ function renderCabecalho(usuario) {
     : usuario.nome.split(" ")[0];
   document.getElementById("saudacao").textContent =
     saudacaoPorHorario() + ", " + tratamento + "!";
+  document.getElementById("dia-semana").textContent =
+    new Date().toLocaleDateString("pt-BR", { weekday: "long" });
   document.getElementById("perfil-inicial").textContent =
     (window.Perfil ? Perfil.obterIniciais(usuario.nome) : "") ||
     usuario.nome.charAt(0).toUpperCase();
@@ -355,6 +396,15 @@ function renderTarefas(todasTarefas) {
     li.querySelector(".tarefa__data").textContent =
       formatarData(t.data) + (t.modalidade ? " - " + t.modalidade : "");
 
+    if (t.tipo === "monitoria" && t.ocorrencia) {
+      const acoesMonitoria = window.MonitoriaEdicao.criarAcoes(t.ocorrencia, {
+        usuario: usuarioAtual,
+        locais: locaisAtuais,
+        aoAtualizar: atualizarTarefas,
+      });
+      if (acoesMonitoria) li.querySelector(".tarefa__corpo").appendChild(acoesMonitoria);
+    }
+
     if (t.tipo === "lembrete") {
       const excluir = document.createElement("button");
       excluir.className = "tarefa__excluir";
@@ -369,6 +419,12 @@ function renderTarefas(todasTarefas) {
 
     lista.appendChild(li);
   });
+}
+
+async function atualizarTarefas() {
+  const { tarefas } = await carregarDados();
+  tarefasAtuais = tarefas;
+  renderTarefas(tarefas);
 }
 
 function periodoNumerico(valor) {
@@ -811,6 +867,8 @@ function abrirFormularioLembrete() {
   lembreteEmEdicao = null;
   const form = document.getElementById("form-lembrete");
   if (form) form.reset();
+  const erroNovo = document.getElementById("erro-lembrete");
+  if (erroNovo) erroNovo.textContent = "";
 
   preencherCategoriasLembrete();
 
@@ -840,9 +898,10 @@ function editarLembrete(id) {
 
   document.getElementById("lembrete-titulo").value = lembrete.descricao;
   document.getElementById("lembrete-descricao").value = lembrete.detalhe || "";
-  document.getElementById("lembrete-data").value = valorDataLocal(
-    lembrete.data,
-  );
+  const valorData = valorDataLocal(lembrete.data);
+  if (window.SeletorDataHora) window.SeletorDataHora.definirValor("lembrete-data", valorData);
+  else document.getElementById("lembrete-data").value = valorData;
+  document.getElementById("erro-lembrete").textContent = "";
   document.getElementById("lembrete-tag").value = lembrete.tag || "";
 
   document.getElementById("titulo-dialog-lembrete").textContent =
@@ -906,9 +965,18 @@ async function salvarLembrete(evento) {
   const titulo = String(dados.get("titulo") || "").trim();
   const descricao = String(dados.get("descricao") || "").trim();
   const dataInput = dados.get("data");
-  const dataHora = dataInput
-    ? new Date(dataInput).toISOString()
-    : new Date().toISOString();
+  const erroLembrete = document.getElementById("erro-lembrete");
+  if (!dataInput || isNaN(new Date(dataInput).getTime())) {
+    if (erroLembrete) erroLembrete.textContent = "Escolha o dia e o horário do lembrete.";
+    const seletor = window.SeletorDataHora && window.SeletorDataHora.controladorDe("lembrete-data");
+    if (seletor) {
+      seletor.marcarInvalido();
+      (seletor.botaoDia.hasAttribute("aria-invalid") ? seletor.botaoDia : seletor.botaoHora).focus();
+    }
+    return;
+  }
+  if (erroLembrete) erroLembrete.textContent = "";
+  const dataHora = new Date(dataInput).toISOString();
   const tag = String(dados.get("tag") || "");
 
   const idUsuario = usuarioAtual ? usuarioAtual.id : getUsuarioId();
@@ -972,9 +1040,242 @@ async function salvarLembrete(evento) {
   }
 }
 
+function obterMonitoriasDasDuasSemanas(usuario, monitorias, ocorrencias) {
+  const disciplinasDoUsuario = new Set(
+    Array.isArray(usuario.id_disciplinas)
+      ? usuario.id_disciplinas.map(String)
+      : [],
+  );
+  // O monitor dono também vê (e pode editar/concluir) as suas monitorias de
+  // qualquer disciplina, inclusive as já iniciadas e ainda não concluídas.
+  const horarios = monitorias.filter(
+    (monitoria) =>
+      disciplinasDoUsuario.has(String(monitoria.id_disciplina)) ||
+      window.MonitoriaEdicao.podeEditar(usuario, monitoria),
+  );
+  return window.MonitoriaEdicao.listarOcorrencias(horarios, ocorrencias, usuario)
+    .map((monitoria) => {
+      if (monitoria.concluido === true || monitoria.concluido === "true") {
+        return null;
+      }
+
+      const capacidadeInformada =
+        monitoria.capacidade !== null &&
+        monitoria.capacidade !== undefined &&
+        Number.isFinite(Number(monitoria.capacidade)) &&
+        Number(monitoria.capacidade) >= 0;
+      const inscritos =
+        monitoria.inscritos === null || monitoria.inscritos === undefined
+          ? 0
+          : Number(monitoria.inscritos);
+      const inscritosInformados =
+        Number.isFinite(inscritos) && inscritos >= 0;
+      const capacidade = capacidadeInformada
+        ? Number(monitoria.capacidade)
+        : null;
+
+      return {
+        ...monitoria,
+        duracao: Number(monitoria.duracao),
+        capacidade,
+        inscritos: inscritosInformados ? inscritos : null,
+        vagas:
+          capacidade !== null && inscritosInformados
+            ? Math.max(0, capacidade - inscritos)
+            : null,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.dataHora - b.dataHora);
+}
+
+function formatarLocalMonitoria(local, locais) {
+  if (!local) return "Local a combinar";
+  const campus = locais
+    .map((item) => item.campus)
+    .find((item) => String(item?.id_campus) === String(local.id_campus));
+  const predio = campus?.predios?.find(
+    (item) => String(item.id_predio) === String(local.id_predio),
+  );
+  return [
+    predio?.nome_predio ||
+      (local.id_predio != null ? `Prédio ${local.id_predio}` : ""),
+    local.andar != null ? `${local.andar}º andar` : "",
+    local.sala != null ? `Sala ${local.sala}` : "",
+  ]
+    .filter(Boolean)
+    .join(", ") || "Local a combinar";
+}
+
+function criarCardMonitoriaAgendamento(
+  monitoria,
+  disciplinasPorId,
+  usuariosPorId,
+  locais,
+  usuario,
+) {
+  const card = document.createElement("article");
+  card.className = "agendamento-monitorias__card";
+
+  const titulo = document.createElement("h3");
+  titulo.className = "agendamento-monitorias__disciplina";
+  titulo.textContent =
+    disciplinasPorId.get(String(monitoria.id_disciplina))?.nome ||
+    `Disciplina ${monitoria.id_disciplina}`;
+
+  const data = document.createElement("p");
+  data.className = "agendamento-monitorias__detalhe";
+  const opcoesData = {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  };
+  const inicio = monitoria.dataHora.toLocaleDateString("pt-BR", opcoesData);
+  const horarioInicio = monitoria.dataHora.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const horarioFim =
+    Number.isFinite(monitoria.duracao) && monitoria.duracao > 0
+      ? new Date(
+          monitoria.dataHora.getTime() + monitoria.duracao * 60 * 60 * 1000,
+        ).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      : null;
+  data.textContent = `Quando: ${inicio}, ${horarioInicio}${horarioFim ? `–${horarioFim}` : ""}`;
+
+  const monitor = usuariosPorId.get(String(monitoria.id_monitor));
+  const detalhes = document.createElement("p");
+  detalhes.className = "agendamento-monitorias__detalhe";
+  detalhes.textContent = `Monitor: ${monitor?.apelido || monitor?.nome || "A definir"} · Local: ${formatarLocalMonitoria(monitoria.local, locais)}`;
+
+  const capacidade = document.createElement("p");
+  capacidade.className = "agendamento-monitorias__detalhe";
+  if (monitoria.capacidade === null) {
+    capacidade.textContent = "Capacidade não informada.";
+  } else if (monitoria.inscritos === null) {
+    capacidade.textContent = `Capacidade: ${monitoria.capacidade} · Inscrições não informadas.`;
+  } else {
+    capacidade.textContent = `Capacidade: ${monitoria.capacidade} · Inscritos: ${monitoria.inscritos} · Vagas restantes: ${monitoria.vagas}`;
+  }
+
+  card.append(titulo, data, detalhes, capacidade);
+  const detalhesExtras = window.MonitoriaEdicao.criarDetalhes(monitoria);
+  if (detalhesExtras) card.append(detalhesExtras);
+  // Só o monitor dono vê Editar/Concluir; para os demais retorna null.
+  const acoesMonitoria = window.MonitoriaEdicao.criarAcoes(monitoria, {
+    usuario,
+    locais,
+    aoAtualizar: async () => {
+      await Promise.all([abrirMonitoriasParaAgendamento(), atualizarTarefas()]);
+    },
+  });
+  if (acoesMonitoria) card.append(acoesMonitoria);
+  return card;
+}
+
+async function abrirMonitoriasParaAgendamento() {
+  const dialogo = document.getElementById("dialog-novo-agendamento");
+  const estado = document.getElementById("estado-monitorias-agendamento");
+  const lista = document.getElementById("lista-monitorias-agendamento");
+  if (!dialogo || !estado || !lista) return;
+
+  if (!dialogo.open) dialogo.showModal();
+  dialogo.setAttribute("aria-busy", "true");
+  estado.hidden = false;
+  estado.setAttribute("role", "status");
+  estado.textContent = "Buscando monitorias para suas disciplinas...";
+  lista.replaceChildren();
+
+  try {
+    const idUsuario = getUsuarioId();
+    if (idUsuario === null) return;
+    const [usuario, disciplinas, usuarios, monitorias, ocorrencias, locais] =
+      await Promise.all([
+        api(`/usuarios/${encodeURIComponent(idUsuario)}`),
+        api("/disciplinas"),
+        api("/usuarios"),
+        api("/monitorias"),
+        api("/ocorrencias_monitorias"),
+        api("/locais"),
+      ]);
+    if (!usuario || String(usuario.id) !== String(idUsuario)) {
+      throw new Error("A API não retornou o usuário corrente.");
+    }
+    if (
+      !Array.isArray(disciplinas) ||
+      !Array.isArray(usuarios) ||
+      !Array.isArray(monitorias) ||
+      !Array.isArray(ocorrencias) ||
+      !Array.isArray(locais)
+    ) {
+      throw new Error("A API retornou dados inválidos para as monitorias.");
+    }
+
+    const idsDisciplinas = Array.isArray(usuario.id_disciplinas)
+      ? usuario.id_disciplinas
+      : [];
+    if (idsDisciplinas.length === 0) {
+      estado.textContent =
+        "Cadastre disciplinas para visualizar as monitorias disponíveis.";
+      return;
+    }
+
+    const monitoriasDaSemana = obterMonitoriasDasDuasSemanas(
+      usuario,
+      monitorias,
+      ocorrencias,
+    );
+    const disciplinasSemHorario = disciplinas.filter(
+      (disciplina) =>
+        idsDisciplinas.some((id) => String(id) === String(disciplina.id)) &&
+        disciplina.id_monitor != null &&
+        !monitorias.some(
+          (horario) =>
+            String(horario.id_disciplina) === String(disciplina.id) &&
+            String(horario.id_monitor) === String(disciplina.id_monitor),
+        ),
+    );
+    if (monitoriasDaSemana.length === 0) {
+      estado.textContent = disciplinasSemHorario.length
+        ? `Ainda não há horários semanais cadastrados para: ${disciplinasSemHorario.map((disciplina) => disciplina.nome).join(", ")}.`
+        : "Nenhuma monitoria disponível nesta semana ou na próxima para suas disciplinas cadastradas.";
+      return;
+    }
+
+    const disciplinasPorId = new Map(
+      disciplinas.map((disciplina) => [String(disciplina.id), disciplina]),
+    );
+    const usuariosPorId = new Map(
+      usuarios.map((item) => [String(item.id), item]),
+    );
+    lista.replaceChildren(
+      ...monitoriasDaSemana.map((monitoria) =>
+        criarCardMonitoriaAgendamento(
+          monitoria,
+          disciplinasPorId,
+          usuariosPorId,
+          locais,
+          usuario,
+        ),
+      ),
+    );
+    estado.hidden = disciplinasSemHorario.length === 0;
+    estado.textContent = disciplinasSemHorario.length
+      ? `Horários semanais ainda não cadastrados para: ${disciplinasSemHorario.map((disciplina) => disciplina.nome).join(", ")}.`
+      : "";
+  } catch (falha) {
+    console.error("Erro ao carregar monitorias para agendamento:", falha);
+    estado.setAttribute("role", "alert");
+    estado.textContent =
+      "Não foi possível carregar as monitorias. Tente novamente.";
+  } finally {
+    dialogo.removeAttribute("aria-busy");
+  }
+}
+
 const acoes = {
-  "novo-agendamento": () =>
-    alert("Em breve, você poderá agendar uma monitoria por aqui."),
+  "novo-agendamento": abrirMonitoriasParaAgendamento,
   "novo-lembrete": abrirFormularioLembrete,
   "editar-lembretes": abrirSelecaoLembrete,
   "disciplinas-disponiveis": abrirGerenciadorDisciplinas,
@@ -1043,6 +1344,15 @@ function iniciarAcoes() {
       }
     },
   );
+
+  ["fechar-novo-agendamento", "cancelar-novo-agendamento"].forEach((id) => {
+    const botao = document.getElementById(id);
+    if (botao) {
+      botao.addEventListener("click", () =>
+        document.getElementById("dialog-novo-agendamento").close(),
+      );
+    }
+  });
 }
 document.addEventListener("DOMContentLoaded", async () => {
   // sem login, o getUsuarioId já manda pra tela de login, então nem carrega o resto
