@@ -191,6 +191,19 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
     font-size: 0.68rem;
 }
 
+.content .chat-state {
+    align-self: center;
+    max-width: min(100%, 28rem);
+    margin: auto;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.9rem;
+    color: #e5def4;
+    background: rgba(42, 31, 71, 0.8);
+    line-height: 1.5;
+    text-align: center;
+}
+
 /* Mensagens recebidas ficam alinhadas à esquerda por padrão. */
 .content .message {
     position: relative;
@@ -1433,5 +1446,292 @@ background: linear-gradient(180deg,rgb(0, 0, 0) 0%, rgb(26, 12, 46) 20%, rgb(20,
 
     .content .chatwindow {
         min-height: 520px;
+    }
+}
+
+body {
+    display: block;
+    min-height: 100vh;
+    padding: 1rem;
+    color: #f1ecfb;
+    background: linear-gradient(180deg, #020024 0%, #0d0720 52%, #221435 100%);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+.wrap {
+    display: flex;
+    width: auto;
+    min-height: calc(100vh - 2rem);
+    height: auto;
+    margin: 0 0 0 236px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: auto;
+    min-height: calc(100vh - 2rem);
+    height: auto;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: #1e1535;
+    box-shadow: 0 12px 32px rgba(2, 0, 20, 0.24);
+}
+
+.content:has(.sideinfo[open]) {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+}
+
+.content .chatwindow,
+.content .sideinfo {
+    min-width: 0;
+    border-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: #2a1f47;
+    box-shadow: none;
+}
+
+.content .chatwindow {
+    min-height: calc(100vh - 5rem);
+}
+
+.content .chat-title,
+.content .chatinput {
+    background: #1e1535;
+}
+
+.content .chat-title {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.content .chat-status,
+.content .chat-date {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: #c4b5fd;
+    background: #2a1f47;
+}
+
+.content .chat-avatar,
+.content .usrimg {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: #3b0a7a;
+}
+
+.content .chat {
+    background: #1e1535;
+}
+
+.content .message-bubble {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f1ecfb;
+    background: #2a1f47;
+}
+
+.content .message-sent .message-bubble {
+    color: #f1ecfb;
+    background: #513580;
+}
+
+.content .message-meta,
+.content .message-meta time,
+.content .message-status,
+.content .message-toggle,
+.content .message-sent .message-meta,
+.content .message-sent .message-meta time,
+.content .message-sent .message-status {
+    color: #b3a8cc;
+}
+
+.content .message-topic-title {
+    color: #c4b5fd;
+}
+
+.content .message-sent .message-topic-title,
+.content .message-sent .message-toggle {
+    color: #e5dcfa;
+}
+
+.content .message-reply-card,
+.content .reply-composer {
+    border-color: rgba(196, 181, 253, 0.35);
+    color: #f1ecfb;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.content .message-reply-card strong,
+.content .reply-composer strong,
+.content .reply-composer p {
+    color: #c4b5fd;
+}
+
+.content .message-menu,
+.content .message-reply-submenu {
+    border-color: rgba(255, 255, 255, 0.14);
+    border-radius: 0.75rem;
+    background: #1e1535;
+    box-shadow: 0 12px 32px rgba(2, 0, 20, 0.35);
+}
+
+.content .message-menu .dropdown-item:hover,
+.content .message-menu .dropdown-item:focus {
+    background: #3b0a7a;
+}
+
+.content .chatinput {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.content .chatinput button,
+.content .chatinput input,
+.content .message-edit-new textarea,
+.content .doubt-title-field input,
+.content .doubt-message-preview textarea,
+.content .reply-text-field textarea,
+.content .faq-popup-answer textarea,
+.content .faq-reference-popup-box input {
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f1ecfb;
+    background: #2a1f47;
+}
+
+.content .chatinput .send-button,
+.content .chatinput .edit-save-button {
+    border-color: #a78bfa;
+    color: #221435;
+    background: #a78bfa;
+}
+
+.content .chatinput .edit-cancel-button {
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f1ecfb;
+    background: #3a2b5d;
+}
+
+.content .contact-box,
+.content .duvidas,
+.content .faq-question:hover,
+.content .duvidas-list,
+.content .faq-popup-answer,
+.content .next-class {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f1ecfb;
+    background: #2a1f47;
+}
+
+.content .contact-box-header,
+.content .duvidas-toggle,
+.content .usrinfo {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.content .contact-box-header h2,
+.content .contact-copy strong,
+.content .contact-copy span,
+.content .duvidas-toggle,
+.content .duvidas-count,
+.content .duvidas-toggle::after,
+.content .faq-question,
+.content .duvida-vazia,
+.content .faq-question span,
+.content .next-class-value,
+.content .faq-popup-box,
+.content .faq-popup-box h3,
+.content .faq-popup-box p {
+    color: #f1ecfb;
+}
+
+.content .duvidas-toggle {
+    background: #1e1535;
+}
+
+.content .faq-question:hover {
+    background: #3b0a7a;
+}
+
+.content .faq-popup-box {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: #1e1535;
+}
+
+.content .faq-popup-box::before {
+    background: #020014;
+}
+
+.content .sideinfo-toggle::after,
+.content .next-class-copy .section-kicker {
+    color: #c4b5fd;
+}
+
+.content .sideinfo {
+    width: auto;
+}
+
+@media (max-width: 960px) {
+    .content,
+    .content:has(.sideinfo[open]) {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .content .sideinfo,
+    .content .sideinfo[open] {
+        width: 100%;
+        order: -1;
+    }
+
+    .content .chatwindow {
+        min-height: min(65vh, 700px);
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 0.5rem;
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+        min-height: calc(100vh - 6rem);
+        margin: 0;
+    }
+
+    .content {
+        min-height: calc(100vh - 6rem);
+        padding: 0.5rem;
+        gap: 0.65rem;
+    }
+
+    .content .chatwindow {
+        min-height: min(68vh, 700px);
+    }
+
+    .content .chat-title {
+        gap: 0.65rem;
+        padding: 0.75rem;
+    }
+
+    .content .chat {
+        min-height: 250px;
+        padding: 0.75rem;
+    }
+
+    .content .chatinput {
+        min-height: 58px;
+        gap: 0.35rem;
+        padding: 0.55rem;
+    }
+
+    .content .chatinput input {
+        padding: 0.65rem;
+    }
+
+    .content .chatinput .send-button {
+        min-width: 3.75rem;
     }
 }

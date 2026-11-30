@@ -45,7 +45,7 @@ async function loginUser(login, senha) {
     return false;
   } catch (erro) {
     console.error("Erro no login:", erro);
-    return false;
+    return null;
   }
 }
 
@@ -67,9 +67,9 @@ function opcoesJson(method, dados) {
 }
 
 const MENSAGEM_MONITORIA_INCOMPLETA =
-  "O cadastro de monitor não está disponível por este formulário: " +
-  "o modelo atual exige uma disciplina e monitorias com dia, horários de início " +
-  "e término, capacidade e localização (prédio, andar e sala). Nenhum dado foi salvo.";
+  "Para criar uma conta de monitor, é preciso vincular uma disciplina e informar " +
+  "os horários, a capacidade e o local de atendimento. Este formulário ainda não " +
+  "permite cadastrar esses dados, então nada foi salvo.";
 
 // Cria apenas usuários com os campos relacionais definidos no modelo atual.
 async function addUser(nome, login, senha, email, cargo) {
@@ -79,7 +79,7 @@ async function addUser(nome, login, senha, email, cargo) {
   }
 
   if (cargo !== "alu") {
-    alert("Cargo de cadastro inválido.");
+    alert("Esse perfil não está disponível para criação de conta agora. Escolha outra opção.");
     return false;
   }
 
@@ -100,7 +100,7 @@ async function addUser(nome, login, senha, email, cargo) {
       opcoesJson("POST", novoUsuario),
     );
 
-    alert("Usuário salvo com sucesso. Proceda com o login para continuar.");
+    alert("Sua conta está pronta! Entre com seu usuário e senha para continuar.");
 
     const modalElement = document.getElementById("loginModal");
     if (modalElement) {
@@ -115,7 +115,7 @@ async function addUser(nome, login, senha, email, cargo) {
     return true;
   } catch (erro) {
     console.error("Erro ao cadastrar usuário:", erro);
-    alert(`Não foi possível cadastrar o usuário: ${erro.message}`);
+    alert("Não conseguimos criar sua conta agora. Tente novamente em instantes.");
     return false;
   }
 }
@@ -127,7 +127,7 @@ async function mudarCargo(idDoUsuario, novoCargo) {
     return false;
   }
   if (!["alu", "prof", "adm"].includes(novoCargo)) {
-    alert("Cargo inválido.");
+    alert("Essa opção de perfil não está disponível. Escolha outra e tente novamente.");
     return false;
   }
 
@@ -186,7 +186,7 @@ async function mudarCargo(idDoUsuario, novoCargo) {
       ),
     );
 
-    alert("Cargo alterado com sucesso!");
+    alert("Seu perfil foi atualizado.");
     return true;
   } catch (erro) {
     const errosReversao = [];
@@ -203,7 +203,7 @@ async function mudarCargo(idDoUsuario, novoCargo) {
       errosReversao.length > 0
         ? ` A reversão também falhou em ${errosReversao.length} operação(ões).`
         : "";
-    alert(`Não foi possível alterar o cargo: ${erro.message}.${complemento}`);
+    alert(`Não conseguimos atualizar seu perfil agora.${complemento}`);
     return false;
   }
 }
@@ -229,8 +229,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (resultadoLogin) {
         window.location.href = RETURN_URL;
+      } else if (resultadoLogin === false) {
+        alert("Não encontramos essa combinação de usuário e senha. Confira os dados e tente de novo.");
       } else {
-        alert("Usuário ou senha incorretos");
+        alert("Não conseguimos conectar agora. Confira sua conexão e tente novamente.");
       }
     });
   }
@@ -258,12 +260,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const cargo = document.getElementById("txt_cargo").value;
 
       if (!login || !nome || !email || !senha) {
-        alert("Preencha todos os campos!");
+        alert("Faltam algumas informações. Preencha os campos obrigatórios para continuar.");
         return;
       }
 
       if (senha !== senha2) {
-        alert("As senhas informadas não conferem.");
+        alert("As senhas estão diferentes. Confira e tente novamente.");
         return;
       }
 

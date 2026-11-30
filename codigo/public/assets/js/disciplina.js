@@ -45,7 +45,7 @@ async function carregarDisciplinaAtual() {
   if (!titulo) return;
 
   if (!idDisciplina) {
-    titulo.textContent = "Disciplina não identificada";
+    titulo.textContent = "Não encontramos essa disciplina";
     return;
   }
 
@@ -155,7 +155,9 @@ function configurarPopUp() {
       await carregarEventos();
     } catch (erro) {
       console.error("Erro ao salvar:", erro);
-      alert(`Não foi possível salvar o evento: ${erro.message}`);
+      alert(
+        "Não conseguimos salvar o evento agora. Confira os dados e tente novamente.",
+      );
     }
   });
 }
@@ -178,7 +180,9 @@ async function carregarEventos() {
 
     if (eventosDaDisciplina.length === 0) {
       const vazio = document.createElement("p");
-      vazio.textContent = "Nenhum evento encontrado.";
+      vazio.setAttribute("role", "status");
+      vazio.textContent =
+        "Ainda não há eventos por aqui. Quando houver novidades, elas aparecerão nesta lista.";
       container.appendChild(vazio);
       return;
     }
@@ -258,7 +262,8 @@ async function carregarEventos() {
   } catch (erro) {
     console.error("Erro ao carregar eventos:", erro);
     container.textContent =
-      "Erro ao carregar os eventos. Verifique se o JSON Server está rodando.";
+      "Não conseguimos carregar os eventos agora. Tente novamente em instantes.";
+    container.setAttribute("role", "status");
   }
 }
 
@@ -293,12 +298,17 @@ async function abrirEdicaoEvento(id) {
     if (popUp) popUp.style.display = "flex";
   } catch (erro) {
     console.error(erro);
-    alert("Não foi possível carregar os dados para edição.");
+    alert("Não conseguimos abrir este evento agora. Tente novamente em instantes.");
   }
 }
 
 async function deletarEvento(id) {
-  if (!confirm("Tem certeza que deseja excluir este evento?")) return;
+  if (
+    !confirm(
+      "Quer mesmo remover este evento? Essa ação não poderá ser desfeita.",
+    )
+  )
+    return;
 
   try {
     const resposta = await fetch(`${API_EVENTOS}/${encodeURIComponent(id)}`, {
@@ -312,6 +322,6 @@ async function deletarEvento(id) {
     await carregarEventos();
   } catch (erro) {
     console.error(erro);
-    alert("Não foi possível excluir o evento.");
+    alert("Não conseguimos remover este evento agora. Tente novamente.");
   }
 }

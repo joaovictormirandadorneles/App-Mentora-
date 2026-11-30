@@ -455,3 +455,234 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+body {
+  display: block;
+  min-height: 100vh;
+  padding: 1rem;
+  background: linear-gradient(180deg, #020024 0%, #0d0720 52%, #221435 100%);
+  color: #f1ecfb;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+.caixa-principal {
+  min-width: 0;
+  min-height: calc(100vh - 2rem);
+  margin-left: 236px;
+  padding: 0;
+  gap: 1rem;
+}
+
+.caixa-header,
+.caixa-eventos,
+.info-monitor,
+.info-adicional {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #1e1535;
+  box-shadow: 0 12px 32px rgba(2, 0, 20, 0.24);
+}
+
+.caixa-header {
+  padding: 1rem 1.25rem;
+}
+
+.caixa-header nav ul {
+  gap: 1rem;
+}
+
+.caixa-header h1 {
+  margin: 0;
+  color: #f1ecfb;
+  font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+}
+
+.caixa-header a,
+.caixa-header button {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #2a1f47;
+  color: #f1ecfb;
+}
+
+.caixa-header a:hover,
+.caixa-header button:hover {
+  border-color: #c4b5fd;
+  background: #3a2b5d;
+}
+
+#btn-notificacoes {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #2a1f47;
+  color: #f1ecfb;
+}
+
+#btn-notificacoes:hover {
+  background: #3a2b5d;
+}
+
+.conteudo-grid {
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 1rem;
+}
+
+.caixa-eventos {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.caixa-eventos h2,
+.caixa-eventos-header {
+  border: 0;
+  background: transparent;
+}
+
+.caixa-eventos-header {
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0 1rem;
+  margin-bottom: 0;
+}
+
+.caixa-eventos h2 {
+  padding: 0;
+  margin: 0;
+  color: #f1ecfb;
+  text-align: left;
+}
+
+.info-monitor,
+.info-adicional {
+  padding: 1rem;
+  color: #f1ecfb;
+}
+
+.info-monitor h3 {
+  color: #f1ecfb;
+}
+
+.prox-horario,
+.avaliacoes-arquivos li,
+.links-container,
+.card-evento {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  background: #2a1f47;
+  color: #f1ecfb;
+}
+
+.avaliacoes-arquivos li {
+  gap: 0.75rem;
+}
+
+.avaliacoes-arquivos a,
+.descricao-evento,
+.card-header h3 {
+  color: #f1ecfb;
+}
+
+.btn-link {
+  border-color: rgba(255, 255, 255, 0.16);
+  border-radius: 0.6rem;
+  background: #1e1535;
+  color: #f1ecfb;
+}
+
+.btn-link:hover {
+  background: #3b0a7a;
+  color: #f1ecfb;
+}
+
+.card-evento {
+  padding: 1rem;
+}
+
+.data-evento {
+  background: rgba(196, 181, 253, 0.14);
+  color: #c4b5fd;
+  white-space: normal;
+}
+
+.btn-primario {
+  border-color: #a78bfa;
+  background: #a78bfa;
+  color: #221435;
+}
+
+.btn-primario:hover {
+  background: #c4b5fd;
+}
+
+.btn-secundario {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #2a1f47;
+  color: #f1ecfb;
+}
+
+.PopUp-overlay {
+  z-index: 1100;
+  padding: 1rem;
+}
+
+.PopUp-conteudo {
+  max-height: min(90vh, 760px);
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #1e1535;
+  color: #f1ecfb;
+}
+
+.PopUp-header {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.PopUp-header h3,
+.btn-fechar,
+.form-grupo label {
+  color: #f1ecfb;
+}
+
+.form-grupo input,
+.form-grupo textarea {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #2a1f47;
+  color: #f1ecfb;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 0.75rem;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  .caixa-principal {
+    min-height: calc(100vh - 6.25rem);
+    margin: 0;
+  }
+
+  .caixa-header {
+    padding: 0.85rem;
+  }
+
+  .caixa-header nav ul {
+    gap: 0.5rem;
+  }
+
+  .caixa-header h1 {
+    text-align: center;
+  }
+
+  .conteudo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .caixa-eventos-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .botoes-links {
+    flex-wrap: wrap;
+  }
+}

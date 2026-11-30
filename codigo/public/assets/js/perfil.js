@@ -560,7 +560,7 @@
       console.error("Não foi possível salvar o apelido:", e.message || e);
       estado.salvando = false;
       ui.erro.textContent =
-        "Não foi possível salvar o apelido. Verifique se o servidor está ativo e tente novamente.";
+        "Não conseguimos salvar seu nome de exibição agora. Tente novamente em instantes.";
       ui.cancelar.disabled = false;
       ui.campo.readOnly = false;
       ui.campo.focus();
@@ -689,7 +689,7 @@
 
     if (idAlvo === null) {
       mostrarEstado(
-        "Não foi possível identificar o usuário deste perfil.",
+        "Não conseguimos identificar esta conta. Entre novamente para continuar.",
         true,
       );
       return;
@@ -746,8 +746,8 @@
       estado.usuario = null;
       mostrarEstado(
         e.status === 404
-          ? "Usuário não encontrado."
-          : "Não foi possível carregar o perfil. Verifique se o servidor está ativo e tente novamente.",
+          ? "Não encontramos este perfil. Talvez ele não esteja mais disponível."
+          : "Não conseguimos abrir o perfil agora. Atualize a página e tente novamente.",
         true,
       );
     }

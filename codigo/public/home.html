@@ -1,58 +1,62 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TI2 - Front End | Minha conta</title>
+    <title>Mentora | Minha conta</title>
     <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/navbar.css" />
+    <link rel="stylesheet" href="./assets/css/notificacoes.css" />
+    <link rel="stylesheet" href="./assets/css/home.css" />
+    <script src="./assets/js/navbar.js" defer></script>
+    <script src="./assets/js/notificacoes.js" defer></script>
   </head>
   <body>
-    <header>
-      <div class="banner">
-        <img src="./assets/images/banner_ti.png" alt="" />
-      </div>
-      <div class="barra-info">
-        <nav class="menu">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">Sobre nós</a></li>
-          </ul>
-        </nav>
-        <div class="dados-usuario">
-          <span id="navUsuario"></span>
+    <div class="layout">
+      <aside class="mentora-navbar" data-mentora-navbar></aside>
+
+      <header class="topo">
+        <div>
+          <p class="home-account__eyebrow" id="navUsuario">Minha conta</p>
+          <h1 class="saudacao">Perfil</h1>
         </div>
-      </div>
-    </header>
-    <main class="container">
-        <div class="alert alert-info">
-            Esta página é <strong>protegida</strong>: os dados abaixo vêm do usuário autenticado salvo em <code>localStorage.usuarioCorrente</code>.
-        </div>
+        <button class="notificacoes-trigger" type="button" aria-label="Notificações" data-notificacoes-trigger>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+        </button>
+      </header>
 
-        <div class="card shadow-sm mx-auto" style="max-width: 480px;">
-            <div class="card-body text-center p-4">
-                <div class="display-1 mb-2">👤</div>
-                <h3 class="card-title border-0 mb-1">Olá, <span id="nomeUsuario"></span>!</h3>
-                <p class="text-muted mb-4">Você está autenticado nesta sessão do navegador.</p>
+      <main class="conteudo home-account">
+        <section class="home-account__notice" aria-label="Informações da conta">
+          <span class="home-account__notice-icon" aria-hidden="true">i</span>
+          <p>Aqui você confere seus dados de acesso e pode sair da conta quando quiser.</p>
+        </section>
 
-                <ul class="list-group list-group-flush text-start mb-4">
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="text-muted">Login</span>
-                        <span id="loginUsuario" class="fw-bold"></span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="text-muted">E-mail</span>
-                        <span id="emailUsuario" class="fw-bold"></span>
-                    </li>
-                </ul>
-
-                <button type="button" id="btnSair" class="btn btn-outline-danger w-100">Sair</button>
+        <section class="home-account__card" aria-labelledby="home-account-title">
+          <div class="home-account__identity">
+            <span class="home-account__avatar" aria-hidden="true">M</span>
+            <div>
+              <p class="home-account__eyebrow">Conta Mentora</p>
+              <h2 id="home-account-title">Que bom ter você por aqui, <span id="nomeUsuario"></span>!</h2>
             </div>
-        </div>
+          </div>
 
-        <p class="text-center mt-4">
-            <a href="index.html">&larr; Voltar para a home</a>
-        </p>
-    </main>
+          <dl class="home-account__details">
+            <div>
+              <dt>Login</dt>
+              <dd id="loginUsuario"></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd id="emailUsuario"></dd>
+            </div>
+          </dl>
+
+          <button type="button" id="btnSair" class="home-account__logout">
+            Sair da conta
+          </button>
+        </section>
+      </main>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -68,10 +72,12 @@
                 return;
             }
 
-            document.getElementById('nomeUsuario').textContent = usuario.nome || '';
+            const nome = String(usuario.nome || '').trim();
+            const primeiroNome = nome.split(/\s+/)[0] || 'estudante';
+            document.getElementById('nomeUsuario').textContent = primeiroNome;
             document.getElementById('loginUsuario').textContent = usuario.login || '';
-            document.getElementById('emailUsuario').textContent = usuario.email || '';
-            document.getElementById('navUsuario').textContent = 'Olá, ' + (usuario.nome || '');
+            document.getElementById('emailUsuario').textContent = usuario.email || 'Ainda não cadastrado';
+            document.getElementById('navUsuario').textContent = 'Olá, ' + primeiroNome;
 
             document.getElementById('btnSair').addEventListener('click', function () {
                 localStorage.removeItem('usuarioCorrente');

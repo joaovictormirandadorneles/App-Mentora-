@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Disciplina-Home</title>
     <link rel="stylesheet" href="assets/css/disciplina.css" />
+    <link rel="stylesheet" href="assets/css/navbar.css" />
+    <link rel="stylesheet" href="assets/css/notificacoes.css" />
+    <script src="assets/js/navbar.js" defer></script>
+    <script src="assets/js/notificacoes.js" defer></script>
     <script
       src="https://kit.fontawesome.com/7493f3a611.js"
       crossorigin="anonymous"
@@ -12,19 +16,7 @@
   </head>
 
   <body>
-    <aside class="sidebar" id="sidebar">
-      <nav class="sidebar-nav">
-        <a href="#" class="sidebar-item" title="Item 1">
-          <i class="fa-solid fa-circle"></i>
-        </a>
-        <a href="#" class="sidebar-item" title="Item 2">
-          <i class="fa-solid fa-circle"></i>
-        </a>
-        <a href="#" class="sidebar-item" title="Item 3">
-          <i class="fa-solid fa-circle"></i>
-        </a>
-      </nav>
-    </aside>
+    <aside class="mentora-navbar" data-mentora-navbar></aside>
 
     <main class="caixa-principal" id="caixa-principal">
       <header class="caixa-header" id="caixa-header">
@@ -35,7 +27,7 @@
               <h1>Disciplina - Home</h1>
             </li>
             <li>
-              <button type="button" id="btn-notificacoes">
+              <button type="button" id="btn-notificacoes" class="notificacoes-trigger" aria-label="Notificações" data-notificacoes-trigger>
                 <i class="fa-solid fa-bell"></i>
               </button>
             </li>

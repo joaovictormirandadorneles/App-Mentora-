@@ -7,17 +7,10 @@ const ICONES = {
   evento: "🎉",
 };
 
-const GRUPO_DA_CATEGORIA = {
-  evento: "eventos",
-  tarefa: "tarefas",
-  lembrete: "lembretes",
-};
-
 let usuarioAtual = null;
 let tarefasAtuais = [];
 let lembreteEmEdicao = null;
 let gruposDeTags = {};
-let notificacoesCarregadas = [];
 
 /* Funções de comunicação com a API */
 async function api(caminho, opcoes) {
@@ -27,36 +20,6 @@ async function api(caminho, opcoes) {
   }
   return resposta.json();
 }
-var conteudo = document.getElementById("conteudo");
-
-const criaCard = (elem) => {
-  return `
-  <dialog class="drawer drawer-start show" open tabindex="-1" id="drawerFooter" aria-labelledby="drawerFooterLabel">
-  <div class="drawer-header row">
-    <h5 class="drawer-title col-6" id="drawerFooterLabel">${elem.title}</h5>
-    <p class="col-2">${formatarData(elem.envio)}</p>
-  </div>
-  <div class="drawer-body">
-    <p>${elem.text}</p>
-  </div>
-  <div class="drawer-footer">
-    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="drawer">Fechar</button>
-    <button type="button" class="btn-solid theme-primary" onclick="atualizarEstado(${elem.id})" >Marcar como lido</button>
-  </div> 
-  </dialog> 
-  `;
-};
-
-document.addEventListener("DOMContentLoaded", () => {
-  var conteudo = document.getElementById("conteudo");
-  if (conteudo) {
-    notificacoesCarregadas.forEach((notificacao) => {
-      const htmlDoCard = criaCard(notificacao);
-      conteudo.innerHTML += htmlDoCard;
-    });
-  }
-});
-
 async function enviarJson(caminho, metodo, corpo) {
   return api(caminho, {
     method: metodo,
@@ -79,85 +42,6 @@ function getUsuarioId() {
 
 if (window.Perfil) {
   Perfil.definirResolvedorUsuario(getUsuarioId);
-}
-
-/* Busca as tags de acordo com a categoria selecionada */
-function nomesDeTags(categoria) {
-  const nomes = [];
-  if (!gruposDeTags) return nomes;
-
-  const chave = categoria ? GRUPO_DA_CATEGORIA[categoria] : null;
-  const grupos =
-    typeof gruposDeTags === "object" && !Array.isArray(gruposDeTags)
-      ? chave
-        ? [gruposDeTags[chave]]
-        : Object.values(gruposDeTags)
-      : [];
-
-  grupos.forEach((grupo) => {
-    if (Array.isArray(grupo)) {
-      grupo.forEach((tag) => {
-        const nomeTag =
-          typeof tag === "string" ? tag : tag && (tag.nome || tag.id);
-        if (nomeTag && !nomes.includes(nomeTag)) {
-          nomes.push(nomeTag);
-        }
-      });
-    }
-  });
-
-  return nomes;
-}
-
-/* Verifica se a notificação pertence ao usuário */
-function ehLembrete(notificacao, usuarioId) {
-  if (!notificacao) return false;
-  const ehAutor = Number(notificacao.id_autor) === Number(usuarioId);
-  const ehDestinatario =
-    notificacao.id_destinatario != null &&
-    Number(notificacao.id_destinatario) === Number(usuarioId);
-  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
-  const tagsLembrete = nomesDeTags("lembrete");
-  const ehCategoriaLembrete =
-    tags.includes("silencioso") ||
-    tags.some((tag) => tagsLembrete.includes(tag));
-  return (ehAutor || ehDestinatario) && ehCategoriaLembrete;
-}
-
-/* Converte a notificação no formato de card de tarefa */
-function lembreteParaTarefa(notificacao) {
-  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
-  const tagsLembrete = nomesDeTags("lembrete");
-  const tagEncontrada =
-    tags.find((tag) => tagsLembrete.includes(tag)) || tagsLembrete[0] || "";
-
-  return {
-    id: notificacao.id,
-    tipo: "lembrete",
-    descricao: notificacao.titulo || "Lembrete sem título",
-    detalhe: notificacao.mensagem || "",
-    data: notificacao.data_hora || "",
-    tags: tags,
-    tag: tagEncontrada,
-    concluida: false,
-    notificacaoOriginal: notificacao,
-  };
-}
-
-/* Define quais notificações aparecem no pop-up do usuário */
-function notificacaoVisivel(notificacao, usuarioId) {
-  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
-
-  // global vai pra todo mundo
-  if (tags.includes("global")) return true;
-
-  // se tem destinatário, só ele vê (ex.: notificação de chat)
-  if (notificacao.id_destinatario != null) {
-    return Number(notificacao.id_destinatario) === Number(usuarioId);
-  }
-
-  // sem destinatário, só o autor vê
-  return Number(notificacao.id_autor) === Number(usuarioId);
 }
 
 /* Carrega dados iniciais do usuário e da API */
@@ -343,8 +227,10 @@ async function carregarDados() {
     }));
 
   const lembretes = todasNotificacoes
-    .filter((n) => ehLembrete(n, usuario.id))
-    .map((n) => lembreteParaTarefa(n));
+    .filter((n) =>
+      window.Notificacoes.ehLembrete(n, usuario.id, gruposDeTags),
+    )
+    .map((n) => window.Notificacoes.lembreteParaTarefa(n, gruposDeTags));
 
   return {
     usuario,
@@ -387,7 +273,7 @@ function renderDisciplinas(cards) {
 
   if (cards.length === 0) {
     lista.innerHTML =
-      '<p class="estado-vazio">Você ainda não está em nenhuma disciplina.</p>';
+      '<p class="estado-vazio">Suas disciplinas vão aparecer aqui assim que você fizer parte de uma.</p>';
     return;
   }
 
@@ -402,7 +288,7 @@ function renderDisciplinas(cards) {
     a.querySelector(".disciplina__info").textContent =
       d.monitores && d.monitores.length
         ? "Monitor: " + d.monitores.join(", ")
-        : "Sem monitor";
+        : "Monitor ainda não vinculado";
     lista.appendChild(a);
   });
 }
@@ -427,7 +313,7 @@ function renderTarefas(todasTarefas) {
 
   if (!todasTarefas || todasTarefas.length === 0) {
     lista.innerHTML =
-      '<li class="tarefas__vazio">Nenhuma tarefa por enquanto. Crie um lembrete ou agende uma monitoria.</li>';
+      '<li class="tarefas__vazio">Tudo tranquilo por enquanto! Seus próximos lembretes e monitorias vão aparecer aqui.</li>';
     return;
   }
 
@@ -502,7 +388,7 @@ async function excluirLembrete(id, botao) {
   } catch (erro) {
     console.error("Erro ao excluir lembrete:", erro);
     if (botao) botao.disabled = false;
-    alert("Não foi possível excluir o lembrete. Tente novamente.");
+    alert("Não conseguimos excluir este lembrete agora. Tente novamente.");
   }
 }
 
@@ -552,10 +438,10 @@ function preencherCategoriasLembrete() {
   if (!seletor) return;
   seletor.innerHTML = "";
 
-  const tags = nomesDeTags("lembrete");
+  const tags = window.Notificacoes.nomesDeTags("lembrete", gruposDeTags);
 
   if (tags.length === 0) {
-    seletor.add(new Option("Nenhuma categoria disponível", ""));
+    seletor.add(new Option("Ainda não há categorias disponíveis", ""));
     seletor.disabled = true;
     return;
   }
@@ -698,7 +584,10 @@ async function salvarLembrete(evento) {
         },
       );
 
-      const tarefaAtualizada = lembreteParaTarefa(lembreteSalvo);
+      const tarefaAtualizada = window.Notificacoes.lembreteParaTarefa(
+        lembreteSalvo,
+        gruposDeTags,
+      );
       tarefasAtuais = tarefasAtuais.map((t) =>
         t.tipo === "lembrete" && String(t.id) === String(lembreteSalvo.id)
           ? tarefaAtualizada
@@ -722,7 +611,9 @@ async function salvarLembrete(evento) {
         status: "Nao Lida",
         link: "",
       });
-      tarefasAtuais.push(lembreteParaTarefa(lembreteSalvo));
+      tarefasAtuais.push(
+        window.Notificacoes.lembreteParaTarefa(lembreteSalvo, gruposDeTags),
+      );
     }
 
     renderTarefas(tarefasAtuais);
@@ -730,239 +621,18 @@ async function salvarLembrete(evento) {
     document.getElementById("dialog-lembrete").close();
   } catch (erro) {
     console.error("Erro ao salvar lembrete:", erro);
-    alert("Não foi possível salvar o lembrete.");
+    alert("Não conseguimos salvar seu lembrete agora. Tente novamente.");
   }
 }
 
 const acoes = {
-  "novo-agendamento": () => alert("Abrir tela de novo agendamento"),
+  "novo-agendamento": () =>
+    alert("Em breve, você poderá agendar uma monitoria por aqui."),
   "novo-lembrete": abrirFormularioLembrete,
   "editar-lembretes": abrirSelecaoLembrete,
   "disciplinas-disponiveis": () =>
-    alert("Ir para a lista de disciplinas disponíveis"),
+    alert("A lista de disciplinas disponíveis estará por aqui em breve."),
 };
-
-/* Lógica do Pop-up de Notificações */
-const dialogoNotificacoes = document.getElementById("notificacoes");
-const listaNotificacoes = document.querySelector(".lista-notificacoes");
-const filtroCategoria = document.getElementById(
-  "filtro-notificacoes-categoria",
-);
-const filtroTag = document.getElementById("filtro-notificacoes-tag");
-const filtroBusca = document.getElementById("filtro-notificacoes-busca");
-
-function notificacaoEstaLida(notificacao) {
-  const status = String(notificacao.status || "Nao Lida").toLowerCase();
-  return status === "lida";
-}
-
-function categoriaNotificacao(notificacao) {
-  const tags = Array.isArray(notificacao.tags) ? notificacao.tags : [];
-  if (
-    tags.includes("silencioso") ||
-    tags.some((tag) => nomesDeTags("lembrete").includes(tag))
-  ) {
-    return "lembrete";
-  }
-  if (
-    tags.some((tag) => nomesDeTags("evento").includes(tag)) ||
-    (tags.includes("global") && notificacao.id_disciplina != null)
-  ) {
-    return "evento";
-  }
-  if (tags.some((tag) => nomesDeTags("tarefa").includes(tag))) {
-    return "tarefa";
-  }
-  return "";
-}
-
-/* Renderiza cada notificação no modal e marca com (Expirado) se já passou da data */
-function renderNotificacao(notificacao) {
-  const artigo = document.createElement("article");
-  artigo.className = "notificacao";
-
-  const tag = document.createElement("span");
-  tag.className = "tag";
-  const tagsArr = Array.isArray(notificacao.tags) ? notificacao.tags : [];
-  tag.textContent = tagsArr.length > 0 ? tagsArr.join(" · ") : "aviso";
-
-  const titulo = document.createElement("h3");
-  titulo.className = "titulo-notificacao";
-  titulo.textContent = notificacao.titulo || "Notificação";
-
-  const data = document.createElement("time");
-  data.className = "data-notificacao";
-  const instante = new Date(notificacao.data_hora);
-
-  const expirada = !isNaN(instante.getTime()) && instante < new Date();
-
-  if (!isNaN(instante.getTime())) {
-    data.dateTime = instante.toISOString();
-    const dataTexto = instante.toLocaleString("pt-BR", {
-      dateStyle: "short",
-      timeStyle: "short",
-    });
-    data.textContent = expirada ? dataTexto + " (Expirado)" : dataTexto;
-  } else {
-    data.textContent = "Data a definir";
-  }
-
-  if (expirada) {
-    artigo.classList.add("notificacao--expirada");
-  }
-
-  const estado = document.createElement("span");
-  estado.className = "estado-leitura";
-
-  const botaoEstado = document.createElement("button");
-  botaoEstado.className = "botao-status-leitura";
-  botaoEstado.type = "button";
-
-  const caixaMensagem = document.createElement("div");
-  caixaMensagem.className = "caixa-mensagem";
-  const mensagem = document.createElement("p");
-  mensagem.className = "mensagem";
-  mensagem.textContent = notificacao.mensagem || "";
-  caixaMensagem.appendChild(mensagem);
-
-  function atualizarEstado() {
-    const lida = notificacaoEstaLida(notificacao);
-    artigo.classList.toggle("notificacao--lida", lida);
-    artigo.classList.toggle("notificacao--nao-lida", !lida);
-    estado.textContent = lida ? "Lida" : "Não lida";
-    botaoEstado.textContent = lida
-      ? "Marcar como não lida"
-      : "Marcar como lida";
-  }
-
-  botaoEstado.addEventListener("click", async () => {
-    const novoStatus = notificacaoEstaLida(notificacao) ? "Nao Lida" : "Lida";
-    botaoEstado.disabled = true;
-    try {
-      await enviarJson(
-        "/notificacoes/" + encodeURIComponent(notificacao.id),
-        "PATCH",
-        { status: novoStatus },
-      );
-      notificacao.status = novoStatus;
-      atualizarEstado();
-    } catch (erro) {
-      console.error("Erro ao atualizar status:", erro);
-    } finally {
-      botaoEstado.disabled = false;
-    }
-  });
-
-  atualizarEstado();
-  artigo.append(tag, titulo, data, estado, botaoEstado, caixaMensagem);
-  listaNotificacoes.appendChild(artigo);
-}
-
-function preencherFiltroCategorias() {
-  if (!filtroCategoria) return;
-  filtroCategoria.innerHTML = "";
-  filtroCategoria.add(new Option("Todas as categorias", ""));
-  filtroCategoria.add(new Option("Lembrete", "lembrete"));
-  filtroCategoria.add(new Option("Evento", "evento"));
-  filtroCategoria.add(new Option("Tarefa", "tarefa"));
-}
-
-function preencherFiltroTags() {
-  if (!filtroTag) return;
-  filtroTag.innerHTML = "";
-  filtroTag.add(new Option("Todas as tags", ""));
-
-  const categoriaSelecionada = filtroCategoria ? filtroCategoria.value : "";
-  const tagsDisponiveis = nomesDeTags(categoriaSelecionada);
-
-  tagsDisponiveis.forEach((nomeTag) => {
-    const nomeExibido = nomeTag.charAt(0).toUpperCase() + nomeTag.slice(1);
-    filtroTag.add(new Option(nomeExibido, nomeTag));
-  });
-}
-
-function mostrarNotificacoes() {
-  if (!listaNotificacoes) return;
-  const categoria = filtroCategoria ? filtroCategoria.value : "";
-  const tagEscolhida = filtroTag ? filtroTag.value : "";
-
-  const visiveis = notificacoesCarregadas.filter((n) => {
-    const tagsArr = Array.isArray(n.tags) ? n.tags : [];
-
-    if (categoria && categoriaNotificacao(n) !== categoria) {
-      return false;
-    }
-
-    if (tagEscolhida && !tagsArr.includes(tagEscolhida)) {
-      return false;
-    }
-
-    return true;
-  });
-
-  listaNotificacoes.innerHTML = "";
-  if (visiveis.length === 0) {
-    listaNotificacoes.innerHTML =
-      '<p class="mensagem-vazia">Nenhuma notificação por aqui.</p>';
-    return;
-  }
-  visiveis.forEach(renderNotificacao);
-
-  /* Reaplica o filtro de texto caso o usuário já tenha digitado algo */
-  if (filtroBusca && filtroBusca.value.trim() !== "") {
-    filtrarNotificacoesPorTexto();
-  }
-}
-
-/* Filtra os cards visíveis na tela utilizando input e querySelectorAll */
-function filtrarNotificacoesPorTexto() {
-  if (!filtroBusca) return;
-  const termo = filtroBusca.value.toLowerCase().trim();
-  const todosOsCards = document.querySelectorAll(".notificacao");
-
-  todosOsCards.forEach((card) => {
-    const textoDoCard = card.textContent.toLowerCase();
-    if (textoDoCard.includes(termo)) {
-      card.style.display = "flex";
-    } else {
-      card.style.display = "none";
-    }
-  });
-}
-
-async function carregarNotificacoes() {
-  const idUsuario = usuarioAtual ? usuarioAtual.id : getUsuarioId();
-  const [notificacoesResult, tagsResult] = await Promise.allSettled([
-    api("/notificacoes"),
-    api("/tags"),
-  ]);
-
-  let todas = [];
-  if (notificacoesResult.status === "fulfilled") {
-    todas = notificacoesResult.value;
-  } else {
-    console.error(
-      "Erro ao carregar /notificacoes:",
-      notificacoesResult.reason,
-    );
-  }
-  if (tagsResult.status === "fulfilled") {
-    gruposDeTags = tagsResult.value;
-  } else {
-    console.error("Erro ao carregar /tags:", tagsResult.reason);
-    gruposDeTags = {};
-  }
-
-  notificacoesCarregadas = (Array.isArray(todas) ? todas : [])
-    .filter((n) => notificacaoVisivel(n, idUsuario))
-    .sort((a, b) => new Date(b.data_hora) - new Date(a.data_hora));
-
-  preencherFiltroCategorias();
-  if (filtroCategoria) filtroCategoria.value = "";
-  preencherFiltroTags();
-  if (filtroBusca) filtroBusca.value = "";
-  mostrarNotificacoes();
-}
 
 /* Eventos de inicialização */
 function iniciarAcoes() {
@@ -983,35 +653,6 @@ function iniciarAcoes() {
       () => acoes[btn.dataset.acao] && acoes[btn.dataset.acao](),
     );
   });
-
-  const btnNotif = document.getElementById("btn-notif");
-  if (btnNotif && dialogoNotificacoes) {
-    btnNotif.addEventListener("click", () => {
-      dialogoNotificacoes.showModal();
-      carregarNotificacoes();
-    });
-  }
-
-  const fecharNotif = document.getElementById("fechar-notificacoes");
-  if (fecharNotif && dialogoNotificacoes) {
-    fecharNotif.addEventListener("click", () => dialogoNotificacoes.close());
-  }
-
-  /* Escutador de evento 'input' para pesquisar em tempo real */
-  if (filtroBusca) {
-    filtroBusca.addEventListener("input", filtrarNotificacoesPorTexto);
-  }
-
-  if (filtroCategoria) {
-    filtroCategoria.addEventListener("change", () => {
-      preencherFiltroTags();
-      mostrarNotificacoes();
-    });
-  }
-
-  if (filtroTag) {
-    filtroTag.addEventListener("change", mostrarNotificacoes);
-  }
 
   const formLembrete = document.getElementById("form-lembrete");
   if (formLembrete) {

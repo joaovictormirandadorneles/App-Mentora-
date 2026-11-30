@@ -10,10 +10,10 @@ const API_DISCIPLINAS_AGENDAMENTOS = `${API_BASE}/disciplinas`;
 const API_LOCAIS = `${API_BASE}/locais`;
 
 const LIMITACAO_AGENDAMENTO =
-  "A coleção agendamentos ainda não define o formato de uma reserva. " +
-  "Nenhuma inscrição foi gravada para evitar salvar dados incompatíveis.";
+  "O agendamento ainda não está disponível por aqui. Estamos preparando essa etapa, " +
+  "e nenhuma inscrição foi salva.";
 const LIMITACAO_LINK =
-  "O modelo atual de monitores não possui um campo para links de sessão.";
+  "Ainda não é possível salvar o link da sessão por aqui. Copie-o para guardar em outro lugar.";
 
 async function buscarJson(url) {
   const resposta = await fetch(url);
@@ -47,11 +47,12 @@ function obterLocal(monitoria, locais) {
   if (local.sala !== undefined && local.sala !== null) {
     partes.push(`Sala ${local.sala}`);
   }
-  return partes.length ? partes.join(", ") : "Local não informado";
+  return partes.length ? partes.join(", ") : "Local a combinar";
 }
 
 function obterHorario(monitoria) {
-  const inicio = monitoria.hora_inicio || "--:--";
+  const inicio = monitoria.hora_inicio;
+  if (!inicio) return "Horário a combinar";
   if (!monitoria.duracao || !/^\d{2}:\d{2}$/.test(inicio)) {
     return inicio;
   }
@@ -77,7 +78,8 @@ async function carregarMonitoresDaDisciplina() {
   const container = document.getElementById("container-monitores");
   if (!container) return;
 
-  container.textContent = "Carregando monitores...";
+  container.textContent = "Buscando monitores e horários...";
+  container.setAttribute("role", "status");
 
   try {
     const params = new URLSearchParams(window.location.search);
@@ -117,12 +119,15 @@ async function carregarMonitoresDaDisciplina() {
     }
 
     container.replaceChildren();
+    container.removeAttribute("role");
     const monitoresExibidos = monitores.filter((monitor) =>
       monitoriasPorMonitor.has(String(monitor.id))
     );
 
     if (monitoresExibidos.length === 0) {
-      container.textContent = "Nenhum monitor com horários encontrados.";
+      container.textContent =
+        "Ainda não há horários de monitoria por aqui. Volte mais tarde para conferir.";
+      container.setAttribute("role", "status");
       return;
     }
 
@@ -150,7 +155,10 @@ async function carregarMonitoresDaDisciplina() {
       const resumo = document.createElement("p");
       resumo.className = "prox-horario";
       resumo.style.cssText = "font-size: 0.9em; margin-bottom: 8px;";
-      resumo.textContent = `${horarios.length} horário(s) cadastrado(s)`;
+      resumo.textContent =
+        horarios.length === 1
+          ? "1 horário de monitoria"
+          : `${horarios.length} horários de monitoria`;
       card.appendChild(resumo);
 
       const acoes = document.createElement("div");
@@ -195,7 +203,9 @@ async function carregarMonitoresDaDisciplina() {
     }
   } catch (erro) {
     console.error("Erro ao carregar monitores e horários:", erro);
-    container.textContent = "Erro ao carregar monitores e horários.";
+    container.textContent =
+      "Não conseguimos buscar os monitores agora. Tente novamente em instantes.";
+    container.setAttribute("role", "status");
   }
 }
 
@@ -258,7 +268,8 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
   const container = document.getElementById("container-disponibilidades");
   if (!container) return;
 
-  container.textContent = "Carregando horários...";
+  container.textContent = "Buscando os horários deste monitor...";
+  container.setAttribute("role", "status");
   try {
     const params = new URLSearchParams({ id_monitor: String(idMonitor) });
     const registros = await buscarJson(`${API_MONITORES}?${params}`);
@@ -268,20 +279,22 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
     );
 
     container.replaceChildren();
+    container.removeAttribute("role");
     const aviso = document.createElement("p");
     aviso.textContent =
-      "Horários e vagas são exibidos conforme cadastrados. As reservas e os links não serão salvos porque o formato desses dados ainda não está definido no DB.";
+      "Confira os horários e as vagas disponíveis. O agendamento ainda não pode ser feito por aqui.";
     container.appendChild(aviso);
 
     if (monitorias.length === 0) {
       const vazio = document.createElement("p");
-      vazio.textContent = "Nenhum horário cadastrado para este monitor.";
+      vazio.textContent = "Este monitor ainda não cadastrou horários.";
+      vazio.setAttribute("role", "status");
       container.appendChild(vazio);
       return;
     }
 
     const titulo = document.createElement("h4");
-    titulo.textContent = "Horários cadastrados";
+    titulo.textContent = "Horários disponíveis";
     titulo.style.margin = "16px 0 10px";
     container.appendChild(titulo);
 
@@ -294,15 +307,15 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
       const horario = document.createElement("strong");
       const data = monitoria.data
         ? new Date(`${monitoria.data}T00:00:00`).toLocaleDateString("pt-BR")
-        : "Data não informada";
-      horario.textContent = `${monitoria.dia || "Dia não informado"} (${data}) - ${obterHorario(monitoria)}`;
+        : "Data a combinar";
+      horario.textContent = `${monitoria.dia || "Dia a combinar"} (${data}) - ${obterHorario(monitoria)}`;
       info.appendChild(horario);
 
       const detalhes = document.createElement("p");
       detalhes.style.margin = "8px 0 0";
       const capacidade =
         monitoria.capacidade === undefined || monitoria.capacidade === null
-          ? "não informada"
+          ? "a combinar"
           : monitoria.capacidade;
       const inscritos = Number(monitoria.inscritos) || 0;
       const vagas =
@@ -314,9 +327,8 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
 
       const botao = document.createElement("button");
       botao.type = "button";
-      botao.textContent = "Agendamento indisponível";
-      botao.title =
-        "O DB ainda não define o formato dos registros de agendamento.";
+      botao.textContent = "Agendamento em breve";
+      botao.title = "Estamos preparando o agendamento por aqui.";
       botao.style.cssText = "margin-top: 10px; cursor: not-allowed;";
       botao.addEventListener("click", () => alert(LIMITACAO_AGENDAMENTO));
 
@@ -325,6 +337,8 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
     }
   } catch (erro) {
     console.error("Erro ao carregar horários:", erro);
-    container.textContent = "Erro ao carregar os horários.";
+    container.textContent =
+      "Não conseguimos carregar os horários agora. Tente novamente.";
+    container.setAttribute("role", "status");
   }
 }

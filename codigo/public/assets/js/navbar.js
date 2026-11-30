@@ -26,30 +26,44 @@
       window.location.pathname.replace(/\/+$/, "") ===
       homeUrl.pathname.replace(/\/+$/, "");
 
+    const icones = {
+      inicio:
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9"></path><path d="M9 21v-7h6v7"></path></svg>',
+      chats:
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path></svg>',
+      monitorias:
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
+    };
+
     const home = document.createElement("button");
     home.className = "mentora-navbar__botao";
     home.type = "button";
-    home.textContent = "Home";
+    home.setAttribute("aria-label", "Início");
+    home.title = "Início";
+    home.innerHTML = `${icones.inicio}<span class="mentora-navbar__rotulo" aria-hidden="true">Início</span>`;
     home.addEventListener("click", () => window.location.assign(homeUrl.href));
     if (estaNaHome) home.setAttribute("aria-current", "page");
     links.appendChild(home);
 
     [
-      { label: "Chats recentes", description: "Em breve" },
-      { label: "Monitorias", description: "Em breve" },
-    ].forEach(({ label, description }) => {
+      {
+        label: "Chats recentes",
+        description: "Em breve",
+        icon: icones.chats,
+      },
+      {
+        label: "Monitorias",
+        description: "Em breve",
+        icon: icones.monitorias,
+      },
+    ].forEach(({ label, description, icon }) => {
       const botao = document.createElement("button");
       botao.className = "mentora-navbar__botao";
       botao.type = "button";
       botao.disabled = true;
+      botao.setAttribute("aria-label", `${label} (${description})`);
       botao.title = `${label} — ${description}`;
-
-      const texto = document.createElement("span");
-      texto.textContent = label;
-      const estado = document.createElement("span");
-      estado.className = "mentora-navbar__estado";
-      estado.textContent = description;
-      botao.append(texto, estado);
+      botao.innerHTML = `${icon}<span class="mentora-navbar__rotulo" aria-hidden="true">${label}</span>`;
       links.appendChild(botao);
     });
 

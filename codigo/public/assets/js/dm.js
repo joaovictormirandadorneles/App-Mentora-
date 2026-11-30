@@ -18,6 +18,19 @@ let perfilContatoCarregado = null;
 let menuMensagemAberto = null;
 let toqueMenuCancelado = false;
 
+function atualizarEstadoConversa(texto) {
+  if (!chat) return;
+  let estado = chat.querySelector(".chat-state");
+  if (!estado) {
+    estado = document.createElement("p");
+    estado.className = "chat-state";
+    estado.setAttribute("role", "status");
+    estado.setAttribute("aria-live", "polite");
+    chat.appendChild(estado);
+  }
+  estado.textContent = texto;
+}
+
 function obterIdUsuarioLogado() {
   // obtem o id do usuário logado para alterar a perspectiva.
   try {
@@ -200,7 +213,7 @@ async function salvarDuvida() {
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao marcar mensagem como dúvida:", erro);
-    alert("Não foi possível salvar a dúvida.");
+    alert("Não conseguimos salvar sua dúvida agora. Tente novamente.");
   } finally {
     botaoSalvar.disabled = false;
   }
@@ -316,7 +329,7 @@ async function salvarRespostaDuvida() {
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao salvar resposta da dúvida:", erro);
-    alert("Não foi possível salvar a resposta.");
+    alert("Não conseguimos enviar sua resposta agora. Tente novamente.");
   } finally {
     botao.disabled = false;
   }
@@ -419,12 +432,13 @@ async function carregarInformacoesConversa() {
     "Falha ao carregar contato",
   );
 
-  const nome = contato.nome || "Usuário";
+  const nome = contato.nome || "Seu contato";
   const cargo = formatarCargo(contato.cargo);
   const iniciais = obterIniciais(nome);
-  let nomeDisciplina = "Disciplina não vinculada";
-  let agenda = "Aula não agendada";
-  let detalhesAgenda = `Chat ${chatAtual.id} sem monitoria vinculada`;
+  let nomeDisciplina = "Sem disciplina vinculada";
+  let agenda = "";
+  let detalhesAgenda =
+    "Quando houver uma monitoria agendada, os detalhes aparecerão aqui.";
 
   if (chatAtual.id_disciplina != null) {
     const parametros = new URLSearchParams({
@@ -485,11 +499,13 @@ async function carregarInformacoesConversa() {
   document.querySelector(".usrinfo p").textContent = cargo;
   document.querySelector(".usrimg").textContent = iniciais;
   document.querySelector(".contact-copy p:nth-child(1) span").textContent =
-    contato.email || "Não informado";
+    contato.email || "Não compartilhado";
   document.querySelector(".contact-copy p:nth-child(2) span").textContent =
-    contato.telefone || "Não informado";
+    contato.telefone || "Não compartilhado";
   document.querySelector(".next-class-value").textContent =
-    `${nomeDisciplina} - ${agenda}`;
+    agenda
+      ? `${nomeDisciplina} · ${agenda}`
+      : "Ainda não há uma monitoria agendada.";
   document.querySelector(".next-class-meta").textContent = detalhesAgenda;
 }
 
@@ -729,7 +745,7 @@ async function abrirPopupDuvida(duvida) {
   if (!respostas.length) {
     const vazio = document.createElement("p");
     vazio.className = "faq-popup-empty";
-    vazio.textContent = "A dúvida ainda não foi respondida.";
+    vazio.textContent = "Ainda estamos aguardando uma resposta para esta dúvida.";
     caixa.appendChild(vazio);
   } else {
     const listaRespostas = document.createElement("div");
@@ -874,7 +890,7 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
     linkOuVazio.textContent = mensagem.referencia_titulo;
     linkOuVazio.title = mensagem.referencia_url;
   } else {
-    linkOuVazio.textContent = "Nenhuma referência cadastrada.";
+    linkOuVazio.textContent = "Ainda não há materiais compartilhados.";
   }
   const url = document.createElement("input");
   url.className = "form-control form-control-sm";
@@ -929,7 +945,7 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
       await carregarMensagens();
     } catch (erro) {
       console.error("Erro ao salvar referência:", erro);
-      alert("Não foi possível salvar a referência da resposta.");
+      alert("Não conseguimos guardar o link desta resposta agora.");
     } finally {
       salvar.disabled = false;
     }
@@ -954,7 +970,7 @@ function abrirPopupReferencia(mensagem, tituloPopup) {
       await carregarMensagens();
     } catch (erro) {
       console.error("Erro ao remover referência:", erro);
-      alert("Não foi possível remover a referência da resposta.");
+      alert("Não conseguimos remover o link desta resposta agora.");
     } finally {
       remover.disabled = false;
     }
@@ -1029,7 +1045,7 @@ async function editarRespostaNoPopup(resposta, card) {
       document.querySelector(".faq-popup")?.remove();
     } catch (erro) {
       console.error("Erro ao editar resposta:", erro);
-      alert("Não foi possível editar a resposta.");
+      alert("Não conseguimos atualizar sua resposta agora. Tente novamente.");
     } finally {
       salvar.disabled = false;
     }
@@ -1077,7 +1093,7 @@ async function removerResposta(resposta, popup) {
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao remover resposta:", erro);
-    alert("Não foi possível remover a resposta.");
+    alert("Não conseguimos remover esta resposta agora. Tente novamente.");
   }
 }
 
@@ -1128,7 +1144,7 @@ async function removerDuvida(duvida, popup) {
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao remover dúvida:", erro);
-    alert("Não foi possível remover a dúvida.");
+    alert("Não conseguimos remover esta dúvida agora. Tente novamente.");
   }
 }
 
@@ -1151,7 +1167,8 @@ function renderizarDuvidas(mensagens) {
   if (!duvidas.length) {
     const vazio = document.createElement("p");
     vazio.className = "duvida-vazia";
-    vazio.textContent = "Sem dúvidas neste chat.";
+    vazio.textContent =
+      "Ainda não há dúvidas marcadas aqui. Você pode marcar uma em qualquer mensagem.";
     lista.appendChild(vazio);
     return;
   }
@@ -1290,7 +1307,7 @@ async function salvarEdicao() {
     campoMensagem.focus();
   } catch (erro) {
     console.error("Erro ao editar mensagem:", erro);
-    alert("Não foi possível editar a mensagem.");
+    alert("Não conseguimos atualizar sua mensagem agora. Tente novamente.");
   } finally {
     botaoSalvar.disabled = false;
   }
@@ -1397,7 +1414,7 @@ async function excluirMensagem(mensagem, controle) {
     await carregarMensagens();
   } catch (erro) {
     console.error("Erro ao apagar mensagem:", erro);
-    alert("Não foi possível apagar a mensagem.");
+    alert("Não conseguimos apagar esta mensagem agora. Tente novamente.");
     controle.disabled = false;
   }
 }
@@ -1459,7 +1476,7 @@ function criarMenuMensagem(mensagem) {
       if (!duvidas.length) {
         const vazio = document.createElement("span");
         vazio.className = "message-reply-submenu-empty";
-        vazio.textContent = "Sem dúvidas neste chat";
+        vazio.textContent = "Nenhuma dúvida por enquanto.";
         submenu.appendChild(vazio);
       } else {
         duvidas.forEach((duvida) => {
@@ -1850,12 +1867,12 @@ async function enviarMensagem(evento) {
       }
     }
     console.error("Erro ao salvar mensagem:", erro);
-    alert("Não foi possível salvar a mensagem.");
+    alert("Não conseguimos salvar sua mensagem agora. Tente novamente.");
     const complemento =
       errosReversao.length > 0
         ? ` A reversão também falhou em ${errosReversao.length} operação(ões).`
         : "";
-    alert(`Não foi possível enviar a mensagem.${complemento}`);
+    alert(`Não conseguimos enviar sua mensagem agora.${complemento}`);
   }
   if (!mensagemSalva) return;
   campoMensagem.value = "";
@@ -2008,31 +2025,47 @@ async function carregarMensagens() {
 
       return dataA - dataB;
     });
-    const novaAssinatura = mensagens
-      .map(
-        (mensagem) =>
-          `${mensagem.id}:${mensagem.status}:${mensagem.texto}:${mensagem.tag}:${mensagem.id_duvida}:${mensagem.titulo_duvida}`,
-      )
-      .concat(
+    const novaAssinatura = [
+      "mensagens:" +
+        mensagens
+          .map(
+            (mensagem) =>
+              `${mensagem.id}:${mensagem.status}:${mensagem.texto}:${mensagem.tag}:${mensagem.id_duvida}:${mensagem.titulo_duvida}`,
+          )
+          .join("|"),
+      "respostas:" +
         respostasAtuais
           .map(
             (resposta) =>
               `${resposta.id}:${resposta.texto_resposta}:${resposta.referencia_url}:${resposta.referencia_titulo}`,
           )
           .join("|"),
-      );
+    ].join(";");
     if (novaAssinatura === assinaturaMensagens) {
       return;
     }
 
     assinaturaMensagens = novaAssinatura;
-    chat.querySelectorAll(".message").forEach((mensagem) => mensagem.remove());
-    mensagens.forEach((mensagem) =>
-      chat.appendChild(criarMensagem(mensagem.texto, mensagem)),
-    );
+    chat
+      .querySelectorAll(".message, .chat-state")
+      .forEach((mensagem) => mensagem.remove());
+    if (mensagens.length === 0) {
+      atualizarEstadoConversa(
+        "Sua conversa está pronta. Pode mandar a primeira mensagem.",
+      );
+    } else {
+      mensagens.forEach((mensagem) =>
+        chat.appendChild(criarMensagem(mensagem.texto, mensagem)),
+      );
+    }
     chat.scrollTop = chat.scrollHeight;
   } catch (erro) {
     console.error("Erro ao carregar mensagens:", erro);
+    if (!assinaturaMensagens) {
+      atualizarEstadoConversa(
+        "Não conseguimos abrir a conversa agora. Atualize a página para tentar de novo.",
+      );
+    }
   }
 }
 
