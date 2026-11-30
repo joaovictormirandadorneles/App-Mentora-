@@ -34,7 +34,8 @@
         1
       ],
       "id_disciplinas": [
-        4
+        4,
+        33
       ],
       "hora_login": "2026-11-26T18:00:00Z",
       "logado": false,
@@ -3299,6 +3300,21 @@
       "id_usuario_1": 1,
       "id_usuario_2": 2,
       "mensagens_acumuladas": 2
+    },
+    {
+      "id_usuario_1": 1,
+      "id_usuario_2": 0,
+      "id": "hF92Be3"
+    },
+    {
+      "id_usuario_1": 1,
+      "id_usuario_2": 45,
+      "id": "tDxKWVq"
+    },
+    {
+      "id_usuario_1": 1,
+      "id_usuario_2": 25,
+      "id": "ZGbCN7I"
     }
   ],
   "mensagens": [
@@ -3317,6 +3333,24 @@
       "texto": "yes",
       "data_hora": "2026-11-01T19:42:04.576Z",
       "status": "Enviada"
+    },
+    {
+      "id_chat": "1",
+      "id_remetente": 1,
+      "texto": "tung",
+      "resposta_de": null,
+      "data_hora": "2026-11-30T08:38:41.751Z",
+      "status": "Enviada",
+      "id": 4
+    },
+    {
+      "id_chat": "1",
+      "id_remetente": 1,
+      "texto": "1",
+      "resposta_de": null,
+      "data_hora": "2026-11-30T10:33:26.738Z",
+      "status": "Enviada",
+      "id": 5
     }
   ],
   "duvidas": [
@@ -3327,6 +3361,14 @@
       "titulo": "baka ?",
       "texto": "aa",
       "data_hora": "2026-11-01T19:26:50.271Z"
+    },
+    {
+      "id_chat": "1",
+      "id_autor": 1,
+      "titulo": "baka!",
+      "texto": "aaaaa",
+      "data_hora": "2026-11-30T08:38:35.575Z",
+      "id": 102
     }
   ],
   "respostas": [
@@ -3338,6 +3380,15 @@
       "referencia_url": "https://pucminas.instructure.com/courses/286941/assignments/1410455/submissions/369268",
       "referencia_titulo": "baka2",
       "data_hora": "2026-11-01T19:42:04.576Z"
+    },
+    {
+      "id_duvida": 102,
+      "id_autor": 1,
+      "texto_resposta": "tung",
+      "referencia_url": null,
+      "referencia_titulo": null,
+      "data_hora": "2026-11-30T08:38:54.593Z",
+      "id": 2
     }
   ],
   "arquivos": [
@@ -3400,25 +3451,6 @@
       ],
       "status": "Nao Lida",
       "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
-    },
-    {
-      "id": 3,
-      "id_autor": 1,
-      "id_destinatario": 1,
-      "id_disciplina": null,
-      "id_chat": null,
-      "id_mensagem": null,
-      "qtd_subNot": 0,
-      "titulo": "Lembrete de estudo",
-      "mensagem": "Revisar matéria antes da prova",
-      "data_hora": "2026-11-13T13:42:55.415Z",
-      "envio": "2026-11-13T13:42:55.415Z",
-      "tags": [
-        "privado",
-        "silencioso"
-      ],
-      "status": "Nao Lida",
-      "link": ""
     },
     {
       "id": 4,
