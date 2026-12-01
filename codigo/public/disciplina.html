@@ -8,8 +8,10 @@
     <link rel="stylesheet" href="assets/css/navbar.css" />
     <link rel="stylesheet" href="assets/css/notificacoes.css" />
     <link rel="stylesheet" href="assets/css/monitoria-edicao.css" />
+    <link rel="stylesheet" href="assets/css/perfil.css" />
     <script src="assets/js/navbar.js" defer></script>
     <script src="assets/js/notificacoes.js" defer></script>
+    <script src="assets/js/perfil.js" defer></script>
     <script
       src="https://kit.fontawesome.com/7493f3a611.js"
       crossorigin="anonymous"
@@ -23,12 +25,18 @@
       <header class="caixa-header" id="caixa-header">
         <nav>
           <ul>
-            <li><a href="#">Perfil</a></li>
+            <li><a href="#" data-perfil-usuario="proprio">Perfil</a></li>
             <li>
               <h1>Disciplina - Home</h1>
             </li>
             <li>
-              <button type="button" id="btn-notificacoes" class="notificacoes-trigger" aria-label="Notificações" data-notificacoes-trigger>
+              <button
+                type="button"
+                id="btn-notificacoes"
+                class="notificacoes-trigger"
+                aria-label="Notificações"
+                data-notificacoes-trigger
+              >
                 <i class="fa-solid fa-bell"></i>
               </button>
             </li>

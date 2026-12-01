@@ -54,6 +54,15 @@
     return idEncontrado;
   }
 
+  function fazerLogout() {
+    try {
+      localStorage.removeItem("usuarioCorrente");
+      localStorage.removeItem("usuarioId");
+    } catch (e) {}
+    fechar();
+    global.location.replace(`${baseApi()}/login.html`);
+  }
+
   function baseApi() {
     if (typeof global.PERFIL_API_URL === "string") return global.PERFIL_API_URL;
     return global.location && global.location.port === "3000"
@@ -287,6 +296,17 @@
     });
     const lista = el("dl", { class: "perfil-dados" });
 
+    const btnLogout = el("button", {
+      class: "perfil-btn perfil-btn--logout",
+      type: "button",
+      text: "Sair da conta",
+    });
+    const blocoLogout = el(
+      "div",
+      { class: "perfil-logout", hidden: true },
+      btnLogout,
+    );
+
     const conteudo = el(
       "div",
       { class: "perfil-conteudo", hidden: true },
@@ -302,6 +322,7 @@
       sucesso,
       tituloDados,
       lista,
+      blocoLogout,
     );
 
     const cartao = el(
@@ -344,6 +365,8 @@
       sucesso,
       lista,
       tituloDados,
+      btnLogout,
+      blocoLogout,
     };
     ligarEventos();
     return ui;
@@ -370,6 +393,7 @@
       e.preventDefault();
       salvarApelido();
     });
+    ui.btnLogout.addEventListener("click", fazerLogout);
   }
 
   function mostrarEstado(texto, ehErro) {
@@ -457,6 +481,7 @@
     );
 
     ui.lista.replaceChildren(...itens);
+    ui.blocoLogout.hidden = !proprio;
   }
 
   function renderizarApelido() {
@@ -815,6 +840,7 @@
   global.Perfil = {
     abrir,
     fechar,
+    sair: fazerLogout,
     obterIdUsuarioLogado,
     definirResolvedorUsuario(funcao) {
       if (typeof funcao === "function") resolvedorUsuario = funcao;
