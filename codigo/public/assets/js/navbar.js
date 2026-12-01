@@ -8,6 +8,7 @@
   const baseUrl = new URL("../../", scriptUrl);
   const logoUrl = new URL("assets/images/mentora-logo-full.png", baseUrl);
   const homeUrl = new URL("index.html", baseUrl);
+  const chatUrl = new URL("dm.html", baseUrl);
 
   document.querySelectorAll("[data-mentora-navbar]").forEach((container) => {
     const nav = document.createElement("nav");
@@ -22,9 +23,11 @@
     const links = document.createElement("div");
     links.className = "mentora-navbar__links";
 
+    const caminhoAtual = window.location.pathname.replace(/\/+$/, "");
     const estaNaHome =
-      window.location.pathname.replace(/\/+$/, "") ===
-      homeUrl.pathname.replace(/\/+$/, "");
+      caminhoAtual === homeUrl.pathname.replace(/\/+$/, "") ||
+      caminhoAtual === baseUrl.pathname.replace(/\/+$/, "");
+    const estaNoChat = caminhoAtual === chatUrl.pathname.replace(/\/+$/, "");
 
     const icones = {
       inicio:
@@ -45,12 +48,17 @@
     if (estaNaHome) home.setAttribute("aria-current", "page");
     links.appendChild(home);
 
+    const chats = document.createElement("button");
+    chats.className = "mentora-navbar__botao";
+    chats.type = "button";
+    chats.setAttribute("aria-label", "Chats recentes");
+    chats.title = "Chats recentes";
+    chats.innerHTML = `${icones.chats}<span class="mentora-navbar__rotulo" aria-hidden="true">Chats recentes</span>`;
+    chats.addEventListener("click", () => window.location.assign(chatUrl.href));
+    if (estaNoChat) chats.setAttribute("aria-current", "page");
+    links.appendChild(chats);
+
     [
-      {
-        label: "Chats recentes",
-        description: "Em breve",
-        icon: icones.chats,
-      },
       {
         label: "Monitorias",
         description: "Em breve",
