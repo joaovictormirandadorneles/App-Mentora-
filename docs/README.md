@@ -409,27 +409,137 @@ O vídeo de apresentação é voltado para que o público externo possa conhecer
 
 Esta seção apresenta as funcionalidades da solução.
 
-### Funcionalidade 1 - Cadastro de Contatos ⚠️ EXEMPLO ⚠️
+### Funcionalidade 1 - Cadastro e autenticação de usuários
 
-Permite a inclusão, leitura, alteração e exclusão de contatos para o sistema
+Permite criar uma conta de aluno, entrar no sistema com login e senha e encerrar a sessão. O login passa por validação de formato antes da consulta à API. A criação de conta de monitor está bloqueada: o sistema avisa que é preciso vincular uma disciplina e informar horários, capacidade e local. A troca de cargo também recusa promover alguém a monitor. Páginas protegidas redirecionam ao login quando não há sessão.
 
-* **Estrutura de dados:** Contatos
-* **Instruções de acesso:**
-  * Abra o site e efetue o login
-  * Acesse o menu principal e escolha a opção Cadastros
-  * Em seguida, escolha a opção Contatos
-* **Tela da funcionalidade**:
+* Estrutura de dados: `usuarios`, `monitores`, `disciplinas`
+* Instruções de acesso:
+  * Acesse `http://localhost:3000/login.html`
+  * Para entrar, informe login e senha (ex.: `aluno1` / `123456`)
+  * Para se cadastrar, clique em **Criar nova conta, preencha os dados e clique em **Salvar**
+* **Tela da funcionalidade:**
 
-![Tela de Funcionalidade](images/exemplo-funcionalidade.png)
+![Tela de login e cadastro](images/telas/login.png)
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
+### Funcionalidade 2 - Página inicial (painel do usuário)
 
-Apresente cada uma das funcionalidades que a aplicação fornece tanto para os usuários quanto aos administradores da solução.
+Tela principal após o login. Exibe cumprimento conforme o horário, o avatar com iniciais (ou foto), o carrossel com as disciplinas do usuário e a lista de Próximas tarefas, que apresenta em ordem cronológica as monitorias das duas próximas semanas, os agendamentos, os lembretes e as tarefas. O monitor dono da monitoria também vê as que já começaram e ainda não foram concluídas. A página inclui alternância entre tema claro e escuro a barra de navegação do sistema.
 
-Inclua, para cada funcionalidade, itens como: (1) título e descrição da funcionalidade; (2) estrutura de dados associada; (3) instruções de acesso e uso.
+* Estrutura de dados: `usuarios`, `disciplinas`, `monitorias`, `ocorrencias_monitorias`, `agendamentos`, `tarefas`, `notificacoes`
+* Instruções de acesso:
+  * Efetue login; o sistema abre `index.html`
+  * Use o botão de lua/sol no topo para trocar o tema
+* **Tela da funcionalidade:**
 
-</details>
+![Página inicial](images/telas/inicio.png)
+
+### Funcionalidade 3 - Gerenciamento de disciplinas
+
+Permite ao usuário adicionar ou remover disciplinas da sua lista, em uma janela com carrosséis de disciplinas disponíveis e já vinculadas. Essa escolha define quais avisos globais de disciplina o usuário recebe.
+
+* Estrutura de dados: `usuarios` (campo `id_disciplinas`), `disciplinas`
+* Instruções de acesso:
+  * Na página inicial, clique em **Gerenciar disciplinas**
+  * Escolha a disciplina desejada e confirme a adição ou a remoção
+* **Tela da funcionalidade:**
+
+![Gerenciar disciplinas](images/telas/gerenciar-disciplinas.png)
+
+### Funcionalidade 4 - Lembretes pessoais com seletor de data e hora
+
+Cada usuário cria, edita e exclui lembretes com título, descrição, data e horário e categoria (pessoal, prova, estudos ou trabalho). Data e hora são escolhidas em dois seletores próprios: um calendário mensal e um relógio analógico. Os lembretes aparecem em Próximas tarefas e são gravados como notificações privadas e silenciosas do próprio autor.
+
+* Estrutura de dados: `notificacoes`, `tags`
+* Instruções de acesso:
+  * Na página inicial, clique em **Novo lembrete**, preencha o formulário e salve
+  * Para alterar, clique em **Editar lembretes** e escolha o item
+  * Para remover, use a lixeira ao lado do lembrete
+* **Tela da funcionalidade:**
+
+![Lembretes e seletor de data e hora](images/telas/lembretes.png)
+
+### Funcionalidade 5 - Central de notificações
+
+O ícone de sino abre o painel de notificações do usuário, da mais recente para a mais antiga. As notificações são globais (enviadas a todos os inscritos em uma disciplina) ou privadas* (destinadas a uma pessoa, como os lembretes). Cada cartão mostra tags, título, data e mensagem, marca (Expirado) quando a data já passou e permite marcar como lida ou não lida. O painel oferece busca por texto em tempo real e filtros por categoria e por tag, combináveis. Está disponível na página inicial, na disciplina e no chat.
+
+* Estrutura de dados: `notificacoes`, `tags`, `usuarios`
+* Instruções de acesso:
+  * Clique no ícone de sino no topo de qualquer tela
+  * Digite no campo de pesquisa e/ou escolha categoria e tag
+* **Tela da funcionalidade:**
+
+![Central de notificações](images/telas/notificacoes.png)
+
+### Funcionalidade 6 - Perfil de usuário e apelido
+
+Janela de perfil acessível pelo avatar ou pelo ícone de usuário. No próprio perfil, o usuário vê nome, cargo, e-mail institucional e demais dados, e pode editar o apelido, com validação de 2 a 30 caracteres, contador e mensagem de sucesso. A atualização aparece na saudação e é sincronizada entre abas abertas. No perfil de outra pessoa, dados privados como e-mail e matrícula não são exibidos.
+
+* Estrutura de dados: `usuarios`, `disciplinas`
+* Instruções de acesso:
+  * Clique no avatar ou no ícone de usuário
+  * Clique no lápis ao lado do apelido, digite o novo valor e salve
+* **Tela da funcionalidade:**
+
+![Perfil do usuário](images/telas/perfil.png)
+
+### Funcionalidade 7 - Agendamento de monitorias
+
+O aluno consulta as monitorias das duas próximas semanas e agenda um horário. Cada cartão mostra disciplina, data, horário, local e vagas disponíveis. Antes de gravar, o sistema confere se o aluno já está agendado naquela monitoria e se ainda há vaga, e então atualiza o número de inscritos. O monitor dono da monitoria não agenda: ele a edita e conclui. Na página da disciplina, é possível ver os monitores e seus horários com as vagas; o agendamento por essa página aparece como "em breve".
+
+* Estrutura de dados: `monitorias`, `ocorrencias_monitorias`, `agendamentos`, `locais`
+* Instruções de acesso:
+  * Na página inicial, clique em **Novo agendamento**
+  * Escolha a monitoria desejada e clique em **Agendar**
+  * O agendamento passa a aparecer em Próximas tarefas
+* **Tela da funcionalidade:**
+
+![Agendamento de monitorias](images/telas/agendamento.png)
+
+### Funcionalidade 8 - Edição e conclusão de monitorias (monitor)
+
+O monitor dono de uma monitoria pode editar uma ocorrência específica: horário, duração (1 a 4 horas), capacidade, descrição, tag (Aulão, Revisão ou Resolução de lista) e local. O local é escolhido por campus, prédio, andar e sala, validados pelos limites do prédio cadastrado. A edição respeita uma janela de tempo: aulões podem ser alterados até 5 dias antes do início; as demais monitorias, no dia ou no dia anterior; nenhuma pode ser alterada depois de iniciada. Ao mudar local, horário ou tag, o sistema oferece notificar os inscritos com uma notificação global que mostra o que mudou. Para aulões, o monitor também pode publicar um comunicado, que vira evento da disciplina e notificação. Após o término, o monitor conclui a monitoria, o que registra as horas realizadas e serve como comprovação da carga horária.
+
+* Estrutura de dados: `ocorrencias_monitorias`, `monitorias`, `locais`, `eventos`, `notificacoes`
+* Instruções de acesso:
+  * Entre como monitor (`monitor1` / `123456`)
+  * Na página inicial ou na página da disciplina, localize a monitoria e use **Editar** ou **Concluir**
+* **Tela da funcionalidade:**
+
+![Edição e conclusão de monitoria](images/telas/edicao-monitoria.png)
+
+### Funcionalidade 9 - Eventos da disciplina
+
+Na página da disciplina, é possível publicar eventos e avisos com título, descrição, data e hora. Os eventos são exibidos em cartões e podem ser editados ou excluídos com confirmação.
+
+* Estrutura de dados: `eventos`, `disciplinas`
+* Instruções de acesso:
+  * Na página inicial, clique em uma disciplina (ou acesse `disciplina.html?id=<id>`)
+  * Clique em **Novo Evento**, preencha o formulário e salve
+  * Use o lápis para editar ou a lixeira para excluir
+* **Tela da funcionalidade:**
+
+![Eventos da disciplina](images/telas/eventos.png)
+
+### Funcionalidade 10 - Chat com dúvidas e respostas
+
+Conversa direta entre dois usuários, com atualização automática a cada 2 segundos. É possível iniciar um novo chat e alternar entre as conversas existentes. Recursos principais:
+
+* **Envio de mensagens**, com alinhamento diferente para as próprias e as do contato, e botão **Mostrar mais** em mensagens longas;
+* **Responder** uma mensagem específica, exibindo a citação;
+* **Editar e excluir** mensagens próprias em até 15 minutos; a exclusão é lógica e mantém o registro como "Mensagem apagada";
+* **Dúvidas**: o painel lateral permite registrar uma dúvida com título de até 30 caracteres e texto, listada com contador;
+* **Respostas**: cada dúvida recebe respostas, com **link de referência** opcional (título e URL). A dúvida é considerada respondida quando existe ao menos uma resposta;
+* **Remoção** de respostas e de dúvidas (ao remover a dúvida, suas respostas são removidas junto);
+* **Painel de informações** com nome, cargo, e-mail e telefone do contato e a próxima monitoria da disciplina, com sala e prédio.
+
+* Estrutura de dados: `chats`, `mensagens`, `duvidas`, `respostas`, `usuarios`
+* Instruções de acesso:
+  * Efetue login e acesse `http://localhost:3000/dm.html`
+  * Use **Novo chat** para iniciar uma conversa e o menu ao lado da mensagem para responder, editar ou excluir
+* **Tela da funcionalidade:**
+
+![Chat com dúvidas e respostas](images/telas/chat.png)
 
 ## Minimundo
 
