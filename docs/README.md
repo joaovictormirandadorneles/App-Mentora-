@@ -24,7 +24,7 @@ Informações básicas do projeto.
 4. [Metodologia](#metodologia)
    * [Ferramentas](#ferramentas) · [Gerenciamento do Projeto](#gerenciamento-do-projeto)
 5. [Solução Implementada](#solução-implementada)
-   * [Vídeo do Projeto](#vídeo-do-projeto) · [Funcionalidades](#funcionalidades) · [Minimundo](#minimundo) · [Estruturas de Dados](#estruturas-de-dados) · [Módulos e APIs](#módulos-e-apis)
+   * [Arquitetura da solução](#arquitetura-da-solução) · [Vídeo do Projeto](#vídeo-do-projeto) · [Funcionalidades](#funcionalidades) · [Minimundo](#minimundo) · [Estruturas de Dados](#estruturas-de-dados) · [Módulos e APIs](#módulos-e-apis) · [Como executar](#como-executar) · [Estado da implementação](#estado-da-implementação)
 6. [Referências](#referências)
 
 ---
@@ -323,31 +323,37 @@ Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página 
 
 # Metodologia
 
-Detalhes sobre a organização do grupo.
+Detalhes sobre a organização do grupo e as ferramentas utilizadas.
 
-### Gerenciamento do Projeto
+## Gerenciamento do Projeto
 
-O grupo combinou duas abordagens, cada uma aplicada onde fazia mais sentido: Scrum para a cadência de revisões e o alinhamento da equipe e Extreme Programming (XP) para a entrega final.
+Divisão de papéis no grupo e apresentação da estrutura da ferramenta de controle de tarefas (Kanban), utilizada para acompanhar o backlog do produto e o andamento das três sprints.
 
-#### Scrum: revisões semanais e alinhamento
+A **Sprint 1** concentrou o desenvolvimento de interfaces e o início do desenvolvimento da estrutura de dados, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas, e uniu todas as funcionalidades.
 
-O desenvolvimento foi dividido nas três sprints já descritas no User Story Map. Do Scrum, o grupo adotou principalmente as reuniões semanais de revisão e alinhamento, nas quais a equipe:
+#### Scrum: Revisões semanais e alinhamento
 
- - Revisava o que havia sido concluído desde o encontro anterior e mostrava o resultado aos colegas;
- - discutia dúvidas, dificuldades e dependências entre os integrantes;
- - ajustava prioridades e definia as tarefas da semana seguinte a partir do backlog.
+O desenvolvimento foi dividido nas três sprints já descritas no User Story Map. Do Scrum, o grupo adotou principalmente as reuniões semanais de revisão e alinhamento, onde a equipe:
 
-Assim, todos tinham a mesma visão do estado do produto e os problemas eram tratados cedo, antes de comprometer a entrega da sprint.
+ - Revisava o que havia sido feito desde a reunião anterior e compartilhava resultados;
+ - Discutia dúvidas, dificuldades e dependências entre os membros do grupo;
+ - Definia prioridades e as tarefas da próxima semana a partir do backlog.
 
-#### Extreme Programming: entrega final
+Assim, o grupo tinha a mesma visão da situação do projeto e os problemas existentes, dessa forma, os erros eram corrigidos antes de afetar a entrega da sprint.
 
-Para a entrega final, o grupo adotou práticas de XP voltadas à qualidade do código e à estabilização do produto:
+#### Extreme Programming: Entrega final
+
+Para a entrega final, o grupo utilizou de práticas de XP voltadas à qualidade do código e à estabilização do produto:
 
  - Entregas pequenas e frequentes, com integração contínua ao repositório.
- - Revisão de código por outro integrante, por meio de pull requests, antes de incorporar as mudanças.
+ - Revisão de código por outro integrante, antes de incorporar as mudanças.
  - Testes frequentes, com roteiros escritos pelo grupo, como os do chat e dos filtros de notificação.
- - Código simples e refatoração, eliminando duplicações e melhorando a legibilidade.
+ - Código simples e refatoração.
  - Propriedade coletiva do código e programação em par nos pontos mais difíceis.
+
+ #### Kanban: Controle de tarefas
+
+O acompanhamento das tarefas foi realizado por meio de um quadro Kanban, apresentado acima. As atividades foram organizadas nas colunas **A fazer**, **Em andamento** e **Completo**, permitindo visualizar o progresso do trabalho e identificar as próximas entregas. Cada cartão contém a tarefa, a prioridade e, quando aplicável, o integrante responsável, facilitando a divisão de responsabilidades e o acompanhamento do status da solução.
 
 ## Ferramentas
 
@@ -357,28 +363,16 @@ Relação de ferramentas empregadas pelo grupo durante o projeto.
 | -------- | ---------- | -------------- |
 | Processo de Design Thinking | Miro | [Board de Design Thinking](https://miro.com/app/board/uXjVHy5TQHE=/) |
 | Repositório e versionamento do código | GitHub | [Repositório do projeto](https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4) |
-| Desenvolvimento da aplicação | Visual Studio Code, HTML, CSS e JavaScript | [Código da aplicação](../codigo/) |
-| Hospedagem do Site | Render | [Página principal](https://render.com/)
-| Protótipos de Interface | Xournal++ | [Página principal](https://xournalpp.github.io) |
-| Protótipos de Interativo | Marvel APP | [Página principal](https://marvelapp.com/) |
+| Desenvolvimento da aplicação | Visual Studio Code, HTML, CSS, JavaScript, Node.js e JSON Server | [Código da aplicação](../codigo/) |
+| Hospedagem do site | Render | [Página principal](https://render.com/) |
+| Protótipos de interface | Xournal++ | [Página principal](https://xournalpp.github.io) |
+| Protótipo interativo | Marvel App | [Página principal](https://marvelapp.com/) |
 
-As atividades de Design Thinking e os artefatos de descoberta e ideação foram organizados no Miro, enquanto o armazenamento e o versionamento do código ficaram a cargo do GitHub. Para a hospedagem do site foi utilizado o Render, e o protótipo interativo do sistema foi desenvolvido no Marvel App. Já os wireframes de interface foram desenhados à mão no Xournal++ (disponível para macOS, Windows e Linux), incluídos neste documento e salvos na pasta [wireframes](images/wireframes) deste repositório.
-
-## Gerenciamento do Projeto
-
-Divisão de papéis no grupo e apresentação da estrutura da ferramenta de controle de tarefas (Kanban), utilizada para acompanhar o backlog do produto e o andamento das três sprints.
-
-<img src="images/kanban.png" alt="Kanban">
-
-O desenvolvimento do projeto foi organizado em duas etapas principais. Na fase de Design Thinking, o grupo investigou o problema da organização das monitorias acadêmicas, identificou os principais stakeholders e perfis de usuários, realizou a pesquisa de campo e estruturou personas, proposta de valor, histórias de usuário e requisitos. Esses artefatos orientaram a definição das funcionalidades e do MVP.
-
-Na fase de Implementação, o grupo utilizou o framework Scrum para organizar o desenvolvimento em três sprints. A **Sprint 1** concentrou o desenvolvimento de interfaces e o início do desenvolvimento da estrutura de dados, com acesso ao sistema, consulta de horários e materiais, cadastro de monitor, registro das horas e comunicação básica. A **Sprint 2** ampliou o sistema com recuperação de senha, filtros, agendamento, confirmação de presença e histórico. A **Sprint 3** reuniu recursos complementares, como edição de perfil, atualização da agenda, reagendamento, relatórios e métricas, e uniu todas as funcionalidades.
-
-O acompanhamento das tarefas foi realizado por meio de um quadro Kanban, apresentado acima. As atividades foram organizadas nas colunas **A fazer**, **Em andamento** e **Completo**, permitindo visualizar o progresso do trabalho e identificar as próximas entregas. Cada cartão contém a tarefa, a prioridade e, quando aplicável, o integrante responsável, facilitando a divisão de responsabilidades e o acompanhamento do status da solução.
+As atividades de Design Thinking e os artefatos de descoberta e ideação foram organizados no Miro, enquanto o armazenamento e o versionamento do código foram pelo GitHub. Para a hospedagem do site foi utilizado o Render, e o protótipo interativo foi desenvolvido no Marvel App. Os wireframes foram desenhados à mão no Xournal++ (disponível para macOS, Windows e Linux) e estão na pasta [wireframes](images/wireframes).
 
 # Solução Implementada
 
-O Mentora é uma aplicação web que centraliza a rotina da monitoria acadêmica: cadastro e acesso por cargo, agenda e lembretes pessoais, notificações, divulgação de eventos por disciplina, agendamento de atendimentos com monitores e um chat direto com marcação e resposta de dúvidas. A aplicação é composta por um front end em HTML, CSS e JavaScript puro (com Bootstrap) e um back end simplificado em Node.js + JSON Server, que expõe uma API RESTful a partir do arquivo codigo/db/db.json.
+O **Mentora** é uma aplicação web que centraliza a rotina da monitoria acadêmica: cadastro e acesso por cargo, gerenciamento de disciplinas, agenda e lembretes pessoais, notificações, agendamento de monitorias pelos alunos, edição e conclusão de monitorias pelos monitores, eventos por disciplina e um chat direto com dúvidas e respostas. A aplicação é composta por um front end em HTML, CSS e JavaScript  (com Bootstrap) e um back end simplificado em Node.js com JSON Server, que exibe uma API RESTful a partir do arquivo `codigo/db/db.json`.
 
 ##  Arquitetura da solução
 
@@ -386,16 +380,17 @@ O Mentora é uma aplicação web que centraliza a rotina da monitoria acadêmica
 ┌──────────────────────────────┐        HTTP / JSON (fetch)        ┌──────────────────────────────┐
 │   FRONT END (codigo/public)  │ ────────────────────────────────▶ │  BACK END (JSON Server 0.17) │
 │  HTML + CSS + JS + Bootstrap │ ◀──────────────────────────────── │  API REST: /usuarios,        │
-│                              │                                   │  /mensagens, /notificacoes…  │
-│  sessionStorage: sessão      │                                   │                              │
-│  localStorage:   tema        │                                   │  Persistência: db/db.json    │
+│                              │                                   │  /monitorias, /mensagens…    │
+│  localStorage: sessão e tema │                                   │                              │
+│                              │                                   │  Persistência: db/db.json    │
 └──────────────────────────────┘                                   └──────────────────────────────┘
 ```
 
-- Front end: páginas estáticas servidas pelo próprio JSON Server. Cada tela tem seu script: login.js, mentora.js, perfil.js, disciplina.js, agendamentos.js e dm.js.
-- Back end / banco de dados: o JSON Server transforma cada chave de nível superior do db.json em uma coleção com rotas GET, POST, PUT, PATCH e DELETE.
-- Sessão: o usuário autenticado é guardado em sessionStorage.usuarioCorrente; a preferência de tema (claro/escuro) fica em localStorage.
-- Comunicação em tempo quase real: o chat consulta a API a cada 2 segundos; a atualização de apelido entre abas usa BroadcastChannel.
+* Front end: páginas estáticas servidas pelo próprio JSON Server. Cada tela tem seus scripts: `login.js`, `mentora.js` (home), `perfil.js`, `notificacoes.js`, `navbar.js`, `seletor-data-hora.js`, `monitorias.js`, `monitoria-edicao.js`, `agendamentos.js`, `disciplina.js`, `dm.js` e `duvidas.js`.
+* Back end e banco de dados: o JSON Server transforma cada chave de nível superior do `db.json` em uma coleção com rotas `GET`, `POST`, `PUT`, `PATCH` e `DELETE`.
+* Sessão: o usuário autenticado é guardado em `localStorage.usuarioCorrente`, assim como a preferência de tema.
+* Tempo quase real: o chat consulta a API a cada 2 segundos; a atualização de apelido entre abas usa `BroadcastChannel`.
+
 
 ## Vídeo do Projeto
 
@@ -438,138 +433,224 @@ Inclua, para cada funcionalidade, itens como: (1) título e descrição da funci
 
 ## Minimundo
 
-* O Mentora organiza a monitoria acadêmica de uma instituição de ensino. Usuários possuem login, senha, nome, e-mail, telefone e um cargo: aluno, monitor, professor ou administrador. Alunos têm um período; professores podem lecionar várias disciplinas; monitores atuam em uma disciplina e, ao se cadastrar, informam os dias da semana em que atendem e sua carga horária semanal.
+O Mentora organiza a monitoria acadêmica de uma instituição de ensino.
 
-* Cada disciplina tem um período, um professor responsável e um monitor. O monitor oferece monitorias, que são encontros recorrentes definidos por dia da semana, hora de início e término, capacidade de alunos e local (prédio, andar e sala). Os monitores também publicam disponibilidades, e o aluno reserva um horário criando um agendamento, que informa data, hora, modalidade (online ou local), descrição da dúvida, status (por exemplo, Pendente) e, opcionalmente, o link da reunião.
+* **Usuários** possuem login, senha, nome, apelido, e-mail, telefone, GitHub, matrícula, período, campus, cursos e um **cargo**: administrador (`adm`), professor (`prof`), monitor (`mon`) ou aluno (`alu`). Cada usuário se vincula a uma ou mais **disciplinas** (`id_disciplinas`). Uma disciplina tem nome, sigla (*alias*), período, um professor responsável e um monitor. O vínculo entre monitor e disciplina fica em **monitores**, com descrição e carga horária.
 
-* A comunicação ocorre por chats entre dois usuários, vinculados a uma disciplina. Cada chat contém mensagens; uma mensagem pode ser respondida, editada, apagada ou classificada como dúvida (com título) ou como resposta a uma dúvida (com referência opcional em link). Arquivos e materiais de uma disciplina podem ser associados a um autor, a um chat ou a uma mensagem.
+* O **local** das monitorias vem de uma estrutura de campi e prédios, e cada prédio informa o número máximo de andares e de salas. Uma **monitoria** é uma regra semanal oferecida por um monitor: dia da semana, horário de início, duração, capacidade, tag opcional e local. Cada vez que a monitoria acontece em uma data, ela gera uma **ocorrência**, que guarda os inscritos, o local e a tag daquele dia, se foi concluída e quantas horas foram realizadas. O aluno reserva uma vaga criando um **agendamento** para uma ocorrência.
 
-* O sistema ainda gera notificações (que podem ser globais, privadas ou silenciosas, e ter data, tags e status de leitura), eventos da disciplina (aulões, comunicados, monitorias) e tarefas/lembretes pessoais. Todas essas informações são classificadas por tags, agrupadas por tipo (notificação, evento, tarefa, mensagem e lembrete).
+* A comunicação ocorre por **chats** entre dois usuários, com **mensagens**. **Dúvidas** (título, texto e autor) e **respostas** (texto e link de referência opcional) são registros próprios, associados a um chat. O sistema ainda gera **notificações** globais (para os inscritos de uma disciplina) ou privadas (para uma pessoa), mantém **eventos** da disciplina, **tarefas** e **arquivos**, e classifica tudo por **tags**.
 
 Regras de negócio principais:
 
-- Todo acesso exige usuário e senha cadastrados; páginas protegidas redirecionam ao login sem sessão.
-- Monitores devem informar ao menos um dia de atendimento e carga horária maior que zero.
-- Um usuário só altera o próprio apelido; dados sensíveis de terceiros (e-mail, matrícula, senha) não são exibidos.
-- Notificações globais valem para todos; as demais só são vistas pelo destinatário ou, na ausência dele, pelo autor.
-- Mensagens só podem ser editadas ou apagadas pelo autor em até 15 minutos; mensagens apagadas não recebem respostas nem viram dúvida.
-- O título de uma dúvida tem no máximo 30 caracteres; o apelido, de 2 a 30.
-- Agendamentos cancelados ou concluídos deixam de aparecer nas próximas tarefas.
+* Todo acesso exige usuário e senha cadastrados; páginas protegidas redirecionam ao login sem sessão.
+* Apenas contas de aluno podem ser criadas pelo cadastro; monitores dependem de vínculo com disciplina, horários e local.
+* Um usuário só altera o próprio apelido (2 a 30 caracteres); dados privados de terceiros não são exibidos.
+* Notificações globais só aparecem para quem está inscrito na disciplina; as privadas, para o autor e o destinatário.
+* O aluno só agenda uma vez cada ocorrência, e apenas enquanto houver vagas; o monitor dono da monitoria não agenda.
+* Só o monitor dono edita uma ocorrência. Aulões podem ser alterados até 5 dias antes; as demais monitorias, no dia ou no dia anterior; nenhuma depois de iniciada ou concluída.
+* A duração de uma monitoria vai de 1 a 4 horas, a capacidade é de até 500 vagas e a descrição, de até 300 caracteres. O local deve respeitar os limites do prédio.
+* A conclusão só é permitida após o término da ocorrência e registra como horas realizadas a duração dela.
+* Mensagens só podem ser editadas ou apagadas pelo autor em até 15 minutos; a exclusão preserva o registro.
 
 ## Estruturas de Dados
 
-Os dados ficam em codigo/db/db.json e são servidos automaticamente pelo JSON Server: cada chave de nível superior vira uma coleção com API RESTful (GET, POST, PUT, PATCH, DELETE).
+Os dados ficam em `codigo/db/db.json` e são servidos pelo JSON Server. A organização do banco, os relacionamentos e o diagrama estão descritos em [`codigo/db/README.md`](../codigo/db/README.md).
 
 ### Estrutura de Dados - Usuários
-Usuários do sistema, usados no login, no perfil e como remetentes/destinatários no chat. Campos dias_semana e carga_horaria existem apenas para monitores; apelido é preenchido pela edição de perfil.
+
+Pessoas do sistema, usadas no login, no perfil e como remetentes e destinatários. O campo `id_disciplinas` define em quais disciplinas o usuário está inscrito.
 
 ```json
 {
-  "id": 3,
-  "login": "monitor1",
-  "nome": "Monitor Teste",
-  "email": "monitor@teste.com",
+  "id": 1,
+  "login": "aluno1",
+  "nome": "Aluno Teste",
+  "apelido": "",
+  "email": "aluno@teste.com",
   "telefone": "123456789",
-  "github": "https://github.com/monitor1",
+  "github": "https://github.com/aluno1",
   "senha": "123456",
-  "cargo": "mon",
-  "periodo": 3,
-  "id_disciplina": 1,
-  "apelido": "Moni",
-  "dias_semana": ["segunda", "quarta"],
-  "carga_horaria": 12
+  "cargo": "alu",
+  "periodo": 1,
+  "matricula": "202600001",
+  "campus": "Puc Lourdes",
+  "cursos": [1],
+  "id_disciplinas": [4, 33],
+  "hora_login": "2026-11-26T18:00:00Z",
+  "logado": false,
+  "hora_logout": "2026-11-26T19:00:00Z"
 }
 ```
+
+### Estrutura de Dados - Cursos
+
+```json
+{ "id": 1, "nome": "Ciência da Computação" }
+```
+
 ### Estrutura de Dados - Disciplinas
+
 ```json
 {
   "id": 1,
-  "nome": "Nome da disciplina",
-  "periodo": "1",
+  "nome": "Algoritmos e Estrutura de Dados 1",
+  "alias": "AEDs1",
+  "periodo": 1,
   "id_professor": 2,
-  "id_monitor": 3
+  "id_monitor": 4
 }
 ```
-### Estrutura de Dados - Monitorias
-Encontros recorrentes oferecidos por um monitor, com local e capacidade.
+
+### Estrutura de Dados - Locais
+
+Campi com seus prédios; os limites validam o andar e a sala escolhidos.
 
 ```json
 {
   "id": 1,
-  "id_monitor": 3,
+  "campus": {
+    "id_campus": 1,
+    "nome_campus": "Puc Lourdes",
+    "predios": [
+      { "id_predio": 1, "nome_predio": "Ed. Dom Cabral", "max_andares": 6, "max_sala": 5 },
+      { "id_predio": 4, "nome_predio": "Ed. Fernanda", "max_andares": 15, "max_sala": 4 }
+    ]
+  }
+}
+```
+
+### Estrutura de Dados - Monitores
+
+Vínculo entre um monitor e a disciplina em que atua.
+
+```json
+{
+  "id": 2,
+  "id_monitor": 4,
   "id_disciplina": 1,
-  "dia_semana": "Dia da semana",
-  "hora_inicio": "00:00",
-  "hora_termino": "00:00",
-  "capacidade": 10,
-  "andar": 1,
-  "sala": "101",
-  "predio": 4
+  "descricao": "Monitora de AEDs1",
+  "carga_horaria": 10
 }
 ```
-### Estrutura de Dados - Disponibilidades
-Janelas de horário publicadas pelo monitor, consultadas na tela de agendamento.
+
+### Estrutura de Dados - Monitorias
+
+Regra semanal de atendimento do monitor. `dia_semana` é numérico e `duracao` é dada em horas.
 
 ```json
 {
   "id": 1,
   "id_monitor": 3,
-  "dia_semana": "segunda",
+  "id_disciplina": 5,
+  "dia_semana": 1,
   "hora_inicio": "14:00",
-  "hora_termino": "16:00"
+  "duracao": 2,
+  "capacidade": 10,
+  "tag": null,
+  "local": { "id_campus": 1, "id_predio": 1, "andar": 3, "sala": 302 }
+}
+```
+
+### Estrutura de Dados - Ocorrências de Monitorias
+
+Uma monitoria em uma data específica. Guarda inscritos, alterações de local e tag daquele dia e a conclusão, que registra as horas realizadas.
+
+```json
+{
+  "id": 1,
+  "id_monitoria": 1,
+  "id_monitor": 3,
+  "id_disciplina": 5,
+  "dia_desde_inicio": 333,
+  "hora_inicio": "14:00",
+  "duracao": 2,
+  "capacidade": 10,
+  "inscritos": 3,
+  "concluido": true,
+  "concluido_em": null,
+  "horas_concluidas": 2,
+  "tag": null,
+  "local": { "id_campus": 1, "id_predio": 1, "andar": 3, "sala": 302 }
 }
 ```
 
 ### Estrutura de Dados - Agendamentos
-Reserva feita pelo aluno em um horário de monitor. O campo link é opcional.
+
+Reserva de um aluno em uma ocorrência de monitoria.
+
+```json
+{
+  "id": "ag-1",
+  "id_aluno": 1,
+  "id_monitor": 3,
+  "id_disciplina": 4,
+  "id_monitoria": 6,
+  "dia_desde_inicio": 334,
+  "data": "2026-12-01",
+  "horario": "14:00",
+  "status": "Agendado"
+}
+```
+
+### Estrutura de Dados - Chats
+
+```json
+{
+  "id": "1",
+  "id_usuario_1": 1,
+  "id_usuario_2": 2,
+  "mensagens_acumuladas": 2
+}
+```
+
+### Estrutura de Dados - Mensagens
+
+Uma mensagem apagada mantém o registro, com `status: "Apagada"`. O campo `resposta_de` aparece quando a mensagem responde a outra.
 
 ```json
 {
   "id": 1,
-  "id_aluno": 1,
-  "id_monitor": 3,
-  "codigo_disciplina": "CODIGO-01",
-  "data": "2026-11-30",
-  "horario": "14:00",
-  "modalidade": "Online",
-  "status": "Pendente",
-  "descricao": "Dúvida sobre ponteiros",
-  "link": "https://meet.google.com/abc-defg-hij"
+  "id_chat": "1",
+  "id_remetente": 1,
+  "texto": "Olá, professor!",
+  "data_hora": "2026-11-01T19:26:50.271Z",
+  "status": "Enviada"
 }
 ```
-### Estrutura de Dados - Chats
-Conversa entre dois usuários, vinculada a uma disciplina.
+
+### Estrutura de Dados - Dúvidas
 
 ```json
 {
-  "id": "100010002",
-  "id_usuario_1": 1,
-  "id_usuario_2": 2,
-  "id_disciplina": 1,
-  "mensagens acumuladas": 2
+  "id": 101,
+  "id_chat": "1",
+  "id_autor": 1,
+  "titulo": "Dúvida sobre ponteiros",
+  "texto": "Como funciona a passagem por referência?",
+  "data_hora": "2026-11-01T19:26:50.271Z"
 }
 ```
-### Estrutura de Dados - Mensagens
-Mensagens do chat. A classificação como dúvida ou resposta é feita por tag e id_duvida (formado por idChat + "1" + idMensagem). Uma mensagem apagada mantém o registro com status: "Apagada".
+
+### Estrutura de Dados - Respostas
+
+A dúvida é considerada respondida quando existe ao menos uma resposta com o seu `id_duvida`.
 
 ```json
 {
-  "id": 3,
-  "id_chat": "100010002",
-  "id_remetente": 2,
-  "texto": "yes",
-  "tag": "resposta",
-  "id_duvida": "10001000211",
-  "resposta_de": null,
-  "data_hora": "2026-11-01T19:42:04.576Z",
-  "status": "Enviada",
-  "referencia_url": "https://exemplo.com/material",
-  "referencia_titulo": "Material de apoio"
+  "id": 1,
+  "id_duvida": 101,
+  "id_autor": 2,
+  "texto_resposta": "Veja o material da aula 4.",
+  "referencia_url": "https://exemplo.com/aula-4",
+  "referencia_titulo": "Aula 4",
+  "data_hora": "2026-11-01T19:42:04.576Z"
 }
 ```
 
 ### Estrutura de Dados - Notificações (e lembretes)
-Avisos para o usuário. Lembretes pessoais são notificações em que id_autor e id_destinatario são o mesmo usuário.
+
+As tags definem o alcance: `global` (inscritos da disciplina, com `id_disciplina` e sem `id_destinatario`), `privado` (uma pessoa) e `silencioso` (sem destaque). Um lembrete pessoal é uma notificação privada e silenciosa em que autor e destinatário são o mesmo usuário.
 
 ```json
 {
@@ -584,27 +665,44 @@ Avisos para o usuário. Lembretes pessoais são notificações em que id_autor e
   "mensagem": "Enviar o TI2 até as 23h",
   "data_hora": "2026-11-30T23:00:00.000Z",
   "envio": "2026-11-26T13:42:55.415Z",
-  "tags": ["trabalho"],
+  "tags": ["privado", "silencioso", "trabalho"],
   "status": "Nao Lida",
   "link": ""
 }
 ```
+
 ### Estrutura de Dados - Eventos
-Eventos e avisos publicados na página da disciplina.
 
 ```json
 {
-  "id": 4,
-  "id_disciplina": 1,
-  "id_autor": 1,
+  "id": "ev-4",
+  "id_disciplina": 4,
+  "id_autor": 2,
   "titulo": "Aulão de revisão",
   "mensagem": "Revisão para a prova final",
   "data_hora": "2026-12-02T18:00:00.000Z",
-  "tag": "aviso"
+  "tag": "comunicado"
 }
 ```
+
+### Estrutura de Dados - Tarefas
+
+```json
+{
+  "id": 1,
+  "id_autor": 1,
+  "id_disciplina": 1,
+  "titulo": "Tarefa de exemplo",
+  "descricao": "Descrição da tarefa de exemplo",
+  "prazo": "2026-12-05T10:00:00.000Z",
+  "concluido": false,
+  "tags": ["urgente", "importante"]
+}
+```
+
 ### Estrutura de Dados - Arquivos
-Materiais associados a uma disciplina, a um chat ou a uma mensagem.
+
+Materiais associados a uma disciplina, a um chat ou a uma mensagem. A coleção existe no banco, mas ainda não há tela de envio.
 
 ```json
 {
@@ -612,94 +710,113 @@ Materiais associados a uma disciplina, a um chat ou a uma mensagem.
   "nome_arquivo": "lista-1.pdf",
   "url": "https://drive.google.com/arquivo",
   "tipo_arquivo": "application/pdf",
-  "data_envio": "2026-11-20T10:00:00Z",
+  "data_envio": "2026-11-20T14:00:00Z",
   "id_disciplina": 1,
   "id_autor": 2,
   "id_chat": null,
   "id_mensagem": null
 }
 ```
-### Estrutura de Dados - Tarefas
-```json
-{
-  "id": 1,
-  "id_autor": 1,
-  "id_disciplina": 1,
-  "titulo": "Tarefa de exemplo",
-  "descricao": "Descrição da tarefa",
-  "prazo": "2026-12-01T10:00:00.000Z",
-  "concluido": false,
-  "tags": ["urgente", "importante"]
-}
-```
+
 ### Estrutura de Dados - Tags
-Catálogo de tags agrupado por tipo; alimenta os filtros de notificações e a categoria dos lembretes.
+
+Catálogo agrupado por área; alimenta os filtros de notificações e a categoria dos lembretes.
 
 ```json
 {
-  "not": [{ "nome": "global" }, { "nome": "privado" }, { "nome": "silencioso" }],
-  "event": [{ "nome": "comunicado" }, { "nome": "aulão" }, { "nome": "monitoria" }],
-  "task": [{ "nome": "urgente" }, { "nome": "importante" }, { "nome": "opcional" }],
-  "message": [{ "nome": "duvidas" }, { "nome": "resposta" }, { "nome": "anexo" }],
-  "lembrete": [{ "nome": "pessoal" }, { "nome": "prova" }, { "nome": "estudos" }, { "nome": "trabalho" }]
+  "notificacoes": [{ "nome": "global" }, { "nome": "privado" }, { "nome": "silencioso" }],
+  "eventos": [{ "nome": "comunicado" }, { "nome": "aulão" }, { "nome": "monitoria" }],
+  "tarefas": [{ "nome": "urgente" }, { "nome": "importante" }, { "nome": "opcional" }],
+  "mensagens": [{ "nome": "duvidas" }, { "nome": "resposta" }, { "nome": "anexo" }],
+  "lembretes": [{ "nome": "pessoal" }, { "nome": "prova" }, { "nome": "estudos" }, { "nome": "trabalho" }]
 }
 ```
+
 ### Endpoints da API
-| Recurso | EndPoint | Uso Principal |
-| -------- | ---------- | -------------- |
-|Usuários |	/usuarios |	login (?login=&senha=), cadastro, perfil, apelido, cargo
-|Disciplinas |	/disciplinas |	informações do chat e do perfil
-|Monitorias |	/monitorias |	próxima aula exibida no chat
-|Disponibilidades |	/disponibilidades | horários livres dos monitores
-|Agendamentos |	/agendamentos | CRUD de agendamentos e link da reunião
-|Eventos	| /eventos |	CRUD de eventos da disciplina
-|Notificações |	/notificacoes |	notificações, lembretes e status de leitura
-|Tags	| /tag |	catálogos de categorias e filtros
-|Chats |	/chats |	conversa do usuário logado
-|Mensagens|	/mensagens |	envio, edição, dúvidas e respostas
+
+| Recurso | Endpoint | Uso principal |
+| ------- | -------- | ------------- |
+| Usuários | `/usuarios` | Login (`?login=&senha=`), cadastro, perfil, apelido, disciplinas do usuário |
+| Cursos | `/cursos` | Cursos dos usuários |
+| Disciplinas | `/disciplinas` | Disciplinas, professor e monitor |
+| Locais | `/locais` | Campi, prédios e limites de andar e sala |
+| Monitores | `/monitores` | Relação monitor × disciplina |
+| Monitorias | `/monitorias` | Regras semanais de atendimento |
+| Ocorrências | `/ocorrencias_monitorias` | Inscritos, edição e conclusão por data |
+| Agendamentos | `/agendamentos` | Agendamentos dos alunos |
+| Chats | `/chats` | Conversas entre dois usuários |
+| Mensagens | `/mensagens` | Envio, edição e exclusão lógica |
+| Dúvidas | `/duvidas` | Dúvidas registradas no chat |
+| Respostas | `/respostas` | Respostas às dúvidas, com referência |
+| Notificações | `/notificacoes` | Notificações, lembretes e status de leitura |
+| Eventos | `/eventos` | Eventos e comunicados da disciplina |
+| Tarefas | `/tarefas` | Tarefas exibidas na página inicial |
+| Arquivos | `/arquivos` | Materiais (sem tela de envio) |
+| Tags | `/tags` | Categorias e filtros |
 
 ## Módulos e APIs
 
-Esta seção apresenta os módulos e APIs utilizados na solução.
+Esta seção apresenta os módulos e APIs utilizados no projeto.
 
-### Back end:
+Back end:
 
-* Node.js - https://nodejs.org/
-* JSON Server 0.17.4 - https://github.com/typicode/json-server (API REST sobre db.json)
-* Express - https://expressjs.com/ (dependência declarada no package.json)
+* Node.js - https://nodejs.org/ (inclui o executor de testes `node --test`)
+* JSON Server 0.17.4 - https://github.com/typicode/json-server (API REST sobre `db.json`)
 
-### Estilos e componentes:
+Estilos e componentes:
 
 * Bootstrap 5.3.3 (CSS e JS) - https://getbootstrap.com/
 * Bootstrap Icons 1.11.3 - https://icons.getbootstrap.com/
 
-### Fonts / ícones:
+Fontes e ícones:
 
 * Font Awesome 6.7.2 (CDN cdnjs) e Font Awesome Kit - https://fontawesome.com/
 
-### APIs nativas do navegador:
+APIs nativas do navegador:
 
-* fetch (consumo da API REST)
-* sessionStorage (sessão do usuário) e localStorage (tema)
-* Elemento <dialog> (notificações, lembretes e perfil)
-* BroadcastChannel (sincronização do apelido entre abas)
+* `fetch` (consumo da API REST)
+* `localStorage` (sessão do usuário e tema)
+* Elemento `<dialog>` (notificações, lembretes, perfil e agendamento)
+* `BroadcastChannel` (sincronização do apelido entre abas)
 
----
+## Como executar
+
+1. Instale o [Node.js](https://nodejs.org/) (versão LTS).
+2. Na raiz do repositório, execute:
+
+```bash
+npm install
+npm start
+```
+
+3. Acesse `http://localhost:3000/login.html` (não abra os arquivos via `file://`).
+4. Para rodar os testes automatizados:
+
+```bash
+node --test codigo/tests/*.test.js
+```
+
+Usuários de teste (senha `123456` para todos):
+
+| Perfil | Login | ID |
+| ------ | ----- | --: |
+| Administrador | `admin1` | 0 |
+| Aluno | `aluno1` | 1 |
+| Professor | `professor1` | 2 |
+| Monitor | `monitor1` | 3 |
 
 # Referências
 
 As referências utilizadas no trabalho foram:
 
-* SOBRENOME, Nome do autor. Título da obra. 8. ed. Cidade: Editora, 2000. 287 p ⚠️ EXEMPLO ⚠️
-
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-Inclua todas as referências (livros, artigos, sites, etc.) utilizados no desenvolvimento do trabalho.
-
-**Orientações**:
-
-- [Formato ABNT](https://www.normastecnicas.com/abnt/trabalhos-academicos/referencias/)
-- [Referências Bibliográficas da ABNT](https://comunidade.rockcontent.com/referencia-bibliografica-abnt/)
-
-</details>
+* COHN, Mike. Desenvolvimento de software com Scrum: aplicando métodos ágeis com sucesso. Porto Alegre: Bookman, 2011.
+* SOMMERVILLE, Ian. Engenharia de software. 10. ed. São Paulo: Pearson, 2018.
+* PRESSMAN, Roger S.; MAXIM, Bruce R. Engenharia de software: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021.
+* BOOTSTRAP. Bootstrap 5.3: documentação. Disponível em: https://getbootstrap.com/docs/5.3/. 
+* FONT AWESOME. Font Awesome: documentação. Disponível em: https://fontawesome.com/. 
+* OPENJS FOUNDATION. Node.js: documentação. Disponível em: https://nodejs.org/. 
+* GITHUB. Sintaxe básica de gravação e formatação no GitHub. Disponível em: https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax. 
+* MIRO. Miro: plataforma de colaboração visual. Disponível em: https://miro.com/. 
+* RENDER. Render: documentação. Disponível em: https://render.com/docs. 
+* MARVEL. Marvel: plataforma de prototipação. Disponível em: https://marvelapp.com/. 
+* XOURNAL++. Xournal++: documentação. Disponível em: https://xournalpp.github.io/. 
