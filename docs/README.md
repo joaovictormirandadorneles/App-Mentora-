@@ -420,7 +420,8 @@ Permite criar uma conta de aluno, entrar no sistema com login e senha e encerrar
   * Para se cadastrar, clique em **Criar nova conta, preencha os dados e clique em **Salvar**
 * **Tela da funcionalidade:**
 
-![Tela de login e cadastro](images/telas/login.png)
+![Tela de login](images/telas/login.png)
+![Tela de cadastro](images/telas/cadastro.png)
 
 ### Funcionalidade 2 - Página inicial (painel do usuário)
 
