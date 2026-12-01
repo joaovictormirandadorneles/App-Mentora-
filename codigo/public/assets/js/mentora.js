@@ -50,6 +50,29 @@ if (window.Perfil) {
   Perfil.definirResolvedorUsuario(getUsuarioId);
 }
 
+// id único em texto: prefixo + próximo número (ex.: "ag-3"); pega o maior número que já existe e soma 1
+async function proximoId(prefixo, caminho) {
+  const itens = await api(caminho);
+  let maior = 0;
+
+  itens.forEach((item) => {
+    const numero = Number(String(item.id).replace(prefixo + "-", ""));
+    if (numero > maior) maior = numero;
+  });
+
+  return prefixo + "-" + (maior + 1);
+}
+
+// o aluno já agendou essa monitoria nesse dia?
+function jaAgendou(agendamentos, monitoria) {
+  return agendamentos.some(
+    (a) =>
+      a.id_monitoria === monitoria.id_monitoria &&
+      a.dia_desde_inicio === monitoria.dia_desde_inicio &&
+      a.status !== "Cancelado",
+  );
+}
+
 /* Carrega dados iniciais do usuário e da API */
 async function carregarDados() {
   const idUsuario = getUsuarioId();
@@ -222,6 +245,10 @@ async function carregarDados() {
       .filter(Boolean)
       .join(", ") || "Local não informado";
   };
+  const meusAgendamentos = await api(
+    "/agendamentos?id_aluno=" + encodeURIComponent(usuario.id),
+  ).catch(() => []);
+
   const tarefasMonitorias = monitoriasDoUsuario.map((monitoria) => ({
     id: monitoria.id,
     tipo: "monitoria",
@@ -243,6 +270,7 @@ async function carregarDados() {
       monitoria.capacidade != null
         ? `${monitoria.inscritos || 0}/${monitoria.capacidade} inscritos`
         : "",
+      jaAgendou(meusAgendamentos, monitoria) ? "✅ Você agendou" : "",
       window.MonitoriaEdicao.normalizarTag(monitoria.tag)
         ? window.MonitoriaEdicao.rotuloTag(monitoria.tag)
         : "",
@@ -1107,12 +1135,107 @@ function formatarLocalMonitoria(local, locais) {
     .join(", ") || "Local a combinar";
 }
 
+// agenda o aluno na monitoria: soma 1 inscrito na ocorrência daquele dia e guarda o agendamento
+async function agendarMonitoria(monitoria, usuario) {
+  try {
+    // confere de novo no banco pra não agendar duas vezes nem passar da capacidade
+    const meus = await api("/agendamentos?id_aluno=" + usuario.id);
+    if (jaAgendou(meus, monitoria)) {
+      alert("Você já agendou essa monitoria.");
+      await abrirMonitoriasParaAgendamento();
+      return;
+    }
+
+    const ocorrencias = await api(
+      "/ocorrencias_monitorias?id_monitoria=" +
+        monitoria.id_monitoria +
+        "&dia_desde_inicio=" +
+        monitoria.dia_desde_inicio,
+    );
+
+    if (ocorrencias.length > 0) {
+      const ocorrencia = ocorrencias[0];
+      const lotou =
+        ocorrencia.capacidade != null &&
+        Number(ocorrencia.inscritos) >= Number(ocorrencia.capacidade);
+      if (lotou) {
+        alert("Essa monitoria acabou de lotar.");
+        await abrirMonitoriasParaAgendamento();
+        return;
+      }
+      await enviarJson("/ocorrencias_monitorias/" + ocorrencia.id, "PATCH", {
+        inscritos: Number(ocorrencia.inscritos) + 1,
+      });
+    } else {
+      // primeira inscrição desse dia: cria a ocorrência já com 1 inscrito
+      await enviarJson("/ocorrencias_monitorias", "POST", {
+        id_monitoria: monitoria.id_monitoria,
+        id_monitor: monitoria.id_monitor,
+        id_disciplina: monitoria.id_disciplina,
+        dia_desde_inicio: monitoria.dia_desde_inicio,
+        hora_inicio: monitoria.hora_inicio,
+        duracao: monitoria.duracao,
+        capacidade: monitoria.capacidade,
+        inscritos: 1,
+        concluido: false,
+        concluido_em: null,
+        horas_concluidas: 0,
+        tag: monitoria.tag ?? null,
+        local: monitoria.local,
+      });
+    }
+
+    await enviarJson("/agendamentos", "POST", {
+      id: await proximoId("ag", "/agendamentos"),
+      id_aluno: usuario.id,
+      id_monitor: monitoria.id_monitor,
+      id_disciplina: monitoria.id_disciplina,
+      id_monitoria: monitoria.id_monitoria,
+      dia_desde_inicio: monitoria.dia_desde_inicio,
+      data: monitoria.data,
+      horario: monitoria.hora_inicio,
+      status: "Agendado",
+    });
+
+    await Promise.all([abrirMonitoriasParaAgendamento(), atualizarTarefas()]);
+  } catch (erro) {
+    console.error("Erro ao agendar monitoria:", erro);
+    alert("Não foi possível agendar agora. Tente novamente.");
+  }
+}
+
+// botão do card: o monitor dono da monitoria não agenda (ele edita/conclui)
+function criarBotaoAgendar(monitoria, usuario, meusAgendamentos) {
+  if (window.MonitoriaEdicao.podeEditar(usuario, monitoria)) return null;
+
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "btn btn-sm btn-primary mt-2";
+
+  if (jaAgendou(meusAgendamentos, monitoria)) {
+    botao.textContent = "Agendado ✓";
+    botao.disabled = true;
+  } else if (monitoria.vagas === 0) {
+    botao.textContent = "Sem vagas";
+    botao.disabled = true;
+  } else {
+    botao.textContent = "Agendar";
+    botao.addEventListener("click", () => {
+      botao.disabled = true;
+      agendarMonitoria(monitoria, usuario);
+    });
+  }
+
+  return botao;
+}
+
 function criarCardMonitoriaAgendamento(
   monitoria,
   disciplinasPorId,
   usuariosPorId,
   locais,
   usuario,
+  meusAgendamentos,
 ) {
   const card = document.createElement("article");
   card.className = "agendamento-monitorias__card";
@@ -1171,6 +1294,8 @@ function criarCardMonitoriaAgendamento(
     },
   });
   if (acoesMonitoria) card.append(acoesMonitoria);
+  const botaoAgendar = criarBotaoAgendar(monitoria, usuario, meusAgendamentos);
+  if (botaoAgendar) card.append(botaoAgendar);
   return card;
 }
 
@@ -1190,15 +1315,23 @@ async function abrirMonitoriasParaAgendamento() {
   try {
     const idUsuario = getUsuarioId();
     if (idUsuario === null) return;
-    const [usuario, disciplinas, usuarios, monitorias, ocorrencias, locais] =
-      await Promise.all([
-        api(`/usuarios/${encodeURIComponent(idUsuario)}`),
-        api("/disciplinas"),
-        api("/usuarios"),
-        api("/monitorias"),
-        api("/ocorrencias_monitorias"),
-        api("/locais"),
-      ]);
+    const [
+      usuario,
+      disciplinas,
+      usuarios,
+      monitorias,
+      ocorrencias,
+      locais,
+      meusAgendamentos,
+    ] = await Promise.all([
+      api(`/usuarios/${encodeURIComponent(idUsuario)}`),
+      api("/disciplinas"),
+      api("/usuarios"),
+      api("/monitorias"),
+      api("/ocorrencias_monitorias"),
+      api("/locais"),
+      api("/agendamentos?id_aluno=" + encodeURIComponent(idUsuario)).catch(() => []),
+    ]);
     if (!usuario || String(usuario.id) !== String(idUsuario)) {
       throw new Error("A API não retornou o usuário corrente.");
     }
@@ -1257,6 +1390,7 @@ async function abrirMonitoriasParaAgendamento() {
           usuariosPorId,
           locais,
           usuario,
+          meusAgendamentos,
         ),
       ),
     );

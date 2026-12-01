@@ -8,6 +8,7 @@ let mensagemEmEdicao = null;
 let mensagemEmResposta = null;
 let duvidaEmEdicao = null;
 let respostaEmEdicao = null;
+let idMensagemDaDuvida = null;
 const nomesUsuarios = new Map();
 let chatAtual = null;
 let conversasDisponiveis = [];
@@ -91,6 +92,7 @@ function atualizarContadorTituloDuvida() {
 
 function cancelarDuvida() {
   duvidaEmEdicao = null;
+  idMensagemDaDuvida = null;
   atualizarModoDuvida(false);
 }
 
@@ -100,7 +102,7 @@ function usuarioEAutor(item) {
 
 // Abre o formulário de dúvida. Com `duvida`, edita o registro existente;
 // `textoInicial` apenas pré-preenche o campo (cópia) e não cria vínculo.
-function iniciarDuvida({ duvida = null, textoInicial = "" } = {}) {
+function iniciarDuvida({ duvida = null, textoInicial = "", idMensagem = null } = {}) {
   const campoTexto = document.querySelector("[data-doubt-message]");
   const campoTitulo = document.querySelector("[data-doubt-title]");
   if (!campoTexto || !campoTitulo || !chatAtual) {
@@ -108,6 +110,7 @@ function iniciarDuvida({ duvida = null, textoInicial = "" } = {}) {
   }
 
   duvidaEmEdicao = duvida;
+  idMensagemDaDuvida = idMensagem; // pra mensagem ganhar o "?"
   campoTexto.value = duvida ? duvida.texto : textoInicial;
   campoTitulo.value = (duvida?.titulo || "").slice(
     0,
@@ -142,6 +145,10 @@ async function salvarDuvida() {
           id_chat: chatAtual?.id,
           id_autor: obterIdUsuarioLogado(),
         });
+    // dúvida criada a partir de uma mensagem guarda qual foi
+    if (!existente && idMensagemDaDuvida !== null) {
+      corpo.id_mensagem = Number(idMensagemDaDuvida);
+    }
   } catch (erro) {
     alert(erro.message);
     campoTitulo?.focus();
@@ -166,6 +173,7 @@ async function salvarDuvida() {
       existente ? "Falha ao atualizar dúvida" : "Falha ao criar dúvida",
     );
     duvidaEmEdicao = null;
+    idMensagemDaDuvida = null;
     atualizarModoDuvida(false);
     await carregarMensagens();
     if (existente) {
@@ -186,13 +194,13 @@ function cancelarRespostaDuvida() {
 
 // Abre o formulário de resposta de uma dúvida. Com `resposta`, edita o
 // registro existente; `textoInicial` apenas pré-preenche o campo.
-function iniciarRespostaDuvida({ duvida, resposta = null, textoInicial = "" }) {
+function iniciarRespostaDuvida({ duvida, resposta = null, textoInicial = "", idMensagem = null }) {
   const campoResposta = document.querySelector("[data-reply-message]");
   if (!duvida || !campoResposta) {
     return;
   }
 
-  respostaEmEdicao = { duvida, resposta };
+  respostaEmEdicao = { duvida, resposta, idMensagem }; // idMensagem: pra mensagem ganhar o "!"
   document.querySelector("[data-reply-doubt-title]").textContent =
     duvida.titulo;
   document.querySelector("[data-reply-doubt-text]").textContent = duvida.texto;
@@ -223,6 +231,10 @@ async function salvarRespostaDuvida() {
           },
           duvidasAtuais,
         );
+    // resposta marcada a partir de uma mensagem guarda qual foi
+    if (!alvo.resposta && alvo.idMensagem) {
+      corpo.id_mensagem = Number(alvo.idMensagem);
+    }
   } catch (erro) {
     alert(erro.message);
     return;
@@ -1238,6 +1250,7 @@ function criarMenuMensagem(mensagem) {
             iniciarRespostaDuvida({
               duvida,
               textoInicial: mensagem.dataset.textoOriginal || "",
+              idMensagem: mensagem.dataset.mensagemId,
             });
             fecharMenuMensagem(mensagem);
           });
@@ -1300,7 +1313,10 @@ function criarMenuMensagem(mensagem) {
         ? "Cria uma nova dúvida com uma cópia do texto desta mensagem"
         : "Mensagem apagada não pode ser copiada para uma dúvida";
       item.addEventListener("click", () => {
-        iniciarDuvida({ textoInicial: mensagem.dataset.textoOriginal || "" });
+        iniciarDuvida({
+          textoInicial: mensagem.dataset.textoOriginal || "",
+          idMensagem: mensagem.dataset.mensagemId,
+        });
         fecharMenuMensagem(mensagem);
       });
     }
@@ -1439,6 +1455,25 @@ function configurarToggleInformacoes() {
   sincronizarEstado();
 }
 
+// vale pro id_mensagem; dúvida/resposta antiga não tem esse campo, aí compara o horário de envio
+function ligadaAMensagem(item, dados) {
+  if (item.id_mensagem !== undefined && item.id_mensagem !== null) {
+    return String(item.id_mensagem) === String(dados.id);
+  }
+  return item.data_hora === dados.data_hora;
+}
+
+// "?" se a mensagem virou dúvida, "!" se foi marcada como resposta
+function simboloDaMensagem(dados) {
+  if (duvidasAtuais.some((duvida) => ligadaAMensagem(duvida, dados))) {
+    return "?";
+  }
+  if (respostasAtuais.some((resposta) => ligadaAMensagem(resposta, dados))) {
+    return "!";
+  }
+  return "";
+}
+
 function criarMensagem(texto, dados = {}) {
   //criação de uma nova mensagem
   const mensagem = document.createElement("article");
@@ -1459,6 +1494,20 @@ function criarMensagem(texto, dados = {}) {
   const cardResposta = criarCardResposta(dados);
   if (cardResposta) {
     bolha.appendChild(cardResposta);
+  }
+
+  const simbolo = dados.status === "Apagada" ? "" : simboloDaMensagem(dados);
+  if (simbolo) {
+    const marca = document.createElement("span");
+    marca.className =
+      "message-indicator " +
+      (simbolo === "?" ? "message-indicator--duvida" : "message-indicator--resposta");
+    marca.textContent = simbolo;
+    marca.title =
+      simbolo === "?"
+        ? "Essa mensagem virou uma dúvida"
+        : "Essa mensagem foi marcada como resposta";
+    bolha.appendChild(marca);
   }
 
   const conteudo = document.createElement("p");
@@ -1896,7 +1945,7 @@ async function carregarMensagens() {
         (mensagem) =>
           `${mensagem.id}:${mensagem.status}:${mensagem.texto}:${mensagem.resposta_de}`,
       )
-      .join("|");
+      .join("|") + ";" + novaAssinaturaDuvidas;
     if (novaAssinatura === assinaturaMensagens) {
       return;
     }

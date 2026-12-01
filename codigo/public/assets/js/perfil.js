@@ -435,9 +435,16 @@
     if (proprio) {
       adicionarLinhaSeTemValor(itens, "E-mail institucional:", usuario.email);
       adicionarLinhaSeTemValor(itens, "Matrícula:", usuario.matricula);
+      adicionarLinhaSeTemValor(itens, "Telefone:", usuario.telefone);
     }
     adicionarLinhaSeTemValor(itens, "Curso:", estado.cursos);
     adicionarLinhaSeTemValor(itens, "Campus:", usuario.campus);
+    adicionarLinhaSeTemValor(
+      itens,
+      "Período:",
+      usuario.periodo ? usuario.periodo + "º período" : null,
+    );
+    adicionarLinhaSeTemValor(itens, "GitHub:", usuario.github);
     adicionarLinhaSeTemValor(
       itens,
       "Disciplinas cursadas:",
@@ -708,7 +715,7 @@
       if (pedido !== estado.pedido) return;
 
       const proprio = Number(bruto.id) === idLogado;
-      const { email, matricula, senha, ...publico } = bruto;
+      const { email, matricula, telefone, senha, ...publico } = bruto;
       estado.usuario = proprio
         ? (({ senha: _s, ...resto }) => resto)(bruto)
         : publico;

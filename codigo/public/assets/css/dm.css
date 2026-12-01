@@ -1850,3 +1850,27 @@ body {
         min-width: 3.75rem;
     }
 }
+
+/* símbolo da mensagem: ? vira dúvida, ! vira resposta */
+.message-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.message-indicator--duvida {
+  background: #f0ad4e;
+  color: #000;
+}
+
+.message-indicator--resposta {
+  background: #2e7d32;
+  color: #fff;
+}
