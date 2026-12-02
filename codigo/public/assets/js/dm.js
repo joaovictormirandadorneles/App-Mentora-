@@ -1178,7 +1178,6 @@ async function excluirMensagem(mensagem, controle) {
     controle.disabled = false;
   }
 }
-
 function criarMenuMensagem(mensagem) {
   const opcoes = ["Responder", "Editar", "Dúvida", "Resposta", "Excluir"];
   const grupo = document.createElement("div");
@@ -1271,13 +1270,19 @@ function criarMenuMensagem(mensagem) {
         submenu.classList.remove("show");
         item.setAttribute("aria-expanded", "false");
       };
-      wrapper.addEventListener("mouseenter", abrirSubmenu);
-      wrapper.addEventListener("mouseleave", fecharSubmenu);
+      wrapper.addEventListener("mouseenter", () => {
+        if (!window.matchMedia("(max-width: 960px)").matches) {
+          abrirSubmenu();
+        }
+      });
+      wrapper.addEventListener("mouseleave", () => {
+        if (!window.matchMedia("(max-width: 960px)").matches) {
+          fecharSubmenu();
+        }
+      });
       item.addEventListener("click", (evento) => {
         evento.stopPropagation();
-        if (window.matchMedia("(max-width: 960px)").matches) {
-          submenu.classList.contains("show") ? fecharSubmenu() : abrirSubmenu();
-        }
+        submenu.classList.contains("show") ? fecharSubmenu() : abrirSubmenu();
       });
       wrapper.append(item, submenu);
       menu.appendChild(wrapper);
@@ -1347,23 +1352,34 @@ function criarMenuMensagem(mensagem) {
     window.clearTimeout(hoverTimer);
     hoverTimer = null;
   };
+
   mensagem.addEventListener("mouseenter", iniciarHoverMenu);
-  mensagem.addEventListener("pointerenter", iniciarHoverMenu);
+  mensagem.addEventListener("pointerenter", (evento) => {
+    if (evento.pointerType !== "touch") {
+      iniciarHoverMenu();
+    }
+  });
   mensagem.addEventListener("mouseleave", encerrarHoverMenu);
   mensagem.addEventListener("pointerleave", encerrarHoverMenu);
+
   mensagem.addEventListener("pointerdown", (evento) => {
     if (evento.pointerType === "touch" && telaPequena()) {
       toqueMenuCancelado = false;
       toqueTimer = window.setTimeout(() => {
         toqueMenuCancelado = true;
         alternarMenuMensagem(mensagem);
-      }, 3000);
+      }, 500);
     }
   });
   mensagem.addEventListener("pointerup", cancelarTimers);
   mensagem.addEventListener("pointercancel", cancelarTimers);
+  mensagem.addEventListener("pointermove", cancelarTimers);
+
   mensagem.addEventListener("click", (evento) => {
-    if (evento.target.closest(".message-menu")) {
+    if (
+      evento.target.closest(".message-menu") ||
+      evento.target.closest(".message-toggle")
+    ) {
       return;
     }
     evento.stopPropagation();
@@ -1371,25 +1387,23 @@ function criarMenuMensagem(mensagem) {
       toqueMenuCancelado = false;
       return;
     }
-    if (!telaPequena() || evento.detail === 0) {
-      alternarMenuMensagem(mensagem);
-    }
+    alternarMenuMensagem(mensagem);
   });
+
   botao.addEventListener("click", (evento) => {
     evento.stopPropagation();
     if (toqueMenuCancelado) {
       toqueMenuCancelado = false;
       return;
     }
-    if (telaPequena() && evento.detail !== 0) {
-      return;
-    }
     alternarMenuMensagem(mensagem);
   });
+
   menu.addEventListener("click", (evento) => evento.stopPropagation());
   grupo.append(botao, menu);
   return grupo;
 }
+
 
 function configurarToggleMensagem(mensagem) {
   const bolha = mensagem.querySelector(".message-bubble");
