@@ -1,6 +1,5 @@
 // URL da API
-const API_URL =
-  window.location.port === "3000" ? "" : "http://localhost:3000";
+const API_URL = "https://mentora-a3zu.onrender.com";
 const RETURN_URL = "../../index.html";
 const REGEX_LOGIN = /^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/;
 const MENSAGEM_FORMATO_LOGIN =

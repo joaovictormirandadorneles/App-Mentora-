@@ -36,11 +36,11 @@
       const sessao = JSON.parse(localStorage.getItem("usuarioCorrente"));
       const idSessao = idValido(sessao?.id);
       if (idSessao !== null) return idSessao;
-    } catch (e) {}
+    } catch (e) { }
     try {
       const id = idValido(localStorage.getItem("usuarioId"));
       if (id !== null) return id;
-    } catch (e) {}
+    } catch (e) { }
     return null;
   };
 
@@ -58,7 +58,7 @@
     try {
       localStorage.removeItem("usuarioCorrente");
       localStorage.removeItem("usuarioId");
-    } catch (e) {}
+    } catch (e) { }
     fechar();
     global.location.replace(`${baseApi()}/login.html`);
   }
@@ -67,7 +67,7 @@
     if (typeof global.PERFIL_API_URL === "string") return global.PERFIL_API_URL;
     return global.location && global.location.port === "3000"
       ? ""
-      : "http://localhost:3000";
+      : "https://mentora-a3zu.onrender.com";
   }
 
   async function requisitar(caminho, opcoes) {

@@ -1,5 +1,5 @@
 /* Configuração da API e variáveis globais */
-const API = "http://localhost:3000";
+const API = "https://mentora-a3zu.onrender.com";
 const ICONES = {
   monitoria: "📅",
   lembrete: "⏰",
