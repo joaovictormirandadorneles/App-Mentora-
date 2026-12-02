@@ -2098,6 +2098,35 @@ if (formularioChat && campoMensagem && chat) {
       respostaEmEdicao = null;
     });
 }
+//funcao para ajustar o tamanho do chat mobile
+function ajustarAlturaChatMobile() {
+  if (!chat) return;
+
+  const isMobile = window.matchMedia("(max-width: 960px)").matches;
+  if (!isMobile) {
+    chat.style.height = "";
+    chat.style.maxHeight = "";
+    return;
+  }
+
+  const alturaVisivel = window.visualViewport
+    ? window.visualViewport.height
+    : window.innerHeight;
+  const alturaInput = formularioChat ? formularioChat.offsetHeight : 64;
+  const topoChat = chat.getBoundingClientRect().top;
+
+  // Calcula o espaço 
+  const alturaDisponivel = Math.max(240, alturaVisivel - topoChat - alturaInput - 12);
+
+  chat.style.height = `${alturaDisponivel}px`;
+  chat.style.maxHeight = `${alturaDisponivel}px`;
+  chat.style.overflowY = "auto";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+window.addEventListener("resize", ajustarAlturaChatMobile);
+window.visualViewport?.addEventListener("resize", ajustarAlturaChatMobile);
+ajustarAlturaChatMobile();
 
 configurarPopups();
 configurarMensagensLongas();
