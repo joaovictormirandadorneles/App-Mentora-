@@ -59,24 +59,17 @@ Nesse sentido, o projeto busca cumprir a função de centralizar a rotina operac
 
 Por fim, a proposta se fundamenta na observação prática dos desafios enfrentados no cotidiano universitário, por alunos e monitores, e reforça a importância da tecnologia como ferramenta para otimizar processos administrativos e melhorar a experiência dos usuários no ambiente educacional.
 
-<img src="images/questionario.png" alt="perguntas">
-
-<img src="images/questionario2.png" alt="respostas">
-
-
 
 ## Público-Alvo
 O sistema é voltado principalmente para quem participa da organização e da rotina da monitoria diretamente. O grupo principal de usuários é formado pelos monitores, que gerenciam seus horários, confirmar disponibilidade e registrar presença durante os atendimentos. Eles costumam ter conhecimento básico de tecnologia e usam ferramentas digitais no dia a dia, mas precisam de uma interface simples e intuitiva para fazer tudo sem complicação e de forma rápida.
 
-Além deles, o sistema atende os coordenadores de monitoria e outros responsáveis pela gestão acadêmica, que os permite acompanharo processo como um todo. Além disso, outro grupo que fará uso da platafrma, são estudantes que procuram a monitoria: mesmo que usem o sistema de forma mais direta ou limitada, eles necessitam de formas de acessar horários e da disponibilidade dos monitores, e a organização do atendimento impacta diretamente a experiência deles.
+Além deles, o sistema atende os coordenadores de monitoria e outros responsáveis pela gestão acadêmica, que os permite acompanhar o processo como um todo. Além disso, outro grupo que fará uso da plataforma, são estudantes que procuram a monitoria: mesmo que usem o sistema de forma mais direta ou limitada, eles necessitam de formas de acessar horários e da disponibilidade dos monitores, e a organização do atendimento impacta diretamente a experiência deles.
 
 Assim, a plataforma atende perfis com necessidades diferentes, mas todos conectados ao mesmo objetivo: deixar a monitoria mais bem organizada e facilitar o acesso aos atendimentos.
 
-<img src="images/mapastake.png" alt="mapa-de-stakeholders">
-
 # Product Discovery
 
-Nesta etapa, aprofundamos a compreensão do problema escolhido a partir da perspectiva de quem o vivencia. O grupo levantou evidências concretas de campo, e as converte em artefatos que sustentam as decisões de produto realizadas na etapa de Product Design.
+Nesta etapa, aprofundamos a compreensão do problema escolhido a partir da perspectiva de quem a vivência. O grupo levantou evidências concretas de campo, e as converte em artefatos que sustentam as decisões de produto realizadas na etapa de Product Design.
 
 ## Mapa de Stakeholders
 
@@ -172,7 +165,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 | ID     | Descrição do Requisito | Prioridade |
 | ------ | ---------------------- | ---------- |
 | RF-001 | Permitir que o monitor cadastre sua disponibilidade de horários para atendimento | ALTA |
-| RF-002 | Permitir que o monitor consiga bater o ponto registrando o horario do inicio e de saida | ALTA |
+| RF-002 | Permitir que o monitor consiga bater o ponto registrando o horário do início e de saída | ALTA |
 | RF-003 | Permitir que o estudante consulte os horários disponíveis da monitoria | ALTA |
 | RF-004 | Permitir que o monitor registre sua presença em cada turno realizado | ALTA |
 | RF-005 | Permitir que o coordenador visualize os registros de presença e o desempenho dos monitores | MÉDIA |
@@ -247,7 +240,7 @@ Apresenta a visão dos dados de um usuário e o permite visualizar as disciplina
 
 **Página de calendário**
 
-Apresenta a visualização mensal dos lembretes e datas. Permite a mudança de visualização (mensal -> semanal), agendar novo evento, criar aleta e editar algum dos eventos já criados. Os eventos criados são divididos por tags específicas e mostra a descrição de cada um e um circulo mostrando a proporção entre alertas totais e cada uma das tags.
+Apresenta a visualização mensal dos lembretes e datas. Permite a mudança de visualização (mensal -> semanal), agendar novo evento, criar aleta e editar algum dos eventos já criados. Os eventos criados são divididos por tags específicas e mostra a descrição de cada um e um círculo mostrando a proporção entre alertas totais e cada uma das tags.
 
 >> <sub>protótipo do calendário integrado
 ![Página do calendário](images/wireframes/06pgCalendar.png)
@@ -271,7 +264,7 @@ Apresenta a página de disponibilidade de cada um dos monitores. Para cada um de
 
 **Edição de data e configuração de notificações**
 
-Ao apertar o botão de editar, o monitor poderá editar as informações acerca do seu horário de monitoria, descrição da aula, data/hora, local(campus, prédio e andar) e adicionar tags para a aula (Aulão, resulução de lista, revisão, etc...). Após alterar alguma informação, terá a opção de agendar ou enviar a notificação imediatamente, ajudando a controlar melhor a dinâmica de avisos. Cada aula marcada com tags deverá ter um comportamento diferente ordenada pela seleção (aulões serão notificados para todos os alunos com cadastro na disciplina, por exemplo).
+Ao apertar o botão de editar, o monitor poderá editar as informações acerca do seu horário de monitoria, descrição da aula, data/hora, local (campus, prédio e andar) e adicionar tags para a aula (Aulão, resolução de lista, revisão etc). Após alterar alguma informação, terá a opção de agendar ou enviar a notificação imediatamente, ajudando a controlar melhor a dinâmica de avisos. Cada aula marcada com tags deverá ter um comportamento diferente ordenada pela seleção (aulões serão notificados para todos os alunos com cadastro na disciplina, por exemplo).
 
 >> <sub>protótipo de seleção de data, tag e descrição
 ![Página de edição da monitoria](images/wireframes/10pgEditDataNot.png)
@@ -292,7 +285,7 @@ Apresenta a página de materiais e links de ancoragem dos respectivos arquivos, 
 
 **Seleção de chats**
 
-Apresenta todos os chats recentes e permite o filtro de busca para encontrar conversas recentes ou específicas. Cada conversa com o usuário apresenta sua foto/ícone de perfil, nome e a ultima mensagem do chat. Cada chat poderá ser marcada com tags (divisão por disciplina, monitor, professor ou favoritos) para facilitar a organização. Ao lado da aba página principal, poderão ser visualizados os monitores com os quais o usuário já teve contato a partir de um menu colapsável.
+Apresenta todos os chats recentes e permite o filtro de busca para encontrar conversas recentes ou específicas. Cada conversa com o usuário apresenta sua foto/ícone de perfil, nome e a última mensagem do chat. Cada chat poderá ser marcada com tags (divisão por disciplina, monitor, professor ou favoritos) para facilitar a organização. Ao lado da aba página principal, poderão ser visualizados os monitores com os quais o usuário já teve contato a partir de um menu colapsável.
 
 >> <sub>protótipo da lista de chats recentes
 ![Aba de conversas](images/wireframes/13pgListaChat.png)
@@ -301,7 +294,7 @@ Apresenta todos os chats recentes e permite o filtro de busca para encontrar con
 
 **Chat direto**
 
-Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página permite a troca de mensagens entre dois usuários, permitindo o anexo de links e imagens. Ao posicionar o mouse ao lado de uma mensagem, é possível marcar ela com uma tag de dúvida e atribuir um nome (titulo). Após isso, os usuários podem acessar as dúvidas a partir de uma barra lateral, permitindo a edição, resposta ou exclusão da dúvida. Um usuário pode responder à própria dúvida ou a uma dúvida do outro usuário a partir do mesmo menu ao lado de uma mensagem, permitindo-o selecionar uma dúvida e marcando a mensagem como uma resposta ou a partir da barra lateral de visualização. Ao lado da página das mensagens, é possível visualizar as informações públicas do outro usuário juntamente ao seu tipo (aluno, professor, monitor).
+Ao acessar qualquer botão de mensagem, o usuário é direcionado a uma página permite a troca de mensagens entre dois usuários, permitindo o anexo de links e imagens. Ao posicionar o mouse ao lado de uma mensagem, é possível marcar ela com uma tag de dúvida e atribuir um nome (título). Após isso, os usuários podem acessar as dúvidas a partir de uma barra lateral, permitindo a edição, resposta ou exclusão da dúvida. Um usuário pode responder à própria dúvida ou a uma dúvida do outro usuário a partir do mesmo menu ao lado de uma mensagem, permitindo-o selecionar uma dúvida e marcando a mensagem como uma resposta ou a partir da barra lateral de visualização. Ao lado da página das mensagens, é possível visualizar as informações públicas do outro usuário juntamente ao seu tipo (aluno, professor, monitor).
 
 >> <sub>protótipo de interface de conversa entre usuários
 ![Aba de conversas](images/wireframes/12pgConversa.png)
@@ -394,16 +387,10 @@ O **Mentora** é uma aplicação web que centraliza a rotina da monitoria acadê
 
 ## Vídeo do Projeto
 
-O vídeo a seguir traz uma apresentação do problema que a equipe está tratando e a proposta de solução. ⚠️ EXEMPLO ⚠️
+O vídeo a seguir traz uma apresentação do problema que a equipe está tratando e a proposta de solução. 
 
 [![Vídeo do projeto](images/video.png)](https://www.youtube.com/embed/70gGoFyGeqQ)
 
-<details>
-<summary>⚠️ Como preencher esta seção (apague antes de entregar)</summary>
-
-O vídeo de apresentação é voltado para que o público externo possa conhecer a solução. O formato é livre, sendo importante que seja apresentado o problema e a solução numa linguagem descomplicada e direta. Inclua um link para o vídeo do projeto.
-
-</details>
 
 ## Funcionalidades
 
