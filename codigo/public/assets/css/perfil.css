@@ -4,14 +4,14 @@
    para a paleta roxa do projeto nas demais páginas (chat, disciplina).
    ===================================================================== */
 .perfil-dialog {
-  --pf-superficie: var(--superficie, #1e1535);
-  --pf-superficie-2: var(--superficie-2, #2a1f47);
-  --pf-texto: var(--texto, #f1ecfb);
-  --pf-suave: var(--texto-suave, #b3a8cc);
-  --pf-borda: var(--borda, rgba(255, 255, 255, .14));
-  --pf-destaque: var(--destaque, #c4b5fd);
-  --pf-primaria: var(--primaria, #a78bfa);
-  --pf-texto-primaria: var(--texto-primaria, #221435);
+  --pf-superficie: var(--superficie, #0c2a47);
+  --pf-superficie-2: var(--superficie-2, #144774);
+  --pf-texto: var(--texto, #eaf4fa);
+  --pf-suave: var(--texto-suave, #a9c8dd);
+  --pf-borda: var(--borda, rgba(158, 202, 227, .22));
+  --pf-destaque: var(--destaque, #9ecae3);
+  --pf-primaria: var(--primaria, #6fadd2);
+  --pf-texto-primaria: var(--texto-primaria, #06213a);
   --pf-erro: var(--erro, #ff8d9e);
   --pf-sucesso: #4ade80;
 
@@ -24,7 +24,7 @@
   background: var(--pf-superficie);
   border: 1px solid var(--pf-borda);
   border-radius: 18px;
-  box-shadow: 0 24px 70px rgba(2, 0, 20, .45);
+  box-shadow: 0 24px 70px rgba(3, 16, 32, .45);
   font-family: var(--fonte, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif);
 }
 
@@ -41,7 +41,7 @@
 }
 
 .perfil-dialog::backdrop {
-  background: rgba(2, 0, 20, .68);
+  background: rgba(3, 16, 32, .68);
   backdrop-filter: blur(5px);
 }
 
@@ -232,10 +232,10 @@
   letter-spacing: .02em;
 }
 
-.perfil-badge--aluno         { background: #1d4ed8; color: #fff; }
-.perfil-badge--monitor       { background: #6d28d9; color: #fff; }
+.perfil-badge--aluno         { background: var(--pf-primaria); color: var(--pf-texto-primaria); }
+.perfil-badge--monitor       { background: #336ea5; color: #fff; }
 .perfil-badge--professor     { background: #0f766e; color: #fff; }
-.perfil-badge--administrador { background: #b45309; color: #fff; }
+.perfil-badge--administrador { background: var(--aviso, #b45309); color: var(--pf-texto-primaria); }
 .perfil-badge--neutro        { background: var(--pf-superficie-2); color: var(--pf-suave); border-color: var(--pf-borda); }
 
 /* ----- edição do apelido ----- */
@@ -402,6 +402,26 @@
   font-size: .82rem;
 }
 
+/* ----- sair da conta (mesmo botão da home) ----- */
+.perfil-logout {
+  width: 100%;
+  margin-top: .4rem;
+}
+
+.perfil-btn--logout {
+  width: 100%;
+  min-height: 2.9rem;
+  border-color: var(--pf-erro);
+  border-radius: .75rem;
+  color: var(--pf-erro);
+  font-weight: 700;
+}
+
+.perfil-btn--logout:hover:not(:disabled) {
+  background: var(--pf-erro);
+  color: var(--pf-superficie);
+}
+
 /* ----- gatilhos ----- */
 /* O avatar da home passou de <a href="#"> para <button>: remove o estilo padrão do botão. */
 button.perfil {
@@ -417,15 +437,16 @@ button.perfil {
 .perfil-link-btn {
   margin-top: .45rem;
   padding: .35rem .8rem;
-  border: 1px solid #9d55fc;
+  border: 1px solid var(--pf-primaria);
   border-radius: 999px;
   background: transparent;
-  color: #ffffff;
+  color: var(--pf-texto);
   font-size: .8rem;
 }
 
 .perfil-link-btn:hover {
-  background: #9d55fc;
+  background: var(--pf-primaria);
+  color: var(--pf-texto-primaria);
 }
 
 /* ----- responsividade ----- */

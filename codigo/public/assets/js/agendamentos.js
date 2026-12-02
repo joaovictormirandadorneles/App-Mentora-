@@ -152,7 +152,6 @@ async function carregarMonitoresDaDisciplina() {
 
       const resumo = document.createElement("p");
       resumo.className = "prox-horario";
-      resumo.style.cssText = "font-size: 0.9em; margin-bottom: 8px;";
       resumo.textContent =
         horarios.length === 1
           ? "1 horário de monitoria"
@@ -303,13 +302,12 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
 
     const titulo = document.createElement("h4");
     titulo.textContent = "Horários disponíveis";
-    titulo.style.margin = "16px 0 10px";
+    titulo.className = "horarios__titulo";
     container.appendChild(titulo);
 
     for (const monitoria of monitoriasFiltradas) {
       const card = document.createElement("div");
-      card.style.cssText =
-        "background: #2a1f47; border: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 10px; padding: 15px; border-radius: 8px;";
+      card.className = "horario-card";
 
       const info = document.createElement("div");
       const horario = document.createElement("strong");
@@ -328,7 +326,7 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
       info.appendChild(horario);
 
       const detalhes = document.createElement("p");
-      detalhes.style.margin = "8px 0 0";
+      detalhes.className = "horario-card__detalhes";
       const capacidade =
         monitoria.capacidade === undefined || monitoria.capacidade === null
           ? "a combinar"
@@ -345,7 +343,7 @@ async function carregarHorarios(idMonitor, idDisciplina = null, locais = []) {
       botao.type = "button";
       botao.textContent = "Agendamento em breve";
       botao.title = "Estamos preparando o agendamento por aqui.";
-      botao.style.cssText = "margin-top: 10px; cursor: not-allowed;";
+      botao.className = "btn-secundario horario-card__acao";
       botao.addEventListener("click", () => alert(LIMITACAO_AGENDAMENTO));
 
       const extras = window.MonitoriaEdicao.criarDetalhes(monitoria);

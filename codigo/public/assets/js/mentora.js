@@ -186,7 +186,7 @@ async function carregarDados() {
     ehMonitor
       ? String(monitoria.id_monitor) === String(usuario.id)
       : ehAdministrador ||
-        idsDisciplinasUsuario.includes(String(monitoria.id_disciplina)),
+      idsDisciplinasUsuario.includes(String(monitoria.id_disciplina)),
   );
   // O monitor dono também vê as já iniciadas e ainda não concluídas (para concluir).
   const monitoriasDoUsuario = window.MonitoriaEdicao.listarOcorrencias(
@@ -197,15 +197,15 @@ async function carregarDados() {
 
   const idsDisciplinasPermitidas = ehMonitor
     ? [
-        ...new Set([
-          ...idsDisciplinasUsuario,
-          ...monitores
-            .filter(
-              (registro) => String(registro.id_monitor) === String(usuario.id),
-            )
-            .map((registro) => String(registro.id_disciplina)),
-        ]),
-      ]
+      ...new Set([
+        ...idsDisciplinasUsuario,
+        ...monitores
+          .filter(
+            (registro) => String(registro.id_monitor) === String(usuario.id),
+          )
+          .map((registro) => String(registro.id_disciplina)),
+      ]),
+    ]
     : idsDisciplinasUsuario;
 
   const disciplinaPorId = new Map(
@@ -259,10 +259,10 @@ async function carregarDados() {
     detalhe: [
       monitoria.data
         ? new Date(`${monitoria.data}T00:00:00`).toLocaleDateString("pt-BR", {
-            weekday: "short",
-            day: "2-digit",
-            month: "short",
-          })
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+        })
         : "",
       monitoria.hora_inicio,
       monitoria.duracao ? `${monitoria.duracao}h` : "",
@@ -827,6 +827,10 @@ async function excluirLembrete(id, botao) {
 function aplicarTema(tema, salvar = false) {
   const temaAtual = tema === "claro" ? "claro" : "escuro";
   document.documentElement.dataset.tema = temaAtual;
+  document.documentElement.setAttribute(
+    "data-bs-theme",
+    temaAtual === "claro" ? "light" : "dark",
+  );
 
   const botao = document.getElementById("btn-tema");
   if (botao) {
@@ -1127,7 +1131,7 @@ function formatarLocalMonitoria(local, locais) {
   );
   return [
     predio?.nome_predio ||
-      (local.id_predio != null ? `Prédio ${local.id_predio}` : ""),
+    (local.id_predio != null ? `Prédio ${local.id_predio}` : ""),
     local.andar != null ? `${local.andar}º andar` : "",
     local.sala != null ? `Sala ${local.sala}` : "",
   ]
@@ -1148,9 +1152,9 @@ async function agendarMonitoria(monitoria, usuario) {
 
     const ocorrencias = await api(
       "/ocorrencias_monitorias?id_monitoria=" +
-        monitoria.id_monitoria +
-        "&dia_desde_inicio=" +
-        monitoria.dia_desde_inicio,
+      monitoria.id_monitoria +
+      "&dia_desde_inicio=" +
+      monitoria.dia_desde_inicio,
     );
 
     if (ocorrencias.length > 0) {
@@ -1262,8 +1266,8 @@ function criarCardMonitoriaAgendamento(
   const horarioFim =
     Number.isFinite(monitoria.duracao) && monitoria.duracao > 0
       ? new Date(
-          monitoria.dataHora.getTime() + monitoria.duracao * 60 * 60 * 1000,
-        ).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+        monitoria.dataHora.getTime() + monitoria.duracao * 60 * 60 * 1000,
+      ).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
       : null;
   data.textContent = `Quando: ${inicio}, ${horarioInicio}${horarioFim ? `–${horarioFim}` : ""}`;
 

@@ -33,7 +33,7 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: rgba(167, 139, 250, 0.18);
+  background: rgba(111, 173, 210, 0.18);
   color: var(--destaque);
   font-weight: 700;
 }

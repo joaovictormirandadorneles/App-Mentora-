@@ -3438,6 +3438,21 @@
       "id_usuario_1": 1,
       "id_usuario_2": 54,
       "id": "UdqgyS3"
+    },
+    {
+      "id_usuario_1": 0,
+      "id_usuario_2": 20,
+      "id": "7z7prQE"
+    },
+    {
+      "id_usuario_1": 0,
+      "id_usuario_2": 5,
+      "id": "-ZVPOq5"
+    },
+    {
+      "id_usuario_1": 0,
+      "id_usuario_2": 4,
+      "id": "xUWqPuj"
     }
   ],
   "mensagens": [
@@ -3483,6 +3498,60 @@
       "data_hora": "2026-12-01T10:34:52.698Z",
       "status": "Enviada",
       "id": 6
+    },
+    {
+      "id_chat": "7z7prQE",
+      "id_remetente": 0,
+      "texto": "oi",
+      "resposta_de": null,
+      "data_hora": "2026-12-02T13:34:37.545Z",
+      "status": "Enviada",
+      "id": 7
+    },
+    {
+      "id_chat": "-ZVPOq5",
+      "id_remetente": 0,
+      "texto": "oi",
+      "resposta_de": null,
+      "data_hora": "2026-12-02T13:34:45.197Z",
+      "status": "Enviada",
+      "id": 8
+    },
+    {
+      "id_chat": "hF92Be3",
+      "id_remetente": 0,
+      "texto": "oi",
+      "resposta_de": null,
+      "data_hora": "2026-12-02T13:36:58.554Z",
+      "status": "Enviada",
+      "id": 9
+    },
+    {
+      "id_chat": "hF92Be3",
+      "id_remetente": 0,
+      "texto": "oi oi",
+      "resposta_de": null,
+      "data_hora": "2026-12-02T13:37:18.792Z",
+      "status": "Enviada",
+      "id": 10
+    },
+    {
+      "id_chat": "hF92Be3",
+      "id_remetente": 0,
+      "texto": "aaaa",
+      "resposta_de": "10",
+      "data_hora": "2026-12-02T13:37:25.176Z",
+      "status": "Enviada",
+      "id": 11
+    },
+    {
+      "id_chat": "hF92Be3",
+      "id_remetente": 0,
+      "texto": "oi",
+      "resposta_de": null,
+      "data_hora": "2026-12-02T14:01:48.688Z",
+      "status": "Enviada",
+      "id": 12
     }
   ],
   "duvidas": [
@@ -3519,6 +3588,23 @@
       "data_hora": "2026-12-01T10:35:08.810Z",
       "id_mensagem": 6,
       "id": 104
+    },
+    {
+      "id_chat": "hF92Be3",
+      "id_autor": 0,
+      "titulo": "baka",
+      "texto": "oi",
+      "data_hora": "2026-12-02T13:37:08.394Z",
+      "id_mensagem": 9,
+      "id": 106
+    },
+    {
+      "id_chat": "hF92Be3",
+      "id_autor": 0,
+      "titulo": "DIW",
+      "texto": "como que centraliza div",
+      "data_hora": "2026-12-02T13:45:58.174Z",
+      "id": 107
     }
   ],
   "respostas": [
@@ -3558,6 +3644,15 @@
       "referencia_titulo": null,
       "data_hora": "2026-12-01T10:34:38.379Z",
       "id": 4
+    },
+    {
+      "id_duvida": 106,
+      "id_autor": 0,
+      "texto_resposta": "asdasdasd",
+      "referencia_url": "https://www.google.com/imgres?q=macaco&imgurl=https%3A%2F%2Fimagenes.elpais.com%2Fresizer%2Fv2%2FWQGOZS5S7D3DCLWMVVJM7S5VAQ.jpg%3Fauth%3Dd6a587caabc3fe9784b42f91cb3d8ebbd00fb04408d5ae49cf7ccf42dce579f3%26width%3D980%26height%3D980%26smart%3Dtrue&imgrefurl=https%3A%2F%2Fbrasil.elpais.com%2Fbrasil%2F2017%2F09%2F12%2Fcultura%2F1505207783_546587.html&docid=LzcCaas414BQ5M&tbnid=Pb-xvCG8IZWNKM&vet=12ahUKEwj02uXF67SYAxXIlJUCHVDcB64QnPAOegQIRBAA..i&w=980&h=980&hcb=2&ved=2ahUKEwj02uXF67SYAxXIlJUCHVDcB64Q",
+      "referencia_titulo": "macaco",
+      "data_hora": "2026-12-02T13:46:31.818Z",
+      "id": 5
     }
   ],
   "arquivos": [

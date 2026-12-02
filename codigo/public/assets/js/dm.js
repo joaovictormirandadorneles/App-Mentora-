@@ -396,7 +396,7 @@ async function carregarInformacoesConversa() {
     monitoriasDoBloco = [];
   }
 
-  document.querySelector(".chat-title h1").textContent = nome;
+  document.querySelector(".chat-title h2").textContent = nome;
   document.querySelector(".chat-title p").textContent = cargo;
   document.querySelector(".chat-avatar").textContent = iniciais;
   document.querySelector(".chat-status").textContent = "conversa ativa";

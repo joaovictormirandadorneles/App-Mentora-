@@ -40,7 +40,7 @@ async function requisitarJson(url, opcoes) {
 }
 
 async function carregarDisciplinaAtual() {
-  const titulo = document.querySelector(".caixa-header h1");
+  const titulo = document.getElementById("titulo-disciplina");
   const idDisciplina = obterIdDisciplina();
   if (!titulo) return;
 
@@ -53,7 +53,7 @@ async function carregarDisciplinaAtual() {
     const disciplina = await requisitarJson(
       `${API_DISCIPLINAS}/${encodeURIComponent(idDisciplina)}`,
     );
-    titulo.textContent = `Disciplina - ${disciplina.nome || disciplina.alias || idDisciplina}`;
+    titulo.textContent = disciplina.nome || disciplina.alias || `Disciplina ${idDisciplina}`;
   } catch (erro) {
     console.error("Não foi possível carregar a disciplina:", erro);
     titulo.textContent = `Disciplina ${idDisciplina}`;

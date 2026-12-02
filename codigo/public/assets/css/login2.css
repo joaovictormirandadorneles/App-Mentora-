@@ -46,6 +46,17 @@ body {
   text-align: center;
 }
 
+.login-card__icone {
+  color: var(--destaque);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.login-card .card-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
 .login-intro {
   max-width: 24rem;
   margin: 0.65rem auto 0;
@@ -73,7 +84,7 @@ body {
 .modal-body .form-control:focus,
 .modal-body .form-select:focus {
   border-color: var(--destaque);
-  box-shadow: 0 0 0 0.2rem rgba(196, 181, 253, 0.2);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--destaque) 25%, transparent);
 }
 
 .login-card .form-floating > label,
@@ -127,10 +138,6 @@ body {
 
 .modal-header {
   background: var(--superficie-2);
-}
-
-.modal-header .btn-close {
-  filter: invert(1);
 }
 
 @media (max-width: 480px) {

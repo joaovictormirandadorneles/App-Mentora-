@@ -3,30 +3,35 @@
    ===================================================================== */
 :root {
   color-scheme: dark;
-  --fundo: linear-gradient(180deg, #020024 0%, #0d0720 52%, #221435 100%);
-  --superficie: #1e1535;
-  --superficie-2: #2a1f47;
-  --cartao: #2a1f47;
-  --texto: #f1ecfb;
-  --texto-escuro: #f1ecfb;
-  --texto-suave: #b3a8cc;
-  --primaria: #a78bfa;
-  --texto-primaria: #221435;
-  --destaque: #c4b5fd;
+  --fundo: linear-gradient(180deg, #0a2b4c 0%, #124270 55%, #1b5a91 100%);
+  --superficie: #0c2a47;
+  --superficie-2: #144774;
+  --cartao: #144774;
+  --texto: #eaf4fa;
+  --texto-escuro: #eaf4fa;
+  --texto-suave: #a9c8dd;
+  --primaria: #6fadd2;
+  --texto-primaria: #06213a;
+  --destaque: #9ecae3;
   --erro: #ff8d9e;
-  --texto-tarefa-suave: #b3a8cc;
-  --area-disciplinas: #2a1f47;
-  --card-disciplina: #2a1f47;
-  --painel-tarefa: #1e1535;
-  --faixa-tarefa: #2a1f47;
-  --lista-tarefas: #261d3d;
-  --card-tarefa: #2a1f47;
-  --icone-tarefa: #421f70;
-  --texto-tarefa: #f1ecfb;
-  --painel-acoes: #1e1535;
-  --botao-acao: #2a1f47;
-  --borda: rgba(255, 255, 255, .1);
-  --sombra: 0 12px 32px rgba(2, 0, 20, .24);
+  --texto-tarefa-suave: #a9c8dd;
+  --area-disciplinas: #144774;
+  --card-disciplina: #144774;
+  --painel-tarefa: #0c2a47;
+  --faixa-tarefa: #144774;
+  --lista-tarefas: #10375d;
+  --card-tarefa: #144774;
+  --icone-tarefa: #336ea5;
+  --texto-tarefa: #eaf4fa;
+  --painel-acoes: #0c2a47;
+  --botao-acao: #144774;
+  --borda: rgba(158, 202, 227, .16);
+  --borda-forte: rgba(158, 202, 227, .26);
+  --superficie-3: #1d5c91;
+  --sucesso: #4ade80;
+  --aviso: #f0ad4e;
+  --sobreposicao: rgba(3, 16, 32, .68);
+  --sombra: 0 12px 32px rgba(3, 16, 32, .24);
   --raio: 12px;
   --espaco: 1rem;
   --fonte: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -34,30 +39,35 @@
 
 html[data-tema="claro"] {
   color-scheme: light;
-  --fundo: linear-gradient(180deg, #faf8fd 0%, #f3eefa 58%, #d8c9e4 100%);
+  --fundo: linear-gradient(180deg, #f7fafd 0%, #eaf3f9 58%, #cfe3f0 100%);
   --superficie: #ffffff;
-  --superficie-2: #f3eefa;
+  --superficie-2: #eaf3f9;
   --cartao: #ffffff;
-  --texto: #1c1330;
-  --texto-escuro: #1c1330;
-  --texto-suave: #6b6280;
-  --primaria: #3b0a7a;
+  --texto: #0e2438;
+  --texto-escuro: #0e2438;
+  --texto-suave: #4f6b82;
+  --primaria: #144774;
   --texto-primaria: #ffffff;
-  --destaque: #7c3aed;
+  --destaque: #336ea5;
   --erro: #a21d3b;
-  --texto-tarefa-suave: #6b6280;
-  --area-disciplinas: #f3eefa;
+  --texto-tarefa-suave: #4f6b82;
+  --area-disciplinas: #eaf3f9;
   --card-disciplina: #ffffff;
   --painel-tarefa: #ffffff;
-  --faixa-tarefa: #f3eefa;
-  --lista-tarefas: #f3eefa;
+  --faixa-tarefa: #eaf3f9;
+  --lista-tarefas: #eaf3f9;
   --card-tarefa: #ffffff;
-  --icone-tarefa: #6a43a0;
-  --texto-tarefa: #1c1330;
+  --icone-tarefa: #336ea5;
+  --texto-tarefa: #0e2438;
   --painel-acoes: #ffffff;
-  --botao-acao: #f3eefa;
-  --borda: rgba(60, 20, 120, .12);
-  --sombra: 0 12px 32px rgba(60, 20, 120, .1);
+  --botao-acao: #eaf3f9;
+  --borda: rgba(20, 71, 116, .14);
+  --borda-forte: rgba(20, 71, 116, .28);
+  --superficie-3: #d5e6f1;
+  --sucesso: #15803d;
+  --aviso: #b45309;
+  --sobreposicao: rgba(14, 36, 56, .5);
+  --sombra: 0 12px 32px rgba(20, 71, 116, .1);
 }
 
 *,
@@ -75,6 +85,9 @@ body {
 body {
   font-family: var(--fonte);
   background: var(--fundo);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   color: var(--texto);
 }
 
@@ -98,7 +111,7 @@ a {
    ===================================================================== */
 .layout {
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: 144px minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   grid-template-areas: "nav topo" "nav conteudo";
   gap: var(--espaco);
@@ -115,39 +128,45 @@ a {
   gap: var(--espaco);
 }
 
+
 .topo__identificacao {
-  display: flex;
+  display: block;
   min-width: 0;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .35rem .75rem;
+  flex: 1 1 0;
 }
 
+.topo__eyebrow,
 .topo__dia {
-  color: var(--texto-suave);
-  font-size: .9rem;
+  display: block;
+  margin: 0 0 .35rem;
+  color: var(--destaque);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
 
 .topo__acoes {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: .6rem;
   margin-left: auto;
 }
 
 .perfil {
-  width: 64px;
-  height: 64px;
-  flex: 0 0 64px;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: 0 0 3.5rem;
   border-radius: 50%;
-  background: var(--superficie-2);
-  color: var(--texto);
+  background: var(--primaria);
+  color: var(--texto-primaria);
   display: grid;
   place-items: center;
   overflow: hidden;
-  font-size: 1.4rem;
-  font-weight: 600;
-  border: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+  border: 1px solid var(--borda);
 }
 
 .perfil img {
@@ -163,36 +182,33 @@ a {
   color: var(--texto);
 }
 
-.notif {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid var(--texto);
-  background: transparent;
-  font-size: 1.3rem;
-  place-items: center;
-  display: grid;
-  color: var(--texto);
-}
-
+.notif,
 .tema-toggle {
+  position: relative;
   display: grid;
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 3.25rem;
   place-items: center;
-  border: 2px solid var(--texto);
+  padding: 0;
+  border: 1px solid var(--borda-forte);
   border-radius: 50%;
-  background: transparent;
+  background: var(--superficie-2);
   color: var(--texto);
   font-size: 1.2rem;
-  transition: background .15s, color .15s, transform .15s;
+  transition: background .15s, border-color .15s, transform .15s;
 }
 
+.notif:hover,
 .tema-toggle:hover {
-  transform: translateY(-2px);
-  background: var(--borda);
+  transform: translateY(-1px);
+  border-color: var(--destaque);
+  background: var(--superficie-3);
+}
+
+.tema-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .tema-toggle__sol {
@@ -216,16 +232,38 @@ a {
 
 /* Disciplinas */
 .disciplinas {
-  background: var(--area-disciplinas);
+  background: var(--lista-tarefas);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   padding: var(--espaco);
 }
 
 .disciplinas__lista {
+  /* mostra 8 cards (4 por linha x 2 linhas); o restante aparece com a rolagem */
+  --altura-card: 150px;
+  --linhas-visiveis: 2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: var(--altura-card);
   gap: var(--espaco);
+  max-height: calc(
+    var(--linhas-visiveis) * var(--altura-card) +
+    (var(--linhas-visiveis) - 1) * var(--espaco) + 8px
+  );
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-color: var(--destaque) transparent;
+  scrollbar-width: thin;
+}
+
+.disciplinas__lista::-webkit-scrollbar {
+  width: 8px;
+}
+
+.disciplinas__lista::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--destaque);
 }
 
 .disciplina {
@@ -233,13 +271,14 @@ a {
   color: var(--texto-tarefa);
   border-radius: var(--raio);
   min-height: 150px;
+  overflow: hidden;
   padding: var(--espaco);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   border: 1px solid var(--borda);
   border-left: 5px solid var(--cor, var(--destaque));
-  box-shadow: 0 4px 12px rgba(2, 0, 20, .12);
+  box-shadow: 0 4px 12px rgba(3, 16, 32, .12);
   transition: transform .15s, box-shadow .15s;
 }
 
@@ -301,20 +340,11 @@ a {
 }
 
 dialog {
-  position: relative;
-  background-color: rgb(0, 0, 0);
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 20px;
-  width: 300px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  margin: 10px;
-}
-
-.drawer-footer button {
-  padding: 8px 16px;
-  margin-top: 10px;
-  cursor: pointer;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
 }
 
 .tarefas__lista {
@@ -338,7 +368,7 @@ dialog {
   border-radius: 8px;
   overflow: hidden;
   color: var(--texto-tarefa);
-  box-shadow: 0 3px 10px rgba(2, 0, 20, .1);
+  box-shadow: 0 3px 10px rgba(3, 16, 32, .1);
   transition: transform .15s, box-shadow .15s;
 }
 
@@ -379,8 +409,8 @@ dialog {
 
 .tarefa__excluir:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #8b1d3d;
-  color: #ffffff;
+  background: var(--erro);
+  color: var(--superficie);
 }
 
 .tarefa__excluir:disabled {
@@ -447,7 +477,7 @@ dialog {
   background: var(--botao-acao);
   color: var(--texto-tarefa);
   font-size: 1.05rem;
-  box-shadow: 0 3px 10px rgba(2, 0, 20, .12);
+  box-shadow: 0 3px 10px rgba(3, 16, 32, .12);
   transition: background .15s, box-shadow .15s, transform .15s;
 }
 
@@ -471,11 +501,11 @@ dialog {
   background: var(--superficie);
   border: 1px solid var(--borda);
   border-radius: 18px;
-  box-shadow: 0 24px 70px rgba(2, 0, 20, .38);
+  box-shadow: 0 24px 70px rgba(3, 16, 32, .38);
 }
 
 .lembrete-dialog::backdrop {
-  background: rgba(2, 0, 20, .68);
+  background: var(--sobreposicao);
   backdrop-filter: blur(5px);
 }
 
@@ -787,6 +817,7 @@ dialog {
    ===================================================================== */
 @media (max-width: 1000px) {
   .disciplinas__lista {
+    --linhas-visiveis: 4;
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -810,9 +841,9 @@ dialog {
   }
 
   .perfil {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-basis: 2.75rem;
     font-size: 1rem;
   }
 
@@ -826,9 +857,9 @@ dialog {
 
   .topo__acoes .notif,
   .topo__acoes .tema-toggle {
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 2.75rem;
     font-size: 1rem;
   }
 
@@ -862,6 +893,7 @@ dialog {
   }
 
   .disciplinas__lista {
+    --linhas-visiveis: 8;
     grid-template-columns: 1fr;
   }
 
@@ -874,4 +906,208 @@ dialog {
   * {
     transition: none !important;
   }
+}
+/* =====================================================================
+   6. PONTE COM O BOOTSTRAP
+   As páginas que carregam o Bootstrap (index, chat, login) passam a usar
+   a mesma paleta da home: nada de azul padrão (#0d6efd) nem de cinzas.
+   Basta carregar o Bootstrap ANTES deste arquivo.
+   ===================================================================== */
+:root,
+[data-bs-theme] {
+  --bs-body-font-family: var(--fonte);
+  --bs-body-color: var(--texto);
+  --bs-body-bg: var(--superficie);
+  --bs-emphasis-color: var(--texto);
+  --bs-secondary-color: var(--texto-suave);
+  --bs-border-color: var(--borda);
+  --bs-link-color: var(--destaque);
+  --bs-link-hover-color: var(--texto);
+  --bs-primary: var(--primaria);
+  --bs-danger: var(--erro);
+  --bs-danger-rgb: 255, 141, 158;
+  --bs-secondary-rgb: 179, 168, 204;
+}
+
+html[data-tema="claro"],
+html[data-tema="claro"][data-bs-theme] {
+  --bs-danger-rgb: 162, 29, 59;
+  --bs-secondary-rgb: 107, 98, 128;
+}
+
+.text-secondary { color: var(--texto-suave) !important; }
+.text-danger { color: var(--erro) !important; }
+
+/* Botões */
+.btn-primary {
+  --bs-btn-color: var(--texto-primaria);
+  --bs-btn-bg: var(--primaria);
+  --bs-btn-border-color: var(--primaria);
+  --bs-btn-hover-color: var(--texto-primaria);
+  --bs-btn-hover-bg: var(--destaque);
+  --bs-btn-hover-border-color: var(--destaque);
+  --bs-btn-active-color: var(--texto-primaria);
+  --bs-btn-active-bg: var(--destaque);
+  --bs-btn-active-border-color: var(--destaque);
+  --bs-btn-disabled-color: var(--texto-primaria);
+  --bs-btn-disabled-bg: var(--primaria);
+  --bs-btn-disabled-border-color: var(--primaria);
+  --bs-btn-focus-shadow-rgb: 167, 139, 250;
+  font-weight: 700;
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--texto);
+  --bs-btn-bg: var(--superficie-2);
+  --bs-btn-border-color: var(--borda-forte);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-hover-bg: var(--superficie-3);
+  --bs-btn-hover-border-color: var(--destaque);
+  --bs-btn-active-color: var(--texto);
+  --bs-btn-active-bg: var(--superficie-3);
+  --bs-btn-active-border-color: var(--destaque);
+  --bs-btn-disabled-color: var(--texto-suave);
+  --bs-btn-disabled-bg: var(--superficie-2);
+  --bs-btn-disabled-border-color: var(--borda);
+  --bs-btn-focus-shadow-rgb: 167, 139, 250;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--texto);
+  --bs-btn-border-color: var(--borda-forte);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-hover-bg: var(--superficie-3);
+  --bs-btn-hover-border-color: var(--destaque);
+  --bs-btn-active-color: var(--texto);
+  --bs-btn-active-bg: var(--superficie-3);
+  --bs-btn-active-border-color: var(--destaque);
+  --bs-btn-disabled-color: var(--texto-suave);
+  --bs-btn-disabled-border-color: var(--borda);
+  --bs-btn-focus-shadow-rgb: 167, 139, 250;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--destaque);
+  --bs-btn-border-color: var(--destaque);
+  --bs-btn-hover-color: var(--texto-primaria);
+  --bs-btn-hover-bg: var(--primaria);
+  --bs-btn-hover-border-color: var(--primaria);
+  --bs-btn-active-color: var(--texto-primaria);
+  --bs-btn-active-bg: var(--primaria);
+  --bs-btn-active-border-color: var(--primaria);
+  --bs-btn-disabled-color: var(--texto-suave);
+  --bs-btn-disabled-border-color: var(--borda);
+  --bs-btn-focus-shadow-rgb: 167, 139, 250;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--erro);
+  --bs-btn-border-color: var(--erro);
+  --bs-btn-hover-color: var(--superficie);
+  --bs-btn-hover-bg: var(--erro);
+  --bs-btn-hover-border-color: var(--erro);
+  --bs-btn-active-color: var(--superficie);
+  --bs-btn-active-bg: var(--erro);
+  --bs-btn-active-border-color: var(--erro);
+  --bs-btn-disabled-color: var(--texto-suave);
+  --bs-btn-disabled-border-color: var(--borda);
+  --bs-btn-focus-shadow-rgb: 255, 141, 158;
+}
+
+/* Campos de formulário */
+.form-control,
+.form-select {
+  border-color: var(--borda-forte);
+  background-color: var(--superficie-2);
+  color: var(--texto);
+}
+
+.form-control::placeholder {
+  color: var(--texto-suave);
+  opacity: .8;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--destaque);
+  background-color: var(--superficie-2);
+  color: var(--texto);
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--destaque) 25%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--superficie);
+  color: var(--texto-suave);
+  opacity: .7;
+}
+
+.form-label {
+  color: var(--texto);
+}
+
+/* Modais, menus e cartões do Bootstrap */
+.modal {
+  --bs-modal-bg: var(--superficie);
+  --bs-modal-color: var(--texto);
+  --bs-modal-border-color: var(--borda-forte);
+  --bs-modal-border-radius: 18px;
+  --bs-modal-inner-border-radius: 17px;
+  --bs-modal-header-border-color: var(--borda);
+  --bs-modal-footer-border-color: var(--borda);
+}
+
+.modal-content {
+  box-shadow: 0 24px 70px rgba(3, 16, 32, .38);
+}
+
+.modal-header {
+  background: transparent;
+}
+
+.modal-title {
+  font-weight: 650;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: #031020;
+  --bs-backdrop-opacity: .68;
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--superficie);
+  --bs-dropdown-color: var(--texto);
+  --bs-dropdown-border-color: var(--borda-forte);
+  --bs-dropdown-border-radius: .75rem;
+  --bs-dropdown-link-color: var(--texto);
+  --bs-dropdown-link-hover-color: var(--texto);
+  --bs-dropdown-link-hover-bg: var(--superficie-3);
+  --bs-dropdown-link-active-color: var(--texto-primaria);
+  --bs-dropdown-link-active-bg: var(--primaria);
+  --bs-dropdown-link-disabled-color: var(--texto-suave);
+  --bs-dropdown-divider-bg: var(--borda);
+}
+
+.card {
+  --bs-card-bg: var(--superficie-2);
+  --bs-card-color: var(--texto);
+  --bs-card-border-color: var(--borda);
+  --bs-card-border-radius: var(--raio);
+  --bs-card-cap-bg: var(--superficie-2);
+}
+
+.form-check-input:checked {
+  border-color: var(--primaria);
+  background-color: var(--primaria);
+}
+
+/* Selos do Bootstrap (situação das dúvidas, referências) */
+.badge.text-bg-success {
+  background-color: color-mix(in srgb, var(--sucesso) 20%, transparent) !important;
+  color: var(--sucesso) !important;
+}
+
+.badge.text-bg-secondary {
+  background-color: var(--superficie-3) !important;
+  color: var(--texto) !important;
 }

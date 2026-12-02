@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mentora | Minha conta</title>
-    <link rel="stylesheet" href="./assets/css/style.css" />
-    <link rel="stylesheet" href="./assets/css/navbar.css" />
-    <link rel="stylesheet" href="./assets/css/notificacoes.css" />
-    <link rel="stylesheet" href="./assets/css/home.css" />
-    <script src="./assets/js/navbar.js" defer></script>
-    <script src="./assets/js/notificacoes.js" defer></script>
+    <script src="./assets/js/tema.js?v=8"></script>
+    <link rel="stylesheet" href="./assets/css/style.css?v=8" />
+    <link rel="stylesheet" href="./assets/css/navbar.css?v=8" />
+    <link rel="stylesheet" href="./assets/css/notificacoes.css?v=8" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=8" />
+    <script src="./assets/js/navbar.js?v=8" defer></script>
+    <script src="./assets/js/notificacoes.js?v=8" defer></script>
   </head>
   <body>
     <div class="layout">
@@ -20,9 +21,12 @@
           <p class="home-account__eyebrow" id="navUsuario">Minha conta</p>
           <h1 class="saudacao">Perfil</h1>
         </div>
-        <button class="notificacoes-trigger" type="button" aria-label="Notificações" data-notificacoes-trigger>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
-        </button>
+        <div class="topo__acoes">
+          <button type="button" class="tema-toggle" data-tema-toggle aria-pressed="false" aria-label="Alternar tema"></button>
+          <button class="notificacoes-trigger" type="button" aria-label="Notificações" data-notificacoes-trigger>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          </button>
+        </div>
       </header>
 
       <main class="conteudo home-account">
