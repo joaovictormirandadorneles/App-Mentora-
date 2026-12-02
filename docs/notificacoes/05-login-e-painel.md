@@ -75,7 +75,7 @@ flowchart LR
 
 - **Sessão local:** o usuário em `localStorage` pode estar desatualizado;
   por isso o painel consulta `/usuarios/:id`.
-- **URL fixa:** `API_URL = "http://localhost:3000"`.
+- **URL fixa:** `API_URL = "https://mentora-a3zu.onrender.com"`.
 - **Sem autorização:** o login compara `senha` em texto puro pela API.
 - **Cadastro de monitor incompleto:** a UI oferece a opção, mas o código a
   recusa por falta de vínculo, horário, capacidade e local.

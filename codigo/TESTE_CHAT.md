@@ -25,7 +25,7 @@ relativos às pastas `codigo/db/` e `codigo/public/`.
 Acesse diretamente:
 
 ```text
-http://localhost:3000/dm.html
+https://mentora-a3zu.onrender.com/dm.html
 ```
 
 Não abra o arquivo diretamente com `file://`, pois a API e os arquivos
@@ -119,10 +119,10 @@ Digite uma mensagem no campo inferior e clique em **Enviar**.
 O JavaScript do chat enviará a mensagem para:
 
 ```text
-http://localhost:3000/mensagens
+https://mentora-a3zu.onrender.com/mensagens
 ```
 
-A mensagem também será adicionada ao arquivo `db/db.json`.
+A mensagem será enviada à API hospedada e persistida no serviço remoto.
 
 ## 7. Criar uma dúvida
 
@@ -146,7 +146,7 @@ O registro criado em `duvidas` segue o formato (o servidor define o `id`):
 }
 ```
 
-Confira em `http://localhost:3000/mensagens` que nada mudou. O menu da
+Confira em `https://mentora-a3zu.onrender.com/mensagens` que nada mudou. O menu da
 mensagem ainda tem o atalho **Dúvida**, que apenas abre o formulário com uma
 **cópia** do texto da mensagem; a mensagem não é vinculada nem alterada.
 
@@ -278,16 +278,16 @@ localStorage.removeItem("usuarioCorrente");
 location.reload();
 ```
 
-Isso remove apenas a sessão do navegador; os dados persistidos no
-`db/db.json` permanecem no banco.
+Isso remove apenas a sessão do navegador; os dados persistidos na API
+hospedada permanecem no serviço.
 
 ## Endpoints utilizados
 
 | Recurso | Endpoint |
 |---|---|
-| Usuários | `http://localhost:3000/usuarios` |
-| Chats | `http://localhost:3000/chats` |
-| Mensagens | `http://localhost:3000/mensagens` |
-| Dúvidas | `http://localhost:3000/duvidas` |
-| Respostas | `http://localhost:3000/respostas` |
-| Tela do chat | `http://localhost:3000/dm.html` |
+| Usuários | `https://mentora-a3zu.onrender.com/usuarios` |
+| Chats | `https://mentora-a3zu.onrender.com/chats` |
+| Mensagens | `https://mentora-a3zu.onrender.com/mensagens` |
+| Dúvidas | `https://mentora-a3zu.onrender.com/duvidas` |
+| Respostas | `https://mentora-a3zu.onrender.com/respostas` |
+| Tela do chat | `https://mentora-a3zu.onrender.com/dm.html` |

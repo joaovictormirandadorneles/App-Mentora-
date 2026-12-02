@@ -1,5 +1,5 @@
 (function (root) {
-  const API_URL = "http://localhost:3000";
+  const API_URL = "https://mentora-a3zu.onrender.com";
   const GRUPO_DA_CATEGORIA = {
     evento: "eventos",
     tarefa: "tarefas",

@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   carregarMonitoresDaDisciplina();
 });
 
-const API_BASE = "http://localhost:3000";
+const API_BASE = "https://mentora-a3zu.onrender.com";
 const API_MONITORIAS = `${API_BASE}/monitorias`;
 const API_OCORRENCIAS_MONITORIAS = `${API_BASE}/ocorrencias_monitorias`;
 const API_USUARIOS = `${API_BASE}/usuarios`;

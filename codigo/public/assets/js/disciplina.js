@@ -6,8 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 let idEventoEditando = null;
 let eventoEmEdicao = null;
-const API_EVENTOS = "http://localhost:3000/eventos";
-const API_DISCIPLINAS = "http://localhost:3000/disciplinas";
+const API_EVENTOS = "https://mentora-a3zu.onrender.com/eventos";
+const API_DISCIPLINAS = "https://mentora-a3zu.onrender.com/disciplinas";
 const TAG_EVENTO_PADRAO = "comunicado";
 
 function obterIdDisciplina() {
@@ -26,7 +26,7 @@ function obterIdUsuarioLogado() {
     return Number.isInteger(id) && id >= 0 ? id : null;
   } catch (erro) {
     console.error("Não foi possível ler o usuário da sessão:", erro);
-    window.location.replace("http://localhost:3000/login.html");
+    window.location.replace("https://mentora-a3zu.onrender.com/login.html");
     return null;
   }
 }

@@ -3,7 +3,8 @@ const formularioChat = document.querySelector(".chatinput");
 const campoMensagem = document.querySelector("#message");
 const LIMITE_MENSAGEM = 400; // define limite de caracteres para mensagens longas. quantidade > limite mostra botão "mostrar mais" para expandir a mensagem.
 const LIMITE_EXCLUSAO_MENSAGEM = 15 * 60 * 1000;
-const API_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
+const API_URL =
+  window.location.port === "3000" ? "" : "https://mentora-a3zu.onrender.com";
 let mensagemEmEdicao = null;
 let mensagemEmResposta = null;
 let duvidaEmEdicao = null;

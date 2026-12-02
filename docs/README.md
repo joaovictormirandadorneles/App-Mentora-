@@ -402,7 +402,7 @@ Permite criar uma conta de aluno, entrar no sistema com login e senha e encerrar
 
 * Estrutura de dados: `usuarios`, `monitores`, `disciplinas`
 * Instruções de acesso:
-  * Acesse `http://localhost:3000/login.html`
+  * Acesse `https://mentora-a3zu.onrender.com/login.html`
   * Para entrar, informe login e senha (ex.: `aluno1` / `123456`)
   * Para se cadastrar, clique em **Criar nova conta, preencha os dados e clique em **Salvar**
 * **Tela da funcionalidade:**
@@ -523,7 +523,7 @@ Conversa direta entre dois usuários, com atualização automática a cada 2 seg
 
 * Estrutura de dados: `chats`, `mensagens`, `duvidas`, `respostas`, `usuarios`
 * Instruções de acesso:
-  * Efetue login e acesse `http://localhost:3000/dm.html`
+  * Efetue login e acesse `https://mentora-a3zu.onrender.com/dm.html`
   * Use **Novo chat** para iniciar uma conversa e o menu ao lado da mensagem para responder, editar ou excluir
 * **Tela da funcionalidade:**
 
@@ -887,7 +887,7 @@ npm install
 npm start
 ```
 
-3. Acesse `http://localhost:3000/login.html` (não abra os arquivos via `file://`).
+3. Acesse `https://mentora-a3zu.onrender.com/login.html`.
 4. Para rodar os testes automatizados:
 
 ```bash

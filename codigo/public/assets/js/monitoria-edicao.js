@@ -606,7 +606,7 @@
   const API_BASE =
     typeof window !== "undefined" && window.location && window.location.port === "3000"
       ? ""
-      : "http://localhost:3000";
+      : "https://mentora-a3zu.onrender.com";
 
   async function api(caminho, opcoes) {
     const resposta = await fetch(API_BASE + caminho, opcoes);
