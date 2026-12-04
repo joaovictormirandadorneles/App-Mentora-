@@ -2,7 +2,7 @@
 
 ## Informacoes gerais
 
-* **Disciplina:** TI II
+* **Disciplina:** Trabalho Interdisciplinar II
 * **Ano/Semestre:** 2026/2
 
 ## Alunos integrantes da equipe
