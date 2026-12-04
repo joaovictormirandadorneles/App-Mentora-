@@ -6,6 +6,8 @@ Informações básicas do projeto.
 
 * **Repositório GitHub:** https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-4/tree/master
 
+* **Link de Acesso do Projeto:** https://mentora-a3zu.onrender.com
+
 * **Membros da equipe:**
 * [João Victor Miranda Dorneles](https://github.com/jvmd1311-glitch) 
 * [Bernardo Gabriel De Olivera Fonseca Saldanha](https://github.com/bernardogs04)
