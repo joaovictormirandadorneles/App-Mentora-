@@ -1,0 +1,153 @@
+body {
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.login-wrapper {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.login-brand {
+  display: grid;
+  width: min(12rem, 60vw);
+  min-height: 5rem;
+  place-items: center;
+}
+
+.login-brand__logo {
+  display: block;
+  width: 100%;
+  max-height: 5rem;
+  object-fit: contain;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 28rem;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+.card-header {
+  border-color: var(--borda);
+  background: var(--superficie-2);
+  color: var(--texto);
+  text-align: center;
+}
+
+.login-intro {
+  max-width: 24rem;
+  margin: 0.65rem auto 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.login-card .card-body {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.login-card .form-control,
+.login-card .form-select,
+.modal-body .form-control,
+.modal-body .form-select {
+  border-color: var(--borda);
+  background-color: var(--superficie-2);
+  color: var(--texto);
+}
+
+.login-card .form-control:focus,
+.login-card .form-select:focus,
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 0.2rem rgba(196, 181, 253, 0.2);
+}
+
+.login-card .form-floating > label,
+.modal-body .form-floating > label,
+.form-check-label {
+  color: var(--texto-suave);
+}
+
+.login-card .form-floating > label::after,
+.modal-body .form-floating > label::after {
+  background-color: var(--superficie-2);
+}
+
+.btn-login {
+  border-color: var(--primaria);
+  background: var(--primaria);
+  color: var(--texto-primaria);
+  font-weight: 700;
+}
+
+.btn-login:hover {
+  border-color: var(--destaque);
+  background: var(--destaque);
+  color: var(--texto-primaria);
+}
+
+.voltar-home {
+  margin-bottom: 0.25rem;
+  color: var(--destaque);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.voltar-home:hover {
+  color: var(--texto);
+  text-decoration: underline;
+}
+
+.modal-content {
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--borda);
+}
+
+.modal-header {
+  background: var(--superficie-2);
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+}
+
+@media (max-width: 480px) {
+  .login-wrapper {
+    justify-content: flex-start;
+    padding: 1rem;
+  }
+
+  .login-brand {
+    min-height: 3.5rem;
+  }
+
+  .login-brand__logo {
+    max-height: 3.5rem;
+  }
+
+  .login-card .card-body {
+    padding: 1.25rem;
+  }
+}

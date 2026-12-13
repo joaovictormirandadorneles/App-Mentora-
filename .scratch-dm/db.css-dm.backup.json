@@ -1,0 +1,3564 @@
+{
+  "usuarios": [
+    {
+      "id": 0,
+      "login": "admin1",
+      "nome": "Administrador Teste",
+      "apelido": "",
+      "email": "admin@teste.com",
+      "telefone": "123456789",
+      "github": "https://github.com/admin1",
+      "senha": "123456",
+      "cargo": "adm",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [],
+      "hora_login": "2026-11-26T20:00:00Z",
+      "logado": false,
+      "hora_logout": "2026-11-26T20:30:00Z"
+    },
+    {
+      "id": 1,
+      "login": "aluno1",
+      "nome": "Aluno Teste",
+      "apelido": "",
+      "email": "aluno@teste.com",
+      "telefone": "123456789",
+      "github": "https://github.com/aluno1",
+      "senha": "123456",
+      "cargo": "alu",
+      "periodo": 1,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        4
+      ],
+      "hora_login": "2026-11-26T18:00:00Z",
+      "logado": false,
+      "hora_logout": "2026-11-26T19:00:00Z"
+    },
+    {
+      "id": 2,
+      "login": "professor1",
+      "nome": "Professor Teste",
+      "apelido": "",
+      "email": "professor@teste.com",
+      "telefone": "123456789",
+      "github": "https://github.com/professor1",
+      "senha": "123456",
+      "cargo": "prof",
+      "periodo": null,
+      "cursos": [
+        1,
+        2
+      ],
+      "id_disciplinas": [
+        1,
+        4
+      ],
+      "hora_login": "2026-11-26T17:00:00Z",
+      "logado": false,
+      "hora_logout": "2026-11-26T18:30:00Z"
+    },
+    {
+      "id": 3,
+      "login": "monitor1",
+      "nome": "João Pedro",
+      "apelido": "",
+      "email": "monitor1@teste.com",
+      "telefone": "123456789",
+      "github": "https://github.com/monitor1",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": 3,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        5
+      ],
+      "hora_login": "2026-11-26T14:00:00Z",
+      "logado": false,
+      "hora_logout": "2026-11-26T16:00:00Z"
+    },
+    {
+      "id": 4,
+      "login": "monitor2",
+      "nome": "Ana Mendes",
+      "apelido": "",
+      "email": "monitor2@teste.com",
+      "telefone": "123456789",
+      "github": "https://github.com/monitor2",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": 2,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        1
+      ],
+      "hora_login": "2026-11-26T15:00:00Z",
+      "logado": false,
+      "hora_logout": "2026-11-26T17:00:00Z"
+    },
+    {
+      "id": 5,
+      "login": "monitor3",
+      "nome": "Alan Amaro",
+      "apelido": "",
+      "email": "monitor3@teste.com",
+      "telefone": "123456789",
+      "github": "https://github.com/monitor3",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": 2,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        6
+      ],
+      "hora_login": "2026-11-26T13:00:00Z",
+      "logado": false,
+      "hora_logout": "2026-11-26T15:00:00Z"
+    },
+    {
+      "id": 6,
+      "login": "monitor4",
+      "nome": "Mariana Souza",
+      "apelido": "",
+      "email": "monitor4@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        8
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 7,
+      "login": "monitor5",
+      "nome": "Lucas Ferreira",
+      "apelido": "",
+      "email": "monitor5@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        9
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 8,
+      "login": "monitor6",
+      "nome": "Beatriz Oliveira",
+      "apelido": "",
+      "email": "monitor6@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        10
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 9,
+      "login": "monitor7",
+      "nome": "Gabriel Costa",
+      "apelido": "",
+      "email": "monitor7@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        11
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 10,
+      "login": "monitor8",
+      "nome": "Juliana Ribeiro",
+      "apelido": "",
+      "email": "monitor8@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        12
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 11,
+      "login": "monitor9",
+      "nome": "Rafael Martins",
+      "apelido": "",
+      "email": "monitor9@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        13
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 12,
+      "login": "monitor10",
+      "nome": "Camila Almeida",
+      "apelido": "",
+      "email": "monitor10@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        14
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 13,
+      "login": "monitor11",
+      "nome": "Pedro Henrique",
+      "apelido": "",
+      "email": "monitor11@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        15
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 14,
+      "login": "monitor12",
+      "nome": "Larissa Santos",
+      "apelido": "",
+      "email": "monitor12@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        16
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 15,
+      "login": "monitor13",
+      "nome": "Matheus Carvalho",
+      "apelido": "",
+      "email": "monitor13@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        17
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 16,
+      "login": "monitor14",
+      "nome": "Isabela Rodrigues",
+      "apelido": "",
+      "email": "monitor14@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        18
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 17,
+      "login": "monitor15",
+      "nome": "Bruno Silva",
+      "apelido": "",
+      "email": "monitor15@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        19
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 18,
+      "login": "monitor16",
+      "nome": "Fernanda Lima",
+      "apelido": "",
+      "email": "monitor16@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        20
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 19,
+      "login": "monitor17",
+      "nome": "Gustavo Pereira",
+      "apelido": "",
+      "email": "monitor17@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        21
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 20,
+      "login": "monitor18",
+      "nome": "Amanda Barbosa",
+      "apelido": "",
+      "email": "monitor18@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        22
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 21,
+      "login": "monitor19",
+      "nome": "Daniel Moreira",
+      "apelido": "",
+      "email": "monitor19@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        23
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 22,
+      "login": "monitor20",
+      "nome": "Laura Fernandes",
+      "apelido": "",
+      "email": "monitor20@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        24
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 23,
+      "login": "monitor21",
+      "nome": "Felipe Teixeira",
+      "apelido": "",
+      "email": "monitor21@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        25
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 24,
+      "login": "monitor22",
+      "nome": "Vitória Rocha",
+      "apelido": "",
+      "email": "monitor22@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        26
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 25,
+      "login": "monitor23",
+      "nome": "André Cardoso",
+      "apelido": "",
+      "email": "monitor23@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        27
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 26,
+      "login": "monitor24",
+      "nome": "Carolina Gomes",
+      "apelido": "",
+      "email": "monitor24@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        28
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 27,
+      "login": "monitor25",
+      "nome": "Rodrigo Araújo",
+      "apelido": "",
+      "email": "monitor25@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        29
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 28,
+      "login": "monitor26",
+      "nome": "Letícia Melo",
+      "apelido": "",
+      "email": "monitor26@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        30
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 29,
+      "login": "monitor27",
+      "nome": "Thiago Nunes",
+      "apelido": "",
+      "email": "monitor27@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        31
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 30,
+      "login": "monitor28",
+      "nome": "Marina Freitas",
+      "apelido": "",
+      "email": "monitor28@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        32
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 31,
+      "login": "monitor29",
+      "nome": "Henrique Vieira",
+      "apelido": "",
+      "email": "monitor29@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        33
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 32,
+      "login": "monitor30",
+      "nome": "Júlia Castro",
+      "apelido": "",
+      "email": "monitor30@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        34
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 33,
+      "login": "monitor31",
+      "nome": "Leonardo Dias",
+      "apelido": "",
+      "email": "monitor31@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        35
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 34,
+      "login": "monitor32",
+      "nome": "Natália Lopes",
+      "apelido": "",
+      "email": "monitor32@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        36
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 35,
+      "login": "monitor33",
+      "nome": "Eduardo Alves",
+      "apelido": "",
+      "email": "monitor33@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        37
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 36,
+      "login": "monitor34",
+      "nome": "Bianca Correia",
+      "apelido": "",
+      "email": "monitor34@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        38
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 37,
+      "login": "monitor35",
+      "nome": "Vinícius Moura",
+      "apelido": "",
+      "email": "monitor35@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        39
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 38,
+      "login": "monitor36",
+      "nome": "Renata Campos",
+      "apelido": "",
+      "email": "monitor36@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        40
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 39,
+      "login": "monitor37",
+      "nome": "Marcelo Reis",
+      "apelido": "",
+      "email": "monitor37@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        41
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 40,
+      "login": "monitor38",
+      "nome": "Luiza Batista",
+      "apelido": "",
+      "email": "monitor38@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        42
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 41,
+      "login": "monitor39",
+      "nome": "Diego Farias",
+      "apelido": "",
+      "email": "monitor39@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        43
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 42,
+      "login": "monitor40",
+      "nome": "Aline Duarte",
+      "apelido": "",
+      "email": "monitor40@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        44
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 43,
+      "login": "monitor41",
+      "nome": "Fábio Fonseca",
+      "apelido": "",
+      "email": "monitor41@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        45
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 44,
+      "login": "monitor42",
+      "nome": "Patrícia Cunha",
+      "apelido": "",
+      "email": "monitor42@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        46
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 45,
+      "login": "monitor43",
+      "nome": "Arthur Pires",
+      "apelido": "",
+      "email": "monitor43@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        47
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 46,
+      "login": "monitor44",
+      "nome": "Débora Monteiro",
+      "apelido": "",
+      "email": "monitor44@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        48
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 47,
+      "login": "monitor45",
+      "nome": "Caio Neves",
+      "apelido": "",
+      "email": "monitor45@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        49
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 48,
+      "login": "monitor46",
+      "nome": "Lívia Azevedo",
+      "apelido": "",
+      "email": "monitor46@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        50
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 49,
+      "login": "monitor47",
+      "nome": "Samuel Pinto",
+      "apelido": "",
+      "email": "monitor47@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        51
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 50,
+      "login": "monitor48",
+      "nome": "Alice Barros",
+      "apelido": "",
+      "email": "monitor48@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        52
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 51,
+      "login": "monitor49",
+      "nome": "Murilo Rezende",
+      "apelido": "",
+      "email": "monitor49@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        53
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 52,
+      "login": "monitor50",
+      "nome": "Clara Guimarães",
+      "apelido": "",
+      "email": "monitor50@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        54
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 53,
+      "login": "monitor51",
+      "nome": "Heitor Coelho",
+      "apelido": "",
+      "email": "monitor51@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        55
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 54,
+      "login": "monitor52",
+      "nome": "Sofia Peixoto",
+      "apelido": "",
+      "email": "monitor52@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        56
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 55,
+      "login": "monitor53",
+      "nome": "Vitor Borges",
+      "apelido": "",
+      "email": "monitor53@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        57
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 56,
+      "login": "monitor54",
+      "nome": "Manuela Sales",
+      "apelido": "",
+      "email": "monitor54@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        58
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 57,
+      "login": "monitor55",
+      "nome": "Igor Machado",
+      "apelido": "",
+      "email": "monitor55@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        59
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 58,
+      "login": "monitor56",
+      "nome": "Elisa Antunes",
+      "apelido": "",
+      "email": "monitor56@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        60
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    },
+    {
+      "id": 59,
+      "login": "monitor57",
+      "nome": "Bernardo Tavares",
+      "apelido": "",
+      "email": "monitor57@teste.com",
+      "telefone": "",
+      "github": "",
+      "senha": "123456",
+      "cargo": "mon",
+      "periodo": null,
+      "cursos": [
+        1
+      ],
+      "id_disciplinas": [
+        61
+      ],
+      "hora_login": null,
+      "logado": false,
+      "hora_logout": null
+    }
+  ],
+  "cursos": [
+    {
+      "id": 1,
+      "nome": "Ciência da Computação"
+    },
+    {
+      "id": 2,
+      "nome": "Engenharia de Software"
+    }
+  ],
+  "disciplinas": [
+    {
+      "id": 1,
+      "nome": "Algoritmos e Estrutura de Dados 1",
+      "alias": "AEDs1",
+      "periodo": 1,
+      "id_professor": 2,
+      "id_monitor": 4
+    },
+    {
+      "id": 2,
+      "nome": "Matemática Discreta e Computabilidade",
+      "alias": "MaTD",
+      "periodo": 1,
+      "id_professor": 2,
+      "id_monitor": 4
+    },
+    {
+      "id": 3,
+      "nome": "Cálculo 1",
+      "alias": "Calc1",
+      "periodo": 1,
+      "id_professor": 2,
+      "id_monitor": 3
+    },
+    {
+      "id": 4,
+      "nome": "Algoritmos e Estrutura de Dados 2",
+      "alias": "AEDs2",
+      "periodo": 2,
+      "id_professor": 2,
+      "id_monitor": 3
+    },
+    {
+      "id": 5,
+      "nome": "Banco de Dados 1",
+      "alias": "BD1",
+      "periodo": 2,
+      "id_professor": 2,
+      "id_monitor": 3
+    },
+    {
+      "id": 6,
+      "nome": "Trabalho Interdisciplinar 1: Programação",
+      "alias": "TI1",
+      "periodo": 1,
+      "id_professor": 2,
+      "id_monitor": 5
+    },
+    {
+      "id": 7,
+      "nome": "Trabalho Interdisciplinar 2: Front-end",
+      "alias": "TI2",
+      "periodo": 2,
+      "id_professor": 2,
+      "id_monitor": 5
+    },
+    {
+      "id": 8,
+      "nome": "Computabilidade",
+      "alias": "Comp",
+      "periodo": 1,
+      "id_professor": null,
+      "id_monitor": 6
+    },
+    {
+      "id": 9,
+      "nome": "Introdução à Extensão",
+      "alias": "Extensão",
+      "periodo": 1,
+      "id_professor": null,
+      "id_monitor": 7
+    },
+    {
+      "id": 10,
+      "nome": "Introdução à Computação",
+      "alias": "IntroComp",
+      "periodo": 1,
+      "id_professor": null,
+      "id_monitor": 8
+    },
+    {
+      "id": 11,
+      "nome": "Mentoring",
+      "alias": "Mentoring",
+      "periodo": 1,
+      "id_professor": null,
+      "id_monitor": 9
+    },
+    {
+      "id": 12,
+      "nome": "Cálculo II",
+      "alias": "Calc2",
+      "periodo": 2,
+      "id_professor": null,
+      "id_monitor": 10
+    },
+    {
+      "id": 13,
+      "nome": "Desenvolvimento de Interfaces Web",
+      "alias": "DIW",
+      "periodo": 2,
+      "id_professor": null,
+      "id_monitor": 11
+    },
+    {
+      "id": 14,
+      "nome": "Engenharia de Software",
+      "alias": "ES",
+      "periodo": 2,
+      "id_professor": null,
+      "id_monitor": 12
+    },
+    {
+      "id": 15,
+      "nome": "Seminários",
+      "alias": "Seminários",
+      "periodo": 2,
+      "id_professor": null,
+      "id_monitor": 13
+    },
+    {
+      "id": 16,
+      "nome": "Cálculo III",
+      "alias": "Calc3",
+      "periodo": 3,
+      "id_professor": null,
+      "id_monitor": 14
+    },
+    {
+      "id": 17,
+      "nome": "Algoritmos e Estruturas de Dados III",
+      "alias": "AEDs3",
+      "periodo": 3,
+      "id_professor": null,
+      "id_monitor": 15
+    },
+    {
+      "id": 18,
+      "nome": "Arquitetura de Computadores I",
+      "alias": "AC1",
+      "periodo": 3,
+      "id_professor": null,
+      "id_monitor": 16
+    },
+    {
+      "id": 19,
+      "nome": "Engenharia de Software II",
+      "alias": "ES2",
+      "periodo": 3,
+      "id_professor": null,
+      "id_monitor": 17
+    },
+    {
+      "id": 20,
+      "nome": "Estatística e Probabilidade",
+      "alias": "Estatística",
+      "periodo": 3,
+      "id_professor": null,
+      "id_monitor": 18
+    },
+    {
+      "id": 21,
+      "nome": "Introdução à Inovação Tecnológica",
+      "alias": "Inovação",
+      "periodo": 3,
+      "id_professor": null,
+      "id_monitor": 19
+    },
+    {
+      "id": 22,
+      "nome": "Trabalho Interdisciplinar III: Back-end",
+      "alias": "TI3",
+      "periodo": 3,
+      "id_professor": null,
+      "id_monitor": 20
+    },
+    {
+      "id": 23,
+      "nome": "Teoria dos Grafos",
+      "alias": "Grafos",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 21
+    },
+    {
+      "id": 24,
+      "nome": "Arquitetura de Computadores II",
+      "alias": "AC2",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 22
+    },
+    {
+      "id": 25,
+      "nome": "Banco de Dados II",
+      "alias": "BD2",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 23
+    },
+    {
+      "id": 26,
+      "nome": "Linguagens de Programação",
+      "alias": "LP",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 24
+    },
+    {
+      "id": 27,
+      "nome": "Desenvolvimento de Aplicações Móveis",
+      "alias": "Aplicações Móveis",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 25
+    },
+    {
+      "id": 28,
+      "nome": "Computação Criativa",
+      "alias": "Comp. Criativa",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 26
+    },
+    {
+      "id": 29,
+      "nome": "Introdução à Pesquisa em Informática",
+      "alias": "Pesquisa",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 27
+    },
+    {
+      "id": 30,
+      "nome": "Trabalho Interdisciplinar IV: Aplicações Móveis",
+      "alias": "TI4",
+      "periodo": 4,
+      "id_professor": null,
+      "id_monitor": 28
+    },
+    {
+      "id": 31,
+      "nome": "Geometria Analítica e Álgebra Linear",
+      "alias": "GAAL",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 29
+    },
+    {
+      "id": 32,
+      "nome": "Projeto e Análise de Algoritmos",
+      "alias": "PAA",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 30
+    },
+    {
+      "id": 33,
+      "nome": "Arquitetura de Computadores III",
+      "alias": "AC3",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 31
+    },
+    {
+      "id": 34,
+      "nome": "Introdução à IA",
+      "alias": "Intro IA",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 32
+    },
+    {
+      "id": 35,
+      "nome": "Redes de Computadores I",
+      "alias": "Redes1",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 33
+    },
+    {
+      "id": 36,
+      "nome": "Empreendedorismo e Inovação em Tecnologia",
+      "alias": "Empreendedorismo",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 34
+    },
+    {
+      "id": 37,
+      "nome": "Tópicos em Computação I",
+      "alias": "Tópicos1",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 35
+    },
+    {
+      "id": 38,
+      "nome": "Trabalho Interdisciplinar V: Sistemas Computacionais",
+      "alias": "TI5",
+      "periodo": 5,
+      "id_professor": null,
+      "id_monitor": 36
+    },
+    {
+      "id": 39,
+      "nome": "Fundamentos Teóricos da Computação",
+      "alias": "FTC",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 37
+    },
+    {
+      "id": 40,
+      "nome": "Sistemas Operacionais",
+      "alias": "SO",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 38
+    },
+    {
+      "id": 41,
+      "nome": "Inteligência Artificial",
+      "alias": "IA",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 39
+    },
+    {
+      "id": 42,
+      "nome": "Ciência de Dados",
+      "alias": "Ciência de Dados",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 40
+    },
+    {
+      "id": 43,
+      "nome": "Humanismo Cristão",
+      "alias": "Humanismo",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 41
+    },
+    {
+      "id": 44,
+      "nome": "Lógica e Pensamento Crítico",
+      "alias": "Lógica",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 42
+    },
+    {
+      "id": 45,
+      "nome": "Tópicos em Computação II",
+      "alias": "Tópicos2",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 43
+    },
+    {
+      "id": 46,
+      "nome": "Trabalho Interdisciplinar VI: Sistemas Inteligentes",
+      "alias": "TI6",
+      "periodo": 6,
+      "id_professor": null,
+      "id_monitor": 44
+    },
+    {
+      "id": 47,
+      "nome": "Compiladores",
+      "alias": "Compiladores",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 45
+    },
+    {
+      "id": 48,
+      "nome": "Computação Distribuída",
+      "alias": "Comp. Distribuída",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 46
+    },
+    {
+      "id": 49,
+      "nome": "Computação Paralela",
+      "alias": "Comp. Paralela",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 47
+    },
+    {
+      "id": 50,
+      "nome": "Computação Gráfica",
+      "alias": "Comp. Gráfica",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 48
+    },
+    {
+      "id": 51,
+      "nome": "Redes de Computadores II",
+      "alias": "Redes2",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 49
+    },
+    {
+      "id": 52,
+      "nome": "Ética e Razão Prática",
+      "alias": "Ética",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 50
+    },
+    {
+      "id": 53,
+      "nome": "Fé, Ciência e Contemporaneidade",
+      "alias": "Fé e Ciência",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 51
+    },
+    {
+      "id": 54,
+      "nome": "Tópicos em Computação III",
+      "alias": "Tópicos3",
+      "periodo": 7,
+      "id_professor": null,
+      "id_monitor": 52
+    },
+    {
+      "id": 55,
+      "nome": "Processamento e Análise de Imagens",
+      "alias": "PAI",
+      "periodo": 8,
+      "id_professor": null,
+      "id_monitor": 53
+    },
+    {
+      "id": 56,
+      "nome": "Modelagem e Avaliação de Desempenho",
+      "alias": "MAD",
+      "periodo": 8,
+      "id_professor": null,
+      "id_monitor": 54
+    },
+    {
+      "id": 57,
+      "nome": "Cidadania e Responsabilidade Social",
+      "alias": "Cidadania",
+      "periodo": 8,
+      "id_professor": null,
+      "id_monitor": 55
+    },
+    {
+      "id": 58,
+      "nome": "Otimização de Sistemas",
+      "alias": "Otimização",
+      "periodo": 8,
+      "id_professor": null,
+      "id_monitor": 56
+    },
+    {
+      "id": 59,
+      "nome": "Cibersegurança",
+      "alias": "Cibersegurança",
+      "periodo": 8,
+      "id_professor": null,
+      "id_monitor": 57
+    },
+    {
+      "id": 60,
+      "nome": "Segurança e Auditoria de Sistemas",
+      "alias": "Segurança",
+      "periodo": 8,
+      "id_professor": null,
+      "id_monitor": 58
+    },
+    {
+      "id": 61,
+      "nome": "Tópicos em Computação IV",
+      "alias": "Tópicos4",
+      "periodo": 8,
+      "id_professor": null,
+      "id_monitor": 59
+    }
+  ],
+  "locais": [
+    {
+      "id": 1,
+      "campus": {
+        "id_campus": 1,
+        "nome_campus": "Puc Lourdes",
+        "predios": [
+          {
+            "id_predio": 1,
+            "nome_predio": "Ed. Dom Cabral",
+            "max_andares": 6,
+            "max_sala": 5
+          },
+          {
+            "id_predio": 4,
+            "nome_predio": "Ed. Fernanda",
+            "max_andares": 15,
+            "max_sala": 4
+          }
+        ]
+      }
+    }
+  ],
+  "monitores": [
+    {
+      "id": 1,
+      "id_monitor": 3,
+      "id_disciplina": 5,
+      "descricao": "Monitor de BD 1",
+      "carga_horaria": 10
+    },
+    {
+      "id": 2,
+      "id_monitor": 4,
+      "id_disciplina": 1,
+      "descricao": "Monitora de AEDs1",
+      "carga_horaria": 10
+    },
+    {
+      "id": 3,
+      "id_monitor": 5,
+      "id_disciplina": 6,
+      "descricao": "Monitor de TI1",
+      "carga_horaria": 10
+    },
+    {
+      "id": 4,
+      "id_monitor": 4,
+      "id_disciplina": 2,
+      "descricao": "Monitora de Matemática Discreta",
+      "carga_horaria": 10
+    },
+    {
+      "id": 5,
+      "id_monitor": 3,
+      "id_disciplina": 3,
+      "descricao": "Monitor de Cálculo 1",
+      "carga_horaria": 10
+    },
+    {
+      "id": 6,
+      "id_monitor": 3,
+      "id_disciplina": 4,
+      "descricao": "Monitor de AEDs2",
+      "carga_horaria": 10
+    },
+    {
+      "id": 7,
+      "id_monitor": 5,
+      "id_disciplina": 7,
+      "descricao": "Monitor de TI2",
+      "carga_horaria": 10
+    },
+    {
+      "id": 8,
+      "id_monitor": 6,
+      "id_disciplina": 8,
+      "descricao": "Monitoria demonstrativa de Comp",
+      "carga_horaria": 2
+    },
+    {
+      "id": 9,
+      "id_monitor": 7,
+      "id_disciplina": 9,
+      "descricao": "Monitoria demonstrativa de Extensão",
+      "carga_horaria": 2
+    },
+    {
+      "id": 10,
+      "id_monitor": 8,
+      "id_disciplina": 10,
+      "descricao": "Monitoria demonstrativa de IntroComp",
+      "carga_horaria": 2
+    },
+    {
+      "id": 11,
+      "id_monitor": 9,
+      "id_disciplina": 11,
+      "descricao": "Monitoria demonstrativa de Mentoring",
+      "carga_horaria": 2
+    },
+    {
+      "id": 12,
+      "id_monitor": 10,
+      "id_disciplina": 12,
+      "descricao": "Monitoria demonstrativa de Calc2",
+      "carga_horaria": 2
+    },
+    {
+      "id": 13,
+      "id_monitor": 11,
+      "id_disciplina": 13,
+      "descricao": "Monitoria demonstrativa de DIW",
+      "carga_horaria": 2
+    },
+    {
+      "id": 14,
+      "id_monitor": 12,
+      "id_disciplina": 14,
+      "descricao": "Monitoria demonstrativa de ES",
+      "carga_horaria": 2
+    },
+    {
+      "id": 15,
+      "id_monitor": 13,
+      "id_disciplina": 15,
+      "descricao": "Monitoria demonstrativa de Seminários",
+      "carga_horaria": 2
+    },
+    {
+      "id": 16,
+      "id_monitor": 14,
+      "id_disciplina": 16,
+      "descricao": "Monitoria demonstrativa de Calc3",
+      "carga_horaria": 2
+    },
+    {
+      "id": 17,
+      "id_monitor": 15,
+      "id_disciplina": 17,
+      "descricao": "Monitoria demonstrativa de AEDs3",
+      "carga_horaria": 2
+    },
+    {
+      "id": 18,
+      "id_monitor": 16,
+      "id_disciplina": 18,
+      "descricao": "Monitoria demonstrativa de AC1",
+      "carga_horaria": 2
+    },
+    {
+      "id": 19,
+      "id_monitor": 17,
+      "id_disciplina": 19,
+      "descricao": "Monitoria demonstrativa de ES2",
+      "carga_horaria": 2
+    },
+    {
+      "id": 20,
+      "id_monitor": 18,
+      "id_disciplina": 20,
+      "descricao": "Monitoria demonstrativa de Estatística",
+      "carga_horaria": 2
+    },
+    {
+      "id": 21,
+      "id_monitor": 19,
+      "id_disciplina": 21,
+      "descricao": "Monitoria demonstrativa de Inovação",
+      "carga_horaria": 2
+    },
+    {
+      "id": 22,
+      "id_monitor": 20,
+      "id_disciplina": 22,
+      "descricao": "Monitoria demonstrativa de TI3",
+      "carga_horaria": 2
+    },
+    {
+      "id": 23,
+      "id_monitor": 21,
+      "id_disciplina": 23,
+      "descricao": "Monitoria demonstrativa de Grafos",
+      "carga_horaria": 2
+    },
+    {
+      "id": 24,
+      "id_monitor": 22,
+      "id_disciplina": 24,
+      "descricao": "Monitoria demonstrativa de AC2",
+      "carga_horaria": 2
+    },
+    {
+      "id": 25,
+      "id_monitor": 23,
+      "id_disciplina": 25,
+      "descricao": "Monitoria demonstrativa de BD2",
+      "carga_horaria": 2
+    },
+    {
+      "id": 26,
+      "id_monitor": 24,
+      "id_disciplina": 26,
+      "descricao": "Monitoria demonstrativa de LP",
+      "carga_horaria": 2
+    },
+    {
+      "id": 27,
+      "id_monitor": 25,
+      "id_disciplina": 27,
+      "descricao": "Monitoria demonstrativa de Aplicações Móveis",
+      "carga_horaria": 2
+    },
+    {
+      "id": 28,
+      "id_monitor": 26,
+      "id_disciplina": 28,
+      "descricao": "Monitoria demonstrativa de Comp. Criativa",
+      "carga_horaria": 2
+    },
+    {
+      "id": 29,
+      "id_monitor": 27,
+      "id_disciplina": 29,
+      "descricao": "Monitoria demonstrativa de Pesquisa",
+      "carga_horaria": 2
+    },
+    {
+      "id": 30,
+      "id_monitor": 28,
+      "id_disciplina": 30,
+      "descricao": "Monitoria demonstrativa de TI4",
+      "carga_horaria": 2
+    },
+    {
+      "id": 31,
+      "id_monitor": 29,
+      "id_disciplina": 31,
+      "descricao": "Monitoria demonstrativa de GAAL",
+      "carga_horaria": 2
+    },
+    {
+      "id": 32,
+      "id_monitor": 30,
+      "id_disciplina": 32,
+      "descricao": "Monitoria demonstrativa de PAA",
+      "carga_horaria": 2
+    },
+    {
+      "id": 33,
+      "id_monitor": 31,
+      "id_disciplina": 33,
+      "descricao": "Monitoria demonstrativa de AC3",
+      "carga_horaria": 2
+    },
+    {
+      "id": 34,
+      "id_monitor": 32,
+      "id_disciplina": 34,
+      "descricao": "Monitoria demonstrativa de Intro IA",
+      "carga_horaria": 2
+    },
+    {
+      "id": 35,
+      "id_monitor": 33,
+      "id_disciplina": 35,
+      "descricao": "Monitoria demonstrativa de Redes1",
+      "carga_horaria": 2
+    },
+    {
+      "id": 36,
+      "id_monitor": 34,
+      "id_disciplina": 36,
+      "descricao": "Monitoria demonstrativa de Empreendedorismo",
+      "carga_horaria": 2
+    },
+    {
+      "id": 37,
+      "id_monitor": 35,
+      "id_disciplina": 37,
+      "descricao": "Monitoria demonstrativa de Tópicos1",
+      "carga_horaria": 2
+    },
+    {
+      "id": 38,
+      "id_monitor": 36,
+      "id_disciplina": 38,
+      "descricao": "Monitoria demonstrativa de TI5",
+      "carga_horaria": 2
+    },
+    {
+      "id": 39,
+      "id_monitor": 37,
+      "id_disciplina": 39,
+      "descricao": "Monitoria demonstrativa de FTC",
+      "carga_horaria": 2
+    },
+    {
+      "id": 40,
+      "id_monitor": 38,
+      "id_disciplina": 40,
+      "descricao": "Monitoria demonstrativa de SO",
+      "carga_horaria": 2
+    },
+    {
+      "id": 41,
+      "id_monitor": 39,
+      "id_disciplina": 41,
+      "descricao": "Monitoria demonstrativa de IA",
+      "carga_horaria": 2
+    },
+    {
+      "id": 42,
+      "id_monitor": 40,
+      "id_disciplina": 42,
+      "descricao": "Monitoria demonstrativa de Ciência de Dados",
+      "carga_horaria": 2
+    },
+    {
+      "id": 43,
+      "id_monitor": 41,
+      "id_disciplina": 43,
+      "descricao": "Monitoria demonstrativa de Humanismo",
+      "carga_horaria": 2
+    },
+    {
+      "id": 44,
+      "id_monitor": 42,
+      "id_disciplina": 44,
+      "descricao": "Monitoria demonstrativa de Lógica",
+      "carga_horaria": 2
+    },
+    {
+      "id": 45,
+      "id_monitor": 43,
+      "id_disciplina": 45,
+      "descricao": "Monitoria demonstrativa de Tópicos2",
+      "carga_horaria": 2
+    },
+    {
+      "id": 46,
+      "id_monitor": 44,
+      "id_disciplina": 46,
+      "descricao": "Monitoria demonstrativa de TI6",
+      "carga_horaria": 2
+    },
+    {
+      "id": 47,
+      "id_monitor": 45,
+      "id_disciplina": 47,
+      "descricao": "Monitoria demonstrativa de Compiladores",
+      "carga_horaria": 2
+    },
+    {
+      "id": 48,
+      "id_monitor": 46,
+      "id_disciplina": 48,
+      "descricao": "Monitoria demonstrativa de Comp. Distribuída",
+      "carga_horaria": 2
+    },
+    {
+      "id": 49,
+      "id_monitor": 47,
+      "id_disciplina": 49,
+      "descricao": "Monitoria demonstrativa de Comp. Paralela",
+      "carga_horaria": 2
+    },
+    {
+      "id": 50,
+      "id_monitor": 48,
+      "id_disciplina": 50,
+      "descricao": "Monitoria demonstrativa de Comp. Gráfica",
+      "carga_horaria": 2
+    },
+    {
+      "id": 51,
+      "id_monitor": 49,
+      "id_disciplina": 51,
+      "descricao": "Monitoria demonstrativa de Redes2",
+      "carga_horaria": 2
+    },
+    {
+      "id": 52,
+      "id_monitor": 50,
+      "id_disciplina": 52,
+      "descricao": "Monitoria demonstrativa de Ética",
+      "carga_horaria": 2
+    },
+    {
+      "id": 53,
+      "id_monitor": 51,
+      "id_disciplina": 53,
+      "descricao": "Monitoria demonstrativa de Fé e Ciência",
+      "carga_horaria": 2
+    },
+    {
+      "id": 54,
+      "id_monitor": 52,
+      "id_disciplina": 54,
+      "descricao": "Monitoria demonstrativa de Tópicos3",
+      "carga_horaria": 2
+    },
+    {
+      "id": 55,
+      "id_monitor": 53,
+      "id_disciplina": 55,
+      "descricao": "Monitoria demonstrativa de PAI",
+      "carga_horaria": 2
+    },
+    {
+      "id": 56,
+      "id_monitor": 54,
+      "id_disciplina": 56,
+      "descricao": "Monitoria demonstrativa de MAD",
+      "carga_horaria": 2
+    },
+    {
+      "id": 57,
+      "id_monitor": 55,
+      "id_disciplina": 57,
+      "descricao": "Monitoria demonstrativa de Cidadania",
+      "carga_horaria": 2
+    },
+    {
+      "id": 58,
+      "id_monitor": 56,
+      "id_disciplina": 58,
+      "descricao": "Monitoria demonstrativa de Otimização",
+      "carga_horaria": 2
+    },
+    {
+      "id": 59,
+      "id_monitor": 57,
+      "id_disciplina": 59,
+      "descricao": "Monitoria demonstrativa de Cibersegurança",
+      "carga_horaria": 2
+    },
+    {
+      "id": 60,
+      "id_monitor": 58,
+      "id_disciplina": 60,
+      "descricao": "Monitoria demonstrativa de Segurança",
+      "carga_horaria": 2
+    },
+    {
+      "id": 61,
+      "id_monitor": 59,
+      "id_disciplina": 61,
+      "descricao": "Monitoria demonstrativa de Tópicos4",
+      "carga_horaria": 2
+    }
+  ],
+  "monitorias": [
+    {
+      "id": 1,
+      "id_monitor": 3,
+      "id_disciplina": 5,
+      "dia_semana": 1,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 302
+      }
+    },
+    {
+      "id": 2,
+      "id_monitor": 4,
+      "id_disciplina": 1,
+      "dia_semana": 2,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": "aulao",
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 4,
+        "sala": 405
+      }
+    },
+    {
+      "id": 3,
+      "id_monitor": 5,
+      "id_disciplina": 6,
+      "dia_semana": 3,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": "revisao",
+      "local": {
+        "id_campus": 1,
+        "id_predio": 4,
+        "andar": 10,
+        "sala": 1003
+      }
+    },
+    {
+      "id": 4,
+      "id_monitor": 4,
+      "id_disciplina": 2,
+      "dia_semana": 3,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 4,
+        "sala": 405
+      }
+    },
+    {
+      "id": 5,
+      "id_monitor": 3,
+      "id_disciplina": 3,
+      "dia_semana": 3,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 302
+      }
+    },
+    {
+      "id": 6,
+      "id_monitor": 3,
+      "id_disciplina": 4,
+      "dia_semana": 2,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 302
+      }
+    },
+    {
+      "id": 7,
+      "id_monitor": 5,
+      "id_disciplina": 7,
+      "dia_semana": 4,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 4,
+        "andar": 10,
+        "sala": 1003
+      }
+    },
+    {
+      "id": 8,
+      "id_monitor": 3,
+      "id_disciplina": 4,
+      "dia_semana": 4,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 302
+      }
+    },
+    {
+      "id": 9,
+      "id_monitor": 6,
+      "id_disciplina": 8,
+      "dia_semana": 1,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 10,
+      "id_monitor": 7,
+      "id_disciplina": 9,
+      "dia_semana": 1,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 11,
+      "id_monitor": 8,
+      "id_disciplina": 10,
+      "dia_semana": 1,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 12,
+      "id_monitor": 9,
+      "id_disciplina": 11,
+      "dia_semana": 1,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 13,
+      "id_monitor": 10,
+      "id_disciplina": 12,
+      "dia_semana": 1,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 14,
+      "id_monitor": 11,
+      "id_disciplina": 13,
+      "dia_semana": 1,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 15,
+      "id_monitor": 12,
+      "id_disciplina": 14,
+      "dia_semana": 2,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 16,
+      "id_monitor": 13,
+      "id_disciplina": 15,
+      "dia_semana": 2,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 17,
+      "id_monitor": 14,
+      "id_disciplina": 16,
+      "dia_semana": 2,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 18,
+      "id_monitor": 15,
+      "id_disciplina": 17,
+      "dia_semana": 2,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 19,
+      "id_monitor": 16,
+      "id_disciplina": 18,
+      "dia_semana": 2,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 20,
+      "id_monitor": 17,
+      "id_disciplina": 19,
+      "dia_semana": 2,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 21,
+      "id_monitor": 18,
+      "id_disciplina": 20,
+      "dia_semana": 3,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 22,
+      "id_monitor": 19,
+      "id_disciplina": 21,
+      "dia_semana": 3,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 23,
+      "id_monitor": 20,
+      "id_disciplina": 22,
+      "dia_semana": 3,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 24,
+      "id_monitor": 21,
+      "id_disciplina": 23,
+      "dia_semana": 3,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 25,
+      "id_monitor": 22,
+      "id_disciplina": 24,
+      "dia_semana": 3,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 26,
+      "id_monitor": 23,
+      "id_disciplina": 25,
+      "dia_semana": 3,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 27,
+      "id_monitor": 24,
+      "id_disciplina": 26,
+      "dia_semana": 4,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 28,
+      "id_monitor": 25,
+      "id_disciplina": 27,
+      "dia_semana": 4,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 29,
+      "id_monitor": 26,
+      "id_disciplina": 28,
+      "dia_semana": 4,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 30,
+      "id_monitor": 27,
+      "id_disciplina": 29,
+      "dia_semana": 4,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 31,
+      "id_monitor": 28,
+      "id_disciplina": 30,
+      "dia_semana": 4,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 32,
+      "id_monitor": 29,
+      "id_disciplina": 31,
+      "dia_semana": 4,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 33,
+      "id_monitor": 30,
+      "id_disciplina": 32,
+      "dia_semana": 5,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 34,
+      "id_monitor": 31,
+      "id_disciplina": 33,
+      "dia_semana": 5,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 35,
+      "id_monitor": 32,
+      "id_disciplina": 34,
+      "dia_semana": 5,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 36,
+      "id_monitor": 33,
+      "id_disciplina": 35,
+      "dia_semana": 5,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 37,
+      "id_monitor": 34,
+      "id_disciplina": 36,
+      "dia_semana": 5,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 38,
+      "id_monitor": 35,
+      "id_disciplina": 37,
+      "dia_semana": 5,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 301
+      }
+    },
+    {
+      "id": 39,
+      "id_monitor": 36,
+      "id_disciplina": 38,
+      "dia_semana": 1,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 40,
+      "id_monitor": 37,
+      "id_disciplina": 39,
+      "dia_semana": 1,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 41,
+      "id_monitor": 38,
+      "id_disciplina": 40,
+      "dia_semana": 1,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 42,
+      "id_monitor": 39,
+      "id_disciplina": 41,
+      "dia_semana": 1,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 43,
+      "id_monitor": 40,
+      "id_disciplina": 42,
+      "dia_semana": 1,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 44,
+      "id_monitor": 41,
+      "id_disciplina": 43,
+      "dia_semana": 1,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 45,
+      "id_monitor": 42,
+      "id_disciplina": 44,
+      "dia_semana": 2,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 46,
+      "id_monitor": 43,
+      "id_disciplina": 45,
+      "dia_semana": 2,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 47,
+      "id_monitor": 44,
+      "id_disciplina": 46,
+      "dia_semana": 2,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 48,
+      "id_monitor": 45,
+      "id_disciplina": 47,
+      "dia_semana": 2,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 49,
+      "id_monitor": 46,
+      "id_disciplina": 48,
+      "dia_semana": 2,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 50,
+      "id_monitor": 47,
+      "id_disciplina": 49,
+      "dia_semana": 2,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 51,
+      "id_monitor": 48,
+      "id_disciplina": 50,
+      "dia_semana": 3,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 52,
+      "id_monitor": 49,
+      "id_disciplina": 51,
+      "dia_semana": 3,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 53,
+      "id_monitor": 50,
+      "id_disciplina": 52,
+      "dia_semana": 3,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 54,
+      "id_monitor": 51,
+      "id_disciplina": 53,
+      "dia_semana": 3,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 55,
+      "id_monitor": 52,
+      "id_disciplina": 54,
+      "dia_semana": 3,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 56,
+      "id_monitor": 53,
+      "id_disciplina": 55,
+      "dia_semana": 3,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 57,
+      "id_monitor": 54,
+      "id_disciplina": 56,
+      "dia_semana": 4,
+      "hora_inicio": "08:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 58,
+      "id_monitor": 55,
+      "id_disciplina": 57,
+      "dia_semana": 4,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 59,
+      "id_monitor": 56,
+      "id_disciplina": 58,
+      "dia_semana": 4,
+      "hora_inicio": "12:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 60,
+      "id_monitor": 57,
+      "id_disciplina": 59,
+      "dia_semana": 4,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 61,
+      "id_monitor": 58,
+      "id_disciplina": 60,
+      "dia_semana": 4,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    },
+    {
+      "id": 62,
+      "id_monitor": 59,
+      "id_disciplina": 61,
+      "dia_semana": 4,
+      "hora_inicio": "18:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 303
+      }
+    }
+  ],
+  "ocorrencias_monitorias": [
+    {
+      "id": 1,
+      "id_monitoria": 1,
+      "id_monitor": 3,
+      "id_disciplina": 5,
+      "dia_desde_inicio": 333,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "inscritos": 3,
+      "concluido": true,
+      "concluido_em": null,
+      "horas_concluidas": 2,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 302
+      }
+    },
+    {
+      "id": 2,
+      "id_monitoria": 2,
+      "id_monitor": 4,
+      "id_disciplina": 1,
+      "dia_desde_inicio": 334,
+      "hora_inicio": "16:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "inscritos": 3,
+      "concluido": true,
+      "concluido_em": null,
+      "horas_concluidas": 2,
+      "tag": "aulao",
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 4,
+        "sala": 405
+      }
+    },
+    {
+      "id": 3,
+      "id_monitoria": 3,
+      "id_monitor": 5,
+      "id_disciplina": 6,
+      "dia_desde_inicio": 335,
+      "hora_inicio": "10:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "inscritos": 3,
+      "concluido": false,
+      "concluido_em": null,
+      "horas_concluidas": 0,
+      "tag": "revisao",
+      "local": {
+        "id_campus": 1,
+        "id_predio": 4,
+        "andar": 10,
+        "sala": 1003
+      }
+    },
+    {
+      "id": 4,
+      "id_monitoria": 6,
+      "id_monitor": 3,
+      "id_disciplina": 4,
+      "dia_desde_inicio": 334,
+      "hora_inicio": "14:00",
+      "duracao": 2,
+      "capacidade": 10,
+      "inscritos": 3,
+      "concluido": false,
+      "concluido_em": null,
+      "horas_concluidas": 0,
+      "tag": null,
+      "local": {
+        "id_campus": 1,
+        "id_predio": 1,
+        "andar": 3,
+        "sala": 302
+      }
+    }
+  ],
+  "chats": [
+    {
+      "id": "1",
+      "id_usuario_1": 1,
+      "id_usuario_2": 2,
+      "mensagens_acumuladas": 2
+    }
+  ],
+  "mensagens": [
+    {
+      "id": 1,
+      "id_chat": "1",
+      "id_remetente": 1,
+      "texto": "6767",
+      "data_hora": "2026-11-01T19:26:50.271Z",
+      "status": "Enviada"
+    },
+    {
+      "id": 3,
+      "id_chat": "1",
+      "id_remetente": 2,
+      "texto": "yes",
+      "data_hora": "2026-11-01T19:42:04.576Z",
+      "status": "Enviada"
+    }
+  ],
+  "duvidas": [
+    {
+      "id": 101,
+      "id_chat": "1",
+      "id_autor": 1,
+      "titulo": "baka ?",
+      "texto": "aa",
+      "data_hora": "2026-11-01T19:26:50.271Z"
+    }
+  ],
+  "respostas": [
+    {
+      "id": 1,
+      "id_duvida": 101,
+      "id_autor": 2,
+      "texto_resposta": "aaa",
+      "referencia_url": "https://pucminas.instructure.com/courses/286941/assignments/1410455/submissions/369268",
+      "referencia_titulo": "baka2",
+      "data_hora": "2026-11-01T19:42:04.576Z"
+    }
+  ],
+  "arquivos": [
+    {
+      "id": 1,
+      "nome_arquivo": "nome-do-arquivo.ext",
+      "url": "https://drive.google.com/arquivo-placeholder",
+      "tipo_arquivo": "application/pdf",
+      "data_envio": "2026-11-20T14:00:00Z",
+      "id_disciplina": 1,
+      "id_autor": 2,
+      "id_chat": null,
+      "id_mensagem": null
+    },
+    {
+      "id": 2,
+      "nome_arquivo": "anexo-da-mensagem.ext",
+      "url": "https://drive.google.com/anexo-placeholder",
+      "tipo_arquivo": "image/png",
+      "data_envio": "2026-11-01T19:26:50.271Z",
+      "id_disciplina": 1,
+      "id_autor": 2,
+      "id_chat": "1",
+      "id_mensagem": 1
+    }
+  ],
+  "notificacoes": [
+    {
+      "id": 1,
+      "id_autor": 2,
+      "id_destinatario": 1,
+      "id_disciplina": null,
+      "id_chat": "1",
+      "id_mensagem": 3,
+      "qtd_subNot": 1,
+      "titulo": "Nova resposta na dúvida",
+      "mensagem": "Professor Teste respondeu sua dúvida no chat",
+      "data_hora": "2026-11-10T10:31:00.000Z",
+      "envio": "2026-11-10T10:31:00.000Z",
+      "tags": [
+        "privado"
+      ],
+      "status": "Nao Lida",
+      "link": "https://www.mentora.com/chat/origem-da-notificacao"
+    },
+    {
+      "id": 2,
+      "id_autor": 2,
+      "id_destinatario": null,
+      "id_disciplina": 1,
+      "id_chat": null,
+      "id_mensagem": null,
+      "qtd_subNot": 0,
+      "titulo": "Aulão de AEDs1",
+      "mensagem": "Aulão confirmado para a disciplina AEDs1",
+      "data_hora": "2026-11-12T14:00:00.000Z",
+      "envio": "2026-11-12T14:00:00.000Z",
+      "tags": [
+        "global"
+      ],
+      "status": "Nao Lida",
+      "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
+    },
+    {
+      "id": 3,
+      "id_autor": 1,
+      "id_destinatario": 1,
+      "id_disciplina": null,
+      "id_chat": null,
+      "id_mensagem": null,
+      "qtd_subNot": 0,
+      "titulo": "Lembrete de estudo",
+      "mensagem": "Revisar matéria antes da prova",
+      "data_hora": "2026-11-13T13:42:55.415Z",
+      "envio": "2026-11-13T13:42:55.415Z",
+      "tags": [
+        "privado",
+        "silencioso"
+      ],
+      "status": "Nao Lida",
+      "link": ""
+    },
+    {
+      "id": 4,
+      "id_autor": 2,
+      "id_destinatario": null,
+      "id_disciplina": 4,
+      "id_chat": null,
+      "id_mensagem": null,
+      "qtd_subNot": 0,
+      "titulo": "Revisão de AEDs2",
+      "mensagem": "Revisão aberta para todos os inscritos em AEDs2",
+      "data_hora": "2026-12-02T18:00:00.000Z",
+      "envio": "2026-11-29T12:00:00.000Z",
+      "tags": [
+        "global"
+      ],
+      "status": "Nao Lida",
+      "link": "https://www.mentora.com/disciplina/origem-da-notificacao"
+    },
+    {
+      "id": 5,
+      "id_autor": 2,
+      "id_destinatario": 1,
+      "id_disciplina": null,
+      "id_chat": null,
+      "id_mensagem": null,
+      "qtd_subNot": 0,
+      "titulo": "Feedback do seu exercício",
+      "mensagem": "Mensagem privada do professor para você",
+      "data_hora": "2026-11-29T15:00:00.000Z",
+      "envio": "2026-11-29T15:00:00.000Z",
+      "tags": [
+        "privado"
+      ],
+      "status": "Nao Lida",
+      "link": ""
+    },
+    {
+      "id": 6,
+      "id_autor": 2,
+      "id_destinatario": 3,
+      "id_disciplina": null,
+      "id_chat": null,
+      "id_mensagem": null,
+      "qtd_subNot": 0,
+      "titulo": "Aviso privado para João",
+      "mensagem": "Notificação privada entre outros usuários",
+      "data_hora": "2026-11-29T16:00:00.000Z",
+      "envio": "2026-11-29T16:00:00.000Z",
+      "tags": [
+        "privado"
+      ],
+      "status": "Nao Lida",
+      "link": ""
+    }
+  ],
+  "eventos": [
+    {
+      "id": "ev-4",
+      "id_disciplina": null,
+      "id_autor": 1,
+      "titulo": "Aulao do Claudao",
+      "mensagem": "é o aulao do claudaos",
+      "data_hora": "2026-11-20T18:30:00.000Z",
+      "tag": "comunicado"
+    }
+  ],
+  "tarefas": [
+    {
+      "id": 1,
+      "id_autor": 1,
+      "id_disciplina": 1,
+      "titulo": "Tarefa de exemplo",
+      "descricao": "Descrição da tarefa de exemplo",
+      "prazo": "2026-12-05T10:00:00.000Z",
+      "concluido": true,
+      "tags": [
+        "urgente",
+        "importante"
+      ]
+    }
+  ],
+  "tags": {
+    "notificacoes": [
+      {
+        "nome": "global"
+      },
+      {
+        "nome": "privado"
+      },
+      {
+        "nome": "silencioso"
+      }
+    ],
+    "eventos": [
+      {
+        "nome": "comunicado"
+      },
+      {
+        "nome": "aulão"
+      },
+      {
+        "nome": "monitoria"
+      }
+    ],
+    "tarefas": [
+      {
+        "nome": "urgente"
+      },
+      {
+        "nome": "importante"
+      },
+      {
+        "nome": "opcional"
+      }
+    ],
+    "mensagens": [
+      {
+        "nome": "duvidas"
+      },
+      {
+        "nome": "resposta"
+      },
+      {
+        "nome": "anexo"
+      }
+    ],
+    "lembretes": [
+      {
+        "nome": "pessoal"
+      },
+      {
+        "nome": "prova"
+      },
+      {
+        "nome": "estudos"
+      },
+      {
+        "nome": "trabalho"
+      }
+    ]
+  }
+}

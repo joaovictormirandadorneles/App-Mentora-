@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentora | Minha conta</title>
+    <script src="./assets/js/tema.js?v=8"></script>
+    <link rel="stylesheet" href="./assets/css/style.css?v=8" />
+    <link rel="stylesheet" href="./assets/css/navbar.css?v=8" />
+    <link rel="stylesheet" href="./assets/css/notificacoes.css?v=8" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=8" />
+    <script src="./assets/js/navbar.js?v=8" defer></script>
+    <script src="./assets/js/notificacoes.js?v=8" defer></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="mentora-navbar" data-mentora-navbar></aside>
+
+      <header class="topo">
+        <div>
+          <p class="home-account__eyebrow" id="navUsuario">Minha conta</p>
+          <h1 class="saudacao">Perfil</h1>
+        </div>
+        <div class="topo__acoes">
+          <button type="button" class="tema-toggle" data-tema-toggle aria-pressed="false" aria-label="Alternar tema"></button>
+          <button class="notificacoes-trigger" type="button" aria-label="Notificações" data-notificacoes-trigger>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="conteudo home-account">
+        <section class="home-account__notice" aria-label="Informações da conta">
+          <span class="home-account__notice-icon" aria-hidden="true">i</span>
+          <p>Aqui você confere seus dados de acesso e pode sair da conta quando quiser.</p>
+        </section>
+
+        <section class="home-account__card" aria-labelledby="home-account-title">
+          <div class="home-account__identity">
+            <span class="home-account__avatar" aria-hidden="true">M</span>
+            <div>
+              <p class="home-account__eyebrow">Conta Mentora</p>
+              <h2 id="home-account-title">Que bom ter você por aqui, <span id="nomeUsuario"></span>!</h2>
+            </div>
+          </div>
+
+          <dl class="home-account__details">
+            <div>
+              <dt>Login</dt>
+              <dd id="loginUsuario"></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd id="emailUsuario"></dd>
+            </div>
+          </dl>
+
+          <button type="button" id="btnSair" class="home-account__logout">
+            Sair da conta
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let usuario = null;
+            try {
+                usuario = JSON.parse(localStorage.getItem('usuarioCorrente') || 'null');
+            } catch (erro) {
+                console.error('Não foi possível ler o usuário da sessão:', erro);
+            }
+
+            if (!usuario) {
+                window.location.replace('login.html');
+                return;
+            }
+
+            const nome = String(usuario.nome || '').trim();
+            const primeiroNome = nome.split(/\s+/)[0] || 'estudante';
+            document.getElementById('nomeUsuario').textContent = primeiroNome;
+            document.getElementById('loginUsuario').textContent = usuario.login || '';
+            document.getElementById('emailUsuario').textContent = usuario.email || 'Ainda não cadastrado';
+            document.getElementById('navUsuario').textContent = 'Olá, ' + primeiroNome;
+
+            document.getElementById('btnSair').addEventListener('click', function () {
+                localStorage.removeItem('usuarioCorrente');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,325 @@
+/*
+ * Edição de monitorias (home, disciplina e chat).
+ * Usa as variáveis de tema da home quando existem; os valores de reserva são
+ * os mesmos do tema escuro usado nas demais páginas.
+ */
+.monitoria-edicao-dialog,
+.monitoria-edicao__acoes,
+.monitoria-edicao__detalhes {
+  --me-superficie: var(--superficie, #0c2a47);
+  --me-superficie-2: var(--superficie-2, #144774);
+  --me-texto: var(--texto, #eaf4fa);
+  --me-suave: var(--texto-suave, #a9c8dd);
+  --me-primaria: var(--primaria, #6fadd2);
+  --me-texto-primaria: var(--texto-primaria, #06213a);
+  --me-destaque: var(--destaque, #9ecae3);
+  --me-erro: var(--erro, #ff8d9e);
+  --me-borda: var(--borda, rgba(158, 202, 227, 0.22));
+}
+
+[hidden].monitoria-edicao__grupo,
+[hidden].monitoria-edicao__comunicado-campos {
+  display: none !important;
+}
+
+/* Modal */
+.monitoria-edicao-dialog {
+  /* centraliza mesmo quando a página tem uma regra global para <dialog> */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 1.25rem));
+  max-height: min(92vh, 820px);
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--me-texto);
+  font-family: var(--fonte, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif);
+  background: var(--me-superficie);
+  border: 1px solid var(--me-borda);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(3, 16, 32, 0.38);
+}
+
+.monitoria-edicao-dialog::backdrop {
+  background: rgba(3, 16, 32, 0.68);
+  backdrop-filter: blur(5px);
+}
+
+.monitoria-edicao-dialog *,
+.monitoria-edicao-dialog *::before,
+.monitoria-edicao-dialog *::after {
+  box-sizing: border-box;
+}
+
+.monitoria-edicao__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1rem, 5vw, 1.75rem);
+}
+
+.monitoria-edicao__cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.monitoria-edicao__sobretitulo {
+  margin: 0;
+  color: var(--me-destaque);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.monitoria-edicao__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--me-texto);
+}
+
+.monitoria-edicao__fechar {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--me-borda);
+  border-radius: 50%;
+  background: var(--me-superficie-2);
+  color: var(--me-texto);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.monitoria-edicao__contexto {
+  margin: 0;
+  color: var(--me-suave);
+  font-size: 0.85rem;
+}
+
+/* Formulário */
+.monitoria-edicao__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.monitoria-edicao__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--me-borda);
+  border-radius: 12px;
+  background: var(--me-superficie-2);
+}
+
+.monitoria-edicao__grupo legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 0.35rem;
+  color: var(--me-destaque);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.monitoria-edicao__linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.55rem;
+}
+
+.monitoria-edicao__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.monitoria-edicao__campo label {
+  color: var(--me-texto);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.monitoria-edicao__campo small,
+.monitoria-edicao__grupo small {
+  color: var(--me-suave);
+  font-size: 0.75rem;
+}
+
+.monitoria-edicao__campo input,
+.monitoria-edicao__campo select,
+.monitoria-edicao__campo textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--me-borda);
+  border-radius: 8px;
+  background: var(--me-superficie);
+  color: var(--me-texto);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.monitoria-edicao__campo textarea {
+  resize: vertical;
+}
+
+.monitoria-edicao__campo input:focus-visible,
+.monitoria-edicao__campo select:focus-visible,
+.monitoria-edicao__campo textarea:focus-visible,
+.monitoria-edicao__botao:focus-visible {
+  outline: 2px solid var(--me-destaque);
+  outline-offset: 2px;
+}
+
+.monitoria-edicao__opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--me-texto);
+  font-size: 0.9rem;
+}
+
+.monitoria-edicao__status {
+  min-height: 1.1rem;
+  margin: 0;
+  color: var(--me-suave);
+  font-size: 0.85rem;
+}
+
+.monitoria-edicao__status--erro {
+  color: var(--me-erro);
+}
+
+.monitoria-edicao__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Botões (independem do Bootstrap, que só existe em algumas páginas) */
+.monitoria-edicao__botao {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--me-primaria);
+  border-radius: 8px;
+  background: var(--me-primaria);
+  color: var(--me-texto-primaria);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.monitoria-edicao__botao--secundario {
+  background: transparent;
+  color: var(--me-texto);
+  border-color: var(--me-borda);
+}
+
+.monitoria-edicao__botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Ações dentro dos cartões das três telas */
+.monitoria-edicao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.monitoria-edicao__acao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.monitoria-edicao__acoes .monitoria-edicao__botao {
+  max-width: 100%;
+}
+
+.monitoria-edicao__dica {
+  max-width: 100%;
+  color: var(--me-suave);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.monitoria-edicao__detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.monitoria-edicao__tag {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--me-destaque);
+  border-radius: 999px;
+  background: var(--me-superficie-2);
+  color: var(--me-destaque);
+  font-weight: 700;
+}
+
+.monitoria-edicao__tag--aulao {
+  background: var(--me-primaria);
+  color: var(--me-texto-primaria);
+}
+
+.monitoria-edicao__descricao {
+  min-width: 0;
+  color: var(--me-suave);
+  overflow-wrap: anywhere;
+}
+
+/* Bloco "Próxima monitoria" do chat */
+.monitoria-edicao__dm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-top: 0.5rem;
+}
+
+.monitoria-edicao__dm-item {
+  min-width: 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--borda, rgba(158, 202, 227, 0.22));
+  font-size: 0.72rem;
+}
+
+.monitoria-edicao__dm .monitoria-edicao__botao {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.72rem;
+}
+
+/* Home: monitorias com ações ocupam a linha toda e não são cortadas */
+.tarefas__lista {
+  grid-auto-rows: max-content;
+}
+
+.tarefa:has(.monitoria-edicao__acoes) {
+  grid-column: 1 / -1;
+}
+
+.tarefa .monitoria-edicao__acoes {
+  margin-top: 0.5rem;
+}

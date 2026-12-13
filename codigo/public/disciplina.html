@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentora | Disciplina</title>
+    <script src="assets/js/tema.js?v=8"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=8" />
+    <link rel="stylesheet" href="assets/css/navbar.css?v=8" />
+    <link rel="stylesheet" href="assets/css/notificacoes.css?v=8" />
+    <link rel="stylesheet" href="assets/css/monitoria-edicao.css?v=8" />
+    <link rel="stylesheet" href="assets/css/perfil.css?v=8" />
+    <link rel="stylesheet" href="assets/css/disciplina.css?v=8" />
+    <script src="assets/js/navbar.js?v=8" defer></script>
+    <script src="assets/js/notificacoes.js?v=8" defer></script>
+    <script src="assets/js/perfil.js?v=8" defer></script>
+    <script
+      src="https://kit.fontawesome.com/7493f3a611.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <div class="layout">
+      <aside class="mentora-navbar" data-mentora-navbar></aside>
+
+      <header class="topo">
+        <div class="topo__identificacao">
+          <p class="topo__eyebrow">Disciplina</p>
+          <h1 class="saudacao" id="titulo-disciplina">Disciplina</h1>
+        </div>
+        <div class="topo__acoes">
+          <button type="button" class="tema-toggle" data-tema-toggle aria-pressed="false" aria-label="Alternar tema"></button>
+          <button
+            type="button"
+            class="notif"
+            data-perfil-usuario="proprio"
+            aria-label="Meu perfil"
+            aria-haspopup="dialog"
+            title="Meu perfil"
+          >
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            id="btn-notificacoes"
+            class="notificacoes-trigger"
+            aria-label="Notificações"
+            data-notificacoes-trigger
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="conteudo disciplina-pagina" id="caixa-principal">
+      <div class="conteudo-grid">
+        <section class="caixa-eventos" id="caixa-eventos">
+          <div class="caixa-eventos-header">
+            <h2>Próximos Eventos</h2>
+            <button
+              type="button"
+              id="btn-adicionar-evento"
+              class="btn-primario"
+            >
+              <i class="fa-solid fa-plus"></i> Novo Evento
+            </button>
+          </div>
+          <div class="eventos-container" id="eventos-container">
+            <!-- Eventos serão carregados aqui com JS -->
+          </div>
+        </section>
+
+        <aside class="side-eventos" id="side-eventos">
+          <div id="container-monitores">
+            <!-- Os monitores serão carregados aqui pelo JS -->
+          </div>
+
+          <section class="info-adicional" id="info-adicional">
+            <div class="avaliacoes-arquivos" id="avaliacoes-arquivos">
+              <ul>
+                <li>
+                  <i class="fa-solid fa-check icone"></i>
+                  <a href="#">Avaliações</a>
+                </li>
+                <li>
+                  <i class="fa-solid fa-envelope icone"></i>
+                  <a href="#">Arquivos</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="links-container" id="links-container">
+              <i class="fa-solid fa-link icone-link"></i>
+              <div class="links-grupo">
+                <div class="botoes-links">
+                  <a href="#" class="btn-link">> Drive Externo</a>
+                  <a href="#" class="btn-link">> Plano de Ensino</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+      </main>
+    </div>
+
+    <!-- PopUp para adicionar novo evento -->
+
+    <div id="PopUp" class="PopUp-overlay" style="display: none">
+      <div class="PopUp-conteudo">
+        <div class="PopUp-header">
+          <div>
+            <p class="PopUp-sobretitulo">Mural da disciplina</p>
+            <h3>Novo Evento</h3>
+          </div>
+          <button type="button" id="btn-fechar-PopUp" class="btn-fechar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="form-novo-evento">
+          <div class="form-grupo">
+            <label for="input-titulo">Título:</label>
+            <input
+              type="text"
+              id="input-titulo"
+              required
+              placeholder="Ex: Aulão de Cálculo"
+            />
+          </div>
+          <div class="form-grupo">
+            <label for="input-mensagem">Mensagem / Descrição:</label>
+            <textarea
+              id="input-mensagem"
+              rows="3"
+              required
+              placeholder="Descrição do evento..."
+            ></textarea>
+          </div>
+          <div class="form-grupo">
+            <label for="input-data">Data e Hora:</label>
+            <input type="datetime-local" id="input-data" required />
+          </div>
+          <div class="PopUp-acoes">
+            <button type="button" id="btn-cancelar" class="btn-secundario">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primario">Salvar Evento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- PopUp 1: Lista de Horários Disponíveis  -->
+    <div id="PopUp-lista-horarios" class="PopUp-overlay" style="display: none">
+      <div class="PopUp-conteudo PopUp-conteudo--largo">
+        <div class="PopUp-header">
+          <div>
+            <p class="PopUp-sobretitulo">Monitoria</p>
+            <h3>Horários - <span id="nome-monitor-selecionado">Monitor</span></h3>
+          </div>
+          <button type="button" id="btn-fechar-lista" class="btn-fechar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="container-disponibilidades" class="horarios-lista">
+          <!-- Os horários serão renderizados aqui pelo JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PopUp para Agendamento de Horários -->
+    <div id="PopUp-agendamento" class="PopUp-overlay" style="display: none">
+      <div class="PopUp-conteudo">
+        <div class="PopUp-header">
+          <div>
+            <p class="PopUp-sobretitulo">Monitoria</p>
+            <h3>Confirmar Agendamento</h3>
+          </div>
+          <button type="button" id="btn-fechar-agendamento" class="btn-fechar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="form-novo-agendamento">
+          <input type="hidden" id="input-monitor" value="3" />
+          <input type="hidden" id="input-id-agendamento-edit" />
+
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label for="input-data-agendamento">Data:</label>
+              <input type="date" id="input-data-agendamento" required />
+            </div>
+            <div class="form-grupo">
+              <label for="display-horario">Horário:</label>
+              <input type="time" id="display-horario" required />
+            </div>
+          </div>
+
+          <div class="form-grupo">
+            <label for="input-modalidade">Modalidade / Local:</label>
+            <input
+              type="text"
+              id="input-modalidade"
+              required
+              placeholder="Ex: Online, Prédio X Sala Y"
+            />
+          </div>
+
+          <div class="form-grupo">
+            <label for="input-descricao-agendamento">Descrição / Dúvida:</label>
+            <textarea
+              id="input-descricao-agendamento"
+              rows="3"
+              required
+              placeholder="Descreva sua dúvida..."
+            ></textarea>
+          </div>
+
+          <div class="PopUp-acoes">
+            <button type="button" id="btn-voltar-lista" class="btn-secundario">
+              Voltar
+            </button>
+            <button type="submit" class="btn-primario">Confirmar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="PopUp-link" class="PopUp-overlay" style="display: none">
+      <div class="PopUp-conteudo">
+        <div class="PopUp-header">
+          <div>
+            <p class="PopUp-sobretitulo">Monitoria</p>
+            <h3>Guardar Link da Reunião</h3>
+          </div>
+          <button type="button" id="btn-fechar-PopUp-link" class="btn-fechar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="form-guardar-link">
+          <input type="hidden" id="input-evento-id-link" />
+          <div class="form-grupo">
+            <label for="input-url-link">Cole o Link (Meet, Teams, etc.):</label>
+            <input
+              type="url"
+              id="input-url-link"
+              required
+              placeholder="https://meet.google.com/abc-defg-hij"
+            />
+          </div>
+          <div class="PopUp-acoes">
+            <button type="button" id="btn-cancelar-link" class="btn-secundario">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primario">Salvar Link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="assets/js/disciplina.js?v=8"></script>
+    <script src="assets/js/monitorias.js?v=8"></script>
+    <script src="assets/js/monitoria-edicao.js?v=8"></script>
+    <script src="assets/js/agendamentos.js?v=8"></script>
+  </body>
+</html>

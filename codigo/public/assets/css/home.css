@@ -1,0 +1,139 @@
+.home-account {
+  gap: 1.25rem;
+}
+
+.home-account__eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--destaque);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-account__notice {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+}
+
+.home-account__notice p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.home-account__notice-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(111, 173, 210, 0.18);
+  color: var(--destaque);
+  font-weight: 700;
+}
+
+.home-account__card {
+  width: min(100%, 40rem);
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+  box-shadow: var(--sombra);
+}
+
+.home-account__identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-account__avatar {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--primaria);
+  color: var(--texto-primaria);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.home-account__identity h2 {
+  margin: 0;
+  color: var(--texto);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+}
+
+.home-account__details {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.home-account__details > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: var(--superficie);
+}
+
+.home-account__details dt {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.home-account__details dd {
+  margin: 0;
+  color: var(--texto);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.home-account__logout {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--erro);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--erro);
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.home-account__logout:hover {
+  background: var(--erro);
+  color: var(--superficie);
+}
+
+@media (max-width: 640px) {
+  .home-account__card {
+    margin: 0;
+  }
+
+  .home-account__details > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .home-account__details dd {
+    text-align: left;
+  }
+}
